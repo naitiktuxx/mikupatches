@@ -11,5 +11,55 @@
       "smali_classes5/com/truecaller/ads/mutliad/util/MultiAdRemoteConfigAutoScroll.smali": "Disable MultiAd AutoScroll Remote Config",
       "smali_classes5/com/truecaller/ads/domain/core/multiad/remoteconfig/MultiAdAutoScrollRemote.smali": "Disable MultiAd AutoScroll Engine"
     }
+  },
+  {
+    "id": "unlock_premium",
+    "name": "Unlock Truecaller Gold & Premium",
+    "desc": "Unlocks Gold tier state, Gold Caller ID, Premium badge, Extended Spam Blocking, Verified Badge, Contact Request, and Identify AI client-side entitlements",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "unlock_premium.py"
+    ]
+  },
+  {
+    "id": "caller_tools",
+    "name": "Unlock Caller ID & Call Tools",
+    "desc": "Enables client-side access and feature toggles for Who Viewed My Profile, Who Searched For Me, Incognito Mode, Announce Calls, Ghost Call, Call Recording, and WhatsApp Caller ID",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "caller_tools.py"
+    ]
+  },
+  {
+    "id": "clean_ui",
+    "name": "Clean UI & Anti-Upsell",
+    "desc": "Auto-finishes full-screen paywall and after-block-call promo activities, hides call-log and ACS promo banners, and neutralizes paywall screen launchers",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "clean_ui.py"
+    ]
+  },
+  {
+    "id": "disable_telemetry",
+    "name": "Disable Tracking & Telemetry",
+    "desc": "Disables Truecaller analytics logging/uploading, Firebase Analytics, Firebase Crashlytics, and AppsFlyer attribution tracking",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "disable_telemetry.py"
+    ]
+  },
+  {
+    "id": "block_updates_bloat",
+    "name": "Block Update Prompts & Strip Bloat",
+    "desc": "Blocks forced update screens and Google Play in-app update prompts, and strips dead Facebook Audience Network and iAds SDK asset bundles (~6.5 MB)",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "block_updates_bloat.py"
+    ]
   }
 ]
