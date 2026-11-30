@@ -145,9 +145,13 @@
       "res/drawable/bg_shape_download_tab_selected.xml": "Transparent background for download tab badge",
       "smali_classes7/com/transsnet/downloader/adapter/r.smali": "Hide VIP badge in resolution buttons to center 720p and 1080p text",
       "res/layout/item_download_re_resolution.xml": "Center resolution text and remove VIP icon spacer in download resolution buttons",
-      "res/layout/view_download_movie_ad_layout.xml": "Hide bottom ad placeholder in download dialog"
+      "res/layout/view_download_movie_ad_layout.xml": "Hide bottom ad placeholder in download dialog",
+      "res/layout/dialog_download_task_control_manager_layout.xml": "Remove 'Download 50 videos at once' and Pro badge from Downloads Manage dialog",
+      "smali_classes7/com/transsnet/downloader/dialog/DownloadTaskControlManagerDialog.smali": "Keep Pause/Resume All always visible and neutralize multi-download Pro upsell logic",
+      "smali_classes7/com/transsnet/downloader/fragment/DownloadingListFragment.smali": "Show Downloads Manage button deterministically without Pro member checks",
+      "smali_classes7/com/transsnet/downloader/adapter/DownTitleHolder.smali": "Show Downloading header Manage button deterministically without Pro member checks"
     },
-    "desc": "Removes transfer/share options, local files player access/scanning, For You recommendations, and Win Big Prizes button from Downloads tab"
+    "desc": "Removes transfer/share options, local files player access/scanning, For You recommendations, 'Download 50 at once' Pro upsell, and Win Big Prizes button from Downloads tab"
   },
   {
     "id": "clean_video_details",
@@ -159,6 +163,9 @@
       "smali_classes7/ho/i.smali": "Set TV and Help top toolbar controls to GONE in video player",
       "smali_classes5/cn/w.smali": "Hide Share button in movie detail header extension view",
       "smali_classes6/com/transsion/moviedetail/view/HeaderExtensionFragment.smali": "Neutralize Share button click listener and share dialog trigger",
+      "res/layout/activity_movie_staff.xml": "Hide Share/WhatsApp button on actor profile toolbar",
+      "res/layout-sw600dp/activity_movie_staff.xml": "Hide Share/WhatsApp button on actor profile toolbar (tablet)",
+      "smali_classes6/com/transsion/moviedetail/staff/MovieStaffActivity.smali": "Permanently hide Share/WhatsApp button and neutralize share dialog on actor profiles",
       "smali_classes5/cn/m.smali": "Hide Resources Uploaded by uploader preview, info icon, and title",
       "smali_classes6/com/transsion/moviedetail/fragment/ResourceDetectorFragment.smali": "Hide uploader preview text on data binding",
       "smali_classes6/com/transsion/moviedetail/fragment/MovieDetailFragment.smali": "Hide MagicIndicator and ViewPager2 tabs (For You and Comments)",
