@@ -69,8 +69,8 @@ Examples:
     patch_group.add_argument("-p", "--select-patches", action="store_true", help="Open interactive patch selection menu before building")
     patch_group.add_argument("--only-patches", help="Comma-separated list of patch module IDs to apply (disabling all others)")
     patch_group.add_argument("--skip-patches", help="Comma-separated list of patch module IDs to skip")
-    patch_group.add_argument("--clone", action="store_true", help="Enable App Clone mode (appends .tux to package name for dual parallel installation)")
-    patch_group.add_argument("--clone-suffix", default=".tux", help="Custom suffix for App Clone (default: '.tux')")
+    patch_group.add_argument("--clone", action="store_true", help="Enable App Clone mode (appends .miku to package name for dual parallel installation)")
+    patch_group.add_argument("--clone-suffix", default=".miku", help="Custom suffix for App Clone (default: '.miku')")
     patch_group.add_argument("--clone-pkg", help="Custom explicit package name for cloned app")
 
     # Build & Recompilation

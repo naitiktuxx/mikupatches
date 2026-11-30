@@ -10,7 +10,7 @@ import struct
 import zipfile
 import tempfile
 import xml.etree.ElementTree as ET
-from typing import Dict, Any, Optional, List, Tuple
+from typing import Dict, Any, Optional, List, Tuple, Callable
 
 from mikupatches.constants import Colors
 from mikupatches.ui.console import Console
@@ -20,9 +20,9 @@ class AppCloner:
     """Universal patcher to clone any Android APK for dual/parallel installation."""
 
     CLONE_PATCH_ID = "clone_dual_install"
-    CLONE_DEFAULT_SUFFIX = ".tux"
+    CLONE_DEFAULT_SUFFIX = ".miku"
     CLONE_PATCH_NAME = "App Clone (Dual Install)"
-    CLONE_PATCH_DESC = "Allows installing alongside the original app (adds .tux to package name)"
+    CLONE_PATCH_DESC = "Allows installing alongside the original app (adds .miku to package name)"
 
     @classmethod
     def get_universal_patch_group_dict(cls) -> Dict[str, Any]:
@@ -156,6 +156,11 @@ class AppCloner:
                         except Exception as e:
                             Console.debug(f"Smali clone check skipped for {fname}: {e}", verbose=verbose)
 
+            # 7. Update package-scoped identifiers in resources.arsc (no_res mode) & res/xml|values XMLs
+            # Fixes AccountAuthenticator accountType (e.g. "com.truecaller.account"), provider authorities,
+            # and launcher shortcut targetPackage without altering Java class names.
+            cls._patch_cloned_resources(decompiled_dir, orig_pkg, new_pkg, verbose=verbose)
+
         Console.success(f"App Clone configured successfully! Package renamed to: {Colors.CYAN}{new_pkg}{Colors.RESET}")
         if smali_updated_count > 0:
             Console.debug(f"Updated authority references across {smali_updated_count} Smali bytecode file(s).", verbose=True)
@@ -168,27 +173,130 @@ class AppCloner:
             "smali_files_updated": smali_updated_count,
         }
 
+    @staticmethod
+    def _rewrite_pkg_identifier(s: str, orig_pkg: str, new_pkg: str) -> str:
+        """
+        Rewrites package-scoped identifier strings (package name, accountType,
+        ContentProvider authorities, permissions) while preserving Java class names.
+        """
+        if s == orig_pkg:
+            return new_pkg
+        if s.startswith(f"{new_pkg}."):
+            return s
+        if s.startswith(f"{orig_pkg}."):
+            last_seg = s.split(".")[-1]
+            # Java/Android component class names start with an uppercase letter (e.g. .TruecallerInit)
+            if not last_seg or not last_seg[0].isupper():
+                return f"{new_pkg}{s[len(orig_pkg):]}"
+        return s
+
+    @classmethod
+    def _patch_cloned_resources(
+        cls,
+        decompiled_dir: str,
+        orig_pkg: str,
+        new_pkg: str,
+        verbose: bool = False,
+    ) -> None:
+        """Updates cloned package identifiers in resources.arsc and res/xml|values XML files."""
+        transform = lambda s: cls._rewrite_pkg_identifier(s, orig_pkg, new_pkg)
+
+        arsc_path = os.path.join(decompiled_dir, "resources.arsc")
+        if os.path.isfile(arsc_path):
+            with open(arsc_path, "rb") as f:
+                arsc_data = f.read()
+            new_arsc = cls.patch_string_pool(arsc_data, transform)
+            if new_arsc is not arsc_data and new_arsc != arsc_data:
+                with open(arsc_path, "wb") as f:
+                    f.write(new_arsc)
+                Console.debug(f"Updated clone package identifiers in resources.arsc", verbose=verbose)
+
+        res_xml_dir = os.path.join(decompiled_dir, "res", "xml")
+        if os.path.isdir(res_xml_dir):
+            for root, _, files in os.walk(res_xml_dir):
+                for fname in files:
+                    if not fname.endswith(".xml"):
+                        continue
+                    fpath = os.path.join(root, fname)
+                    with open(fpath, "rb") as f:
+                        raw = f.read()
+                    if len(raw) >= 8 and struct.unpack("<H", raw[:2])[0] == 0x0003:
+                        updated = cls.patch_string_pool(raw, transform)
+                        if updated != raw:
+                            with open(fpath, "wb") as f:
+                                f.write(updated)
+                            Console.debug(f"Updated clone identifiers in AXML {fname}", verbose=verbose)
+                    else:
+                        text = raw.decode("utf-8", errors="ignore")
+                        new_text = re.sub(
+                            r'(["\'>])(' + re.escape(orig_pkg) + r'(?:\.[a-z0-9_.-]+)?)(["\'<])',
+                            lambda m: f"{m.group(1)}{cls._rewrite_pkg_identifier(m.group(2), orig_pkg, new_pkg)}{m.group(3)}",
+                            text,
+                        )
+                        if new_text != text:
+                            with open(fpath, "w", encoding="utf-8") as f:
+                                f.write(new_text)
+                            Console.debug(f"Updated clone identifiers in XML {fname}", verbose=verbose)
+
+        res_dir = os.path.join(decompiled_dir, "res")
+        if os.path.isdir(res_dir):
+            for entry in os.listdir(res_dir):
+                if entry == "values" or entry.startswith("values-"):
+                    vdir = os.path.join(res_dir, entry)
+                    if not os.path.isdir(vdir):
+                        continue
+                    for fname in os.listdir(vdir):
+                        if not fname.endswith(".xml"):
+                            continue
+                        fpath = os.path.join(vdir, fname)
+                        with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                            text = f.read()
+                        if orig_pkg not in text:
+                            continue
+                        new_text = re.sub(
+                            r'(>)(' + re.escape(orig_pkg) + r'(?:\.[a-z0-9_.-]+)?)(<)',
+                            lambda m: f"{m.group(1)}{cls._rewrite_pkg_identifier(m.group(2), orig_pkg, new_pkg)}{m.group(3)}",
+                            text,
+                        )
+                        if new_text != text:
+                            with open(fpath, "w", encoding="utf-8") as f:
+                                f.write(new_text)
+
     @classmethod
     def patch_axml_strings(cls, data: bytes, replacements: Dict[str, str]) -> bytes:
         """
         Parses an Android Binary XML (AXML) buffer and replaces strings in its StringPool table.
         Supports both UTF-8 and UTF-16 encoded string tables and maintains 4-byte chunk alignment.
         """
+        def replace_fn(s: str) -> str:
+            for old_val, rep_val in replacements.items():
+                if old_val in s:
+                    s = s.replace(old_val, rep_val)
+            return s
+
+        return cls.patch_string_pool(data, replace_fn)
+
+    @classmethod
+    def patch_string_pool(cls, data: bytes, transform_fn: Callable[[str], str]) -> bytes:
+        """
+        Parses an AXML (RES_XML_TYPE) or resources.arsc (RES_TABLE_TYPE) buffer and transforms
+        strings in its top-level StringPool chunk while preserving unmodified entries byte-for-byte.
+        """
         if len(data) < 8:
             return data
 
-        # 1. Root Chunk Header
+        # 1. Root Chunk Header (0x0003 = RES_XML_TYPE, 0x0002 = RES_TABLE_TYPE)
         chunk_type, root_header_sz, root_total_sz = struct.unpack("<HHI", data[0:8])
-        if chunk_type != 0x0003:  # RES_XML_TYPE
+        if chunk_type not in (0x0003, 0x0002) or root_header_sz < 8:
             return data
 
         # 2. StringPool Chunk Header
         sp_pos = root_header_sz
-        if len(data) < sp_pos + 8:
+        if len(data) < sp_pos + 28:
             return data
 
         sp_type, sp_header_sz, sp_total_sz = struct.unpack("<HHI", data[sp_pos : sp_pos + 8])
-        if sp_type != 0x0001:  # RES_STRING_POOL_TYPE
+        if sp_type != 0x0001 or sp_header_sz < 28:  # RES_STRING_POOL_TYPE
             return data
 
         str_count, style_count, flags, strings_start, styles_start = struct.unpack(
@@ -197,17 +305,18 @@ class AppCloner:
         is_utf8 = bool(flags & (1 << 8))
 
         # 3. Read String Offsets
+        off_start = sp_pos + sp_header_sz
         offsets = list(
-            struct.unpack(f"<{str_count}I", data[sp_pos + 28 : sp_pos + 28 + str_count * 4])
+            struct.unpack(f"<{str_count}I", data[off_start : off_start + str_count * 4])
         )
         base_strings = sp_pos + strings_start
-        strings = []
+        entries: List[Tuple[str, bytes]] = []
 
-        # 4. Extract Existing Strings
+        # 4. Extract Existing Strings and exact raw entry slices
         for off in offsets:
-            p = base_strings + off
+            entry_start = base_strings + off
+            p = entry_start
             if is_utf8:
-                # UTF-8 decoding: read char length, byte length, then UTF-8 bytes
                 b1 = data[p]
                 p += 1
                 if b1 & 0x80:
@@ -217,9 +326,9 @@ class AppCloner:
                 if b2 & 0x80:
                     b2 = ((b2 & 0x7F) << 8) | data[p]
                     p += 1
-                s = data[p : p + b2].decode("utf-8", errors="replace")
+                s = data[p : p + b2].decode("utf-8", errors="surrogatepass")
+                entry_end = p + b2 + 1
             else:
-                # UTF-16 decoding: read char length (16-bit uint) then UTF-16LE bytes
                 u16_len = struct.unpack("<H", data[p : p + 2])[0]
                 if u16_len & 0x8000:
                     u16_len2 = struct.unpack("<H", data[p + 2 : p + 4])[0]
@@ -227,18 +336,17 @@ class AppCloner:
                     p += 4
                 else:
                     p += 2
-                s = data[p : p + u16_len * 2].decode("utf-16le", errors="replace")
-            strings.append(s)
+                s = data[p : p + u16_len * 2].decode("utf-16le", errors="surrogatepass")
+                entry_end = p + u16_len * 2 + 2
+            entries.append((s, data[entry_start:entry_end]))
 
-        # 5. Apply Replacements
-        new_strings = []
+        # 5. Apply Transformation
+        new_strings: List[str] = []
         has_change = False
-        for s in strings:
-            new_s = s
-            for old_val, rep_val in replacements.items():
-                if old_val in new_s:
-                    new_s = new_s.replace(old_val, rep_val)
-                    has_change = True
+        for s, _ in entries:
+            new_s = transform_fn(s)
+            if new_s != s:
+                has_change = True
             new_strings.append(new_s)
 
         if not has_change:
@@ -248,11 +356,14 @@ class AppCloner:
         new_str_data = bytearray()
         new_offsets = []
 
-        for s in new_strings:
+        for (orig_s, raw_entry), new_s in zip(entries, new_strings):
             new_offsets.append(len(new_str_data))
+            if new_s == orig_s:
+                new_str_data.extend(raw_entry)
+                continue
+            char_len = len(new_s.encode("utf-16-le", errors="surrogatepass")) // 2
             if is_utf8:
-                s_bytes = s.encode("utf-8")
-                char_len = len(s)
+                s_bytes = new_s.encode("utf-8", errors="surrogatepass")
                 byte_len = len(s_bytes)
                 if char_len > 127:
                     new_str_data.extend(bytes([(char_len >> 8) | 0x80, char_len & 0xFF]))
@@ -265,8 +376,7 @@ class AppCloner:
                 new_str_data.extend(s_bytes)
                 new_str_data.append(0)
             else:
-                s_bytes = s.encode("utf-16le")
-                char_len = len(s)
+                s_bytes = new_s.encode("utf-16le", errors="surrogatepass")
                 if char_len > 0x7FFF:
                     new_str_data.extend(
                         struct.pack("<HH", (char_len >> 16) | 0x8000, char_len & 0xFFFF)
@@ -280,15 +390,15 @@ class AppCloner:
             new_str_data.append(0)
 
         # 7. Preserve Style Chunk if present
-        style_data = b""
+        new_strings_start = sp_header_sz + (str_count * 4) + (style_count * 4)
         if style_count > 0 and styles_start != 0:
             old_style_offset = sp_pos + styles_start
             style_data = data[old_style_offset : sp_pos + sp_total_sz]
-            new_styles_start = 28 + (str_count * 4) + (style_count * 4) + len(new_str_data)
+            new_styles_start = new_strings_start + len(new_str_data)
         else:
+            style_data = b""
             new_styles_start = 0
 
-        new_strings_start = 28 + (str_count * 4) + (style_count * 4)
         new_sp_total_sz = new_strings_start + len(new_str_data) + len(style_data)
         while new_sp_total_sz % 4 != 0:
             new_sp_total_sz += 1
@@ -303,13 +413,13 @@ class AppCloner:
             flags,
             new_strings_start,
             new_styles_start,
-        )
+        ) + data[sp_pos + 28 : sp_pos + sp_header_sz]
 
         new_offsets_bytes = struct.pack(f"<{str_count}I", *new_offsets)
         style_offsets_bytes = b""
         if style_count > 0:
             style_offsets_bytes = data[
-                sp_pos + 28 + str_count * 4 : sp_pos + 28 + str_count * 4 + style_count * 4
+                off_start + str_count * 4 : off_start + (str_count + style_count) * 4
             ]
 
         new_sp_chunk = (
@@ -322,13 +432,16 @@ class AppCloner:
         while len(new_sp_chunk) < new_sp_total_sz:
             new_sp_chunk += b"\x00"
 
-        # 8. Update Root Chunk Header with total size delta
+        # 8. Update Root Chunk Header with total size delta (preserving table packageCount etc.)
         delta = len(new_sp_chunk) - sp_total_sz
         new_root_total_sz = root_total_sz + delta
-        new_root_hdr = struct.pack("<HHI", chunk_type, root_header_sz, new_root_total_sz)
-        rest_of_axml = data[sp_pos + sp_total_sz :]
+        new_root_hdr = (
+            struct.pack("<HHI", chunk_type, root_header_sz, new_root_total_sz)
+            + data[8:root_header_sz]
+        )
+        rest_of_chunk = data[sp_pos + sp_total_sz :]
 
-        return new_root_hdr + new_sp_chunk + rest_of_axml
+        return new_root_hdr + new_sp_chunk + rest_of_chunk
 
     @classmethod
     def clone_split_apk(

@@ -135,7 +135,7 @@ class BuildOptions:
     only_patches: Optional[List[str]] = None
     skip_patches: Optional[List[str]] = None
     clone: bool = False
-    clone_suffix: str = ".tux"
+    clone_suffix: str = ".miku"
     clone_pkg: Optional[str] = None
     keystore_path: str = DEFAULT_KEYSTORE_PATH
     ks_pass: str = DEFAULT_KS_PASS

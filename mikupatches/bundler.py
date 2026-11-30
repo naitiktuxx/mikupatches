@@ -390,7 +390,7 @@ class Bundler:
         patch_dir_candidates = []
         if app_profile.profile_dir and os.path.isdir(app_profile.profile_dir):
             patch_dir_candidates.append(os.path.join(app_profile.profile_dir, "icon.png"))
-        orig_pkg_patch_dir = os.path.join(patches_dir, app_profile.package_name.replace(".tux", ""))
+        orig_pkg_patch_dir = os.path.join(patches_dir, app_profile.package_name.replace(".miku", "").replace(".tux", ""))
         if os.path.isdir(orig_pkg_patch_dir):
             patch_dir_candidates.append(os.path.join(orig_pkg_patch_dir, "icon.png"))
 

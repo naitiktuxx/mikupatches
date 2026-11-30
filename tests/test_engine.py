@@ -51,7 +51,30 @@ class TestAppProfiles(unittest.TestCase):
         self.assertEqual(profile.target_version_code, "2631005")
         self.assertIn("arm64-v8a", profile.supported_arches)
         self.assertIn("armeabi-v7a", profile.supported_arches)
-        self.assertIn(AppCloner.CLONE_PATCH_ID, [g.id for g in profile.patch_groups])
+        patch_ids = [g.id for g in profile.patch_groups]
+        for expected_id in (
+            "remove_ads",
+            "unlock_premium",
+            "caller_tools",
+            "clean_ui",
+            "disable_telemetry",
+            "block_updates_bloat",
+            AppCloner.CLONE_PATCH_ID,
+        ):
+            self.assertIn(expected_id, patch_ids)
+        for hook_gid in (
+            "unlock_premium",
+            "caller_tools",
+            "clean_ui",
+            "disable_telemetry",
+            "block_updates_bloat",
+        ):
+            group = profile.get_patch_group(hook_gid)
+            self.assertIsNotNone(group)
+            self.assertTrue(group.default)
+            self.assertEqual(len(group.hooks), 1)
+            hook_file = os.path.join(profile.profile_dir, "hooks", group.hooks[0])
+            self.assertTrue(os.path.isfile(hook_file), f"Missing hook file: {hook_file}")
 
     def test_moviebox_disable_media_player_status_profile(self):
         profile = AppManager.find_app_profile("com.community.newroom")
@@ -219,6 +242,53 @@ class TestUniversalAppCloner(unittest.TestCase):
 
         self.assertIn("io.appground.blek.tux", strings)
         self.assertNotIn("io.appground.blek", strings)
+
+    def test_patch_resources_arsc_and_res_xml(self):
+        import struct
+
+        # Build a mock resources.arsc (RES_TABLE_TYPE = 0x0002, hdr=12, pkgCount=1) + trailing dummy chunk
+        axml_base = self._create_mock_axml(
+            ["com.truecaller", "com.truecaller.account", "com.truecaller.provider", "com.truecaller.ui.TruecallerInit"],
+            is_utf8=True,
+        )
+        sp_chunk = axml_base[8:]
+        trailing_pkg_chunk = struct.pack("<HHI", 0x0200, 8, 12) + b"\x01\x00\x00\x00"
+        arsc_bytes = (
+            struct.pack("<HHI I", 0x0002, 12, 12 + len(sp_chunk) + len(trailing_pkg_chunk), 1)
+            + sp_chunk
+            + trailing_pkg_chunk
+        )
+
+        # Build a minimal valid AndroidManifest.xml + res/xml shortcut AXML + resources.arsc
+        with open(os.path.join(self.temp_dir, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
+            f.write('<manifest package="com.truecaller"><application/></manifest>')
+        with open(os.path.join(self.temp_dir, "resources.arsc"), "wb") as f:
+            f.write(arsc_bytes)
+        res_xml_dir = os.path.join(self.temp_dir, "res", "xml")
+        os.makedirs(res_xml_dir, exist_ok=True)
+        with open(os.path.join(res_xml_dir, "quick_shortcuts_main.xml"), "wb") as f:
+            f.write(axml_base)
+
+        AppCloner.apply_clone(self.temp_dir, orig_pkg="com.truecaller", suffix=".miku", dry_run=False)
+
+        with open(os.path.join(self.temp_dir, "resources.arsc"), "rb") as f:
+            patched_arsc = f.read()
+        with open(os.path.join(res_xml_dir, "quick_shortcuts_main.xml"), "rb") as f:
+            patched_qxml = f.read()
+
+        # Trailing package chunk and packageCount=1 must remain intact
+        ct, ch, csz, pkg_count = struct.unpack("<HHI I", patched_arsc[:12])
+        self.assertEqual((ct, ch, pkg_count), (0x0002, 12, 1))
+        self.assertEqual(csz, len(patched_arsc))
+        self.assertTrue(patched_arsc.endswith(trailing_pkg_chunk))
+
+        self.assertIn(b"com.truecaller.miku.account\x00", patched_arsc)
+        self.assertIn(b"com.truecaller.miku.provider\x00", patched_arsc)
+        self.assertNotIn(b"com.truecaller.account", patched_arsc)
+        # Class names must NOT be prefixed with .miku
+        self.assertIn(b"com.truecaller.ui.TruecallerInit\x00", patched_qxml)
+        self.assertIn(b"com.truecaller.miku\x00", patched_qxml)
+        self.assertNotIn(b"com.truecaller.miku.ui.TruecallerInit", patched_qxml)
 
     def test_clone_split_apk_integration(self):
         import zipfile
@@ -407,6 +477,7 @@ class TestCLIParser(unittest.TestCase):
         self.assertFalse(options.force)
         self.assertFalse(options.dry_run)
         self.assertFalse(options.clone)
+        self.assertEqual(options.clone_suffix, ".miku")
         self.assertEqual(options.output_formats, ["apkm", "apk"])
         self.assertEqual(set(options.arches), set(SUPPORTED_ARCHITECTURES))
 
@@ -1080,6 +1151,43 @@ OFFLINE_DEVICE_99      offline
         for fname in apkms:
             self.assertNotIn("[Full]", fname)
             self.assertNotIn("[Custom]", fname)
+
+    def test_moviebox_unlock_restricted_content_hook(self):
+        import importlib.util
+
+        hook_path = os.path.join(
+            WORKSPACE, "patches", "com.community.newroom", "hooks", "patch_unlock_restricted_content.py"
+        )
+        base_dir = os.path.join(WORKSPACE, "patches", "com.community.newroom", "base")
+        rel_files = [
+            os.path.join("smali_classes6", "com", "transsion", "moviedetail", "fragment", "MovieDetailFragment.smali"),
+            os.path.join("smali_classes7", "com", "transsion", "videodetail", "StreamDetailFragment.smali"),
+        ]
+        for rel in rel_files:
+            dst = os.path.join(self.temp_dir, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(os.path.join(base_dir, rel), dst)
+
+        spec = importlib.util.spec_from_file_location("patch_unlock_restricted_content", hook_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.apply_hook(self.temp_dir, None, verbose=False)
+
+        with open(os.path.join(self.temp_dir, rel_files[0]), "r", encoding="utf-8") as f:
+            movie_txt = f.read()
+        self.assertIn(".field private mPlayAnywayUnlocked:Z", movie_txt)
+        self.assertIn(":cond_allow_restrict_tips", movie_txt)
+        self.assertIn("Lcom/transsion/core/utils/e;->f()I", movie_txt)
+        self.assertIn("const v3, 0x106000c", movie_txt)
+
+        with open(os.path.join(self.temp_dir, rel_files[1]), "r", encoding="utf-8") as f:
+            stream_txt = f.read()
+        self.assertIn(".field private mPlayAnywayUnlocked:Z", stream_txt)
+        self.assertIn(":cond_allow_restrict_tips", stream_txt)
+        self.assertIn(":cond_g1_done", stream_txt)
+        self.assertIn("Lcom/transsion/core/utils/e;->f()I", stream_txt)
+        self.assertIn("->W1(Lcom/transsion/videodetail/bean/VideoDetailStreamList;)V", stream_txt)
+        self.assertIn("->g1(Lcom/transsion/videodetail/bean/VideoDetailMediaSource;)V", stream_txt)
 
 
 

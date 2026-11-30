@@ -63,7 +63,7 @@ Modular multi app patch build engine for Android applications. It automatically 
 | [Me Section Website Redirect](patches/com.community.newroom/patch_groups.json) | Adds an Official Website button at the bottom of the Me (Profile) screen styled consistently with other section buttons, redirecting directly to the official website (`https://naitiktuxx.github.io/mikupatches/`) in an external browser. | None |
 | [Unlock Restricted Content (Play Anyway)](patches/com.community.newroom/patch_groups.json) | Adds a native 'Play anyway' button to the Restricted Content Unavailable warning screen. Tapping it bypasses the restriction, expands the player, resolves streams/dubs, and enables the native download button for normal playback and downloading. | None |
 | [Bypass Download & Streaming Video Ads](patches/com.community.newroom/patch_groups.json) | Eliminates fake 22-second 'Update to Enjoy more movies & shows' video clips during streaming and downloading by updating client request build parameters to v4.0.04.1112.03, bypassing download task ad interceptions, and neutralizing player playback ad injections. | None |
-| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the original app by renaming package name to `com.community.newroom.tux` and isolating ContentProvider authorities. | Clone suffix, Custom package |
+| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the original app by renaming package name to `com.community.newroom.miku` and isolating ContentProvider authorities. | Clone suffix, Custom package |
 
 </details>
 
@@ -78,12 +78,12 @@ Modular multi app patch build engine for Android applications. It automatically 
 |---|---|---|
 | [Bypass PairIP License & Signature Integrity](patches/com.mpssdi.sarthak/patch_groups.json) | Neutralizes PairIP StartupLauncher, SignatureCheck, LicenseClient, and VMRunner native execution. | None |
 | [Bypass Developer Options & Mock Location Checks](patches/com.mpssdi.sarthak/patch_groups.json) | Neutralizes developer options, debuggable flag, and mock location restrictions across Splash, GPS listener, and Attendance submission. | None |
-| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the original app by renaming package name to `com.mpssdi.sarthak.tux` and isolating ContentProvider authorities. | Clone suffix, Custom package |
+| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the original app by renaming package name to `com.mpssdi.sarthak.miku` and isolating ContentProvider authorities. | Clone suffix, Custom package |
 
 </details>
 
 <details>
-<summary><b>Truecaller: Trusted Caller ID</b> (2 patches)</summary>
+<summary><b>Truecaller: Trusted Caller ID</b> (7 patches)</summary>
 
 <br>
 
@@ -92,7 +92,12 @@ Modular multi app patch build engine for Android applications. It automatically 
 | Patch | Description | Options |
 |---|---|---|
 | [Remove Ads & Promotional Banners](patches/com.truecaller/patch_groups.json) | Completely removes in app ads, disables AdsRouter engine (`shouldShowAds=false`), blocks SMS/Insights notification ads, neutralizes MultiAd autoscroll, and enables the official `NO_ADS` feature entitlement without breaking XML drawables. | None |
-| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the official Truecaller app by renaming package name to `com.truecaller.tux` and isolating ContentProvider authorities. | Clone suffix, Custom package |
+| [Unlock Truecaller Gold & Premium](patches/com.truecaller/patch_groups.json) | Unlocks Gold tier state, Gold Caller ID, Premium badge, Extended Spam Blocking, Verified Badge, Contact Request, and Identify AI client-side entitlements. | None |
+| [Unlock Caller ID & Call Tools](patches/com.truecaller/patch_groups.json) | Enables client-side access and feature toggles for Who Viewed My Profile, Who Searched For Me, Incognito Mode, Announce Calls, Ghost Call, Call Recording, and WhatsApp Caller ID. | None |
+| [Clean UI & Anti-Upsell](patches/com.truecaller/patch_groups.json) | Auto-finishes full-screen paywall and after-block-call promo activities, hides call-log and ACS promo banners, and neutralizes paywall screen launchers. | None |
+| [Disable Tracking & Telemetry](patches/com.truecaller/patch_groups.json) | Disables Truecaller analytics logging/uploading, Firebase Analytics, Firebase Crashlytics, and AppsFlyer attribution tracking. | None |
+| [Block Update Prompts & Strip Bloat](patches/com.truecaller/patch_groups.json) | Blocks forced update screens and Google Play in-app update prompts, and strips dead Facebook Audience Network and iAds SDK asset bundles (~6.5 MB). | None |
+| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the official Truecaller app by renaming package name to `com.truecaller.miku` and isolating ContentProvider authorities. | Clone suffix, Custom package |
 
 </details>
 
@@ -110,7 +115,7 @@ Modular multi app patch build engine for Android applications. It automatically 
 | [Unlock Password Mode](patches/io.appground.blek/base) | Enables keyboard password visibility toggle and EndIcon controls. | None |
 | [Clean Interface](patches/io.appground.blek/base) | Removes upgrade banners, subscription prompts, feedback dialogs, and unused menu actions. | None |
 | [Default BlueGrey & System Theme](patches/io.appground.blek/base) | Sets BlueGrey accent color and System Dark/Light theme as default. | None |
-| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the original app by renaming package name to `io.appground.blek.tux` and isolating ContentProvider authorities. | Clone suffix, Custom package |
+| [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the original app by renaming package name to `io.appground.blek.miku` and isolating ContentProvider authorities. | Clone suffix, Custom package |
 
 </details>
 

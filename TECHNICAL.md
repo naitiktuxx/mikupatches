@@ -96,7 +96,7 @@ patches/
 2. **Decompilation (`apktool.py`)**: Runs `apktool d` to unpack `base.apk` into Smali bytecode and resources.
 3. **App Discovery & Version Check (`patcher.py`)**: Inspects `AndroidManifest.xml` to match known app profiles in `patches/`. Verifies `versionName` against `config.json` (bypassed with `--force`).
 4. **Patch Injection (`patcher.py`)**: Injects file overlays, executes regex replacement rules, and runs dynamic hooks defined in `patch_groups.json`.
-5. **App Cloning (`cloner.py`)**: *(Optional via `--clone`)* Expands relative manifest components, renames root package to `<pkg>.tux`, updates custom permissions, isolates ContentProvider authorities, and rebinds Smali references.
+5. **App Cloning (`cloner.py`)**: *(Optional via `--clone`)* Expands relative manifest components, renames root package to `<pkg>.miku`, updates custom permissions, isolates ContentProvider authorities, and rebinds Smali references.
 6. **Recompilation (`apktool.py`)**: Rebuilds the modified staging tree into an unaligned APK using Apktool (with optional AAPT2 backend).
 7. **Zipalign & Signing (`signer.py`, `keystore.py`)**: Aligns APK on 4 byte boundaries using `zipalign`, then signs with `apksigner` using `debug.keystore` (or custom keystore) across v1, v2, v3, and v4 schemes.
 8. **Bundle Packaging (`bundler.py`)**: Generates universal `.apkm` and `.apks` bundles containing all splits, as well as architecture specific bundles for `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64`.
@@ -152,7 +152,7 @@ usage: build.py [-h] [-m] [-y] [-v] [-q] [--no-color] [--dry-run] [--list-apps]
 | `--only-patches <IDs>` | Comma-separated list of patch module IDs to apply (disables all others) |
 | `--skip-patches <IDs>` | Comma-separated list of patch module IDs to skip |
 | `--clone` | Enable App Clone mode for parallel dual installation |
-| `--clone-suffix <suffix>` | Custom suffix for cloned package (default: `.tux`) |
+| `--clone-suffix <suffix>` | Custom suffix for cloned package (default: `.miku`) |
 | `--clone-pkg <pkg>` | Explicit custom package name for the cloned app |
 
 #### 4. Apktool & Build Options
@@ -240,11 +240,11 @@ usage: build.py [-h] [-m] [-y] [-v] [-q] [--no-color] [--dry-run] [--list-apps]
 The App Cloner enables parallel dual installation alongside original applications through the following steps:
 
 1. **Relative Component Expansion**: Scans `AndroidManifest.xml` and expands relative component declarations (e.g. `android:name=".MainActivity"`) into fully qualified class names (`android:name="io.appground.blek.MainActivity"`).
-2. **Package Name Transformation**: Modifies the root `<manifest package="...">` attribute to `<original_pkg>.tux` (or custom package name).
+2. **Package Name Transformation**: Modifies the root `<manifest package="...">` attribute to `<original_pkg>.miku` (or custom package name).
 3. **Custom Permission Isolation**: Updates `<permission>`, `<uses-permission>`, and `<permission-group>` declarations containing the original package prefix to prevent permission collisions with the official app.
 4. **ContentProvider Authority Isolation**: Replaces all `android:authorities="..."` strings with cloned equivalents, preventing Android package manager `INSTALL_FAILED_CONFLICTING_PROVIDER` errors.
 5. **Split Requirement Neutralization**: Strips Google Play split APK metadata tags (`com.android.vending.splits`, `isSplitRequired="false"`) so the cloned APK installs as a standalone package without missing split failures.
-6. **Bytecode Authority Update**: Walks all Smali files and updates hardcoded provider authority strings (e.g. `"io.appground.blek.fileprovider"` -> `"io.appground.blek.tux.fileprovider"`).
+6. **Bytecode Authority Update**: Walks all Smali files and updates hardcoded provider authority strings (e.g. `"io.appground.blek.fileprovider"` -> `"io.appground.blek.miku.fileprovider"`).
 
 ---
 

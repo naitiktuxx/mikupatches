@@ -195,7 +195,7 @@ def scan_dist_variants(dist_dir: str) -> List[Dict[str, Any]]:
             if display_variant == "Full":
                 desc = "All Patches Included"
             elif "Clone" in display_variant:
-                desc = "Dual-Install Clone (.tux)"
+                desc = "Dual-Install Clone (.miku)"
             elif display_variant == "Vanilla":
                 desc = "Original Unpatched Base"
             else:
@@ -211,7 +211,7 @@ def scan_dist_variants(dist_dir: str) -> List[Dict[str, Any]]:
                                 if raw_v == "Full":
                                     desc = "All Patches Included"
                                 elif "Clone" in raw_v:
-                                    desc = f"Dual-Install Clone (.tux) - {raw_v}"
+                                    desc = f"Dual-Install Clone (.miku) - {raw_v}"
                                 else:
                                     desc = f"Custom: {raw_v}"
                                 break
@@ -378,11 +378,11 @@ def handle_adb_install_menu(dist_dir: str):
             for app in AppManager.list_supported_apps():
                 clean_name = Bundler.get_clean_app_dirname(app)
                 if clean_name.lower() in app_folder.lower() or app.package_name.lower() in app_folder.lower():
-                    pkg_to_launch = f"{app.package_name}.tux" if is_clone else app.package_name
+                    pkg_to_launch = f"{app.package_name}.miku" if is_clone else app.package_name
                     break
 
-        if is_clone and pkg_to_launch and not pkg_to_launch.endswith(".tux"):
-            pkg_to_launch = f"{pkg_to_launch}.tux"
+        if is_clone and pkg_to_launch and not pkg_to_launch.endswith(".miku"):
+            pkg_to_launch = f"{pkg_to_launch}.miku"
 
         if pkg_to_launch:
             try:

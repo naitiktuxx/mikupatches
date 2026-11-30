@@ -104,7 +104,7 @@ class PatchEngine:
         decompiled_dir: str,
         app_profile: AppProfile,
         active_status: Dict[str, bool],
-        clone_suffix: str = ".tux",
+        clone_suffix: str = ".miku",
         clone_pkg: Optional[str] = None,
         dry_run: bool = False,
         verbose: bool = False,
