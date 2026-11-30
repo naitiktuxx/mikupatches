@@ -28,7 +28,7 @@
 .method public static b()I
     .locals 1
 
-    const v0, 0x2fb3f27
+    const v0, 0x2fb3f2b
 
     return v0
 .end method
@@ -36,7 +36,7 @@
 .method public static c()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "4.0.04.1112.03"
+    const-string v0, "4.0.04.1127.03"
 
     return-object v0
 .end method

@@ -902,13 +902,15 @@
     "name": "Bypass Download & Streaming Video Ads",
     "default": true,
     "files": {
-      "smali_classes8/com/mymovie/playbackfix/PlaybackRequestPatch.smali": "Update PlaybackRequestPatch client build info to latest MovieBox v4.0.04.1112.03 (code 50020135) to prevent CDN from returning 22s update ad videos",
+      "smali_classes8/com/mymovie/playbackfix/PlaybackRequestPatch.smali": "Update PlaybackRequestPatch client build info to v4.0.04.1127.03 (code 50020139) and route 23s update trap responses through H5StreamResolver",
+      "smali_classes8/com/mymovie/playbackfix/H5StreamResolver.smali": "Permanent version-independent H5 stream, caption, and download resolver that bypasses mobile API dummy-video traps",
+      "smali_classes8/com/mymovie/playbackfix/H5ProxyWorker.smali": "Local 127.0.0.1 HTTP Range streaming proxy injecting required CDN Referer headers for playback and downloads",
       "smali/com/transsion/commercialization/task/TaskCenterProvider.smali": "Bypass download task center member and ad interception in f() and d(), immediately calling onSuccess to initiate clean download",
       "smali_classes5/com/transsion/commercialization/task/DownloadInterceptAdHelper.smali": "Bypass h() to directly execute m() onSuccess callback, skipping ad dialogs and rewarded video triggers",
       "smali_classes6/com/transsion/player/longvideo/intercept/PlaybackInterceptionManager.smali": "Neutralize long video player interception methods (y, D, G, H, W) to eliminate pause ads, interstitial ads, and video overlays",
-      "smali_classes5/com/transsion/core/utils/a.smali": "Spoof core package info utilities to return latest versionCode (50020135) and versionName (4.0.04.1112.03)",
-      "smali_classes4/pg/b.smali": "Force HeaderInterceptor client info to report latest versionName (4.0.04.1112.03) across all HTTP API requests"
+      "smali_classes5/com/transsion/core/utils/a.smali": "Spoof core package info utilities to return latest versionCode (50020139) and versionName (4.0.04.1127.03)",
+      "smali_classes4/pg/b.smali": "Force HeaderInterceptor client info to report latest versionName (4.0.04.1127.03) across all HTTP API requests"
     },
-    "desc": "Eliminates fake 22-second \"Update to Enjoy more movies & shows\" video clips during streaming and downloading by updating client request build parameters to v4.0.04.1112.03, bypassing download task ad interceptions, and neutralizing player playback ad injections"
+    "desc": "Eliminates fake 23-second 'Service Update / This version will be discontinued soon' video clips during streaming and downloading permanently via an embedded H5 stream/download resolver + local CDN proxy, bypassing download task ad interceptions and neutralizing player playback ad injections"
   }
 ]

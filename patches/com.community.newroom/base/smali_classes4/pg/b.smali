@@ -44,7 +44,7 @@
 .method public final b()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "4.0.04.1112.03"
+    const-string v0, "4.0.04.1127.03"
 
     return-object v0
 .end method
