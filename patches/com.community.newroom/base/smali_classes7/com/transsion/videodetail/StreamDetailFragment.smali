@@ -7134,11 +7134,7 @@
 
     iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    const/high16 v3, 0x41a00000    # 20.0f
-
-    invoke-static {v3}, Lcom/blankj/utilcode/util/i;->e(F)I
-
-    move-result v3
+    const/4 v3, 0x0
 
     iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
@@ -7498,6 +7494,12 @@
 
     :cond_4
     invoke-direct {p0}, Lcom/transsion/videodetail/StreamDetailFragment;->l2()V
+
+    iget-object v0, p0, Lcom/transsion/videodetail/StreamDetailFragment;->M:Lcom/transsion/videodetail/bean/VideoDetailStreamList;
+
+    if-nez v0, :cond_5
+
+    invoke-direct {p0}, Lcom/transsion/videodetail/StreamDetailFragment;->showLoading()V
 
     :cond_5
     :goto_1

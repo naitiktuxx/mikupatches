@@ -2344,6 +2344,143 @@
 
     invoke-direct {p0}, Lcom/transsion/search/fragment/result/SearchResultTabFragment;->u0()V
 
+    invoke-direct {p0}, Lcom/transsion/search/fragment/result/SearchResultTabFragment;->applySearchBlurInsets()V
+
+    return-void
+.end method
+
+.method private final applySearchBlurInsets()V
+    .locals 7
+
+    invoke-static {}, Lcom/blankj/utilcode/util/d;->c()I
+
+    move-result v0
+
+    if-gtz v0, :cond_sb_0
+
+    return-void
+
+    :cond_sb_0
+    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
+
+    move-result-object v1
+
+    check-cast v1, Lrq/h;
+
+    if-nez v1, :cond_sb_1
+
+    return-void
+
+    :cond_sb_1
+    iget-object v2, v1, Lrq/h;->b:Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v2, :cond_sb_2
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v3
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v4
+
+    add-int/2addr v4, v0
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v5
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v6
+
+    invoke-virtual {v2, v3, v4, v5, v6}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_sb_2
+    iget-object v2, v1, Lrq/h;->c:Lcom/transsion/search_pugc/widget/NoInterceptRecyclerView;
+
+    if-eqz v2, :cond_sb_3
+
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v4, :cond_sb_3
+
+    move-object v4, v3
+
+    check-cast v4, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    iget v5, v4, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    add-int/2addr v5, v0
+
+    iput v5, v4, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_sb_3
+    invoke-virtual {v1}, Lrq/h;->getRoot()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_4
+
+    invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_sb_4
+
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v2}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v4, "search_blur_anchor"
+
+    const-string v5, "id"
+
+    invoke-virtual {v3, v4, v5, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :cond_sb_4
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_4
+
+    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    instance-of v3, v2, Landroidx/constraintlayout/widget/ConstraintLayout$b;
+
+    if-eqz v3, :cond_sb_4
+
+    move-object v3, v2
+
+    check-cast v3, Landroidx/constraintlayout/widget/ConstraintLayout$b;
+
+    iget v4, v3, Landroidx/constraintlayout/widget/ConstraintLayout$b;->x:I
+
+    if-ltz v4, :cond_sb_4
+
+    add-int/2addr v4, v0
+
+    iput v4, v3, Landroidx/constraintlayout/widget/ConstraintLayout$b;->x:I
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_sb_4
     return-void
 .end method
 

@@ -369,10 +369,6 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/miku/filter/NsfwFilter;->filterSearchSuggestItems(Ljava/util/List;)Ljava/util/List;
-
-    move-result-object p1
-
     check-cast p1, Ljava/util/Collection;
 
     invoke-virtual {v0, p1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V
@@ -572,12 +568,104 @@
 .end method
 
 .method public initView(Landroid/view/View;Landroid/os/Bundle;)V
-    .locals 1
+    .locals 6
 
     const-string p2, "view"
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V
 
+    invoke-static {}, Lcom/blankj/utilcode/util/d;->c()I
+
+    move-result v0
+
+    if-lez v0, :cond_sb_done
+
+    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
+
+    move-result-object v1
+
+    check-cast v1, Lrq/j;
+
+    if-eqz v1, :cond_sb_done
+
+    iget-object v2, v1, Lrq/j;->b:Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v2, :cond_sb_blur
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v3
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v4
+
+    add-int/2addr v4, v0
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v5
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result p2
+
+    invoke-virtual {v2, v3, v4, v5, p2}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_sb_blur
+    invoke-virtual {v1}, Lrq/j;->getRoot()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_done
+
+    invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_sb_done
+
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v2}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v4, "blur_view"
+
+    const-string v5, "id"
+
+    invoke-virtual {v3, v4, v5, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :cond_sb_done
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_done
+
+    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_sb_done
+
+    iget v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-lez v3, :cond_sb_done
+
+    add-int/2addr v3, v0
+
+    iput v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_sb_done
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
 
     move-result-object p1
@@ -687,28 +775,6 @@
 
     iput-object p1, p0, Lcom/transsion/search_pugc/fragment/suggest/SearchSuggestFragment;->d:Ljava/lang/String;
 
-    invoke-static {p1}, Lcom/miku/filter/NsfwFilter;->isNsfwText(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_nsfw_ok
-
-    iget-object v0, p0, Lcom/transsion/search_pugc/fragment/suggest/SearchSuggestFragment;->c:Lcom/transsion/search_pugc/fragment/suggest/e;
-
-    if-eqz v0, :cond_nsfw_ret
-
-    invoke-static {}, Lkotlin/collections/CollectionsKt;->l()Ljava/util/List;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/util/Collection;
-
-    invoke-virtual {v0, v1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V
-
-    :cond_nsfw_ret
-    return-void
-
-    :cond_nsfw_ok
     invoke-direct {p0}, Lcom/transsion/search_pugc/fragment/suggest/SearchSuggestFragment;->j0()Lgr/c;
 
     move-result-object v0

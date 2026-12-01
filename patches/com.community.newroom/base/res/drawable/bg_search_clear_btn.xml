@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#ffd0d0d4" />
+            <size android:width="32.0dp" android:height="32.0dp" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:drawable="@drawable/ic_search_clear_cross" />
+</layer-list>

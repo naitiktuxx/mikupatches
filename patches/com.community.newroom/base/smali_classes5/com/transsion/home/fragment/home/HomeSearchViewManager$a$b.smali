@@ -51,8 +51,6 @@
 .method public d(Landroid/view/View;)V
     .locals 3
 
-    invoke-static {p1}, Lcom/miku/animation/BounceAnimationHelper;->animateBounce(Landroid/view/View;)V
-
     iget-object p1, p0, Lcom/transsion/home/fragment/home/HomeSearchViewManager$a$b;->e:Lcom/transsion/home/fragment/home/HomeSearchViewManager;
 
     invoke-static {p1}, Lcom/transsion/home/fragment/home/HomeSearchViewManager;->k(Lcom/transsion/home/fragment/home/HomeSearchViewManager;)Lgl/r;

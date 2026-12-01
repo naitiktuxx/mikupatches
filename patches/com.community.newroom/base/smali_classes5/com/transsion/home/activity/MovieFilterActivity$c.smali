@@ -105,7 +105,7 @@
 
     invoke-virtual {p1, v1}, Lcom/tn/lib/view/GradientLinePagerIndicator;->setEndInterpolator(Landroid/view/animation/Interpolator;)V
 
-    sget v1, Lcom/tn/lib/widget/R$color;->white:I
+    sget v1, Lcom/tn/lib/widget/R$color;->transparent:I
 
     invoke-static {v0, v1}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
 
@@ -117,21 +117,13 @@
 .end method
 
 .method public c(Landroid/content/Context;I)Lj00/d;
-    .locals 3
+    .locals 2
 
-    new-instance p1, Lcom/transsion/baseui/widget/CustomPagerTitleView;
+    new-instance p1, Lapp/patches/ui/HomePillTabTitleView;
 
     iget-object v0, p0, Lcom/transsion/home/activity/MovieFilterActivity$c;->b:Lcom/transsion/home/activity/MovieFilterActivity;
 
-    const/16 v1, 0xc
-
-    invoke-static {v1}, Lcom/transsion/usercenter/setting/labelsfeedback/a;->b(I)I
-
-    move-result v1
-
-    const/16 v2, 0x11
-
-    invoke-direct {p1, v0, v2, v1}, Lcom/transsion/baseui/widget/CustomPagerTitleView;-><init>(Landroid/content/Context;II)V
+    invoke-direct {p1, v0}, Lapp/patches/ui/HomePillTabTitleView;-><init>(Landroid/content/Context;)V
 
     iget-object v0, p0, Lcom/transsion/home/activity/MovieFilterActivity$c;->b:Lcom/transsion/home/activity/MovieFilterActivity;
 

@@ -324,7 +324,7 @@
     return p1
 .end method
 
-.method private static fastBoxBlur(Landroid/graphics/Bitmap;I)V
+.method public static fastBoxBlur(Landroid/graphics/Bitmap;I)V
     .registers 21
 
     .line 335

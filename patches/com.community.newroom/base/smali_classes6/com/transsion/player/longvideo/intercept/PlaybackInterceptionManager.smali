@@ -544,6 +544,11 @@
 .method public final D(Lao/e;Lgo/a;Lcom/transsion/player/longvideo/intercept/PlaybackInterceptAdView;Lcom/transsion/player/longvideo/intercept/d;)V
     .locals 0
 
+    if-eqz p4, :cond_0
+
+    invoke-interface {p4}, Lcom/transsion/player/longvideo/intercept/d;->onComplete()V
+
+    :cond_0
     return-void
 .end method
 
@@ -554,7 +559,16 @@
 .end method
 
 .method public final H(Lcom/transsion/player/longvideo/intercept/PlaybackInterceptAdView;Lcom/transsion/player/longvideo/intercept/VideoContentInterceptView;Lgo/a;Lcom/transsion/player/longvideo/intercept/d;)V
-    .locals 0
+    .locals 1
+
+    if-eqz p4, :cond_0
+
+    invoke-interface {p4}, Lcom/transsion/player/longvideo/intercept/d;->onComplete()V
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/transsion/player/longvideo/intercept/PlaybackInterceptionManager;->i:Z
 
     return-void
 .end method

@@ -451,32 +451,13 @@
 .end method
 
 .method private final expandHistoryLine(Z)V
-    .locals 2
+    .locals 0
     .annotation build Landroid/annotation/SuppressLint;
         value = {
             "NotifyDataSetChanged"
         }
     .end annotation
 
-    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
-
-    move-result-object v0
-
-    check-cast v0, Lrq/n;
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, v0, Lrq/n;->j:Landroidx/recyclerview/widget/RecyclerView;
-
-    if-eqz v0, :cond_0
-
-    new-instance v1, Ldr/n;
-
-    invoke-direct {v1, p0, p1}, Ldr/n;-><init>(Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;Z)V
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
-
-    :cond_0
     return-void
 .end method
 
@@ -873,7 +854,7 @@
 .end method
 
 .method private final initHistory()V
-    .locals 2
+    .locals 4
 
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
 
@@ -900,11 +881,21 @@
 
     iput-object v0, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mSearchHistoryAdapter:Lcom/transsion/search_pugc/fragment/hot/adapter/c;
 
-    sget v1, Lcom/transsion/search/R$id;->search_history_text:I
+    const/4 v1, 0x2
 
-    filled-new-array {v1}, [I
+    new-array v1, v1, [I
 
-    move-result-object v1
+    const/4 v2, 0x0
+
+    sget v3, Lcom/transsion/search/R$id;->search_history_text:I
+
+    aput v3, v1, v2
+
+    const/4 v2, 0x1
+
+    sget v3, Lcom/transsion/search/R$id;->search_hot_history_more_image:I
+
+    aput v3, v1, v2
 
     invoke-virtual {v0, v1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->l([I)V
 
@@ -927,6 +918,19 @@
 .method private static final initHistory$lambda$10(Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;Lcom/chad/library/adapter/base/BaseQuickAdapter;Landroid/view/View;I)V
     .locals 2
 
+    invoke-virtual {p2}, Landroid/view/View;->getId()I
+
+    move-result v0
+
+    sget v1, Lcom/transsion/search/R$id;->search_hot_history_more_image:I
+
+    if-ne v0, v1, :cond_not_delete
+
+    invoke-virtual {p0, p3}, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->removeHistoryAt(I)V
+
+    return-void
+
+    :cond_not_delete
     const-string v0, "<unused var>"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V
@@ -1708,7 +1712,7 @@
 
     if-eqz v0, :cond_5
 
-    new-instance v4, Lcom/transsion/search_pugc/widget/LinesFlexBoxLayoutManager;
+    new-instance v4, Landroidx/recyclerview/widget/LinearLayoutManager;
 
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
 
@@ -1718,27 +1722,7 @@
 
     invoke-static {v5, v6}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {v4, v5}, Lcom/transsion/search_pugc/widget/LinesFlexBoxLayoutManager;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v4, v2}, Lcom/google/android/flexbox/FlexboxLayoutManager;->c0(I)V
-
-    invoke-virtual {v4, v3}, Lcom/google/android/flexbox/FlexboxLayoutManager;->d0(I)V
-
-    invoke-virtual {v4, v2}, Lcom/google/android/flexbox/FlexboxLayoutManager;->e0(I)V
-
-    iget-boolean v2, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->expand:Z
-
-    if-eqz v2, :cond_4
-
-    iget v2, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->historyExpandLine:I
-
-    goto :goto_1
-
-    :cond_4
-    iget v2, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->historyCollapseLine:I
-
-    :goto_1
-    invoke-virtual {v4, v2}, Lcom/transsion/search_pugc/widget/LinesFlexBoxLayoutManager;->q0(I)V
+    invoke-direct {v4, v5}, Landroidx/recyclerview/widget/LinearLayoutManager;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {v0, v4}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$m;)V
 
@@ -1902,14 +1886,6 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v0, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mHistoryList:Ljava/util/List;
-
-    invoke-interface {v0, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
     sget-object v0, Lcom/transsion/search_pugc/SearchManager;->f:Lcom/transsion/search_pugc/SearchManager$a;
 
     invoke-virtual {v0}, Lcom/transsion/search_pugc/SearchManager$a;->a()Lcom/transsion/search_pugc/SearchManager;
@@ -1918,19 +1894,29 @@
 
     invoke-virtual {v0, p1}, Lcom/transsion/search_pugc/SearchManager;->g(Ljava/lang/String;)V
 
+    :goto_dedup
+    iget-object v0, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mHistoryList:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :goto_dedup
+
     iget-object v0, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mHistoryList:Ljava/util/List;
 
     const/4 v1, 0x0
 
     invoke-interface {v0, v1, p1}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
+    :goto_trim
     iget-object p1, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mHistoryList:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result p1
 
-    const/16 v0, 0x1e
+    const/16 v0, 0x14
 
     if-le p1, v0, :cond_0
 
@@ -1944,7 +1930,94 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
+    goto :goto_trim
+
     :cond_0
+    return-void
+.end method
+
+.method public final removeHistoryAt(I)V
+    .locals 3
+
+    if-gez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mSearchHistoryAdapter:Lcom/transsion/search_pugc/fragment/hot/adapter/c;
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {v0}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->getData()Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-lt p1, v1, :cond_2
+
+    return-void
+
+    :cond_2
+    invoke-virtual {v0, p1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->getItem(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/search_pugc/fragment/hot/adapter/a;
+
+    invoke-virtual {v1}, Lcom/transsion/search_pugc/fragment/hot/adapter/a;->a()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, p1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->G0(I)V
+
+    :goto_rm_local
+    iget-object v2, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mHistoryList:Ljava/util/List;
+
+    invoke-interface {v2, v1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :goto_rm_local
+
+    sget-object v2, Lcom/transsion/search_pugc/SearchManager;->f:Lcom/transsion/search_pugc/SearchManager$a;
+
+    invoke-virtual {v2}, Lcom/transsion/search_pugc/SearchManager$a;->a()Lcom/transsion/search_pugc/SearchManager;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Lcom/transsion/search_pugc/SearchManager;->removeHistory(Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->mHistoryList:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
+
+    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
+
+    move-result-object v1
+
+    check-cast v1, Lrq/n;
+
+    if-eqz v1, :cond_3
+
+    iget-object v1, v1, Lrq/n;->i:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v1, :cond_3
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_3
     return-void
 .end method
 
@@ -2040,6 +2113,112 @@
 
     invoke-virtual {p1, p2}, Lcom/transsion/search_pugc/g;->j(Lhj/b;)V
 
+    invoke-direct {p0}, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->applySearchBlurInsets()V
+
+    return-void
+.end method
+
+.method private final applySearchBlurInsets()V
+    .locals 7
+
+    invoke-static {}, Lcom/blankj/utilcode/util/d;->c()I
+
+    move-result v0
+
+    if-gtz v0, :cond_sb_0
+
+    return-void
+
+    :cond_sb_0
+    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
+
+    move-result-object v1
+
+    check-cast v1, Lrq/n;
+
+    if-nez v1, :cond_sb_1
+
+    return-void
+
+    :cond_sb_1
+    iget-object v2, v1, Lrq/n;->s:Landroidx/core/widget/NestedScrollView;
+
+    if-eqz v2, :cond_sb_2
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v3
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v4
+
+    add-int/2addr v4, v0
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v5
+
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v6
+
+    invoke-virtual {v2, v3, v4, v5, v6}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_sb_2
+    invoke-virtual {v1}, Lrq/n;->getRoot()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_3
+
+    invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_sb_3
+
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v2}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v4, "blur_view"
+
+    const-string v5, "id"
+
+    invoke-virtual {v3, v4, v5, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :cond_sb_3
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sb_3
+
+    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_sb_3
+
+    iget v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-lez v3, :cond_sb_3
+
+    add-int/2addr v3, v0
+
+    iput v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_sb_3
     return-void
 .end method
 
@@ -2211,41 +2390,9 @@
     invoke-virtual {p1, v0}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->q1(Ljava/util/List;)V
 
     :cond_1
-    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;
-
-    move-result-object p1
-
-    check-cast p1, Lrq/n;
-
-    if-eqz p1, :cond_2
-
-    iget-object p1, p1, Lrq/n;->j:Landroidx/recyclerview/widget/RecyclerView;
-
-    if-eqz p1, :cond_2
-
-    invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
-
-    move-result-object p1
-
-    goto :goto_0
-
-    :cond_2
-    const/4 p1, 0x0
-
-    :goto_0
-    const-string v0, "null cannot be cast to non-null type com.transsion.search_pugc.widget.LinesFlexBoxLayoutManager"
-
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->f(Ljava/lang/Object;Ljava/lang/String;)V
-
-    check-cast p1, Lcom/transsion/search_pugc/widget/LinesFlexBoxLayoutManager;
-
-    invoke-virtual {p1}, Lcom/transsion/search_pugc/widget/LinesFlexBoxLayoutManager;->p0()V
-
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->expand:Z
-
-    invoke-direct {p0, p1}, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->expandHistoryLine(Z)V
 
     invoke-direct {p0}, Lcom/transsion/search_pugc/fragment/hot/SearchHotFragment;->getSearchReporter()Lcom/transsion/search_pugc/g;
 

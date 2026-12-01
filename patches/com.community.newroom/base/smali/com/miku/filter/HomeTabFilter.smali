@@ -6,6 +6,16 @@
 # static fields
 .field private static final BLOCKED_KEYWORDS:[Ljava/lang/String;
 
+.field private static final KIDS_TAB_IDS:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final TAG:Ljava/lang/String; = "MikuHomeTabs"
 
 
@@ -104,6 +114,36 @@
 
     sput-object v0, Lcom/miku/filter/HomeTabFilter;->BLOCKED_KEYWORDS:[Ljava/lang/String;
 
+    new-instance v0, Ljava/util/concurrent/CopyOnWriteArraySet;
+
+    invoke-direct {v0}, Ljava/util/concurrent/CopyOnWriteArraySet;-><init>()V
+
+    const/16 v1, 0x3f4
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0x3ff
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0x400
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    sput-object v0, Lcom/miku/filter/HomeTabFilter;->KIDS_TAB_IDS:Ljava/util/Set;
+
     return-void
 .end method
 
@@ -172,6 +212,8 @@
     if-nez v2, :cond_1
 
     .line 99
+    invoke-static {v1}, Lcom/miku/filter/HomeTabFilter;->recordKidsTabId(Lcom/transsion/home/bean/HomeTabItem;)V
+
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_1
@@ -489,4 +531,95 @@
     .line 89
     :cond_8
     return v0
+.end method
+
+.method public static isKidsTabId(Ljava/lang/Integer;)Z
+    .locals 1
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_0
+    sget-object v0, Lcom/miku/filter/HomeTabFilter;->KIDS_TAB_IDS:Ljava/util/Set;
+
+    invoke-interface {v0, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method private static recordKidsTabId(Lcom/transsion/home/bean/HomeTabItem;)V
+    .locals 4
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Lcom/transsion/home/bean/HomeTabItem;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const-string v2, "kid"
+
+    if-eqz v0, :cond_1
+
+    sget-object v3, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const/4 v1, 0x1
+
+    :cond_1
+    if-nez v1, :cond_2
+
+    invoke-virtual {p0}, Lcom/transsion/home/bean/HomeTabItem;->getTabCode()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_2
+
+    sget-object v3, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    const/4 v1, 0x1
+
+    :cond_2
+    if-eqz v1, :cond_3
+
+    invoke-virtual {p0}, Lcom/transsion/home/bean/HomeTabItem;->getTabId()Ljava/lang/Integer;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_3
+
+    sget-object v0, Lcom/miku/filter/HomeTabFilter;->KIDS_TAB_IDS:Ljava/util/Set;
+
+    invoke-interface {v0, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    :cond_3
+    return-void
 .end method

@@ -566,11 +566,11 @@
 
     move-result-object v5
 
-    instance-of v6, v5, Lcom/transsion/baseui/widget/CustomPagerTitleView;
+    instance-of v6, v5, Lapp/patches/ui/HomePillTabTitleView;
 
     if-eqz v6, :cond_1
 
-    check-cast v5, Lcom/transsion/baseui/widget/CustomPagerTitleView;
+    check-cast v5, Lapp/patches/ui/HomePillTabTitleView;
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -594,22 +594,12 @@
 
     if-ne v4, v6, :cond_0
 
-    invoke-virtual {v5, v0}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v5, v4, v2}, Lapp/patches/ui/HomePillTabTitleView;->onSelected(II)V
 
     goto :goto_1
 
     :cond_0
-    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v6
-
-    sget v7, Lcom/tn/lib/widget/R$color;->white_60:I
-
-    invoke-static {v6, v7}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
-
-    move-result v6
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v5, v4, v2}, Lapp/patches/ui/HomePillTabTitleView;->onDeselected(II)V
 
     :goto_1
     invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -940,7 +930,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v0}, Lcom/miku/animation/BounceAnimationHelper;->attachSubtleTouchBounce(Landroid/view/View;)V
+    invoke-static {v0}, Lcom/miku/animation/BounceAnimationHelper;->attachTouchBounce(Landroid/view/View;)V
 
     iget-object v0, p0, Lcom/transsion/home/fragment/home/HomeSearchViewManager;->a:Lgl/r;
 
@@ -952,7 +942,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v0}, Lcom/miku/animation/BounceAnimationHelper;->attachSubtleTouchBounce(Landroid/view/View;)V
+    invoke-static {v0}, Lcom/miku/animation/BounceAnimationHelper;->attachTouchBounce(Landroid/view/View;)V
 
     iget-object v0, p0, Lcom/transsion/home/fragment/home/HomeSearchViewManager;->a:Lgl/r;
 
@@ -1103,7 +1093,7 @@
     :cond_0
     invoke-direct {v0, v1}, Lnet/lucode/hackware/magicindicator/buildins/commonnavigator/CommonNavigator;-><init>(Landroid/content/Context;)V
 
-    const/4 v1, 0x1
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lnet/lucode/hackware/magicindicator/buildins/commonnavigator/CommonNavigator;->setAdjustMode(Z)V
 
@@ -1160,29 +1150,37 @@
 
     check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout$b;
 
-    const/high16 v1, 0x40800000    # 4.0f
-
-    invoke-static {v1}, Lcom/blankj/utilcode/util/a0;->a(F)I
-
-    move-result v1
-
-    invoke-static {}, Lcom/blankj/utilcode/util/d;->c()I
-
-    move-result v2
-
-    add-int/2addr v1, v2
-
-    iput v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+    iput-object v0, p0, Lcom/transsion/home/fragment/home/HomeSearchViewManager;->k:Landroidx/constraintlayout/widget/ConstraintLayout$b;
 
     iget-object v1, p0, Lcom/transsion/home/fragment/home/HomeSearchViewManager;->a:Lgl/r;
 
-    iget-object v1, v1, Lgl/r;->r:Landroidx/constraintlayout/widget/ConstraintLayout;
+    iget-object v1, v1, Lgl/r;->j:Landroidx/constraintlayout/widget/ConstraintLayout;
 
-    invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingLeft()I
 
-    invoke-static {v1}, Lapp/patches/ui/DockStylePatch;->applyGlassSearchBar(Landroid/view/View;)V
+    move-result v2
 
-    iput-object v0, p0, Lcom/transsion/home/fragment/home/HomeSearchViewManager;->k:Landroidx/constraintlayout/widget/ConstraintLayout$b;
+    const/high16 v3, 0x40c00000    # 6.0f
+
+    invoke-static {v3}, Lcom/blankj/utilcode/util/a0;->a(F)I
+
+    move-result v3
+
+    invoke-static {}, Lcom/blankj/utilcode/util/d;->c()I
+
+    move-result v4
+
+    add-int/2addr v3, v4
+
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v4
+
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v5
+
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
     invoke-direct {p0}, Lcom/transsion/home/fragment/home/HomeSearchViewManager;->o()V
 

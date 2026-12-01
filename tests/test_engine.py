@@ -1189,7 +1189,449 @@ OFFLINE_DEVICE_99      offline
         self.assertIn("->W1(Lcom/transsion/videodetail/bean/VideoDetailStreamList;)V", stream_txt)
         self.assertIn("->g1(Lcom/transsion/videodetail/bean/VideoDetailMediaSource;)V", stream_txt)
 
+    def test_moviebox_remove_player_tutorial_hints_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = profile.get_patch_group("remove_player_tutorial_hints")
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
 
+        rel_smali = "smali_classes6/com/transsion/postdetail/layer/local/q1$a.smali"
+        self.assertIn(rel_smali, group.files)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"remove_player_tutorial_hints": True},
+        )
+        patched_smali = os.path.join(self.temp_dir, rel_smali)
+        self.assertTrue(os.path.isfile(patched_smali))
+        with open(patched_smali, "r", encoding="utf-8") as f:
+            txt = f.read()
+        self.assertIn(".method public final f(Lho/j;)V\n    .locals 0\n\n    return-void\n.end method", txt)
+        self.assertNotIn("video_show_guide", txt)
+
+    def test_moviebox_miku_thumbnail_placeholders_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = profile.get_patch_group("miku_thumbnail_placeholders")
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+
+        expected_assets = [
+            "res/mipmap-xhdpi/ic_img_placeholder.png",
+            "res/mipmap-xxhdpi/home_ic_default_res.webp",
+            "res/mipmap-xxhdpi/ic_default_cover.webp",
+            "res/mipmap-xxhdpi/ic_default_push.webp",
+            "res/mipmap-xxhdpi/logo_moviebox_ad.webp",
+            "res/mipmap-night-xxhdpi/logo_moviebox_ad.webp",
+            "res/mipmap-xxhdpi/ic_forground_logo.png",
+            "res/mipmap-xxhdpi/ic_default_video.webp",
+            "res/mipmap-xxhdpi/short_tv_ic_default_video.webp",
+        ]
+        for rel in expected_assets:
+            self.assertIn(rel, group.files)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"miku_thumbnail_placeholders": True},
+        )
+        for rel in expected_assets:
+            dst = os.path.join(self.temp_dir, rel)
+            self.assertTrue(os.path.isfile(dst), f"Missing patched asset: {dst}")
+            self.assertGreater(os.path.getsize(dst), 0)
+
+    def test_moviebox_fix_player_loading_and_autoplay_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = profile.get_patch_group("fix_player_loading_and_autoplay")
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+
+        expected_files = [
+            "res/layout/item_loading.xml",
+            "res/layout/default_movie_detail_skeleton_drawing_layout.xml",
+            "res/layout/default_movie_detail_skeleton_drawing_layout_2.xml",
+            "res/layout/fragment_trailer.xml",
+            "res/layout/fragment_music_trailer_layout.xml",
+            "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali",
+            "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali",
+            "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView$k.smali",
+            "smali_classes6/com/transsion/player/longvideo/intercept/PlaybackInterceptionManager.smali",
+        ]
+        for rel in expected_files:
+            self.assertIn(rel, group.files)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"fix_player_loading_and_autoplay": True},
+        )
+
+        for layout_rel in expected_files[:5]:
+            with open(os.path.join(self.temp_dir, layout_rel), "r", encoding="utf-8") as f:
+                xml = f.read()
+            self.assertIn("@drawable/player_loading_spinner", xml, layout_rel)
+            self.assertNotIn('indeterminateTint="@color/main"', xml, layout_rel)
+            self.assertNotIn("@string/post_loading", xml, layout_rel)
+
+        with open(os.path.join(self.temp_dir, expected_files[5]), "r", encoding="utf-8") as f:
+            stream_txt = f.read()
+        self.assertIn("if-nez v0, :cond_5\n\n    invoke-direct {p0}, Lcom/transsion/videodetail/StreamDetailFragment;->showLoading()V", stream_txt)
+
+        with open(os.path.join(self.temp_dir, expected_files[6]), "r", encoding="utf-8") as f:
+            player_txt = f.read()
+        self.assertIn(":cond_c\n    const/4 v0, 0x1\n\n    invoke-direct {p0, v0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->w2(Z)V", player_txt)
+
+        with open(os.path.join(self.temp_dir, expected_files[7]), "r", encoding="utf-8") as f:
+            listener_txt = f.read()
+        start_idx = listener_txt.index(".method public onRenderFirstFrame()V")
+        end_idx = listener_txt.index(".end method", start_idx)
+        self.assertNotIn("->pause()V", listener_txt[start_idx:end_idx])
+
+        with open(os.path.join(self.temp_dir, expected_files[8]), "r", encoding="utf-8") as f:
+            mgr_txt = f.read()
+        h_start = mgr_txt.index(".method public final H(")
+        h_end = mgr_txt.index(".end method", h_start)
+        self.assertIn("com/transsion/player/longvideo/intercept/d;->onComplete()V", mgr_txt[h_start:h_end])
+
+    def test_moviebox_modern_home_top_header_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = profile.get_patch_group("modern_home_top_header")
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+
+        expected_files = [
+            "res/drawable/ic_home_search_icon.xml",
+            "res/drawable/home_title_gradient_bg.xml",
+            "res/layout/fragment_home.xml",
+            "smali_classes2/app/patches/ui/ProgressiveBlurHeaderView.smali",
+            "smali_classes2/app/patches/ui/HomePillTabTitleView.smali",
+            "smali_classes5/com/transsion/home/fragment/home/HomeSearchViewManager.smali",
+            "smali_classes5/com/transsion/home/fragment/home/HomeSearchViewManager$a.smali",
+            "smali_classes5/com/transsion/home/fragment/tab/BaseHomeSubFragment.smali",
+        ]
+        for rel in expected_files:
+            self.assertIn(rel, group.files)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"modern_home_top_header": True},
+        )
+
+        self.assertTrue(os.path.isfile(os.path.join(self.temp_dir, expected_files[0])))
+        self.assertTrue(os.path.isfile(os.path.join(self.temp_dir, expected_files[3])))
+
+        with open(os.path.join(self.temp_dir, expected_files[1]), "r", encoding="utf-8") as f:
+            self.assertIn("#00000000", f.read())
+
+        with open(os.path.join(self.temp_dir, expected_files[2]), "r", encoding="utf-8") as f:
+            home_xml = f.read()
+        self.assertIn("app.patches.ui.ProgressiveBlurHeaderView", home_xml)
+        self.assertIn("@drawable/ic_home_search_icon", home_xml)
+        ll_tab_idx = home_xml.index('@id/ll_tab')
+        magic_idx = home_xml.index('@id/magic_indicator')
+        search_idx = home_xml.index('@id/tv_search_container')
+        self.assertLess(ll_tab_idx, magic_idx)
+        self.assertLess(magic_idx, search_idx)
+
+        with open(os.path.join(self.temp_dir, expected_files[4]), "r", encoding="utf-8") as f:
+            pill_txt = f.read()
+        self.assertIn("-0x1dd2e2", pill_txt)
+
+        with open(os.path.join(self.temp_dir, expected_files[5]), "r", encoding="utf-8") as f:
+            mgr_txt = f.read()
+        self.assertIn("Lapp/patches/ui/HomePillTabTitleView;->onSelected(II)V", mgr_txt)
+        self.assertIn("setAdjustMode(Z)V", mgr_txt)
+        self.assertNotIn("applyGlassSearchBar", mgr_txt)
+
+        with open(os.path.join(self.temp_dir, expected_files[6]), "r", encoding="utf-8") as f:
+            adapter_txt = f.read()
+        self.assertIn("new-instance v2, Lapp/patches/ui/HomePillTabTitleView;", adapter_txt)
+
+        with open(os.path.join(self.temp_dir, expected_files[7]), "r", encoding="utf-8") as f:
+            self.assertIn("0x42400000", f.read())
+
+        with open(os.path.join(self.temp_dir, expected_files[3]), "r", encoding="utf-8") as f:
+            blur_txt = f.read()
+        self.assertIn("-0x3fedede8", blur_txt)
+        self.assertIn("Landroidx/recyclerview/widget/RecyclerView;", blur_txt)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"modern_home_top_header": True, "modern_search_panel": True},
+        )
+        with open(os.path.join(self.temp_dir, "res/layout/fragment_search_subject.xml"), "r", encoding="utf-8") as f:
+            search_subj = f.read()
+        self.assertIn('app:layout_constraintTop_toTopOf="parent" />', search_subj)
+        self.assertIn('android:id="@id/top_line" android:visibility="gone"', search_subj)
+        with open(os.path.join(self.temp_dir, "res/layout/fragment_search_result_list.xml"), "r", encoding="utf-8") as f:
+            search_res = f.read()
+        self.assertIn("app.patches.ui.ProgressiveBlurHeaderView", search_res)
+        self.assertIn('android:paddingTop="116.0dp"', search_res)
+        self.assertIn('android:layout_height="40.0dp"', search_res)
+        self.assertIn('android:tag="40"', search_res)
+        kids_filter_path = os.path.join(
+            self.temp_dir, "smali_classes5/com/transsion/home/adapter/suboperate/provider/w.smali"
+        )
+        self.assertTrue(os.path.isfile(kids_filter_path))
+        with open(kids_filter_path, "r", encoding="utf-8") as f:
+            w_txt = f.read()
+        self.assertIn("0x42080000", w_txt)
+        self.assertIn("HomeTabFilter;->isKidsTabId", w_txt)
+        sub_tab_path = os.path.join(
+            self.temp_dir, "smali_classes5/com/transsion/home/fragment/tab/SubTabFragment.smali"
+        )
+        self.assertTrue(os.path.isfile(sub_tab_path))
+        with open(sub_tab_path, "r", encoding="utf-8") as f:
+            self.assertIn("setPadding(IIII)V", f.read())
+
+    def test_moviebox_modern_search_panel_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = profile.get_patch_group("modern_search_panel")
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+
+        expected_files = [
+            "res/drawable/bg_search_pill.xml",
+            "res/drawable/bg_search_pill_result.xml",
+            "res/drawable/ic_search_submit_arrow.xml",
+            "res/drawable/bg_search_submit_btn.xml",
+            "res/drawable/ic_search_clear_cross.xml",
+            "res/drawable/bg_search_clear_btn.xml",
+            "res/drawable/ic_search_history_clock.xml",
+            "res/drawable/ic_search_history_remove.xml",
+            "res/layout/fragment_search_subject.xml",
+            "res/layout/fragment_search_result_list.xml",
+            "res/layout/fragment_search_suggest_layout.xml",
+            "res/layout/fragment_hot_search.xml",
+            "res/layout/pugc_fragment_hot_search.xml",
+            "res/layout/item_search_history_word.xml",
+            "smali_classes6/com/transsion/search/activity/SearchManagerActivity.smali",
+            "smali_classes6/com/transsion/search_pugc/activity/SearchManagerActivity.smali",
+            "smali_classes5/com/transsion/search/SearchManager.smali",
+            "smali_classes6/com/transsion/search_pugc/SearchManager.smali",
+            "smali_classes6/com/transsion/search/fragment/hot/adapter/d$b.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/hot/adapter/c$b.smali",
+            "smali_classes6/com/transsion/search/fragment/hot/SearchHotFragment.smali",
+            "smali_classes6/com/transsion/search/fragment/hot/SearchHotFragment$g.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/hot/SearchHotFragment.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/hot/SearchHotFragment$g.smali",
+            "smali_classes6/com/transsion/search/fragment/suggest/SearchSuggestFragment.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/suggest/SearchSuggestFragment.smali",
+            "smali_classes6/com/transsion/search/fragment/result/SearchResultTabFragment.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/result/SearchResultTabFragment.smali",
+            "smali_classes7/rq/c.smali",
+            "smali_classes7/rq/j.smali",
+            "smali_classes7/rq/n.smali",
+            "smali_classes6/com/transsion/search/fragment/SearchSubjectFragment.smali",
+            "smali_classes6/com/transsion/search/fragment/SearchSubjectFragment$e.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/SearchSubjectFragment.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/SearchSubjectFragment$f.smali",
+        ]
+        for rel in expected_files:
+            self.assertIn(rel, group.files)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"modern_search_panel": True},
+        )
+
+        for rel in expected_files:
+            self.assertTrue(os.path.isfile(os.path.join(self.temp_dir, rel)), rel)
+
+        with open(os.path.join(self.temp_dir, "res/layout/fragment_search_subject.xml"), "r", encoding="utf-8") as f:
+            subj_xml = f.read()
+        self.assertIn("@drawable/bg_search_pill", subj_xml)
+        self.assertIn("@drawable/bg_search_submit_btn", subj_xml)
+        self.assertIn('android:hint="Search movies, anime, TV..."', subj_xml)
+
+        with open(os.path.join(self.temp_dir, "res/layout/item_search_history_word.xml"), "r", encoding="utf-8") as f:
+            row_xml = f.read()
+        self.assertIn("@drawable/ic_search_history_clock", row_xml)
+        self.assertIn("@drawable/ic_search_history_remove", row_xml)
+        self.assertIn("@id/search_history_text", row_xml)
+        self.assertIn("@id/search_hot_history_more_image", row_xml)
+
+        for mgr_rel in (
+            "smali_classes5/com/transsion/search/SearchManager.smali",
+            "smali_classes6/com/transsion/search_pugc/SearchManager.smali",
+        ):
+            with open(os.path.join(self.temp_dir, mgr_rel), "r", encoding="utf-8") as f:
+                mgr_txt = f.read()
+            self.assertIn("const/16 v3, 0x14", mgr_txt, mgr_rel)
+            self.assertIn("const/16 v2, 0x14", mgr_txt, mgr_rel)
+            self.assertNotIn("const/16 v3, 0x1e", mgr_txt, mgr_rel)
+            self.assertIn(".method public final removeHistory(Ljava/lang/String;)V", mgr_txt, mgr_rel)
+
+        for hot_rel in (
+            "smali_classes6/com/transsion/search/fragment/hot/SearchHotFragment.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/hot/SearchHotFragment.smali",
+        ):
+            with open(os.path.join(self.temp_dir, hot_rel), "r", encoding="utf-8") as f:
+                hot_txt = f.read()
+            self.assertIn("Landroidx/recyclerview/widget/LinearLayoutManager;", hot_txt, hot_rel)
+            self.assertIn(".method public final removeHistoryAt(I)V", hot_txt, hot_rel)
+            self.assertIn("const/16 v0, 0x14", hot_txt, hot_rel)
+            self.assertNotIn("const/16 v0, 0x1e", hot_txt, hot_rel)
+            rb_start = hot_txt.index(".method public onRightButtonClick(")
+            rb_end = hot_txt.index(".end method", rb_start)
+            self.assertNotIn("LinesFlexBoxLayoutManager", hot_txt[rb_start:rb_end], hot_rel)
+
+        for subj_rel in (
+            "smali_classes6/com/transsion/search/fragment/SearchSubjectFragment.smali",
+            "smali_classes6/com/transsion/search_pugc/fragment/SearchSubjectFragment.smali",
+        ):
+            with open(os.path.join(self.temp_dir, subj_rel), "r", encoding="utf-8") as f:
+                subj_txt = f.read()
+            self.assertIn(".method private final updateSearchBarMode(Z)V", subj_txt, subj_rel)
+            self.assertIn("bg_search_pill_result", subj_txt, subj_rel)
+            self.assertIn("Lcom/blankj/utilcode/util/d;->c()I", subj_txt, subj_rel)
+            self.assertIn("attachTouchBounce", subj_txt, subj_rel)
+
+        self.assertIn("@drawable/bg_search_clear_btn", subj_xml)
+        for blur_layout in (
+            "res/layout/fragment_search_suggest_layout.xml",
+            "res/layout/fragment_hot_search.xml",
+            "res/layout/pugc_fragment_hot_search.xml",
+            "res/layout/fragment_search_result_list.xml",
+        ):
+            with open(os.path.join(self.temp_dir, blur_layout), "r", encoding="utf-8") as f:
+                self.assertIn("app.patches.ui.ProgressiveBlurHeaderView", f.read(), blur_layout)
+
+        for act_rel in (
+            "smali_classes6/com/transsion/search/activity/SearchManagerActivity.smali",
+            "smali_classes6/com/transsion/search_pugc/activity/SearchManagerActivity.smali",
+        ):
+            with open(os.path.join(self.temp_dir, act_rel), "r", encoding="utf-8") as f:
+                act_txt = f.read()
+            self.assertIn(".method public r0()Z", act_txt, act_rel)
+            self.assertIn(".method public isChangeStatusBar()Z", act_txt, act_rel)
+            self.assertIn(".method public isStatusDark()Z", act_txt, act_rel)
+
+    def test_moviebox_dock_press_hold_bounce_consistency(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"tab_bounce_animation": True, "modern_home_top_header": True},
+        )
+        with open(os.path.join(self.temp_dir, "smali_classes6/com/miku/animation/BounceAnimationHelper$2.smali"), "r", encoding="utf-8") as f:
+            touch_txt = f.read()
+        self.assertIn("0x3f51eb85", touch_txt)
+        self.assertIn("0x55", touch_txt)
+        self.assertIn("0x12c", touch_txt)
+        self.assertIn("0x404ccccd", touch_txt)
+        with open(os.path.join(self.temp_dir, "smali_classes5/com/transsion/home/fragment/home/HomeSearchViewManager$a$b.smali"), "r", encoding="utf-8") as f:
+            self.assertNotIn("animateBounce", f.read())
+        with open(os.path.join(self.temp_dir, "smali_classes6/com/transsion/search_pugc/fragment/result/adapter/c.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("attachTouchBounce", f.read())
+
+        with open(os.path.join(self.temp_dir, "smali_classes6/com/transsion/search/fragment/result/SearchResultTabFragment.smali"), "r", encoding="utf-8") as f:
+            res_tab_txt = f.read()
+        self.assertIn(":cond_tabs_vis_skip", res_tab_txt)
+        self.assertIn("applySearchBlurInsets", res_tab_txt)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"netflix_dark_theme": True, "movies_only_search": True},
+        )
+        with open(os.path.join(self.temp_dir, "res/drawable/bg_search_secondtab_seleted.xml"), "r", encoding="utf-8") as f:
+            sel_bg = f.read()
+        self.assertIn("#24e22d1e", sel_bg)
+        self.assertIn("#ffe22d1e", sel_bg)
+        with open(os.path.join(self.temp_dir, "res/layout/item_search_result_tab.xml"), "r", encoding="utf-8") as f:
+            self.assertIn("@drawable/bg_search_secondtab_seleted", f.read())
+
+    def test_moviebox_modern_filter_blur_header_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        self.assertIn("modern_filter_blur_header", [g.id for g in profile.patch_groups])
+        for rel in (
+            "res/layout/activity_movie_filter.xml",
+            "res/layout/fragment_movie.xml",
+            "smali_classes5/com/transsion/home/activity/MovieFilterActivity.smali",
+            "smali_classes5/com/transsion/home/activity/MovieFilterActivity$c.smali",
+            "smali_classes5/com/transsion/home/fragment/tab/MovieFragment.smali",
+            "smali_classes5/com/transsion/home/view/filter/popup/PopupFilterView.smali",
+            "smali_classes5/com/transsion/home/view/filter/popup/e.smali",
+            "smali_classes5/com/transsion/home/view/filter/popup/e$a.smali",
+            "smali_classes7/ul/w$a$a.smali",
+            "smali_classes2/app/patches/ui/ProgressiveBlurHeaderView.smali",
+            "smali_classes2/app/patches/ui/HomePillTabTitleView.smali",
+            "smali_classes2/app/patches/ui/ComposeBounceIndication.smali",
+        ):
+            os.makedirs(os.path.dirname(os.path.join(self.temp_dir, rel)), exist_ok=True)
+            with open(os.path.join(self.temp_dir, rel), "w", encoding="utf-8") as f:
+                f.write("<placeholder/>")
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"modern_filter_blur_header": True},
+        )
+
+        with open(os.path.join(self.temp_dir, "res/layout/activity_movie_filter.xml"), "r", encoding="utf-8") as f:
+            filter_xml = f.read()
+        self.assertNotIn("app.patches.ui.ProgressiveBlurHeaderView", filter_xml)
+        self.assertIn('app:layout_constraintBottom_toBottomOf="@id/tool_bar"', filter_xml)
+        self.assertIn('app:showLine="false"', filter_xml)
+
+        with open(os.path.join(self.temp_dir, "res/layout/fragment_movie.xml"), "r", encoding="utf-8") as f:
+            frag_xml = f.read()
+        self.assertIn("app.patches.ui.ProgressiveBlurHeaderView", frag_xml)
+        self.assertLess(frag_xml.index("ProgressiveBlurHeaderView"), frag_xml.index("PopupFilterView"))
+        self.assertIn('android:clipToPadding="false"', frag_xml)
+        self.assertIn("FrameLayout", frag_xml)
+        self.assertIn("popup_filter_view", frag_xml)
+
+        with open(os.path.join(self.temp_dir, "smali_classes2/app/patches/ui/ProgressiveBlurHeaderView.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;", f.read())
+
+        with open(os.path.join(self.temp_dir, "smali_classes2/app/patches/ui/HomePillTabTitleView.smali"), "r", encoding="utf-8") as f:
+            pill_smali = f.read()
+        self.assertIn(".method protected onMeasure(II)V", pill_smali)
+        self.assertIn("measureText", pill_smali)
+
+        with open(os.path.join(self.temp_dir, "smali_classes5/com/transsion/home/activity/MovieFilterActivity.smali"), "r", encoding="utf-8") as f:
+            act_smali = f.read()
+        self.assertNotIn("R$string;->filter", act_smali)
+        self.assertIn("setTitleBackgroundColor", act_smali)
+        self.assertIn("setViewLineVisible", act_smali)
+        self.assertIn("attachTouchBounce", act_smali)
+
+        with open(os.path.join(self.temp_dir, "smali_classes5/com/transsion/home/activity/MovieFilterActivity$c.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("HomePillTabTitleView", f.read())
+
+        with open(os.path.join(self.temp_dir, "smali_classes5/com/transsion/home/fragment/tab/MovieFragment.smali"), "r", encoding="utf-8") as f:
+            frag_smali = f.read()
+        self.assertIn("setClipToPadding", frag_smali)
+        self.assertIn("setProgressViewOffset", frag_smali)
+
+        for smali_rel, expect_red in (
+            ("smali_classes5/com/transsion/home/view/filter/popup/PopupFilterView.smali", True),
+            ("smali_classes5/com/transsion/home/view/filter/popup/e.smali", True),
+            ("smali_classes5/com/transsion/home/view/filter/popup/e$a.smali", True),
+            ("smali_classes7/ul/w$a$a.smali", False),
+        ):
+            with open(os.path.join(self.temp_dir, smali_rel), "r", encoding="utf-8") as f:
+                content = f.read()
+            self.assertIn("ComposeBounceIndication;->clickable", content)
+            if expect_red:
+                self.assertIn("0xffe22d1eL", content)
+
+        for suffix in ("", "$Node", "$CollectTask", "$Collector", "$AnimListener"):
+            self.assertTrue(
+                os.path.isfile(os.path.join(self.temp_dir, f"smali_classes2/app/patches/ui/ComposeBounceIndication{suffix}.smali"))
+            )
 
 
 if __name__ == "__main__":

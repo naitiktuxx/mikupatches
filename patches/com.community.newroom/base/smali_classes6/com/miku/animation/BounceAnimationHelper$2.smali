@@ -107,7 +107,7 @@
 
     move-result-object p1
 
-    const p2, 0x3f666666    # 0.90f
+    const p2, 0x3f51eb85    # 0.82f
 
     invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
@@ -117,7 +117,7 @@
 
     move-result-object p1
 
-    const-wide/16 v1, 0x37
+    const-wide/16 v1, 0x55
 
     invoke-virtual {p1, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
@@ -169,7 +169,7 @@
 
     move-result-object p1
 
-    const-wide/16 v1, 0xb4
+    const-wide/16 v1, 0x12c
 
     invoke-virtual {p1, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
@@ -177,7 +177,7 @@
 
     new-instance p2, Landroid/view/animation/OvershootInterpolator;
 
-    const v1, 0x3fe66666    # 1.8f
+    const v1, 0x404ccccd    # 3.2f
 
     invoke-direct {p2, v1}, Landroid/view/animation/OvershootInterpolator;-><init>(F)V
 

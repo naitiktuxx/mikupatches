@@ -14484,6 +14484,10 @@
     invoke-direct {p0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->h2()V
 
     :cond_c
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->w2(Z)V
+
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
