@@ -44,17 +44,13 @@ MOVIE_DETAIL_METHOD = """.method public final playAnyway()V
 
     if-eqz v3, :cond_restore_u
 
-    invoke-static {}, Lcom/transsion/core/utils/e;->f()I
-
-    move-result v1
-
-    mul-int/lit8 v1, v1, 0x9
-
-    div-int/lit8 v1, v1, 0x10
+    const/4 v1, 0x0
 
     iput v1, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v2}, Landroid/view/View;->requestLayout()V
 
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
 
@@ -129,17 +125,13 @@ STREAM_DETAIL_METHOD = """.method public final playAnyway()V
 
     if-eqz v3, :cond_restore_v
 
-    invoke-static {}, Lcom/transsion/core/utils/e;->f()I
-
-    move-result v1
-
-    mul-int/lit8 v1, v1, 0x9
-
-    div-int/lit8 v1, v1, 0x10
+    const/4 v1, 0x0
 
     iput v1, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v2}, Landroid/view/View;->requestLayout()V
 
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
 
@@ -169,6 +161,10 @@ STREAM_DETAIL_METHOD = """.method public final playAnyway()V
 
     :cond_rest
     invoke-direct {p0, v0}, Lcom/transsion/videodetail/StreamDetailFragment;->w2(Lcom/transsion/moviedetailapi/bean/Subject;)V
+
+    invoke-direct {p0}, Lcom/transsion/videodetail/StreamDetailFragment;->e1()V
+
+    invoke-direct {p0}, Lcom/transsion/videodetail/StreamDetailFragment;->n2()V
 
     invoke-direct {p0}, Lcom/transsion/videodetail/StreamDetailFragment;->u2()V
 

@@ -500,7 +500,7 @@
     "hooks": [
       "strip_redundant_arch.py"
     ],
-    "desc": "Strips duplicate legacy 32-bit (armeabi-v7a) native libraries, offline H5 ad bundles, push banners, and modder watermarks to reduce APK size down to ~88MB for modern 64-bit devices while keeping all video codecs and JNI methods intact"
+    "desc": "Strips duplicate legacy 32-bit (armeabi-v7a) native libraries, offline H5 ad bundles, push banners, modder watermarks/icons, unused Trending/Community/Room preload assets, unused Lottie/font assets, build metadata, and dead MovieBox VIP/ad/transfer/ShortTV/community/kids/widget UI resources and placeholders while keeping all video codecs, Miku assets, and resource IDs intact"
   },
   {
     "id": "hide_vip_badges",
@@ -720,7 +720,12 @@
       "res/drawable/download_empty_btn_bg.xml": "Rounded pill (18dp) download empty state button",
       "res/drawable/short_tv_download_empty_btn_bg.xml": "Rounded pill (18dp) Short TV download empty state button",
       "res/layout/dialog_download_more.xml": "Redesigned download more dialog with drag handle and removed extra gap",
-      "res/layout/fragment_download_res_group_main.xml": "Rounded (14dp) download dialog resolution card and (16dp) dialog top corners",
+      "res/layout/fragment_download_res_group_main.xml": "Rounded (14dp) download dialog resolution card, (16dp) dialog top corners, and centered small red loading indicator inside list area",
+      "res/layout/fragment_download_res_group.xml": "Centered small red loading indicator inside download episode list container",
+      "res/layout/fragment_download_res_multi.xml": "Centered small red loading indicator inside multi-resource download dialog",
+      "res/layout/fragment_download_res_short_tv.xml": "Centered small red loading indicator inside Short TV download dialog",
+      "res/layout/short_tv_fragment_download_res.xml": "Centered small red loading indicator inside Short TV download sheet",
+      "res/layout/pugc_short_tv_fragment_download_res.xml": "Centered small red loading indicator inside PUGC Short TV download sheet",
       "res/drawable/shape_download_group_button.xml": "Rounded pill (18dp) download action button in download dialog",
       "res/drawable/p_v2_download_bg.xml": "Rounded pill (18dp) VIP download action button in download dialog",
       "res/drawable/shape_download_dialog_bg.xml": "Rounded (16dp) download dialog background",
@@ -735,6 +740,7 @@
       "res/layout/fragment_video_detail_seasons.xml": "Rounded (16dp) top corners for player season selection dialog",
       "smali_classes5/com/transsion/baseui/dialog/BaseDialog.smali": "Prevent bottom padding gap injection under dialog action buttons",
       "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorBaseFragment.smali": "Calculate exact full area height for download dialog without status/nav bar shrinkage",
+      "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment.smali": "Keep loading indicator visible across dubbing, quality, and episode list fetches until list data loads",
       "smali_classes7/com/transsnet/downloader/widget/DownloadResolutionTabView.smali": "Permanently hide horizontal divider line in download resolution tab",
       "res/drawable/bg_radius4_black60.xml": "Rounded pill (999dp) 2x speed overlay badge across online and offline video players",
       "res/layout/view_ugc_imm_video_detail_item.xml": "Rounded pill (12dp) 2x speed overlay badge in UGC video player"
@@ -751,6 +757,7 @@
       "smali_classes5/com/tn/lib/view/SwitchButton.smali": "Smooth 200ms sliding toggle transition for subtitle, bilingual, shadow, and background switches",
       "smali_classes6/com/transsion/player/longvideo/helper/j.smali": "Dynamic display cutout and safe inset manager for landscape notch handling on both rotation sides",
       "smali_classes6/com/transsion/player/longvideo/ui/PlayPauseMorphDrawable.smali": "Zero-allocation vector morphing drawable for play and pause icon transitions",
+      "smali_classes6/com/transsion/player/longvideo/ui/PlayPauseMorphDrawable$1.smali": "Animator listener for play/pause morphing transition",
       "smali_classes6/com/transsion/player/longvideo/ui/LandscapeAnimationHelper.smali": "Landscape player animations helper: play/pause morph, rewind/forward rotation, lock shackle, popups, and panels",
       "smali_classes6/com/transsion/player/longvideo/ui/LandscapeAnimationHelper$1.smali": "Exit animation complete callback helper",
       "smali_classes6/com/transsion/player/longvideo/ui/LandscapeAnimationHelper$2.smali": "Speed selection scale restoration action",
@@ -937,20 +944,6 @@
     "desc": "Adds an Official Website button at the bottom of the Me (Profile) screen styled consistently with other section buttons, redirecting directly to the custom website in an external browser"
   },
   {
-    "id": "unlock_restricted_content",
-    "name": "Unlock Restricted Content (Play Anyway)",
-    "default": true,
-    "files": {
-      "res/drawable/bg_btn_play_anyway.xml": "Custom golden rounded pill button ripple background matching MovieBox native download button",
-      "res/layout/fragment_resource_detector_family_mode_layout.xml": "Add native 'Play anyway' button below the Restricted Content warning card",
-      "smali_classes6/com/transsion/moviedetail/fragment/ResourceDetectorFamilyModeFragment.smali": "Bind Play anyway button click listener to bypass restriction and trigger playback and download"
-    },
-    "hooks": [
-      "patch_unlock_restricted_content.py"
-    ],
-    "desc": "Adds a native 'Play anyway' button to the Restricted Content Unavailable warning screen. Tapping the button bypasses the age restriction for the title, expands the video player, loads streams/resolutions, and restores the native download button for normal playback and downloading."
-  },
-  {
     "id": "bypass_download_stream_ads",
     "name": "Bypass Download & Streaming Video Ads",
     "default": true,
@@ -1045,6 +1038,7 @@
       "res/layout/fragment_search_subject.xml": "Redesigned search header with frosted capsule bar, transparent floating container behind ProgressiveBlurHeaderView, 'Search movies, anime, TV...' hint, circular arrow submit button, and matching circular clear button",
       "res/layout/fragment_search_result_list.xml": "Seamless full-bleed ProgressiveBlurHeaderView spanning behind search bar, All/Movie/TV filter tabs, and notification status bar with bottom fog feathering",
       "res/layout/fragment_search_suggest_layout.xml": "Seamless full-bleed ProgressiveBlurHeaderView and top clearance padding for search suggestions behind floating search bar and notification status bar",
+      "res/layout/fragment_search_suggest_copy_writing_layout.xml": "Match search suggestion row height (50dp), typography (15sp), 18dp icon spacing, and hairline divider to recent history items",
       "res/layout/fragment_hot_search.xml": "Redesigned Recent header with red trash Clear button, vertical search history list, and ProgressiveBlurHeaderView backdrop",
       "res/layout/pugc_fragment_hot_search.xml": "Redesigned PUGC Recent header with red trash Clear button, vertical search history list, and ProgressiveBlurHeaderView backdrop",
       "res/layout/item_search_history_word.xml": "Full-width vertical history row with clock icon, single-line title, per-item remove button, and subtle divider",
@@ -1095,5 +1089,235 @@
       "smali_classes7/ul/w$a$a.smali": "Attach Compose press bounce animation to single-filter dropdown popup option items"
     },
     "desc": "Adds seamless GPU progressive header blur to the Filters screen, centers both main tabs (Movie/Anime/TV) and sub-filter pills (Genre/Country/Year), applies Miku logo red (#FFE22D1E) selection accents across tabs and filter sheets, and adds press-hold bounce physics to all filter buttons"
+  },
+  {
+    "id": "modern_home_feed_redesign",
+    "name": "Modern Bordered Home Cards, Watch Pill & Frosted Chips",
+    "default": true,
+    "files": {
+      "res/drawable/bg_home_hero_card.xml": "Rounded frosted dark container with hairline border for top hero banner card",
+      "res/drawable/bg_home_watch_pill.xml": "Miku red (#FFE22D1E) pill CTA background for hero card Watch button and feed Play pills",
+      "res/drawable/ic_home_watch_play.xml": "Crisp white vector play triangle inside hero card Watch pill",
+      "res/drawable/bg_home_poster_card_border.xml": "12dp rounded hairline border overlay wrapping movie poster cards and footers",
+      "res/drawable/bg_home_feed_card_border.xml": "14dp rounded hairline border overlay wrapping wide thumbnail and subject feed cards",
+      "res/drawable/bg_home_poster_footer.xml": "Dark rounded bottom footer container for movie titles inside poster cards",
+      "res/layout/item_sub_operation_banner.xml": "Widen hero banner card pager and align right peek spacing",
+      "res/layout/item_sub_top_banner_card.xml": "Frosted bordered hero banner card with Miku red Watch pill CTA and rounded poster thumbnail",
+      "res/layout/item_sub_operation_filter.xml": "Increase Categories heading contrast and unclip pill strokes",
+      "res/layout/item_sub_operation_filter_item.xml": "Clean pill chip layout for Home Categories without background thumbnail clutter",
+      "res/layout/home_item_new_style_ranking.xml": "Enhance Trending section spacing and unclip bordered sub-tab pills",
+      "res/layout/home_item_new_style_rank_tab.xml": "Capsule pill sizing and spacing for Trending sub-tabs",
+      "res/layout/home_item_new_style_rank_content.xml": "Unified 12dp bordered card frame wrapping Trending ranked posters and dark title footer",
+      "res/layout/item_main_operation_movie_rank.xml": "Unified 12dp bordered card frame wrapping horizontal movie row posters and dark title footer",
+      "res/layout/item_sub_post_list_card.xml": "Unified 12dp bordered card frame wrapping post list movie cards and dark title footer",
+      "res/layout/item_main_operation_movie_rank_more.xml": "Unified 12dp bordered card frame for horizontal list More card",
+      "res/layout/item_sub_operation_variable.xml": "Align custom horizontal carousel heading typography and unclip card strokes",
+      "res/layout/item_sub_operation_variable_item.xml": "Unified 12dp bordered card frame for custom horizontal collections and language tiles",
+      "res/layout/item_sub_operation_ranking.xml": "Align ranking row heading typography and unclip card strokes",
+      "res/layout/item_main_operation_sport_live.xml": "Unified 12dp bordered card frame and footer for horizontal sport cards",
+      "res/layout/item_sub_operation_appointment_item.xml": "Unified 12dp bordered card frame and footer for horizontal upcoming cards",
+      "res/layout/post_list_item_subject_single_img.xml": "Unified 14dp bordered dark feed card for wide landscape thumbnail posts",
+      "res/layout/post_list_item_subject.xml": "Unified 14dp bordered dark feed card for poster plus video preview posts",
+      "res/layout/post_list_item_subject_tag.xml": "Crisp title typography and Miku red Play capsule pill inside subject feed cards",
+      "res/layout/post_list_item_single_image.xml": "Unified 14dp bordered dark feed card for single image posts",
+      "res/layout/post_list_item_subject_education.xml": "Unified 14dp bordered dark feed card and Play pill for course subject posts",
+      "smali_classes5/com/transsion/home/adapter/suboperate/adapter/SubFilterAdapter.smali": "Render clean Miku-red active All pill and dark bordered Category pills with wrap-content sizing and press bounce",
+      "smali_classes5/com/transsion/home/adapter/suboperate/adapter/a.smali": "Style Trending sub-tab pills with Miku red active outline/tint, dark bordered inactive pills, and press bounce"
+    },
+    "desc": "Redesigns the Home interface feed (preserving the top bar, dock, and Miku theme colors) with a bordered hero banner Watch pill card, clean frosted/Miku-red Category and Trending capsule pills, and unified bordered dark cards across carousels, language tiles, and landscape thumbnail posts"
+  },
+  {
+    "id": "modern_filter_collection_redesign",
+    "name": "Modern Bordered Filter Cards & Collection Lists",
+    "default": true,
+    "files": {
+      "res/drawable/bg_filter_poster_card_border.xml": "12dp rounded hairline border overlay wrapping filter and ranking poster cards",
+      "res/drawable/bg_collection_item_card.xml": "14dp rounded dark matte surface container (#16161D) for collection and ranking list cards",
+      "res/drawable/bg_collection_item_border.xml": "14dp rounded hairline border overlay for collection and ranking list cards",
+      "res/drawable/bg_collection_play_pill.xml": "Miku red (#FFE22D1E) capsule pill CTA background for collection Play/Download buttons",
+      "res/drawable/bg_category_gradient.xml": "Neutral dark obsidian top sheet transition blending seamlessly with bordered collection cards",
+      "res/layout/home_adapter_movie.xml": "Unified 12dp bordered dark card wrapping Filter grid posters, uniform two-line titles, and genre/country footers",
+      "res/layout/short_tv_home_adapter_movie.xml": "Unified 12dp bordered dark card wrapping Short TV Filter grid posters and footers",
+      "res/layout/item_ranking.xml": "Unified 12dp bordered dark card wrapping Home ranking posters and footers",
+      "res/layout/adapter_play_list.xml": "Floating 14dp bordered dark collection card with rounded poster, star score, description, and Miku red Play pill CTA",
+      "res/layout/short_tv_adapter_play_list.xml": "Floating 14dp bordered dark Short TV collection card with Play pill CTA",
+      "res/layout/adapter_play_list_music.xml": "Floating 14dp bordered dark music collection card with Play pill CTA",
+      "res/layout/item_movie_rank_subject.xml": "Floating 14dp bordered dark full-ranking card with Play pill CTA",
+      "res/layout/fragment_play_list.xml": "Add bottom clipToPadding clearance for scrolling PlayList collection cards",
+      "res/layout/fragment_category.xml": "Add bottom clipToPadding clearance for scrolling Category collection cards",
+      "smali_classes5/com/transsion/home/category/adapter/k.smali": "Attach spring bounce to PlayList collection Play pill button",
+      "smali_classes5/com/transsion/home/category/adapter/f.smali": "Attach spring bounce to Category collection Play pill button",
+      "smali_classes5/com/transsion/home/category/adapter/m.smali": "Attach spring bounce to Short TV collection Play pill button",
+      "smali_classes5/com/transsion/home/category/adapter/g.smali": "Attach spring bounce to music collection Play pill button",
+      "smali_classes5/com/transsion/home/fragment/rank/RankListFragment$b.smali": "Attach spring bounce to ranking list Play pill button"
+    },
+    "desc": "Extends the modern Home card redesign (12dp/14dp matte #16161D cards with subtle hairline borders, unified footers, and Miku red Play pills) to Filter grid results and Collection/PlayList/Ranking pages"
+  },
+  {
+    "id": "modern_video_player_redesign",
+    "name": "Modern Custom Video Player & Detail UI",
+    "default": true,
+    "files": {
+      "res/drawable/ic_player_settings_gear.xml": "Bold white gear icon for player top-right settings",
+      "res/drawable/ic_player_fullscreen_top.xml": "Bold white expand icon for portrait player top-right fullscreen",
+      "res/drawable/ic_player_fullscreen_exit.xml": "Bold white collapse icon for landscape player top-right exit fullscreen",
+      "res/drawable/ic_player_rewind_10.xml": "Bold white double left chevron for player 10s rewind",
+      "res/drawable/ic_player_forward_10.xml": "Bold white double right chevron for player 10s forward",
+      "res/drawable/ic_player_lock_open.xml": "Bold white unlocked padlock icon for top-right player lock toggle",
+      "res/drawable/ic_player_lock_closed.xml": "Bold white locked padlock icon for locked screen state",
+      "res/drawable/ic_player_prev_ep.xml": "Bold previous-episode icon for landscape episode switching",
+      "res/drawable/ic_player_next_ep.xml": "Bold next-episode icon for landscape episode switching",
+      "res/drawable/ic_player_language_v2.xml": "Uniform 24dp language icon for landscape player bottom controls",
+      "res/drawable/ic_player_speed_v2.xml": "Uniform 24dp playback speed icon for landscape player bottom controls",
+      "res/drawable/ic_player_fit_v2.xml": "Uniform 24dp aspect-fit icon for landscape player bottom controls",
+      "res/drawable/bg_timeline_preview_pill.xml": "Floating rounded dark pill background for touch-and-hold timeline scrub preview",
+      "res/drawable/ic_action_watchlist.xml": "Minimalist plus icon for Watchlist action column",
+      "res/drawable/ic_action_watchlist_added.xml": "Crimson checkmark icon for added Watchlist state",
+      "res/drawable/selector_action_watchlist.xml": "Selector switching Watchlist plus/check icons",
+      "res/drawable/ic_action_download.xml": "Clean downward tray arrow icon for Download action column",
+      "res/drawable/ic_action_episodes.xml": "Grid episodes icon for All action column",
+      "res/drawable/ic_action_language.xml": "Globe audio-dubbing icon for Language action column",
+      "res/drawable/bg_episode_pill_selector.xml": "Episode selector with dark #1C1C24 pills and active crimson #33E50914 pill",
+      "res/drawable/bg_episode_all_pill.xml": "Rounded #1C1C24 background for episode dialog pills",
+      "res/drawable/ic_header_chevron_right.xml": "Right chevron indicator next to portrait movie/series header title",
+      "res/drawable/bg_header_bottom_divider.xml": "Dock-style subtle 1dp specular hairline outline separating pinned header from scrolling feed",
+      "smali_classes2/app/patches/ui/VideoPlayerUiHelper.smali": "Metadata formatting, All/Language dialog triggers, portrait/landscape play-pause & skip animations, double-tap handler, timeline preview pill, and ForYou card helper",
+      "smali_classes2/app/patches/ui/VideoPlayerUiHelper$1.smali": "Skip button chevron spring return animator listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper.smali": "Unified JioHotstar settings, vertical brightness/volume sliders, integrated skip badges, Play/Pause morphing, tactile press feedback, header description click, and movie episode-strip hiding",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$CheckDrawable.smali": "Crisp crimson checkmark drawable for active player setting items",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$EpisodeState.smali": "Episode list & index holder for Prev/Next episode controls",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$GestureGlyphDrawable.smali": "Vector sun/speaker vector glyph drawable for vertical brightness and volume gesture sliders",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$SkipSession.smali": "Cumulative integrated skip session state for double-tap and skip-button accumulation",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$VerticalSliderView.smali": "Slim JioHotstar vertical edge slider view for brightness and volume gestures",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$1.smali": "Icon-only lock TextWatcher keeping lock toggle free of label text",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$2.smali": "Top-right settings gear click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$3.smali": "Bottom-right language button click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$4.smali": "Bottom-right speed button click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$5.smali": "Next episode button click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$6.smali": "Previous episode button click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$7.smali": "Tactile scale-down/spring-up touch listener for player buttons",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$8.smali": "Clickable title & description listener opening MovieBox SubjectInfoMoreDetailDialog",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$9.smali": "Integrated skip fade-out / session reset runnable",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$9$1.smali": "Animator listener hiding integrated skip badge cleanly after fade-out",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$9$2.smali": "UI thread hop clearing integrated skip session",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$10.smali": "Landscape settings overlay dismiss action",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$11.smali": "Landscape settings tab refresher",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$12.smali": "Landscape settings tab selector listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$13.smali": "Portrait bottom-sheet settings dismiss action",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$14.smali": "Portrait bottom-sheet settings tab refresher",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$15.smali": "Portrait bottom-sheet tab selector listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$16.smali": "Quality fallback row click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$17.smali": "Quality resolution option click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$18.smali": "Audio fallback row click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$19.smali": "Audio language dub selection listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$20.smali": "Subtitles Off click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$21.smali": "Subtitle track selection listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$22.smali": "Subtitle search and sync shortcut listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$23.smali": "Playback speed option click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$24.smali": "Settings UI close button click listener",
+      "smali_classes2/app/patches/ui/JioPlayerSettingsHelper$25.smali": "Play/Pause subtle pulse completion listener",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper.smali": "Player V2 UI/UX helper for timers, directional controls, skip feedback, back-dismiss, and watchlist sync",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$SkipArrowDrawable.smali": "Sequential two-chevron animated skip drawable matching JioHotstar",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$SkipArrowDrawable$1.smali": "Animator listener resetting transient skip arrow animation state",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$SkipArrowDrawable$2.smali": "ValueAnimator update listener driving skip chevron wave progress",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$1.smali": "ValueAnimator update listener for control show/hide translation",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$2.smali": "Animator listener hiding controls after slide-out animation completes",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$3.smali": "Runnable resetting cumulative skip badge state after inactivity",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$4.smali": "Alpha animator listener for transient skip-only mode fade out",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$5.smali": "FragmentManager back-stack / child dialog dismiss helper",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$6.smali": "Player V2 listener syncing header watchlist state on episode change",
+      "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$7.smali": "Player V2 deferred UI layout/position runnable",
+      "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper.smali": "Portrait Settings container sheet matching Miku height/style and Back-dismiss handling across Settings/Language/Seasons",
+      "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$1.smali": "Portrait Settings dismiss runnable cleanly resyncing host Back callback",
+      "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$2.smali": "Portrait Settings tab refresh runnable",
+      "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$3.smali": "Portrait Settings tab click listener",
+      "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$4.smali": "Portrait Settings header close click listener",
+      "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$5.smali": "Portrait Settings slide-down dismissal cleanup runnable",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali": "Auto-stall buffering watchdog, Play/Pause icon morphing sync, portrait horizontal top gesture slider, landscape back suppression, and zero-gap action bar scroll collapse",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$1.smali": "Buffering stall detection runnable triggering loading spinner automatically",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$2.smali": "Play/Pause morph drawable post-animation settle verification runnable",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$FeedScrollListener.smali": "ForYou feed scroll listener collapsing Watchlist/Download/Language bar while keeping Episode Switcher pinned",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$PortraitGestureBarView.smali": "Top-center horizontal pill slider for portrait brightness and volume gestures",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper-IA.smali": "Synthetic access marker for PlayerV2FixesHelper inner classes"
+    },
+    "hooks": [
+      "patch_video_player_redesign.py"
+    ],
+    "desc": "Redesigns portrait & landscape video player overlays (top-right settings gear + fullscreen toggle, equidistant << play/spinner >> controls, play/pause/skip/double-tap animations, touch-and-hold timeline scrub preview pill, MovieBox landscape bottom controls), collapsible header + episode strip, 4-column Watchlist/Download/All/Language action bar without floating golden download button, and single-column For You cards"
+  },
+  {
+    "id": "unlock_restricted_content",
+    "name": "Unlock Restricted Content (Play Anyway)",
+    "default": true,
+    "files": {
+      "res/drawable/bg_restricted_card.xml": "Dark #14141C 16dp rounded container with subtle hairline border matching redesigned Miku cards",
+      "res/drawable/bg_restricted_warning_badge.xml": "Circular crimson-tinted warning badge background",
+      "res/drawable/ic_restricted_warning.xml": "Crisp warning alert triangle vector icon",
+      "res/drawable/ic_restricted_play.xml": "White play triangle vector icon for Play anyway CTA pill",
+      "res/drawable/bg_btn_play_anyway.xml": "Miku crimson #E50914 rounded pill button ripple background",
+      "res/layout/fragment_resource_detector_family_mode_layout.xml": "Redesigned restricted-content warning card without uploader/feedback row and with Miku-styled Play anyway pill",
+      "smali_classes6/com/transsion/moviedetail/fragment/ResourceDetectorFamilyModeFragment.smali": "Bind Play anyway button click listener to bypass restriction and trigger playback and download"
+    },
+    "hooks": [
+      "patch_unlock_restricted_content.py"
+    ],
+    "desc": "Adds a redesigned warning card and Miku-styled 'Play anyway' pill button to the Restricted Content Unavailable screen (removing the Resource / Uploaded by row). Tapping the button bypasses the age restriction for the title, restores the 16:9 video player, refreshes header actions, loads streams/episodes, and allows normal playback and downloading."
+  },
+  {
+    "id": "remove_libfuck",
+    "name": "Remove Spoof APK (libfuck.so)",
+    "default": true,
+    "files": {
+      "smali_classes5/com/transsion/img/BuildInfo.smali": "Generate official X-Client-Build tag in pure Java without reading libfuck.so"
+    },
+    "hooks": [
+      "remove_libfuck.py"
+    ],
+    "desc": "Removes the ~23.8 MB per-ABI dummy official-cert APK (libfuck.so), disables SignSpoof sourceDir redirection in MyApp, and computes the official X-Client-Build tag directly in BuildInfo without breaking API requests"
+  },
+  {
+    "id": "gpu_acceleration_predictive_back",
+    "name": "GPU Acceleration (API 24-37) & Predictive Back",
+    "default": true,
+    "files": {
+      "smali_classes2/app/patches/ui/GpuUiCompat.smali": "GPU acceleration, RenderNode/RenderEffect blur (API 31-37), safe capture, and cached button interpolators (Android 7-17)",
+      "smali_classes2/app/patches/ui/GpuUiCompat$1.smali": "Hardware-accelerated rounded-pill ViewOutlineProvider for floating dock (API 24-37)",
+      "smali_classes2/app/patches/ui/GpuUiCompat$Api31DockDrawable.smali": "GPU RenderNode + RenderEffect dock glass blur drawable (API 31-37)",
+      "smali_classes2/app/patches/ui/GpuUiCompat$Api31RealtimeBlur.smali": "GPU RenderNode + RenderEffect backdrop blur for RealtimeBlurView (API 31-37)",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper.smali": "Predictive Back dispatcher coordinator and interactive GPU swipe-preview helpers (Android 13-17)",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$1.smali": "MainActivity OnBackPressedCallback for native launcher predictive back",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$2.smali": "Dialog dismiss OnBackPressedCallback helper",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$Api33DialogHelper.smali": "API 33 dialog OnBackInvokedCallback helper",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$Api33DialogHelper$1.smali": "API 33 OnBackInvokedCallback listener for BaseDialog",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$Api34DialogHelper.smali": "API 34+ interactive OnBackAnimationCallback dialog helper",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$Api34DialogHelper$1.smali": "API 34+ GPU swipe-down BackEvent animation callback for BaseDialog",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$MainBackCallback.smali": "MainActivity tab-history back callback (Profile -> Downloads -> Home -> System UI predictive back)",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$MainBackDelegate.smali": "MainActivity back-delegate interface for tab history switching"
+    },
+    "hooks": [
+      "patch_gpu_and_predictive_back.py"
+    ],
+    "desc": "Ensures full GPU hardware acceleration across UI widgets, removes software layers/RenderScript, upgrades blurs to RenderNode/RenderEffect (API 31-37) with safe Android 7-11 fallbacks, caches touch interpolators, and enables native Predictive Back animations across activities, players, search, and dialogs"
+  },
+  {
+    "id": "manage_cache",
+    "name": "Manage & Limit App Cache",
+    "default": true,
+    "files": {
+      "smali_classes2/app/patches/cache/CacheManagerHelper.smali": "Global AliPlayer cache limits, LRU auto-pruning, and Settings Clear cache engine",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$1.smali": "Daemon ThreadFactory for cache background executor",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$2.smali": "Startup background cache ceiling prune task",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$3.smali": "onTrimMemory background LRU cache trim task",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$4.smali": "Async Settings cache size computation worker",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$4$1.smali": "Main-thread callback updating Settings cache size label",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$5.smali": "Async Settings Clear cache worker",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$5$1.smali": "Main-thread callback after cache clearing completes",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$6.smali": "Main-thread Glide memory cache clearer",
+      "smali_classes2/app/patches/cache/CacheManagerHelper$7.smali": "LRU file lastModified comparator for cache pruning"
+    },
+    "hooks": [
+      "patch_cache_management.py"
+    ],
+    "desc": "Prevents multi-gigabyte cache bloat by enforcing AliPlayer global eviction (256 MB / 24h TTL / 512 MB free floor), capping Media3 SimpleCache and Glide disk cache at 100 MB each, auto-pruning stale caches over 400 MB LRU, and adding a native Clear cache row with live size display in Settings without touching user downloads"
   }
 ]

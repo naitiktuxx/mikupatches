@@ -7,14 +7,14 @@
     <shape
         android:shape="ring"
         android:innerRadiusRatio="2.8"
-        android:thicknessRatio="10.0"
+        android:thicknessRatio="10.5"
         android:useLevel="false">
         <gradient
             android:type="sweep"
             android:useLevel="false"
-            android:startColor="#00e50914"
-            android:centerColor="#80e50914"
-            android:endColor="#ffe50914"
+            android:startColor="#00E50914"
+            android:centerColor="#80E50914"
+            android:endColor="#FFE50914"
             android:centerY="0.5"
             android:centerX="0.5" />
     </shape>

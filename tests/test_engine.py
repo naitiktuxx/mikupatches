@@ -85,6 +85,17 @@ class TestAppProfiles(unittest.TestCase):
         self.assertEqual(group.files, {})
         self.assertEqual(group.hooks, ["disable_media_player_status.py"])
 
+    def test_moviebox_gpu_acceleration_predictive_back_profile(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = profile.get_patch_group("gpu_acceleration_predictive_back")
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertEqual(group.hooks, ["patch_gpu_and_predictive_back.py"])
+        self.assertIn("smali_classes2/app/patches/ui/GpuUiCompat.smali", group.files)
+        self.assertIn("smali_classes2/app/patches/ui/PredictiveBackHelper.smali", group.files)
+        self.assertEqual(len(group.files), 13)
+
     def test_sarthak_profile(self):
         profile = AppManager.find_app_profile("com.mpssdi.sarthak")
         self.assertIsNotNone(profile)
@@ -1409,6 +1420,7 @@ OFFLINE_DEVICE_99      offline
             "res/layout/fragment_search_subject.xml",
             "res/layout/fragment_search_result_list.xml",
             "res/layout/fragment_search_suggest_layout.xml",
+            "res/layout/fragment_search_suggest_copy_writing_layout.xml",
             "res/layout/fragment_hot_search.xml",
             "res/layout/pugc_fragment_hot_search.xml",
             "res/layout/item_search_history_word.xml",
@@ -1632,6 +1644,229 @@ OFFLINE_DEVICE_99      offline
             self.assertTrue(
                 os.path.isfile(os.path.join(self.temp_dir, f"smali_classes2/app/patches/ui/ComposeBounceIndication{suffix}.smali"))
             )
+
+    def test_moviebox_modern_home_feed_redesign_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        self.assertIn("modern_home_feed_redesign", [g.id for g in profile.patch_groups])
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"modern_home_feed_redesign": True},
+        )
+
+        for drawable_rel in (
+            "res/drawable/bg_home_hero_card.xml",
+            "res/drawable/bg_home_watch_pill.xml",
+            "res/drawable/ic_home_watch_play.xml",
+            "res/drawable/bg_home_poster_card_border.xml",
+            "res/drawable/bg_home_feed_card_border.xml",
+            "res/drawable/bg_home_poster_footer.xml",
+        ):
+            self.assertTrue(os.path.isfile(os.path.join(self.temp_dir, drawable_rel)), drawable_rel)
+
+        with open(os.path.join(self.temp_dir, "res/layout/item_sub_top_banner_card.xml"), "r", encoding="utf-8") as f:
+            hero_xml = f.read()
+        self.assertIn("home_watch_pill", hero_xml)
+        self.assertIn("@drawable/bg_home_hero_card", hero_xml)
+
+        with open(os.path.join(self.temp_dir, "res/layout/item_main_operation_movie_rank.xml"), "r", encoding="utf-8") as f:
+            rank_xml = f.read()
+        self.assertIn("bg_home_poster_card_border", rank_xml)
+        self.assertIn("bg_home_poster_footer", rank_xml)
+
+        with open(os.path.join(self.temp_dir, "res/layout/home_item_new_style_rank_content.xml"), "r", encoding="utf-8") as f:
+            trend_xml = f.read()
+        self.assertIn("bg_home_poster_card_border", trend_xml)
+        self.assertIn("bg_home_poster_footer", trend_xml)
+
+        with open(os.path.join(self.temp_dir, "res/layout/item_sub_operation_variable_item.xml"), "r", encoding="utf-8") as f:
+            var_xml = f.read()
+        self.assertIn("bg_home_poster_card_border", var_xml)
+        self.assertIn("bg_home_poster_footer", var_xml)
+
+        for feed_layout in (
+            "res/layout/post_list_item_subject_single_img.xml",
+            "res/layout/post_list_item_subject.xml",
+            "res/layout/post_list_item_single_image.xml",
+            "res/layout/post_list_item_subject_education.xml",
+        ):
+            with open(os.path.join(self.temp_dir, feed_layout), "r", encoding="utf-8") as f:
+                feed_xml = f.read()
+            self.assertIn("bg_home_feed_card_border", feed_xml, feed_layout)
+            self.assertIn("#ff16161d", feed_xml, feed_layout)
+
+        with open(os.path.join(self.temp_dir, "res/layout/post_list_item_subject_tag.xml"), "r", encoding="utf-8") as f:
+            self.assertIn("bg_home_watch_pill", f.read())
+
+        with open(os.path.join(self.temp_dir, "smali_classes5/com/transsion/home/adapter/suboperate/adapter/SubFilterAdapter.smali"), "r", encoding="utf-8") as f:
+            flt_smali = f.read()
+        self.assertIn("0x4dffffff", flt_smali)
+        self.assertNotIn("0x24e22d1e", flt_smali)
+        self.assertIn("SubFilterAdapter$convert$1", flt_smali)
+        self.assertIn("Lej/f$b;", flt_smali)
+        self.assertIn("attachTouchBounce", flt_smali)
+
+        with open(os.path.join(self.temp_dir, "res/layout/item_sub_operation_filter_item.xml"), "r", encoding="utf-8") as f:
+            flt_item_xml = f.read()
+        self.assertIn('android:id="@id/sub_operation_filter_icon"', flt_item_xml)
+        self.assertIn('android:scaleType="centerCrop"', flt_item_xml)
+
+        with open(os.path.join(self.temp_dir, "smali_classes5/com/transsion/home/adapter/suboperate/adapter/a.smali"), "r", encoding="utf-8") as f:
+            tab_smali = f.read()
+        self.assertIn("0x24e22d1e", tab_smali)
+        self.assertIn("attachTouchBounce", tab_smali)
+
+    def test_download_dialog_centered_red_spinner_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        active = {g.id: g.default for g in profile.patch_groups}
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status=active,
+        )
+
+        with open(os.path.join(self.temp_dir, "res/layout/fragment_download_res_group_main.xml"), "r", encoding="utf-8") as f:
+            main_xml = f.read()
+        self.assertIn('android:id="@id/fl_loading"', main_xml)
+        self.assertIn('app:bl_solid_color="@color/transparent"', main_xml)
+        self.assertIn('app:layout_constraintBottom_toBottomOf="@id/cl_root"', main_xml)
+        self.assertIn('app:layout_constraintTop_toTopOf="@id/cl_root"', main_xml)
+        self.assertIn('android:layout_width="26.0dp"', main_xml)
+        self.assertIn('android:indeterminateTint="@color/brand"', main_xml)
+        self.assertIn('android:id="@id/tv_tips" android:visibility="gone"', main_xml)
+        self.assertNotIn('@color/black_70', main_xml)
+
+        with open(os.path.join(self.temp_dir, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment.smali"), "r", encoding="utf-8") as f:
+            grp_smali = f.read()
+        # H1/J1/F1/R1/V1 must pass isShowLoading=true (1) to e2
+        self.assertIn(":cond_15", grp_smali)
+        self.assertIn(":cond_11", grp_smali)
+        self.assertIn(":cond_ret", grp_smali)
+
+    def test_moviebox_modern_filter_collection_redesign_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        self.assertIn("modern_filter_collection_redesign", [g.id for g in profile.patch_groups])
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"modern_filter_collection_redesign": True},
+        )
+
+        for drawable_rel in (
+            "res/drawable/bg_filter_poster_card_border.xml",
+            "res/drawable/bg_collection_item_card.xml",
+            "res/drawable/bg_collection_item_border.xml",
+            "res/drawable/bg_collection_play_pill.xml",
+            "res/drawable/bg_category_gradient.xml",
+        ):
+            self.assertTrue(os.path.isfile(os.path.join(self.temp_dir, drawable_rel)), drawable_rel)
+
+        with open(os.path.join(self.temp_dir, "res/layout/home_adapter_movie.xml"), "r", encoding="utf-8") as f:
+            filter_card_xml = f.read()
+        self.assertIn("RoundedConstraintLayout", filter_card_xml)
+        self.assertIn("bg_filter_poster_card_border", filter_card_xml)
+        self.assertIn("#ff16161d", filter_card_xml)
+
+        for list_layout in (
+            "res/layout/adapter_play_list.xml",
+            "res/layout/short_tv_adapter_play_list.xml",
+            "res/layout/adapter_play_list_music.xml",
+            "res/layout/item_movie_rank_subject.xml",
+        ):
+            with open(os.path.join(self.temp_dir, list_layout), "r", encoding="utf-8") as f:
+                xml_text = f.read()
+            self.assertIn("bg_collection_item_card", xml_text, list_layout)
+            self.assertIn("bg_collection_item_border", xml_text, list_layout)
+            self.assertIn("bg_collection_play_pill", xml_text, list_layout)
+
+        for smali_rel in (
+            "smali_classes5/com/transsion/home/category/adapter/k.smali",
+            "smali_classes5/com/transsion/home/category/adapter/f.smali",
+            "smali_classes5/com/transsion/home/category/adapter/m.smali",
+            "smali_classes5/com/transsion/home/category/adapter/g.smali",
+            "smali_classes5/com/transsion/home/fragment/rank/RankListFragment$b.smali",
+        ):
+            with open(os.path.join(self.temp_dir, smali_rel), "r", encoding="utf-8") as f:
+                content = f.read()
+            self.assertNotIn("attachSubtleTouchBounce", content, smali_rel)
+            self.assertIn("attachTouchBounce", content, smali_rel)
+
+    def test_gpu_acceleration_predictive_back_patch_and_idempotency(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+
+        # Seed synthetic manifest, software-layer layout, and Shimmer widget
+        manifest_path = os.path.join(self.temp_dir, "AndroidManifest.xml")
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            f.write(
+                '<?xml version="1.0" encoding="utf-8"?>\n'
+                '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.community.newroom">\n'
+                '    <application android:hardwareAccelerated="false" android:name=".MyApp">\n'
+                '        <activity android:name=".MainActivity"/>\n'
+                '    </application>\n'
+                '</manifest>\n'
+            )
+
+        layout_dir = os.path.join(self.temp_dir, "res", "layout")
+        os.makedirs(layout_dir, exist_ok=True)
+        banner_xml = os.path.join(layout_dir, "item_sub_operation_horizontal_banner.xml")
+        with open(banner_xml, "w", encoding="utf-8") as f:
+            f.write('<FrameLayout android:id="@id/root" android:layerType="software" />\n')
+
+        shimmer_dir = os.path.join(
+            self.temp_dir, "smali_classes5", "com", "transsion", "baseui", "widget", "shimmer"
+        )
+        os.makedirs(shimmer_dir, exist_ok=True)
+        shimmer_smali = os.path.join(shimmer_dir, "ShimmerFrameLayout.smali")
+        with open(shimmer_smali, "w", encoding="utf-8") as f:
+            f.write(
+                ".class public Lcom/transsion/baseui/widget/shimmer/ShimmerFrameLayout;\n"
+                ".super Landroid/widget/FrameLayout;\n\n"
+                ".method private a(Landroid/content/Context;Landroid/util/AttributeSet;)V\n"
+                "    .locals 2\n\n"
+                "    const/4 v0, 0x1\n\n"
+                "    const/4 v1, 0x0\n\n"
+                "    invoke-virtual {p0, v0, v1}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V\n\n"
+                "    return-void\n"
+                ".end method\n"
+            )
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"gpu_acceleration_predictive_back": True},
+        )
+        # Re-apply to assert idempotency
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"gpu_acceleration_predictive_back": True},
+        )
+
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            manifest_out = f.read()
+        self.assertIn('android:hardwareAccelerated="true"', manifest_out)
+        self.assertIn('android:enableOnBackInvokedCallback="true"', manifest_out)
+        self.assertNotIn('android:hardwareAccelerated="false"', manifest_out)
+
+        with open(banner_xml, "r", encoding="utf-8") as f:
+            banner_out = f.read()
+        self.assertNotIn('android:layerType="software"', banner_out)
+
+        with open(shimmer_smali, "r", encoding="utf-8") as f:
+            shimmer_out = f.read()
+        self.assertIn("const/4 v0, 0x2", shimmer_out)
+        self.assertNotIn("const/4 v0, 0x1", shimmer_out)
+
+        self.assertTrue(
+            os.path.isfile(os.path.join(self.temp_dir, "smali_classes2/app/patches/ui/GpuUiCompat.smali"))
+        )
+        self.assertTrue(
+            os.path.isfile(os.path.join(self.temp_dir, "smali_classes2/app/patches/ui/PredictiveBackHelper.smali"))
+        )
 
 
 if __name__ == "__main__":
