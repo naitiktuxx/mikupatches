@@ -327,7 +327,7 @@
 
   <script>
     (function initArchDownload() {
-      const DEFAULT_VERSION = '4.0.02.0903.02';
+      const DEFAULT_VERSION = '1.0';
       const API_URL = 'https://api.github.com/repos/naitiktuxx/miku-release/releases/latest';
       const btn = document.getElementById('download-btn');
       const meta = document.getElementById('release-meta');
@@ -395,14 +395,21 @@
             return n.endsWith(ext) && predicate(n);
           });
 
-        return findBy('.apk', matchesArch);
+        return (
+          findBy('.apk', matchesArch) ||
+          findBy('.apk', (n) =>
+            n !== 'base.apk' && !/(?:arm64-v8a|armeabi(?:-v7a)?|armv\d|x86)/.test(n)
+          )
+        );
       }
 
       function applyDownloadTarget(arch, version, asset) {
         const ver = normalizeVersion(version);
-        const label = archLabel(arch);
         const downloadLabel = document.getElementById('download-label');
         if (asset && asset.browser_download_url) {
+          const name = asset.name.toLowerCase();
+          const isUniversal = !/(?:arm64-v8a|armeabi(?:-v7a)?|armv\d|x86)/.test(name);
+          const label = isUniversal ? 'Universal' : archLabel(arch);
           btn.href = asset.browser_download_url;
           btn.setAttribute('download', asset.name);
           downloadLabel.textContent = 'Download APK';
@@ -412,7 +419,7 @@
           btn.href = 'https://github.com/naitiktuxx/miku-release/releases/latest';
           btn.removeAttribute('download');
           downloadLabel.textContent = 'View latest release';
-          meta.textContent = `${label} • v${ver} • APK unavailable`;
+          meta.textContent = `Universal • v${ver} • APK unavailable`;
         }
       }
 
