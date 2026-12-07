@@ -87,10 +87,14 @@
     .line 262
     invoke-virtual {v2, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
+    sget-object p1, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v2, p1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
     .line 263
     new-instance p1, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/high16 v3, 0x41a00000    # 20.0f
+    const/high16 v3, 0x41800000    # 16.0f
 
     invoke-static {p0, v3}, Lapp/patches/ui/PortraitSettingsSheetHelper;->dp(Landroid/content/Context;F)I
 
@@ -125,7 +129,7 @@
     .line 269
     const/4 p0, 0x2
 
-    const/high16 v2, 0x41880000    # 17.0f
+    const/high16 v2, 0x41600000    # 14.0f
 
     invoke-virtual {p1, p0, v2}, Landroid/widget/TextView;->setTextSize(IF)V
 
@@ -500,33 +504,49 @@
     move-result-object p1
 
     .line 296
+    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getHeight()I
+
+    move-result p2
+
+    if-gtz p2, :cond_exit_h_ready
+
     invoke-virtual {p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
 
     move-result-object p2
 
-    const/high16 v0, 0x42400000    # 48.0f
+    invoke-virtual {p2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    invoke-static {p2, v0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->dp(Landroid/content/Context;F)I
+    move-result-object p2
 
-    move-result p2
+    invoke-virtual {p2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
+    move-result-object p2
+
+    iget p2, p2, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    mul-int/lit8 p2, p2, 0x41
+
+    div-int/lit8 p2, p2, 0x64
+
+    :cond_exit_h_ready
     int-to-float p2, p2
 
     invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 297
-    const/4 p2, 0x0
+    .line 298
+    const-wide/16 v0, 0xc8
 
-    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 298
-    const-wide/16 v0, 0x8c
+    new-instance p2, Landroid/view/animation/AccelerateInterpolator;
 
-    invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+    invoke-direct {p2}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
+
+    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
@@ -1513,6 +1533,227 @@
     return p0
 .end method
 
+.method public static applyBorderedSheetSurface(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applySheetSurface(Landroid/view/View;)V
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PortraitSettingsSheetHelper;->dp(Landroid/content/Context;F)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setElevation(F)V
+
+    invoke-static {p0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyOledIfEnabled(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private static applyOledIfEnabled(Landroid/view/View;)V
+    .locals 6
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    :try_start_0
+    const-string v0, "app.patches.ui.OledModeHelper"
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v2, v1}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v1, "isEnabled"
+
+    const/4 v3, 0x1
+
+    new-array v4, v3, [Ljava/lang/Class;
+
+    const-class v5, Landroid/content/Context;
+
+    aput-object v5, v4, v2
+
+    invoke-virtual {v0, v1, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v4
+
+    filled-new-array {v4}, [Ljava/lang/Object;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v1, v5, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    instance-of v4, v1, Ljava/lang/Boolean;
+
+    if-eqz v4, :cond_1
+
+    check-cast v1, Ljava/lang/Boolean;
+
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v1
+
+    goto :goto_0
+
+    :cond_1
+    move v1, v2
+
+    :goto_0
+    const-string v4, "applyToViewTree"
+
+    const/4 v5, 0x2
+
+    new-array v5, v5, [Ljava/lang/Class;
+
+    const-class v3, Landroid/view/View;
+
+    aput-object v3, v5, v2
+
+    sget-object v2, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    const/4 v3, 0x1
+
+    aput-object v2, v5, v3
+
+    invoke-virtual {v0, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    filled-new-array {p0, v1}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    return-void
+.end method
+
+.method public static applySheetSurface(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PortraitSettingsSheetHelper;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setElevation(F)V
+
+    invoke-static {v0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->resolveBgColor(Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setBackgroundColor(I)V
+
+    return-void
+.end method
+
+.method public static applyBottomDialogSurface(Landroid/view/View;)V
+    .locals 3
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applySheetSurface(Landroid/view/View;)V
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v1, "flContent"
+
+    const-string v2, "id"
+
+    invoke-static {v0, v1, v2}, Lapp/patches/ui/PortraitSettingsSheetHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/view/ViewGroup;
+
+    if-eqz v1, :cond_1
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    if-lez v1, :cond_1
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applySheetSurface(Landroid/view/View;)V
+
+    :cond_1
+    invoke-static {p0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyOledIfEnabled(Landroid/view/View;)V
+
+    return-void
+.end method
+
 .method private static resolveBgColor(Landroid/content/Context;)I
     .locals 2
 
@@ -1759,22 +2000,7 @@
     invoke-virtual {v11, v12}, Landroid/widget/FrameLayout;->setFocusable(Z)V
 
     .line 55
-    const/high16 v1, 0x41400000    # 12.0f
-
-    invoke-static {v6, v1}, Lapp/patches/ui/PortraitSettingsSheetHelper;->dp(Landroid/content/Context;F)I
-
-    move-result v1
-
-    int-to-float v1, v1
-
-    invoke-virtual {v11, v1}, Landroid/widget/FrameLayout;->setElevation(F)V
-
-    .line 56
-    invoke-static {v6}, Lapp/patches/ui/PortraitSettingsSheetHelper;->resolveBgColor(Landroid/content/Context;)I
-
-    move-result v1
-
-    invoke-virtual {v11, v1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
+    invoke-static {v11}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applySheetSurface(Landroid/view/View;)V
 
     .line 58
     new-instance v8, Lapp/patches/ui/PortraitSettingsSheetHelper$1;
@@ -2345,18 +2571,33 @@
     invoke-virtual {v10, v11, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 235
-    const/high16 v0, 0x42400000    # 48.0f
-
-    invoke-static {v6, v0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v10}, Landroid/view/View;->getHeight()I
 
     move-result v0
 
+    if-gtz v0, :cond_enter_h_ready
+
+    invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    mul-int/lit8 v0, v0, 0x41
+
+    div-int/lit8 v0, v0, 0x64
+
+    :cond_enter_h_ready
     int-to-float v0, v0
 
     invoke-virtual {v11, v0}, Landroid/widget/FrameLayout;->setTranslationY(F)V
 
     .line 236
-    const/4 v0, 0x0
+    const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-virtual {v11, v0}, Landroid/widget/FrameLayout;->setAlpha(F)V
 
@@ -2366,19 +2607,14 @@
     move-result-object v1
 
     .line 238
+    const/4 v0, 0x0
+
     invoke-virtual {v1, v0}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 239
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
     .line 240
-    const-wide/16 v1, 0xb4
+    const-wide/16 v1, 0xfa
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 

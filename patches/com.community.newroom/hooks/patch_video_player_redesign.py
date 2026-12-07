@@ -89,7 +89,7 @@ LONG_VOD_TOP_TOOL_XML = """<?xml version="1.0" encoding="utf-8"?>
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <View android:id="@id/v_space_start" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <View android:id="@id/v_space_end" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_back" android:padding="8.0dp" android:visibility="gone" android:layout_width="44.0dp" android:layout_height="44.0dp" android:layout_marginTop="10.0dp" android:src="@mipmap/icon_white_back" android:scaleType="centerInside" android:layout_marginStart="8.0dp" app:layout_constraintStart_toEndOf="@id/v_space_start" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_back" android:padding="10.0dp" android:visibility="visible" android:layout_width="44.0dp" android:layout_height="44.0dp" android:layout_marginTop="10.0dp" android:src="@mipmap/icon_white_back" android:scaleType="centerInside" android:layout_marginStart="12.0dp" app:layout_constraintStart_toEndOf="@id/v_space_start" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatTextView android:textSize="16.5sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/vd_title" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_marginStart="8.0dp" android:layout_marginEnd="68.0dp" app:layout_constraintBottom_toBottomOf="@id/iv_back" app:layout_constraintEnd_toStartOf="@id/tvSubtitleSetting" app:layout_constraintStart_toEndOf="@id/iv_back" app:layout_constraintTop_toTopOf="@id/iv_back" style="@style/style_medium_text" />
     <TextView android:id="@id/tvUnlockHD" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatTextView android:id="@id/tvDownloadView" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
@@ -105,6 +105,7 @@ LONG_VOD_PLAYER_MIDDLE_XML = """<?xml version="1.0" encoding="utf-8"?>
     <View android:id="@id/middle_guideline" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintDimensionRatio="h,16:9" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <ViewStub android:id="@id/vs_forward_guide_middle" android:layout="@layout/layout_local_video_land_double_click_guide" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/middle_guideline" app:layout_constraintEnd_toEndOf="@id/middle_guideline" app:layout_constraintStart_toStartOf="@id/middle_guideline" app:layout_constraintTop_toTopOf="@id/middle_guideline" />
     <ViewStub android:id="@id/vs_forward_middle" android:visibility="gone" android:layout="@layout/long_vod_land_double_click" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="@id/middle_guideline" app:layout_constraintTop_toTopOf="@id/middle_guideline" />
+    <View android:tag="v_player_controls_dim" android:background="#4A000000" android:visibility="visible" android:clickable="false" android:focusable="false" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/middle_guideline" app:layout_constraintEnd_toEndOf="@id/middle_guideline" app:layout_constraintStart_toStartOf="@id/middle_guideline" app:layout_constraintTop_toTopOf="@id/middle_guideline" />
     <View android:id="@id/middle_gradient_top" android:background="@drawable/long_vod_shape_player_top_bg" android:layout_width="match_parent" android:layout_height="68.0dp" app:layout_constraintTop_toTopOf="@id/middle_guideline" />
     <View android:id="@id/middle_gradient_bottom" android:background="@drawable/long_vod_shape_player_bottom_bg" android:layout_width="match_parent" android:layout_height="56.0dp" app:layout_constraintBottom_toBottomOf="@id/middle_guideline" />
     <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="start|center" android:id="@id/iv_back" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginTop="12.0dp" android:src="@mipmap/icon_white_back" android:scaleType="center" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="@id/middle_guideline" app:layout_constraintTop_toTopOf="@id/middle_guideline" />
@@ -117,9 +118,9 @@ LONG_VOD_PLAYER_MIDDLE_XML = """<?xml version="1.0" encoding="utf-8"?>
     <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_middle_pause" android:visibility="invisible" android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_player_pause" android:scaleType="centerInside" app:layout_constraintBottom_toBottomOf="@id/middle_guideline" app:layout_constraintEnd_toEndOf="@id/middle_guideline" app:layout_constraintStart_toStartOf="@id/middle_guideline" app:layout_constraintTop_toTopOf="@id/middle_guideline" />
     <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_middle_screen_change" android:padding="4.0dp" android:layout_width="46.0dp" android:layout_height="46.0dp" android:src="@drawable/ic_player_forward_10" android:scaleType="centerInside" android:layout_marginStart="46.0dp" app:layout_goneMarginStart="78.0dp" app:layout_constraintBottom_toBottomOf="@id/middle_guideline" app:layout_constraintStart_toEndOf="@id/iv_middle_pause" app:layout_constraintTop_toTopOf="@id/middle_guideline" />
     <androidx.appcompat.widget.AppCompatTextView android:tag="tv_skip_forward_badge" android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6.0dp" android:shadowColor="@color/black_50" android:shadowDy="1.0" android:shadowRadius="2.0" app:layout_constraintBottom_toBottomOf="@id/iv_middle_screen_change" app:layout_constraintStart_toEndOf="@id/iv_middle_screen_change" app:layout_constraintTop_toTopOf="@id/iv_middle_screen_change" style="@style/style_regular_text" />
-    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:id="@id/ll_middle_bottom_controller" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="20.0dp" android:layout_marginBottom="-2.0dp" app:layout_constraintBottom_toBottomOf="@id/middle_guideline" app:layout_constraintEnd_toEndOf="@id/middle_guideline" app:layout_constraintStart_toStartOf="@id/middle_guideline">
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:id="@id/ll_middle_bottom_controller" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="20.0dp" android:layout_marginBottom="4.0dp" app:layout_constraintBottom_toBottomOf="@id/middle_guideline" app:layout_constraintEnd_toEndOf="@id/middle_guideline" app:layout_constraintStart_toStartOf="@id/middle_guideline">
         <com.tn.lib.view.SecondariesSeekBar android:id="@id/seek_bar_middle" android:layout_gravity="center_vertical" android:background="@color/transparent" android:layout_width="0.0dp" android:layout_height="20.0dp" android:layout_weight="1.0" android:maxHeight="2.5dp" android:minHeight="2.5dp" android:paddingStart="0.0dp" android:paddingEnd="0.0dp" android:layout_marginStart="14.0dp" android:layout_marginEnd="8.0dp" app:ssb_bar_center_color="#FFE50914" app:ssb_bar_end_color="#FFE50914" app:ssb_bar_start_color="#FFE50914" app:ssb_bg_color="#4DFFFFFF" app:ssb_secondaries_color="#FFFACC15" app:ssb_thumb_color="@color/white" app:ssb_thumb_size="12.0dp" />
-        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:layout_gravity="center_vertical" android:gravity="end|center_vertical" android:id="@id/tv_middle_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-00:00" android:includeFontPadding="false" android:shadowColor="@color/cl31_50_p" android:shadowDy="1.0" android:shadowRadius="2.0" android:layout_marginEnd="10.0dp" style="@style/style_regular_text" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:layout_gravity="center_vertical" android:gravity="end|center_vertical" android:id="@id/tv_middle_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:includeFontPadding="false" android:shadowColor="@color/cl31_50_p" android:shadowDy="1.0" android:shadowRadius="2.0" android:layout_marginEnd="10.0dp" style="@style/style_regular_text" />
     </LinearLayout>
     <include android:id="@id/operatorLayout" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:layout_marginStart="12.0dp" app:layout_constraintBottom_toTopOf="@id/ll_middle_bottom_controller" app:layout_constraintStart_toStartOf="@id/middle_guideline" app:layout_goneMarginBottom="20.0dp" layout="@layout/long_vod_layout_operator" />
 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -152,12 +153,13 @@ LONG_VOD_PLAYER_LAND_XML = """<?xml version="1.0" encoding="utf-8"?>
     <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_play" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <FrameLayout android:id="@id/game_container" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
     <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_game_close" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintEnd_toEndOf="@id/game_container" app:layout_constraintTop_toTopOf="@id/game_container" />
+    <View android:tag="v_player_controls_dim" android:background="#4A000000" android:visibility="gone" android:clickable="false" android:focusable="false" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <View android:id="@id/land_gradient_top" android:background="@drawable/long_vod_shape_player_top_bg" android:layout_width="match_parent" android:layout_height="96.0dp" app:layout_constraintTop_toTopOf="parent" />
     <View android:id="@id/land_gradient_bottom" android:background="@drawable/long_vod_shape_player_bottom_bg" android:layout_width="match_parent" android:layout_height="120.0dp" app:layout_constraintBottom_toBottomOf="parent" />
     <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/cl_bottom_control" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/v_land_space_end" app:layout_constraintStart_toEndOf="@id/v_land_space_start">
         <TextView android:id="@id/tv_land_cur_time" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
         <com.tn.lib.view.SecondariesSeekBar android:id="@id/seek_bar_land" android:background="@color/transparent" android:layout_width="0.0dp" android:layout_height="24.0dp" android:maxHeight="3.0dp" android:minHeight="3.0dp" android:layout_marginStart="18.0dp" android:layout_marginEnd="12.0dp" app:layout_constraintBottom_toBottomOf="@id/tv_land_total_time" app:layout_constraintEnd_toStartOf="@id/tv_land_total_time" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/tv_land_total_time" app:ssb_bar_center_color="#FFE50914" app:ssb_bar_end_color="#FFE50914" app:ssb_bar_start_color="#FFE50914" app:ssb_bg_color="#4DFFFFFF" app:ssb_secondaries_color="#FFFACC15" app:ssb_thumb_color="@color/white" app:ssb_thumb_size="14.0dp" />
-        <TextView android:textSize="13.5sp" android:textColor="@color/white" android:gravity="end|center_vertical" android:id="@id/tv_land_total_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-00:00" android:includeFontPadding="false" android:layout_marginBottom="8.0dp" android:shadowColor="@color/black_50" android:shadowDy="1.0" android:shadowRadius="2.0" android:layout_marginEnd="18.0dp" app:layout_constraintBottom_toTopOf="@id/ll_play_scale" app:layout_constraintEnd_toEndOf="parent" style="@style/style_regular_text" />
+        <TextView android:textSize="13.5sp" android:textColor="@color/white" android:gravity="end|center_vertical" android:id="@id/tv_land_total_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:includeFontPadding="false" android:layout_marginBottom="8.0dp" android:shadowColor="@color/black_50" android:shadowDy="1.0" android:shadowRadius="2.0" android:layout_marginEnd="18.0dp" app:layout_constraintBottom_toTopOf="@id/ll_play_scale" app:layout_constraintEnd_toEndOf="parent" style="@style/style_regular_text" />
         <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_land_pause" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
         <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="36.0dp" android:layout_marginBottom="12.0dp" android:layout_marginStart="18.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent">
             <androidx.appcompat.widget.AppCompatTextView android:tag="btn_prev_episode" android:textSize="13.5sp" android:textColor="@color/white" android:gravity="center_vertical" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="36.0dp" android:text="Prev Ep" android:includeFontPadding="false" android:drawablePadding="6.0dp" android:paddingEnd="14.0dp" app:drawableStartCompat="@drawable/ic_player_prev_ep" style="@style/style_regular_text" />
@@ -182,7 +184,7 @@ LONG_VOD_PLAYER_LAND_XML = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 SUBJECT_HEADER_XML = """<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content"
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/bg_01" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <com.google.android.material.imageview.ShapeableImageView android:id="@id/ivMovieCover" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_preview" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
@@ -206,14 +208,14 @@ SUBJECT_HEADER_XML = """<?xml version="1.0" encoding="utf-8"?>
     </LinearLayout>
     <androidx.appcompat.widget.AppCompatTextView android:id="@id/tv_seasons_2" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <View android:id="@id/v_detail_hot_zone" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/ll_score" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/tvMovieTitle" />
-    <FrameLayout android:id="@id/extension_container" android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ll_score" />
+    <FrameLayout android:id="@id/extension_container" android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ll_score" />
 </androidx.constraintlayout.widget.ConstraintLayout>
 """
 
 HEADER_EXTENSION_XML = """<?xml version="1.0" encoding="utf-8"?>
-<HorizontalScrollView android:background="@color/bg_01" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true"
+<HorizontalScrollView android:background="@color/bg_01" android:scrollbars="none" android:overScrollMode="never" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <LinearLayout android:background="@color/bg_01" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="2.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:background="@color/bg_01" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="0.0dp" android:paddingBottom="0.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
         <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/tv_music_avatar" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp">
             <com.google.android.material.imageview.ShapeableImageView android:id="@id/ivAvatar" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
             <androidx.appcompat.widget.AppCompatTextView android:id="@id/tvDes" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
@@ -228,14 +230,14 @@ HEADER_EXTENSION_XML = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 FRAGMENT_EPISODE_XML = """<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+<androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.appcompat.widget.AppCompatTextView android:visibility="gone" android:id="@id/innerTvTitle" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatTextView android:visibility="gone" android:id="@id/innerTvInfo" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatTextView android:visibility="gone" android:id="@id/innerTvName" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatImageView android:visibility="gone" android:id="@id/innerIcon" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <com.noober.background.view.BLTextView android:id="@id/tv_more" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@id/resourceRv" android:layout_width="0.0dp" android:layout_height="44.0dp" android:layout_marginTop="8.0dp" android:layout_marginStart="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/resourceRv" android:layout_width="0.0dp" android:layout_height="44.0dp" android:layout_marginTop="0.0dp" android:layout_marginStart="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <LinearLayout android:orientation="horizontal" android:id="@id/llLanguage" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/resourceRv">
         <com.noober.background.view.BLTextView android:id="@id/tvLanguage" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
         <com.noober.background.view.BLTextView android:id="@id/iv_seasons" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
@@ -244,14 +246,14 @@ FRAGMENT_EPISODE_XML = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 FRAGMENT_RESOURCE_DETECTOR_XML = """<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+<androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.appcompat.widget.AppCompatTextView android:visibility="gone" android:id="@id/innerTvTitle" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatTextView android:visibility="gone" android:id="@id/innerTvInfo" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatTextView android:visibility="gone" android:id="@id/innerTvName" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.appcompat.widget.AppCompatImageView android:visibility="gone" android:id="@id/innerIcon" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <com.noober.background.view.BLTextView android:id="@id/tv_more" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@id/resourceRv" android:layout_width="0.0dp" android:layout_height="44.0dp" android:layout_marginTop="8.0dp" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/resourceRv" android:layout_width="0.0dp" android:layout_height="44.0dp" android:layout_marginTop="0.0dp" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <LinearLayout android:orientation="horizontal" android:id="@id/llLanguage" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/resourceRv">
         <com.noober.background.view.BLTextView android:id="@id/tvLanguage" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
         <com.noober.background.view.BLTextView android:id="@id/iv_seasons" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
@@ -745,7 +747,7 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
         if _patch_file(root, rel, lambda _s, content=xml_text: content, verbose=verbose, tag="Player layout/icon"):
             count += 1
 
-    # Style tv_center_progress as a floating timeline scrub preview pill above seekbar & keep clPlayer unclipped
+    # Style tv_center_progress & tvPressSpeed (2x badge) as floating pills matching the new app UI; keep clPlayer unclipped
     def _transform_player_root_xml(s: str) -> str:
         s = _sub_regex(
             s,
@@ -753,11 +755,17 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
             r'\1 android:clipChildren="false" android:clipToPadding="false"',
             label="clPlayer clipChildren false",
         )
-        return _sub_regex(
+        s = _sub_regex(
             s,
             r'<androidx\.appcompat\.widget\.AppCompatTextView[^>]*android:id="@id/tv_center_progress"[^>]*/>',
             '<androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tv_center_progress" android:background="@drawable/bg_timeline_preview_pill" android:paddingLeft="14.0dp" android:paddingTop="7.0dp" android:paddingRight="14.0dp" android:paddingBottom="7.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="32.0dp" android:includeFontPadding="false" android:elevation="6.0dp" app:layout_constraintBottom_toBottomOf="@id/guideline" app:layout_constraintEnd_toEndOf="@id/guideline" app:layout_constraintStart_toStartOf="@id/guideline" />',
             label="tv_center_progress pill styling",
+        )
+        return _sub_regex(
+            s,
+            r'<androidx\.appcompat\.widget\.AppCompatTextView[^>]*android:id="@id/tvPressSpeed"[^>]*/>',
+            '<androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/sp_14" android:textStyle="bold" android:textColor="@color/text_01" android:gravity="center" android:id="@id/tvPressSpeed" android:background="@drawable/bg_timeline_preview_pill" android:paddingLeft="@dimen/dp_12" android:paddingRight="@dimen/dp_12" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="28.0dp" android:layout_marginTop="32.0dp" android:text="2x" android:includeFontPadding="false" android:drawablePadding="@dimen/dp_4" android:drawableEnd="@drawable/ic_quick_speed" android:paddingHorizontal="@dimen/dp_12" android:elevation="6.0dp" app:drawableTint="@color/text_01" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />',
+            label="tvPressSpeed bordered pill styling",
         )
 
     if _patch_file(root, "res/layout/long_vod_view_player.xml", _transform_player_root_xml, verbose=verbose, tag="Timeline preview pill"):
@@ -779,17 +787,15 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
 
     # Keep equal << >> distance during loading by using INVISIBLE (0x4) instead of GONE (0x8)
     def _transform_anim_helper(s: str) -> str:
-        s = _sub_regex(
-            s,
+        s = re.sub(
             r"(:cond_5\s+if-eqz p1, :cond_6[\s\S]*?)invoke-virtual \{p1, v1\}, Landroid/view/View;->setVisibility\(I\)V([\s\S]*?:cond_6\s+if-eqz p2, :cond_7)",
             r"\g<1>const/4 v1, 0x4\n\n    invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V\n\n    const/16 v1, 0x8\g<2>",
-            label="onLoadingChanged cond_5 INVISIBLE",
-        )
-        s = _sub_regex(
             s,
+        )
+        s = re.sub(
             r"(if-eqz p3, :cond_2[\s\S]*?)invoke-virtual \{p1, v1\}, Landroid/view/View;->setVisibility\(I\)V([\s\S]*?:cond_2\s+if-eqz p2, :cond_7)",
             r"\g<1>const/4 v1, 0x4\n\n    invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V\n\n    const/16 v1, 0x8\g<2>",
-            label="onLoadingChanged cond_2 INVISIBLE",
+            s,
         )
         return s
 
@@ -827,7 +833,7 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
             s = _sub_regex(
                 s,
                 r"(\.method public d\(Lcom/transsion/player/longvideo/ui/LongVodUiType;\)V\s+\.locals \d+\s+const-string v0, \"uiType\"\s+invoke-static \{p1, v0\}, Lkotlin/jvm/internal/Intrinsics;->h\(Ljava/lang/Object;Ljava/lang/String;\)V\s+)",
-                rf"\g<1>iget-object v0, p0, {ot}->a:{ft}\n\n    invoke-virtual {{v0}}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n    move-result-object v0\n\n    check-cast v0, {bc}\n\n    if-eqz v0, :cond_skip_d_back\n\n    iget-object v0, v0, {bc}->l:Landroidx/appcompat/widget/AppCompatImageView;\n\n    if-eqz v0, :cond_skip_d_back\n\n    sget-object v1, Lcom/transsion/player/longvideo/ui/LongVodUiType;->MIDDLE:Lcom/transsion/player/longvideo/ui/LongVodUiType;\n\n    if-ne p1, v1, :cond_d_land_back\n\n    const/4 v1, 0x0\n\n    goto :goto_d_back_vis\n\n    :cond_d_land_back\n    const/16 v1, 0x8\n\n    :goto_d_back_vis\n    invoke-virtual {{v0, v1}}, Landroid/view/View;->setVisibility(I)V\n\n    :cond_skip_d_back\n",
+                rf"\g<1>iget-object v0, p0, {ot}->a:{ft}\n\n    invoke-virtual {{v0}}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n    move-result-object v0\n\n    check-cast v0, {bc}\n\n    if-eqz v0, :cond_skip_d_back\n\n    iget-object v0, v0, {bc}->l:Landroidx/appcompat/widget/AppCompatImageView;\n\n    if-eqz v0, :cond_skip_d_back\n\n    const/16 v1, 0x8\n\n    invoke-virtual {{v0, v1}}, Landroid/view/View;->setVisibility(I)V\n\n    :cond_skip_d_back\n",
                 label=f"{rel} d(LongVodUiType)",
             )
             return s
@@ -840,14 +846,27 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
             tag="Portrait/Landscape single back visibility",
         )
 
-    # Touch-and-hold on seekbar immediately shows the floating timeline scrub preview
+    # Touch-and-hold on seekbar shows scrub preview; releasing seekbar triggers red loading & clean Play/Pause restore
     def _transform_seek_listener(s: str) -> str:
-        return _sub_regex(
+        s = _sub_regex(
+            s,
+            r"(\.method public a\(Lcom/tn/lib/view/SecondariesSeekBar;\)V[\s\S]*?invoke-static \{p1, v0, v1, v2\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$updateSeekbar\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;ZJ\)V)",
+            r"\g<1>\n\n    iget-object p1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$f;->a:Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\n\n    iget-object v1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$f;->b:Lkotlin/jvm/internal/Ref$LongRef;\n\n    iget-wide v1, v1, Lkotlin/jvm/internal/Ref$LongRef;->element:J\n\n    invoke-static {p1, v1, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->onSeekReleased(Landroid/view/View;J)V",
+            label="SeekBar onStopTrackingTouch loading spinner + Play/Pause restore",
+        )
+        s = _sub_regex(
+            s,
+            r"(\.method public b\(Lcom/tn/lib/view/SecondariesSeekBar;JZ\)V[\s\S]*?if-eqz p4, :cond_3\s+)",
+            r"\g<1>iget-object p1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$f;->a:Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\n\n    invoke-static {p1}, Lapp/patches/ui/PlayerV2FixesHelper;->onSeekScrubbing(Landroid/view/View;)V\n\n    ",
+            label="SeekBar onProgressChanged onSeekScrubbing",
+        )
+        s = _sub_regex(
             s,
             r"(\.method public c\(Lcom/tn/lib/view/SecondariesSeekBar;\)V[\s\S]*?)(return-void\s+\.end method)",
-            r"\g<1>iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$f;->a:Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\n\n    invoke-virtual {p1}, Lcom/tn/lib/view/SecondariesSeekBar;->getProgress()J\n\n    move-result-wide v1\n\n    const/4 p1, 0x1\n\n    invoke-static {v0, p1, v1, v2}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access$updateSeekbar(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;ZJ)V\n\n    \g<2>",
+            r"\g<1>iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$f;->a:Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\n\n    invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->onSeekScrubbing(Landroid/view/View;)V\n\n    invoke-virtual {p1}, Lcom/tn/lib/view/SecondariesSeekBar;->getProgress()J\n\n    move-result-wide v1\n\n    const/4 p1, 0x1\n\n    invoke-static {v0, p1, v1, v2}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access$updateSeekbar(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;ZJ)V\n\n    \g<2>",
             label="SeekBar onStartTrackingTouch preview",
         )
+        return s
 
     if _patch_file(
         root,
@@ -1042,14 +1061,19 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
 
         # 7. Use INVISIBLE (0x4) instead of GONE (0x8) during loading on pause buttons so << / >> never shift
         s = re.sub(
-            r"(const-string v0, \"ivMiddlePause\"[\s\S]*?:cond_fade_in_mid_pause[\s\S]*?const/16 v0, )0x8(\s+invoke-virtual \{p1, v0\}, Landroid/view/View;->setVisibility\(I\)V)",
-            r"\g<1>0x4\g<2>",
+            r"(const-string v0, \"ivMiddlePause\"[\s\S]*?if-eqz v0, :cond_fade_in_mid_pause\s+)const/16 v0, 0x8(\s+invoke-virtual \{p1, v0\}, Landroid/view/View;->setVisibility\(I\)V)",
+            r"\g<1>const/4 v0, 0x4\g<2>",
             s,
         )
         s = re.sub(
             r"(iget-boolean v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->w:Z\s+if-eqz v0, :(?:cond_center_play_anim|cond_mid_play_anim|cond_center_pause_anim|cond_mid_pause_anim)\s+)const/16 v0, 0x8",
             r"\g<1>const/4 v0, 0x4",
             s,
+        )
+        # 7b. Block Play/Pause from EVER becoming visible during any unified/stall/seek/fetch loading state
+        s = s.replace(
+            "iget-boolean v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->w:Z\n\n    if-eqz v0, :",
+            "invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->isPlayPauseBlockedByLoading(Landroid/view/View;)Z\n\n    move-result v0\n\n    if-eqz v0, :",
         )
 
         # 8. Equal-sized Play/Pause morphing in BOTH portrait and landscape (zero scale-jump clash)
@@ -1155,7 +1179,7 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
         s = _sub_regex(
             s,
             r"(const-string v0, \"tvPlayNext\"\s+invoke-static \{p1, v0\}, Lkotlin/jvm/internal/Intrinsics;->g\(Ljava/lang/Object;Ljava/lang/String;\)V\s+)iget-boolean v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->D:Z[\s\S]*?:goto_2\s+invoke-static \{p1, v0\}, Lcom/transsion/player/longvideo/ui/PlayerAnimationHelper;->fadeVisibility\(Landroid/view/View;I\)V",
-            r"\g<1>move v0, v4\n\n    invoke-static {p1, v0}, Lcom/transsion/player/longvideo/ui/PlayerAnimationHelper;->fadeVisibility(Landroid/view/View;I)V",
+            r"\g<1>move v0, v4\n\n    invoke-static {p1, v0}, Lcom/transsion/player/longvideo/ui/PlayerAnimationHelper;->fadeVisibility(Landroid/view/View;I)V\n\n    iget-boolean v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->D:Z\n\n    invoke-static {p0, v0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncOnlineNextEpisodeState(Landroid/view/View;Z)V",
             label="f2 keep tvPlayNext always visible",
         )
         s = _sub_regex(
@@ -1170,12 +1194,12 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
             r"\g<1>\n\n    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLandscapeControlsOnShow(Landroid/view/View;)V",
             label="f2 syncLandscapeControlsOnShow",
         )
-        # Keep layout_top_tool iv_back GONE in MIDDLE (even if B0 is true) & sync fragment ivBack in d2() and x0()
+        # Keep unified layout_top_tool iv_back ALWAYS VISIBLE (auto-hides with toolbar in BOTH MIDDLE and LAND) & hide fragment ivBack
         s = _sub_regex(
             s,
             r"(const-string v1, \"ivBack\"\s+if-ne v0, v2, :cond_3\s+)iget-boolean v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->B0:Z\s+if-eqz v0, :cond_2\s+goto :goto_2\s+:cond_2\s+(iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->a:Lho/j;\s+iget-object v0, v0, Lho/j;->j:Lho/i;\s+iget-object v0, v0, Lho/i;->b:Landroidx/appcompat/widget/AppCompatImageView;\s+invoke-static \{v0, v1\}, Lkotlin/jvm/internal/Intrinsics;->g\(Ljava/lang/Object;Ljava/lang/String;\)V\s+)invoke-static \{v0\}, Ljg/c;->h\(Landroid/view/View;\)V(\s+goto :goto_3\s+:cond_3[\s\S]*?:goto_3\s+)(return-void)",
-            r"\g<1>\g<2>invoke-static {v0}, Ljg/c;->g(Landroid/view/View;)V\g<3>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncFragmentBackForRoot(Landroid/view/View;)V\n\n    \g<4>",
-            label="d2 GONE top_tool iv_back in MIDDLE + syncFragmentBackForRoot",
+            r"\g<1>\g<2>invoke-static {v0}, Ljg/c;->k(Landroid/view/View;)V\g<3>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncFragmentBackForRoot(Landroid/view/View;)V\n\n    \g<4>",
+            label="d2 VISIBLE top_tool iv_back in MIDDLE + LAND + syncFragmentBackForRoot",
         )
         s = _sub_regex(
             s,
@@ -1183,6 +1207,25 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
             r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncFragmentBackForRoot(Landroid/view/View;)V\n\n    \g<2>",
             label="x0 syncFragmentBackForRoot",
         )
+        if "PlayerControlsSyncHelper" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method private final f2\(Z\)V[\s\S]*?fadeVisibility\(Landroid/view/View;I\)V\s+invoke-static \{p0\}, Lapp/patches/ui/PlayerV2FixesHelper;->syncFragmentBackForRoot\(Landroid/view/View;\)V\s+)(return-void)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V\n\n    \g<2>",
+                label="f2 locked kickAutoHide",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private final f2\(Z\)V[\s\S]*?invoke-static \{p0\}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLandscapeControlsOnShow\(Landroid/view/View;\)V)",
+                r"\g<1>\n\n    invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V",
+                label="f2 normal show kickAutoHide",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private final x0\(\)V[\s\S]*?invoke-static \{p0\}, Lapp/patches/ui/PlayerV2FixesHelper;->syncFragmentBackForRoot\(Landroid/view/View;\)V\s+)(return-void)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->cancelAutoHide(Ljava/lang/Object;)V\n\n    \g<2>",
+                label="x0 cancelAutoHide",
+            )
         return s
 
     if _patch_file(
@@ -1194,14 +1237,22 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
     ):
         count += 1
 
-    # Sync Play/Pause icon reliably when native playback state flips (pause <-> play)
+    # Sync Play/Pause icon reliably when native playback state flips & preserve auto-hide on loading end
     def _transform_player_callback(s: str) -> str:
-        return _sub_regex(
+        s = _sub_regex(
             s,
             r"(\.method public onIsPlayingChanged\(Z\)V\s+\.locals \d+\s+)",
             r"\g<1>iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$k;->a:Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\n\n    invoke-static {v0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->onNativeIsPlayingChanged(Landroid/view/View;Z)V\n\n    ",
             label="onIsPlayingChanged sync Play/Pause icon",
         )
+        if "onOnlineLoadingEnded" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method public onLoadingEnd\(Lao/e;\)V[\s\S]*?iget-object p1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView\$k;->a:Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\s+)invoke-static \{p1\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$getHandler\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\)Landroid/os/Handler;\s+move-result-object p1\s+const/4 v0, 0x0\s+invoke-virtual \{p1, v0\}, Landroid/os/Handler;->removeCallbacksAndMessages\(Ljava/lang/Object;\)V",
+                r"\g<1>invoke-static {p1}, Lapp/patches/ui/PlayerControlsSyncHelper;->onOnlineLoadingEnded(Ljava/lang/Object;)V",
+                label="onLoadingEnd preserve auto-hide & sync loading UI",
+            )
+        return s
 
     if _patch_file(
         root,
@@ -1209,6 +1260,65 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
         _transform_player_callback,
         verbose=verbose,
         tag="LongVodPlayerView$k Play/Pause state sync",
+    ):
+        count += 1
+
+    # Unify StreamDetailFragment fetch loading into LongVodPlayerView single spinner (no double spinner / pause overlap)
+    def _transform_stream_detail_loading(s: str) -> str:
+        if "setStreamFetchLoading" in s:
+            return s
+        s = _sub_regex(
+            s,
+            r"(\.method private final e1\(\)V\s+\.locals 3\s+)",
+            r"\g<1>invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n    "
+            r"move-result-object v0\n\n    "
+            r"check-cast v0, Ljx/i;\n\n    "
+            r"if-eqz v0, :cond_miku_e1_nocont\n\n    "
+            r"iget-object v0, v0, Ljx/i;->h:Landroid/widget/FrameLayout;\n\n    "
+            r"goto :goto_miku_e1_cont\n\n    "
+            r":cond_miku_e1_nocont\n    "
+            r"const/4 v0, 0x0\n\n    "
+            r":goto_miku_e1_cont\n    "
+            r"iget-object v1, p0, Lcom/transsion/videodetail/StreamDetailFragment;->a:Lfo/a;\n\n    "
+            r"const/4 v2, 0x0\n\n    "
+            r"invoke-static {v1, v0, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->setStreamFetchLoading(Ljava/lang/Object;Landroid/view/ViewGroup;Z)Z\n\n    ",
+            label="StreamDetailFragment e1 clear unified loading",
+        )
+        s = _sub_regex(
+            s,
+            r"(\.method private final showLoading\(\)V\s+\.locals 4[\s\S]*?:cond_0\s+)",
+            r"\g<1>invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n    "
+            r"move-result-object v1\n\n    "
+            r"check-cast v1, Ljx/i;\n\n    "
+            r"if-eqz v1, :cond_miku_show_nocont\n\n    "
+            r"iget-object v1, v1, Ljx/i;->h:Landroid/widget/FrameLayout;\n\n    "
+            r"goto :goto_miku_show_cont\n\n    "
+            r":cond_miku_show_nocont\n    "
+            r"const/4 v1, 0x0\n\n    "
+            r":goto_miku_show_cont\n    "
+            r"iget-object v2, p0, Lcom/transsion/videodetail/StreamDetailFragment;->a:Lfo/a;\n\n    "
+            r"const/4 v3, 0x1\n\n    "
+            r"invoke-static {v2, v1, v3}, Lapp/patches/ui/PlayerV2FixesHelper;->setStreamFetchLoading(Ljava/lang/Object;Landroid/view/ViewGroup;Z)Z\n\n    "
+            r"move-result v1\n\n    "
+            r"if-eqz v1, :cond_miku_fallback_loading\n\n    "
+            r"return-void\n\n    "
+            r":cond_miku_fallback_loading\n    ",
+            label="StreamDetailFragment showLoading delegate to unified spinner",
+        )
+        s = _sub_regex(
+            s,
+            r"(\.method private final showLoading\(\)V[\s\S]*?:cond_3\s+)(invoke-static \{v0\}, Ljg/c;->k\(Landroid/view/View;\)V)",
+            r'\g<1>const-string v1, "miku_fetch_loading"\n\n    invoke-virtual {v0, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V\n\n    \g<2>',
+            label="StreamDetailFragment tag fallback fetch loading view",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali",
+        _transform_stream_detail_loading,
+        verbose=verbose,
+        tag="StreamDetailFragment unified single spinner",
     ):
         count += 1
 
@@ -1280,7 +1390,7 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
     ):
         count += 1
 
-    # Route Brightness & Volume swipe sliders (eo/m.smali) to JioHotstar slim vertical side sliders
+    # Route Brightness & Volume swipe sliders (eo/m.smali) to JioHotstar slim vertical side sliders + disable 200% volume boost & vertical-screen B/V gestures
     def _transform_brightness_volume(s: str) -> str:
         s = _sub_regex(
             s,
@@ -1290,9 +1400,29 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
         )
         s = _sub_regex(
             s,
+            r"(\.method public (?:final )?f\(Z\)V\s+\.locals \d+\s+)",
+            r"\g<1>if-eqz p1, :cond_bv_show_skip\n\n    iget-object v0, p0, Leo/m;->c:Landroid/view/ViewGroup;\n\n    invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->isLandscape(Landroid/view/View;)Z\n\n    move-result p1\n\n    :cond_bv_show_skip\n    ",
+            label="eo/m.f hide overlay in portrait",
+        )
+        s = _sub_regex(
+            s,
             r"(\.method public (?:final )?f\(Z\)V[\s\S]*?)iget-boolean p1, p0, Leo/m;->o:Z(\s+if-eqz p1, :cond_4)",
             r"\g<1>const/4 p1, 0x0\g<2>",
             label="eo/m.f preserve vertical centering in fullscreen",
+        )
+        s = _sub_regex(
+            s,
+            r"(\.method private static final o\(Leo/m;Landroid/view/View;ILandroid/view/KeyEvent;\)Z\s+\.locals \d+\s+invoke-virtual \{p3\}, Landroid/view/KeyEvent;->getAction\(\)I\s+move-result p1\s+const/4 p3, 0x0\s+if-nez p1, :cond_3\s+)",
+            r"\g<1>iget-object p1, p0, Leo/m;->c:Landroid/view/ViewGroup;\n\n    invoke-static {p1}, Lapp/patches/ui/PlayerV2FixesHelper;->isLandscape(Landroid/view/View;)Z\n\n    move-result p1\n\n    if-nez p1, :cond_bv_key_land\n\n    return p3\n\n    :cond_bv_key_land\n    ",
+            label="eo/m.o let system handle volume keys in portrait",
+        )
+        s = _replace_method(
+            s,
+            ".method private final s(II)V",
+            ".method private final s(II)V\n"
+            "    .locals 0\n\n"
+            "    return-void\n"
+            ".end method",
         )
         return s
 
@@ -1304,6 +1434,55 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
         tag="Brightness & Volume vertical edge sliders",
     ):
         count += 1
+
+    # Cap AppVolumeManager max volume at 100% (remove 200% boost)
+    def _transform_app_volume_manager(s: str) -> str:
+        s = _sub_regex(
+            s,
+            r"(const/16 v2, )0xc8(\s+sput v2, Leo/c;->c:I)",
+            r"\g<1>0x64\g<2>",
+            label="eo/c cap max volume at 100%",
+        )
+        s = _sub_regex(
+            s,
+            r"(sget v1, Leo/c;->e:I\s+)if-ge v0, v1, :cond_0",
+            r"\g<1>if-gt v0, v1, :cond_0",
+            label="eo/c sync checkCurVolume up to 100%",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/eo/c.smali",
+        _transform_app_volume_manager,
+        verbose=verbose,
+        tag="Cap volume at 100% (no 200% boost)",
+    ):
+        count += 1
+
+    # Disable horizontal seek swipe & vertical brightness/volume swipe gestures when vertical screen (portrait) player is active
+    def _transform_vertical_bv_gesture_gate(s: str, cls_name: str) -> str:
+        if "isVerticalGestureHostLandscape" in s:
+            return s
+        return _sub_regex(
+            s,
+            r"(:cond_0\s+)(invoke-static \{p3\}, Ljava/lang/Math;->abs\(F\)F)",
+            rf"\g<1>iget-object v0, p0, L{cls_name}$c;->b:L{cls_name};\n\n    invoke-static {{v0}}, Lapp/patches/ui/PlayerV2FixesHelper;->isVerticalGestureHostLandscape(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :goto_2\n\n    \g<2>",
+            label=f"Disable vertical seek and brightness/volume gestures in portrait ({cls_name}$c)",
+        )
+
+    for rel, cls_name in (
+        ("smali_classes7/eo/e$c.smali", "eo/e"),
+        ("smali_classes5/com/transsion/baseui/widget/f$c.smali", "com/transsion/baseui/widget/f"),
+    ):
+        if _patch_file(
+            root,
+            rel,
+            lambda s, c=cls_name: _transform_vertical_bv_gesture_gate(s, c),
+            verbose=verbose,
+            tag=f"Portrait B/V gesture guard ({cls_name})",
+        ):
+            count += 1
 
     return count
 
@@ -1333,6 +1512,20 @@ def _patch_header_metadata(root: Path, verbose: bool) -> int:
             rf"\g<1>invoke-virtual {{p0}}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;\n\n    move-result-object v0\n\n    iget-object v1, p0, {cls_name};->{field_name}:Lcom/transsion/moviedetailapi/bean/Subject;\n\n    invoke-static {{v0, v1}}, Lapp/patches/ui/JioPlayerSettingsHelper;->bindHeaderSubject(Landroid/view/View;Ljava/lang/Object;)V\n\n    invoke-static {{v0, v1}}, Lapp/patches/ui/JioPlayerUiV2Helper;->bindHeaderV2(Landroid/view/View;Ljava/lang/Object;)V\n\n    const/4 v2, 0x0\n\n    invoke-static {{v0, v1, v2}}, Lapp/patches/ui/JioPlayerSettingsHelper;->syncEpisodeStripVisibility(Landroid/view/View;Ljava/lang/Object;Ljava/lang/Object;)V\n\n    return-void",
             label=f"bindHeaderV2 {cls_name.rsplit('/', 1)[-1]}",
         )
+        # Keep extension_container (Watchlist | Download | All | Language) visible on local_video_detail too
+        if "SubjectDetailHeaderFragment" in cls_name:
+            s = _sub_regex(
+                s,
+                r"(:cond_1\s+:goto_0\s+invoke-virtual \{p0\}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding\(\)Lg4/a;\s+move-result-object v0\s+check-cast v0, Ljx/h;\s+if-eqz v0, :cond_2\s+iget-object v0, v0, Ljx/h;->b:Landroid/widget/FrameLayout;\s+if-eqz v0, :cond_2\s+invoke-static \{v0\}, Ljg/c;->g\(Landroid/view/View;\)V)",
+                r'iget-object v1, p0, Lcom/transsion/videodetail/SubjectDetailHeaderFragment;->f:Ljava/lang/String;\n\n    const-string v2, "local_video_detail"\n\n    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v1\n\n    if-nez v1, :cond_2\n\n    \g<1>',
+                label="SubjectDetailHeaderFragment.p0 keep local extension visible",
+            )
+            s = _sub_regex(
+                s,
+                r"(iget-boolean p1, p0, Lcom/transsion/videodetail/SubjectDetailHeaderFragment;->i:Z\s+if-eqz p1, :cond_24\s+invoke-virtual \{p0\}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding\(\)Lg4/a;\s+move-result-object p1\s+check-cast p1, Ljx/h;\s+if-eqz p1, :cond_25\s+iget-object p1, p1, Ljx/h;->b:Landroid/widget/FrameLayout;\s+if-eqz p1, :cond_25\s+invoke-static \{p1\}, Ljg/c;->g\(Landroid/view/View;\)V\s+goto :goto_8)",
+                r'iget-object v0, p0, Lcom/transsion/videodetail/SubjectDetailHeaderFragment;->f:Ljava/lang/String;\n\n    const-string v1, "local_video_detail"\n\n    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_check_intercept_ext\n\n    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->getMViewBinding()Lg4/a;\n\n    move-result-object p1\n\n    check-cast p1, Ljx/h;\n\n    if-eqz p1, :cond_24\n\n    iget-object p1, p1, Ljx/h;->b:Landroid/widget/FrameLayout;\n\n    if-eqz p1, :cond_24\n\n    invoke-static {p1}, Ljg/c;->k(Landroid/view/View;)V\n\n    goto :cond_24\n\n    :cond_check_intercept_ext\n    \g<1>',
+                label="SubjectDetailHeaderFragment.v0 attach HeaderExtensionFragment for local_video_detail",
+            )
         return s
 
     for rel, cls_name, field_name, tail_label in (
@@ -1405,6 +1598,12 @@ def _patch_action_bar(root: Path, verbose: bool) -> int:
             r"\g<1>invoke-static {v0}, Lapp/patches/ui/VideoPlayerUiHelper;->bindLanguageButton(Landroid/view/View;)V",
             label="tv_download_page -> Language button",
         )
+        s = _sub_regex(
+            s,
+            r"(:cond_12\s+)(invoke-direct \{p0\}, Lcom/transsion/moviedetail/view/HeaderExtensionFragment;->J0\(\))",
+            r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->styleLocalActionExtension(Ljava/lang/Object;)V\n\n    \g<2>",
+            label="HeaderExtensionFragment x0 styleLocalActionExtension",
+        )
         # 4. Keep tv_remind Watchlist text, per-episode tracking & top drawable synced
         s = _sub_regex(
             s,
@@ -1415,7 +1614,7 @@ def _patch_action_bar(root: Path, verbose: bool) -> int:
         s = _sub_regex(
             s,
             r"(iput-object v0, p0, Lcom/transsion/moviedetail/view/HeaderExtensionFragment;->a:Lcom/transsion/moviedetailapi/bean/Subject;)",
-            r"\g<1>\n\n    invoke-static {p0, v0}, Lapp/patches/ui/JioPlayerUiV2Helper;->onHeaderSubjectUpdated(Landroidx/fragment/app/Fragment;Ljava/lang/Object;)V",
+            r"\g<1>\n\n    invoke-static {p0, v0}, Lapp/patches/ui/JioPlayerUiV2Helper;->onHeaderSubjectUpdated(Landroidx/fragment/app/Fragment;Ljava/lang/Object;)V\n\n    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->styleLocalActionExtension(Ljava/lang/Object;)V",
             label="HeaderExtensionFragment z0 subject watchlist sync",
         )
         s = _sub_regex(
@@ -1515,6 +1714,21 @@ def _patch_episode_strip(root: Path, verbose: bool) -> int:
         _transform_rd_fragment,
         verbose=verbose,
         tag="ResourceDetectorFragment layout",
+    ):
+        count += 1
+
+    # Force uniform Miku styling on all episode pills (strip MovieBox Premium golden override)
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsion/videodetail/adapter/b.smali",
+        lambda s: _sub_regex(
+            s,
+            r"(:goto_13\s+)if-eqz v1, :cond_1d",
+            r"\g<1>goto :cond_1d",
+            label="b.smali uniform episode pill color",
+        ),
+        verbose=verbose,
+        tag="Uniform episode pill color",
     ):
         count += 1
 
@@ -1624,15 +1838,21 @@ def _patch_for_you_feed(root: Path, verbose: bool) -> int:
             r'\1 android:elevation="3.0dp"',
             label="v_top_space elevation above scrolled content",
         )
+        s = re.sub(
+            r'<View android:id="@id/v_player_bottom_space"[^>]*/>',
+            '<View android:id="@id/v_player_bottom_space" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintTop_toTopOf="parent" />',
+            s,
+        )
         s = _sub_regex(
             s,
             r'(<androidx\.appcompat\.widget\.AppCompatImageView android:id="@id/ivBack")',
-            r'\1 android:elevation="4.0dp"',
-            label="ivBack elevation above player",
+            r'\1 android:visibility="gone" android:elevation="4.0dp"',
+            label="ivBack visibility gone in detail root",
         )
-        # Pin flPremiumGroup + subjectDetailLayout + resourceDetectorGroup (Episode Switcher) directly below fl_player
-        # so Title + Watchlist/Download/All/Language AND Episode Switcher NEVER scroll away, while ONLY
-        # Watchlist/Download/All/Language collapses smoothly when scrolling ForYou (and add a dock-style bottom divider).
+        # Pin flPremiumGroup + subjectDetailLayout directly below fl_player in root ConstraintLayout
+        # so Title + Watchlist/Download/All/Language NEVER disappear on feed scroll, while
+        # resourceDetectorGroup (Episode Switcher) inside CollapsingToolbarLayout slides away smoothly
+        # and returns immediately on scroll up (independent of ForYou list scroll offset).
         s = _sub_regex(
             s,
             r'<androidx\.coordinatorlayout\.widget\.CoordinatorLayout[^>]*android:id="@id/cdl"[^>]*>\s*'
@@ -1644,24 +1864,18 @@ def _patch_for_you_feed(root: Path, verbose: bool) -> int:
             r'<FrameLayout[^>]*android:id="@id/resourceDetectorGroup"[^>]*/>',
             '<com.tn.lib.view.MemberGuideBannerView android:id="@id/flPremiumGroup" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/fl_player" />\n'
             '    <FrameLayout android:id="@id/subjectDetailLayout" android:background="@color/bg_01" android:elevation="2.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/flPremiumGroup" />\n'
-            '    <FrameLayout android:id="@id/resourceDetectorGroup" android:background="@color/bg_01" android:elevation="2.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/subjectDetailLayout" />\n'
-            '    <View android:background="@drawable/bg_header_bottom_divider" android:elevation="3.0dp" android:layout_width="match_parent" android:layout_height="1.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/resourceDetectorGroup" />\n'
-            '    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/cdl" android:background="@color/bg_01" android:clipChildren="true" android:clipToPadding="true" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="1.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/resourceDetectorGroup">\n'
+            '    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/cdl" android:background="@color/bg_01" android:clipChildren="true" android:clipToPadding="true" android:layout_width="match_parent" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/subjectDetailLayout">\n'
             '        <com.google.android.material.appbar.AppBarLayout android:orientation="vertical" android:id="@id/appBar" android:background="@color/bg_01" android:clipChildren="true" android:clipToPadding="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0.0dp" app:liftOnScroll="false">\n'
-            '            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/toolbar_layout" android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content" app:contentScrim="@color/transparent">\n'
+            '            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/toolbar_layout" android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content" app:contentScrim="@color/transparent" app:layout_scrollFlags="scroll|enterAlways|snap">\n'
             '                <androidx.constraintlayout.widget.ConstraintLayout android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content">\n'
-            '                    <View android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />',
-            label="pin header and episode strip with bottom divider",
-        )
-        s = s.replace(
-            'app:layout_constraintTop_toBottomOf="@id/resourceDetectorGroup" />\n    <androidx.coordinatorlayout.widget.CoordinatorLayout',
-            'app:layout_constraintTop_toBottomOf="@id/resourceDetectorGroup" />\n    <androidx.coordinatorlayout.widget.CoordinatorLayout',
+            '                    <FrameLayout android:id="@id/resourceDetectorGroup" android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />',
+            label="pin header and collapse ONLY episode strip",
         )
         s = _sub_regex(
             s,
-            r'(<FrameLayout android:id="@id/game_container"[^>]*?)app:layout_constraintTop_toBottomOf="@id/resourceDetectorGroup"',
-            r'\1app:layout_constraintTop_toTopOf="parent"',
-            label="game_container top constraint after moving resourceDetectorGroup",
+            r'</com\.google\.android\.material\.appbar\.CollapsingToolbarLayout>',
+            '</com.google.android.material.appbar.CollapsingToolbarLayout>\n            <View android:background="@drawable/bg_header_bottom_divider" android:layout_width="match_parent" android:layout_height="1.0dp" />',
+            label="header bottom divider below collapsible episode strip",
         )
         s = _sub_regex(
             s,
@@ -1838,21 +2052,1136 @@ def _patch_for_you_feed(root: Path, verbose: bool) -> int:
         count += 1
 
     # 7. Restore Ltn/e setup in MovieDetailFragment & StreamDetailFragment (ViewPager2 visible, indicator GONE)
+    #    and align skeleton loading view below status bar without back arrow
+    def _transform_movie_detail_frag(s: str) -> str:
+        s = _replace_method(s, ".method private final f1()V", MOVIE_DETAIL_F1_SMALI)
+        s = _sub_regex(
+            s,
+            r"(\.method public getLoadingView\(\)Landroid/view/View;[\s\S]*?)(return-object v0\s+\.end method)",
+            r"\g<1>invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->setupSkeletonLoadingView(Landroid/view/View;)V\n\n    \g<2>",
+            label="MovieDetailFragment getLoadingView skeleton align",
+        )
+        return s
+
     if _patch_file(
         root,
         "smali_classes6/com/transsion/moviedetail/fragment/MovieDetailFragment.smali",
-        lambda s: _replace_method(s, ".method private final f1()V", MOVIE_DETAIL_F1_SMALI),
+        _transform_movie_detail_frag,
         verbose=verbose,
-        tag="MovieDetailFragment ForYou setup",
+        tag="MovieDetailFragment ForYou + skeleton",
     ):
         count += 1
+
+    def _transform_stream_detail_frag(s: str) -> str:
+        s = _replace_method(s, ".method private final u1()V", STREAM_DETAIL_U1_SMALI)
+        s = _sub_regex(
+            s,
+            r"(\.method public getLoadingView\(\)Landroid/view/View;[\s\S]*?)(return-object v0\s+\.end method)",
+            r"\g<1>invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->setupSkeletonLoadingView(Landroid/view/View;)V\n\n    \g<2>",
+            label="StreamDetailFragment getLoadingView skeleton align",
+        )
+        return s
 
     if _patch_file(
         root,
         "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali",
-        lambda s: _replace_method(s, ".method private final u1()V", STREAM_DETAIL_U1_SMALI),
+        _transform_stream_detail_frag,
         verbose=verbose,
-        tag="StreamDetailFragment ForYou setup",
+        tag="StreamDetailFragment ForYou + skeleton",
+    ):
+        count += 1
+
+    return count
+
+
+def _patch_download_ui_redesign(root: Path, verbose: bool = False) -> int:
+    count = 0
+
+    # 1. Fix episode selection tick disappearing bug (68-byte empty p_v2_ic_download_group_selected -> ic_download_group_selected)
+    def _transform_dl_adapter_g(s: str) -> str:
+        return s.replace(
+            "sget p2, Lcom/transsnet/downloader/R$mipmap;->p_v2_ic_download_group_selected:I",
+            "sget p2, Lcom/transsnet/downloader/R$drawable;->ic_download_group_selected:I",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/adapter/g.smali",
+        _transform_dl_adapter_g,
+        verbose=verbose,
+        tag="Fix download episode checkbox tick drawable",
+    ):
+        count += 1
+
+    # 2. Redesign "Resources Detector" -> "Fetching your download" (no raw URL, no green Lottie, animated crimson download emblem)
+    def _transform_analysing_frag(s: str) -> str:
+        if "styleDownloadAnalyzingView" not in s:
+            s = _sub_regex(
+                s,
+                r"new-instance v1, Ljava/lang/StringBuilder;\s+invoke-direct \{v1\}, Ljava/lang/StringBuilder;-><init>\(\)V\s+sget v2, Lcom/transsnet/downloader/R\$string;->download_analyzing:I[\s\S]*?invoke-virtual \{v0, v1\}, Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)V",
+                'const-string v1, "Fetching your requested video from the server..."\n\n    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V',
+                label="DownloadReDetectorAnalysingFragment a1 hide raw URL",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private final i1\(\)V[\s\S]*?invoke-virtual \{v0\}, Lcom/airbnb/lottie/LottieAnimationView;->playAnimation\(\)V\s+:cond_1\s+)",
+                r"\g<1>invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n    move-result-object v0\n\n    check-cast v0, Lpy/y;\n\n    if-eqz v0, :cond_emblem_done\n\n    invoke-virtual {v0}, Lpy/y;->b()Landroidx/constraintlayout/widget/ConstraintLayout;\n\n    move-result-object v0\n\n    invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->styleDownloadAnalyzingView(Landroid/view/View;)V\n\n    :cond_emblem_done\n    ",
+                label="DownloadReDetectorAnalysingFragment i1 attach CrimsonDownloadEmblemView",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorAnalysingFragment.smali",
+        _transform_analysing_frag,
+        verbose=verbose,
+        tag="DownloadReDetectorAnalysingFragment redesign",
+    ):
+        count += 1
+
+    def _transform_bottom_analyze_frag(s: str) -> str:
+        if "styleDownloadAnalyzingView" not in s:
+            s = _sub_regex(
+                s,
+                r"sget v1, Lcom/transsnet/downloader/R\$string;->download_analyzing:I\s+invoke-virtual \{p0, v1\}, Landroidx/fragment/app/Fragment;->getString\(I\)Ljava/lang/String;[\s\S]*?invoke-virtual \{v0, v1\}, Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)V",
+                'const-string v1, "Fetching your requested video from the server..."\n\n    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V',
+                label="DownloadBottomAnalyzeFragment M0 hide raw URL",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private final V0\(\)V\s+\.locals \d+\s+)",
+                r"\g<1>iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadBottomAnalyzeFragment;->c:Lpy/y;\n\n    if-eqz v0, :cond_emblem_btm\n\n    invoke-virtual {v0}, Lpy/y;->b()Landroidx/constraintlayout/widget/ConstraintLayout;\n\n    move-result-object v0\n\n    invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->styleDownloadAnalyzingView(Landroid/view/View;)V\n\n    :cond_emblem_btm\n    ",
+                label="DownloadBottomAnalyzeFragment V0 attach CrimsonDownloadEmblemView",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/fragment/DownloadBottomAnalyzeFragment.smali",
+        _transform_bottom_analyze_frag,
+        verbose=verbose,
+        tag="DownloadBottomAnalyzeFragment redesign",
+    ):
+        count += 1
+
+    # 3. Update strings.xml across all values*/ locales cleanly
+    string_replacements = {
+        "str_download_dialog_title": "Fetching your download",
+        "resource_detector": "Fetching your download",
+        "resources_detector": "Fetching your download",
+        "download_analyzing": "Fetching your requested video from the server...",
+        "analysing_from": "Fetching stream",
+        "long_vod_analysing_from": "Fetching stream",
+        "str_downloading_tips": "Play instantly while it saves offline in the background.",
+        "str_downloading_tips_new": "Play instantly while it saves offline in the background.",
+        "download_play_guide": "Start watching right away while it downloads in the background",
+        "movie_detail_favorite_open_toast": "Added to watchlist",
+        "movie_detail_favorite_cancel_toast": "Removed from watchlist",
+    }
+    res_dir = root / "res"
+    if res_dir.exists():
+        for spath in res_dir.rglob("strings.xml"):
+            if "values" in spath.parent.name:
+                txt = spath.read_text(encoding="utf-8")
+                orig = txt
+                for key, new_val in string_replacements.items():
+                    txt = re.sub(
+                        rf'(<string\s+name="{re.escape(key)}"[^>]*>)(.*?)(</string>)',
+                        lambda m, v=new_val: f"{m.group(1)}{v}{m.group(3)}",
+                        txt,
+                    )
+                if txt != orig:
+                    spath.write_text(txt, encoding="utf-8")
+                    count += 1
+
+    # 4. Remove "All episodes >" button from the per-series downloaded episodes list
+    def _transform_download_vm_all_ep(s: str) -> str:
+        return _sub_regex(
+            s,
+            r"\.method private final p0\(Ljava/util/List;\)V\s+\.locals \d+[\s\S]*?\.end method",
+            ".method private final p0(Ljava/util/List;)V\n    .locals 0\n\n    return-void\n.end method",
+            label="DownloadViewModel p0 suppress All episodes button",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/viewmodel/DownloadViewModel.smali",
+        _transform_download_vm_all_ep,
+        verbose=verbose,
+        tag="DownloadViewModel remove All episodes button",
+    ):
+        count += 1
+
+    # 5. Ensure downloaded item "Save" / "Play" button text is crisp white on crimson bg_btn_save_new
+    def _transform_download_save_text_color(s: str) -> str:
+        if "invoke-virtual {v8, v4}, Landroid/widget/TextView;->setTextColor(I)V" in s:
+            return s
+        return _sub_regex(
+            s,
+            r"(sget v4, Lcom/transsnet/downloader/R\$id;->tv_btn:I\s+"
+            r"invoke-virtual \{v1, v4\}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getView\(I\)Landroid/view/View;\s+"
+            r"move-result-object v4\s+"
+            r"move-object v8, v4\s+"
+            r"check-cast v8, Landroid/widget/TextView;\s+)",
+            r"\g<1>const/4 v4, -0x1\n\n    invoke-virtual {v8, v4}, Landroid/widget/TextView;->setTextColor(I)V\n\n    ",
+            label="ly/f tv_btn white text color",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes7/ly/f.smali",
+        _transform_download_save_text_color,
+        verbose=verbose,
+        tag="Download Save button white text color",
+    ):
+        count += 1
+
+    # 4. Restyle All Episodes sheet to match Language sheet (horizontal Season tabs + clean flat chrome)
+    def _transform_all_episodes_frag(s: str) -> str:
+        if "switchSeasonFromTab" not in s:
+            s = s.replace(
+                ".method private final G0(I)V",
+                ".method public final switchSeasonFromTab(I)V\n"
+                "    .locals 0\n\n"
+                "    invoke-direct {p0, p1}, Lcom/transsion/videodetail/VideoDetailAllEpisodesFragment;->G0(I)V\n\n"
+                "    invoke-direct {p0}, Lcom/transsion/videodetail/VideoDetailAllEpisodesFragment;->K0()V\n\n"
+                "    return-void\n"
+                ".end method\n\n"
+                ".method private final G0(I)V",
+                1,
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private static final E0\(Lcom/transsion/videodetail/VideoDetailAllEpisodesFragment;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\)Lkotlin/Unit;[\s\S]*?invoke-direct \{p0\}, Lcom/transsion/videodetail/VideoDetailAllEpisodesFragment;->K0\(\)V\s+)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->setupAllEpisodesSheet(Ljava/lang/Object;)V\n\n    ",
+                label="VideoDetailAllEpisodesFragment E0 setupAllEpisodesSheet",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public initViewData\(\)V[\s\S]*?invoke-virtual \{v0, p0, v2\}, Landroidx/lifecycle/LiveData;->j\(Landroidx/lifecycle/u;Landroidx/lifecycle/c0;\)V\s+)(return-void)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->setupAllEpisodesSheet(Ljava/lang/Object;)V\n\n    \g<2>",
+                label="VideoDetailAllEpisodesFragment initViewData setupAllEpisodesSheet",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsion/videodetail/VideoDetailAllEpisodesFragment.smali",
+        _transform_all_episodes_frag,
+        verbose=verbose,
+        tag="All Episodes sheet Language-style tabs",
+    ):
+        count += 1
+
+    # 4b. Fix DownloadUtil.A so missing saved resolution falls back cleanly & respects maxEp
+    def _transform_download_util(s: str) -> str:
+        if ".method public final A(Ljava/util/List;II)Lkotlin/Pair;" not in s:
+            return s
+        return _replace_method(
+            s,
+            ".method public final A(Ljava/util/List;II)Lkotlin/Pair;",
+            ".method public final A(Ljava/util/List;II)Lkotlin/Pair;\n"
+            "    .locals 11\n\n"
+            '    const-string v0, "seasons"\n\n'
+            "    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+            "    check-cast p1, Ljava/lang/Iterable;\n\n"
+            "    new-instance v0, Lcom/transsnet/downloader/util/DownloadUtil$initGetPositions$$inlined$sortedBy$1;\n\n"
+            "    invoke-direct {v0}, Lcom/transsnet/downloader/util/DownloadUtil$initGetPositions$$inlined$sortedBy$1;-><init>()V\n\n"
+            "    invoke-static {p1, v0}, Lkotlin/collections/CollectionsKt;->I0(Ljava/lang/Iterable;Ljava/util/Comparator;)Ljava/util/List;\n\n"
+            "    move-result-object p1\n\n"
+            "    check-cast p1, Ljava/lang/Iterable;\n\n"
+            "    invoke-interface {p1}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;\n\n"
+            "    move-result-object p1\n\n"
+            "    const/4 v0, 0x0\n\n"
+            "    move v1, v0\n\n"
+            "    :cond_0\n"
+            "    :goto_0\n"
+            "    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z\n\n"
+            "    move-result v2\n\n"
+            "    const/4 v3, 0x1\n\n"
+            "    if-eqz v2, :cond_a\n\n"
+            "    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;\n\n"
+            "    move-result-object v2\n\n"
+            "    check-cast v2, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;\n\n"
+            "    const/4 v6, 0x0\n\n"
+            "    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getResolutions()Ljava/util/List;\n\n"
+            "    move-result-object v7\n\n"
+            "    if-eqz p3, :cond_fallback_max\n\n"
+            "    if-eqz v7, :cond_fallback_max\n\n"
+            "    move-object v4, v7\n\n"
+            "    check-cast v4, Ljava/lang/Iterable;\n\n"
+            "    invoke-interface {v4}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;\n\n"
+            "    move-result-object v4\n\n"
+            "    :cond_7\n"
+            "    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z\n\n"
+            "    move-result v5\n\n"
+            "    if-eqz v5, :cond_fallback_max\n\n"
+            "    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;\n\n"
+            "    move-result-object v5\n\n"
+            "    move-object v8, v5\n\n"
+            "    check-cast v8, Lcom/transsion/moviedetailapi/bean/ResolutionItem;\n\n"
+            "    invoke-virtual {v8}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getResolution()I\n\n"
+            "    move-result v8\n\n"
+            "    if-ne v8, p3, :cond_7\n\n"
+            "    move-object v6, v5\n\n"
+            "    check-cast v6, Lcom/transsion/moviedetailapi/bean/ResolutionItem;\n\n"
+            "    :cond_fallback_max\n"
+            "    if-nez v6, :cond_use_item\n\n"
+            "    if-eqz v7, :cond_use_item\n\n"
+            "    check-cast v7, Ljava/lang/Iterable;\n\n"
+            "    invoke-interface {v7}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;\n\n"
+            "    move-result-object v4\n\n"
+            "    const/4 v8, -0x1\n\n"
+            "    :cond_max_loop\n"
+            "    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z\n\n"
+            "    move-result v5\n\n"
+            "    if-eqz v5, :cond_use_item\n\n"
+            "    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;\n\n"
+            "    move-result-object v5\n\n"
+            "    check-cast v5, Lcom/transsion/moviedetailapi/bean/ResolutionItem;\n\n"
+            "    invoke-virtual {v5}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getEpNum()I\n\n"
+            "    move-result v9\n\n"
+            "    if-le v9, v8, :cond_max_loop\n\n"
+            "    move-object v6, v5\n\n"
+            "    move v8, v9\n\n"
+            "    goto :cond_max_loop\n\n"
+            "    :cond_use_item\n"
+            "    const/4 v4, 0x0\n\n"
+            "    if-eqz v6, :cond_check_maxep\n\n"
+            "    invoke-virtual {v6}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getEpNum()I\n\n"
+            "    move-result v4\n\n"
+            "    :cond_check_maxep\n"
+            "    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getMaxEp()I\n\n"
+            "    move-result v5\n\n"
+            "    if-ge v4, v5, :cond_ep_ready\n\n"
+            "    move v4, v5\n\n"
+            "    :cond_ep_ready\n"
+            "    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getSe()I\n\n"
+            "    move-result v3\n\n"
+            "    if-ge v3, p2, :cond_9\n\n"
+            "    add-int/2addr v0, v4\n\n"
+            "    :cond_9\n"
+            "    if-gt v3, p2, :cond_0\n\n"
+            "    add-int/2addr v1, v4\n\n"
+            "    goto/16 :goto_0\n\n"
+            "    :cond_a\n"
+            "    add-int/lit8 v0, v0, 0x1\n\n"
+            "    if-ge v1, v0, :cond_b\n\n"
+            "    move v1, v0\n\n"
+            "    :cond_b\n"
+            "    new-instance p1, Lkotlin/Pair;\n\n"
+            "    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
+            "    move-result-object p2\n\n"
+            "    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
+            "    move-result-object p3\n\n"
+            "    invoke-direct {p1, p2, p3}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V\n\n"
+            "    return-object p1\n"
+            ".end method",
+        )
+
+    if _patch_file(
+        root,
+        "smali/com/transsnet/downloader/util/DownloadUtil.smali",
+        _transform_download_util,
+        verbose=verbose,
+        tag="DownloadUtil fix dub resolution fallback and maxEp count",
+    ):
+        count += 1
+
+    # 5. Keep Download resolution bar as original 4-col grid below Language/Season pills,
+    #    with horizontal single-row episode range tabs & overlay-animated sub-menus
+    def _transform_download_seasons(s: str) -> str:
+        s = s.replace(
+            "com/tn/lib/widget/R$color;->gray_dark_00",
+            "com/tn/lib/widget/R$color;->bg_01",
+        )
+        if ":cond_content_lp_done" not in s and "iget-boolean v3, p0, Lcom/transsnet/downloader/dialog/DownloadSeasonsSelectFragment;->n:Z" in s:
+            s = _sub_regex(
+                s,
+                r"iget-boolean v3, p0, Lcom/transsnet/downloader/dialog/DownloadSeasonsSelectFragment;->n:Z[\s\S]*?:cond_3\s+iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\s+invoke-virtual \{v3\}, Landroid/view/View;->getLayoutParams\(\)Landroid/view/ViewGroup\$LayoutParams;\s+move-result-object v3\s+invoke-virtual \{p0\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0\(\)I\s+move-result v4\s+iput v4, v3, Landroid/view/ViewGroup\$LayoutParams;->height:I",
+                "iget-object v3, v1, Lpy/j0;->d:Landroid/widget/FrameLayout;\n\n    "
+                "const/high16 v4, -0x80000000\n\n    "
+                "invoke-virtual {v3, v4}, Landroid/view/View;->setBackgroundColor(I)V\n\n    "
+                "invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;\n\n    "
+                "move-result-object v4\n\n    "
+                "if-eqz v4, :cond_scrim_lp_done\n\n    "
+                "invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0()I\n\n    "
+                "move-result v5\n\n    "
+                "iput v5, v4, Landroid/view/ViewGroup$LayoutParams;->height:I\n\n    "
+                ":cond_scrim_lp_done\n    "
+                "new-instance v4, Lcom/transsnet/downloader/dialog/x;\n\n    "
+                "invoke-direct {v4, p0}, Lcom/transsnet/downloader/dialog/x;-><init>(Lcom/transsnet/downloader/dialog/DownloadSeasonsSelectFragment;)V\n\n    "
+                "invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n\n    "
+                "iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n    "
+                "const/4 v4, 0x1\n\n    "
+                "invoke-virtual {v3, v4}, Landroid/view/View;->setClickable(Z)V\n\n    "
+                "invoke-virtual {v3, v4}, Landroid/view/View;->setFocusable(Z)V\n\n    "
+                "invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;\n\n    "
+                "move-result-object v3\n\n    "
+                "invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0()I\n\n    "
+                "move-result v4\n\n    "
+                "mul-int/lit8 v4, v4, 0x3e\n\n    "
+                "div-int/lit8 v4, v4, 0x64\n\n    "
+                "iput v4, v3, Landroid/view/ViewGroup$LayoutParams;->height:I\n\n    "
+                "instance-of v4, v3, Landroid/widget/FrameLayout$LayoutParams;\n\n    "
+                "if-eqz v4, :cond_content_lp_done\n\n    "
+                "check-cast v3, Landroid/widget/FrameLayout$LayoutParams;\n\n    "
+                "const/16 v4, 0x50\n\n    "
+                "iput v4, v3, Landroid/widget/FrameLayout$LayoutParams;->gravity:I\n\n    "
+                ":cond_content_lp_done\n    "
+                "iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n    "
+                "invoke-static {v3}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyBorderedSheetSurface(Landroid/view/View;)V",
+                label="DownloadSeasonsSelectFragment overlay scrim & height",
+            )
+        if "applyBorderedSheetSurface" not in s:
+            if "\n    :cond_content_lp_done" in s:
+                s = s.replace(
+                    "\n    :cond_content_lp_done",
+                    "\n    :cond_content_lp_done\n    iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n    invoke-static {v3}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyBorderedSheetSurface(Landroid/view/View;)V",
+                    1,
+                )
+            elif ":cond_3" in s:
+                s = _sub_regex(
+                    s,
+                    r"(:cond_3\s+iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\s+)",
+                    r"\g<1>invoke-static {v3}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyBorderedSheetSurface(Landroid/view/View;)V\n\n    ",
+                    label="DownloadSeasonsSelectFragment applyBorderedSheetSurface",
+                )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/dialog/DownloadSeasonsSelectFragment.smali",
+        _transform_download_seasons,
+        verbose=verbose,
+        tag="DownloadSeasonsSelectFragment overlay scrim and height",
+    ):
+        count += 1
+
+    def _transform_download_audio_track(s: str) -> str:
+        s = s.replace(
+            "com/tn/lib/widget/R$color;->gray_dark_00",
+            "com/tn/lib/widget/R$color;->bg_01",
+        )
+        if ":cond_content_lp_done" not in s and "iget-boolean v1, p0, Lcom/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog;->p:Z" in s:
+            s = _sub_regex(
+                s,
+                r"iget-boolean v1, p0, Lcom/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog;->p:Z[\s\S]*?:cond_0\s+iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\s+invoke-virtual \{v1\}, Landroid/view/View;->getLayoutParams\(\)Landroid/view/ViewGroup\$LayoutParams;\s+move-result-object v1\s+invoke-virtual \{p0\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0\(\)I\s+move-result v2\s+iput v2, v1, Landroid/view/ViewGroup\$LayoutParams;->height:I",
+                "iget-object v1, v0, Lpy/u;->c:Landroid/widget/FrameLayout;\n\n    "
+                "const/high16 v2, -0x80000000\n\n    "
+                "invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V\n\n    "
+                "invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;\n\n    "
+                "move-result-object v2\n\n    "
+                "if-eqz v2, :cond_scrim_lp_done\n\n    "
+                "invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0()I\n\n    "
+                "move-result v3\n\n    "
+                "iput v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I\n\n    "
+                ":cond_scrim_lp_done\n    "
+                "new-instance v2, Lcom/transsnet/downloader/dialog/c;\n\n    "
+                "invoke-direct {v2, p0}, Lcom/transsnet/downloader/dialog/c;-><init>(Lcom/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog;)V\n\n    "
+                "invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n\n    "
+                "iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n    "
+                "const/4 v2, 0x1\n\n    "
+                "invoke-virtual {v1, v2}, Landroid/view/View;->setClickable(Z)V\n\n    "
+                "invoke-virtual {v1, v2}, Landroid/view/View;->setFocusable(Z)V\n\n    "
+                "invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;\n\n    "
+                "move-result-object v1\n\n    "
+                "invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0()I\n\n    "
+                "move-result v2\n\n    "
+                "mul-int/lit8 v2, v2, 0x3e\n\n    "
+                "div-int/lit8 v2, v2, 0x64\n\n    "
+                "iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I\n\n    "
+                "instance-of v2, v1, Landroid/widget/FrameLayout$LayoutParams;\n\n    "
+                "if-eqz v2, :cond_content_lp_done\n\n    "
+                "check-cast v1, Landroid/widget/FrameLayout$LayoutParams;\n\n    "
+                "const/16 v2, 0x50\n\n    "
+                "iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->gravity:I\n\n    "
+                ":cond_content_lp_done\n    "
+                "iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n    "
+                "invoke-static {v1}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyBorderedSheetSurface(Landroid/view/View;)V",
+                label="DownloadAudioTrackSelectDialog overlay scrim & height",
+            )
+        if "applyBorderedSheetSurface" not in s:
+            if "\n    :cond_content_lp_done" in s:
+                s = s.replace(
+                    "\n    :cond_content_lp_done",
+                    "\n    :cond_content_lp_done\n    iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n    invoke-static {v1}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyBorderedSheetSurface(Landroid/view/View;)V",
+                    1,
+                )
+            elif ":cond_0" in s:
+                s = _sub_regex(
+                    s,
+                    r"(:cond_0\s+iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\s+)",
+                    r"\g<1>invoke-static {v1}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyBorderedSheetSurface(Landroid/view/View;)V\n\n    ",
+                    label="DownloadAudioTrackSelectDialog applyBorderedSheetSurface",
+                )
+        if "onCreateAnimation(IZI)" not in s:
+            s = s.replace(
+                ".method public retryLoadData()V",
+                ".method public onCreateAnimation(IZI)Landroid/view/animation/Animation;\n"
+                "    .locals 0\n\n"
+                "    if-eqz p2, :cond_0\n\n"
+                "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;\n\n"
+                "    move-result-object p1\n\n"
+                "    sget p2, Lcom/transsnet/downloader/R$anim;->enter_bottom_menu:I\n\n"
+                "    invoke-static {p1, p2}, Landroid/view/animation/AnimationUtils;->loadAnimation(Landroid/content/Context;I)Landroid/view/animation/Animation;\n\n"
+                "    move-result-object p1\n\n"
+                "    goto :goto_0\n\n"
+                "    :cond_0\n"
+                "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;\n\n"
+                "    move-result-object p1\n\n"
+                "    sget p2, Lcom/transsnet/downloader/R$anim;->exit_bottom_menu:I\n\n"
+                "    invoke-static {p1, p2}, Landroid/view/animation/AnimationUtils;->loadAnimation(Landroid/content/Context;I)Landroid/view/animation/Animation;\n\n"
+                "    move-result-object p1\n\n"
+                "    :goto_0\n"
+                "    return-object p1\n"
+                ".end method\n\n"
+                ".method public retryLoadData()V",
+                1,
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog.smali",
+        _transform_download_audio_track,
+        verbose=verbose,
+        tag="DownloadAudioTrackSelectDialog overlay animation and surface",
+    ):
+        count += 1
+
+    def _transform_base_bottom_dialog(s: str) -> str:
+        if "applyBottomDialogSurface" in s:
+            return s
+        return _sub_regex(
+            s,
+            r"(\.method public onCreateAnimation\(IZI\)Landroid/view/animation/Animation;)",
+            ".method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V\n"
+            "    .locals 1\n\n"
+            '    const-string v0, "view"\n\n'
+            "    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+            "    invoke-super {p0, p1, p2}, Lcom/transsion/baseui/fragment/PageStatusFragment;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V\n\n"
+            "    invoke-static {p1}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applyBottomDialogSurface(Landroid/view/View;)V\n\n"
+            "    return-void\n"
+            ".end method\n\n"
+            r"\1",
+            label="BaseBottomDialogFragment onViewCreated applyBottomDialogSurface",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/play/detail/fragment/BaseBottomDialogFragment.smali",
+        _transform_base_bottom_dialog,
+        verbose=verbose,
+        tag="BaseBottomDialogFragment Language sheet surface",
+    ):
+        count += 1
+
+    def _transform_download_main_dialog(s: str) -> str:
+        s = _sub_regex(
+            s,
+            r"(iget-boolean v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->p:Z\s+if-eqz v1, :cond_0\s+)const/high16 v1, 0x3f000000",
+            r"\g<1>const/4 v1, 0x0",
+            label="DownloadReDetectorMainDialog clear dim behind sheet",
+        )
+        if "setCanceledOnTouchOutside" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method public onCreateDialog\(Landroid/os/Bundle;\)Landroid/app/Dialog;[\s\S]*?const/4 v2, 0x0\s+invoke-virtual \{v0, v2\}, Landroid/view/Window;->setBackgroundDrawable\(Landroid/graphics/drawable/Drawable;\)V\s+)(invoke-virtual \{v0, v1\}, Landroid/view/Window;->setAttributes\(Landroid/view/WindowManager\$LayoutParams;\)V\s+:cond_2)",
+                r"\g<1>iget v2, v1, Landroid/view/WindowManager$LayoutParams;->flags:I\n\n    or-int/lit8 v2, v2, 0x20\n\n    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->flags:I\n\n    \g<2>\n    const/4 v1, 0x0\n\n    invoke-virtual {p1, v1}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V",
+                label="DownloadReDetectorMainDialog keep open and pass through video player taps",
+            )
+        if ":cond_overlay_check" not in s and "invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->t0()V" in s:
+            s = _sub_regex(
+                s,
+                r"(invoke-virtual \{p0, v2\}, Landroidx/fragment/app/DialogFragment;->setCancelable\(Z\)V\s+)(invoke-direct \{p0\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->t0\(\)V)",
+                r'\g<1>const/16 v1, 0x8\n\n    if-eq p1, v1, :cond_overlay_open\n\n    const/16 v1, 0x9\n\n    if-ne p1, v1, :cond_overlay_check\n\n    :cond_overlay_open\n    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;\n\n    move-result-object v1\n\n    const-string v2, "season_list"\n\n    invoke-virtual {v1, v2}, Landroidx/fragment/app/FragmentManager;->k0(Ljava/lang/String;)Landroidx/fragment/app/Fragment;\n\n    move-result-object v2\n\n    if-eqz v2, :cond_rm_aud_on_open\n\n    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n    move-result-object v3\n\n    invoke-virtual {v3, v2}, Landroidx/fragment/app/w;->r(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Landroidx/fragment/app/w;->l()V\n\n    :cond_rm_aud_on_open\n    const-string v2, "audio_track"\n\n    invoke-virtual {v1, v2}, Landroidx/fragment/app/FragmentManager;->k0(Ljava/lang/String;)Landroidx/fragment/app/Fragment;\n\n    move-result-object v2\n\n    if-eqz v2, :cond_add_overlay_now\n\n    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n    move-result-object v3\n\n    invoke-virtual {v3, v2}, Landroidx/fragment/app/w;->r(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Landroidx/fragment/app/w;->l()V\n\n    :cond_add_overlay_now\n    invoke-direct {p0, p1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->s0(I)Landroidx/fragment/app/Fragment;\n\n    move-result-object p1\n\n    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n    move-result-object v1\n\n    sget v2, Lcom/transsnet/downloader/R$id;->fl_container:I\n\n    invoke-virtual {v1, v2, p1, v0}, Landroidx/fragment/app/w;->c(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/w;\n\n    move-result-object p1\n\n    invoke-virtual {p1}, Landroidx/fragment/app/w;->l()V\n\n    return-void\n\n    :cond_overlay_check\n    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;\n\n    move-result-object v1\n\n    const-string v2, "season_list"\n\n    invoke-virtual {v1, v2}, Landroidx/fragment/app/FragmentManager;->k0(Ljava/lang/String;)Landroidx/fragment/app/Fragment;\n\n    move-result-object v2\n\n    const-string v3, "audio_track"\n\n    invoke-virtual {v1, v3}, Landroidx/fragment/app/FragmentManager;->k0(Ljava/lang/String;)Landroidx/fragment/app/Fragment;\n\n    move-result-object v3\n\n    if-nez v2, :cond_close_overlay\n\n    if-eqz v3, :cond_normal_b0\n\n    :cond_close_overlay\n    if-eqz v2, :cond_rm_aud_on_close\n\n    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n    move-result-object v4\n\n    invoke-virtual {v4, v2}, Landroidx/fragment/app/w;->r(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Landroidx/fragment/app/w;->l()V\n\n    :cond_rm_aud_on_close\n    if-eqz v3, :cond_show_base_after_overlay\n\n    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n    move-result-object v2\n\n    invoke-virtual {v2, v3}, Landroidx/fragment/app/w;->r(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Landroidx/fragment/app/w;->l()V\n\n    :cond_show_base_after_overlay\n    iget p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->d:I\n\n    iput p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->e:I\n\n    const/4 v2, 0x7\n\n    if-ne p1, v2, :cond_overlay_tag_ready\n\n    const-string v0, "download_ana_animation"\n\n    :cond_overlay_tag_ready\n    invoke-virtual {v1, v0}, Landroidx/fragment/app/FragmentManager;->k0(Ljava/lang/String;)Landroidx/fragment/app/Fragment;\n\n    move-result-object v2\n\n    if-eqz v2, :cond_normal_b0_none\n\n    invoke-virtual {v2}, Landroidx/fragment/app/Fragment;->isAdded()Z\n\n    move-result v3\n\n    if-eqz v3, :cond_normal_b0_none\n\n    invoke-virtual {v2}, Landroidx/fragment/app/Fragment;->isHidden()Z\n\n    move-result v3\n\n    if-eqz v3, :cond_overlay_done\n\n    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n    move-result-object v1\n\n    invoke-virtual {v1, v2}, Landroidx/fragment/app/w;->y(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;\n\n    move-result-object v1\n\n    invoke-virtual {v1}, Landroidx/fragment/app/w;->l()V\n\n    :cond_overlay_done\n    return-void\n\n    :cond_normal_b0_none\n    iget p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->e:I\n\n    :cond_normal_b0\n    \g<2>',
+                label="DownloadReDetectorMainDialog overlay seasons & audio track",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali",
+        _transform_download_main_dialog,
+        verbose=verbose,
+        tag="DownloadReDetectorMainDialog overlay selectors and zero dim",
+    ):
+        count += 1
+
+    # 6. Speed up episode list loading (perPage=50, fix multi-season Z0 & 50-ep loading, all-quality prefetch)
+    def _transform_download_group_frag(s: str) -> str:
+        s = s.replace("const/16 v0, 0x14\n\n    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->J:I", "const/16 v0, 0x32\n\n    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->J:I")
+        s = s.replace("add-int/lit8 v1, v1, 0x13", "add-int/lit8 v1, v1, 0x31")
+        if ".method private final Y0()I" in s:
+            s = _replace_method(
+                s,
+                ".method private final Y0()I",
+                ".method private final Y0()I\n"
+                "    .locals 2\n\n"
+                "    iget v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->E:I\n\n"
+                "    iget v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->D:I\n\n"
+                "    invoke-static {v0, v1}, Lkotlin/ranges/RangesKt;->i(II)I\n\n"
+                "    move-result v0\n\n"
+                "    iget v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->F:I\n\n"
+                "    add-int/lit8 v1, v1, 0x31\n\n"
+                "    invoke-static {v1, v0}, Lkotlin/ranges/RangesKt;->i(II)I\n\n"
+                "    move-result v0\n\n"
+                "    return v0\n"
+                ".end method",
+            )
+        if ".method private final Z0()I" in s:
+            s = _replace_method(
+                s,
+                ".method private final Z0()I",
+                ".method private final Z0()I\n"
+                "    .locals 2\n\n"
+                "    iget v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->B:I\n\n"
+                "    add-int/lit8 v0, v0, 0x31\n\n"
+                "    iget v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->D:I\n\n"
+                "    invoke-static {v0, v1}, Lkotlin/ranges/RangesKt;->i(II)I\n\n"
+                "    move-result v0\n\n"
+                "    return v0\n"
+                ".end method",
+            )
+        if "const/16 v16, 0x78" in s:
+            s = _sub_regex(
+                s,
+                r"(const/16 v16, )0x78(\s+const/16 v17, 0x0\s+const/4 v7, 0x2\s+const/4 v8, 0x0\s+)const/4 v9, 0x0",
+                r"\g<1>0x68\g<2>const/16 v9, 0x32",
+                label="DownloadReDetectorGroupFragment loadData pagerMode=2 perPage=50",
+            )
+        if "const/16 v14, 0x398" in s:
+            s = _sub_regex(
+                s,
+                r"(iget v8, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->B:I\s+iget v9, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->C:I\s+iget v13, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->m:I\s+)"
+                r"const/16 v14, 0x398\s+const/4 v15, 0x0\s+const/4 v5, 0x1\s+const/4 v6, 0x0\s+const/4 v7, 0x0\s+const/4 v10, 0x0\s+const/4 v11, 0x0\s+const/4 v12, 0x0",
+                r"\g<1>const/16 v14, 0x8\n\n    const/4 v15, 0x0\n\n    const/4 v5, 0x1\n\n    const/4 v6, 0x0\n\n    const/16 v7, 0x32\n\n    iget v10, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->s:I\n\n    iget v11, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->F:I\n\n    iget v12, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->G:I",
+                label="DownloadReDetectorGroupFragment loadData pagerMode=1 perPage=50 with real se/epFrom/epTo",
+            )
+        if "DownloadSpeedHelper;->markGroupLoading" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method private final startLoading\(\)V\s+\.locals 2\s+)",
+                r"\g<1>const/4 v0, 0x1\n\n    invoke-static {p0, v0}, Lapp/patches/downloader/DownloadSpeedHelper;->markGroupLoading(Ljava/lang/Object;Z)V\n\n    ",
+                label="DownloadReDetectorGroupFragment startLoading track state",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private final hideLoading\(\)V\s+\.locals 2\s+)",
+                r"\g<1>const/4 v0, 0x0\n\n    invoke-static {p0, v0}, Lapp/patches/downloader/DownloadSpeedHelper;->markGroupLoading(Ljava/lang/Object;Z)V\n\n    ",
+                label="DownloadReDetectorGroupFragment hideLoading track state",
+            )
+        if "DownloadSpeedHelper;->filterByTabResolution" not in s:
+            s = _sub_regex(
+                s,
+                r"(invoke-static/range \{v6 \.\. v16\}, Lcom/transsnet/downloader/util/DownloadUtil;->y\([^\)]+\)Ljava/util/List;\s+move-result-object v1\s+)(invoke-direct \{v0, v1, v2\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->y1\(Ljava/util/List;Z\)V)",
+                r"\g<1>iget v3, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->m:I\n\n    invoke-static {v1, v3}, Lapp/patches/downloader/DownloadSpeedHelper;->filterByTabResolution(Ljava/util/List;I)Ljava/util/List;\n\n    move-result-object v1\n\n    \g<2>",
+                label="DownloadReDetectorGroupFragment filter items by tab resolution",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupFragment.smali",
+        _transform_download_group_frag,
+        verbose=verbose,
+        tag="DownloadReDetectorGroupFragment 50-per-page, Z0 season fix, and loading tracking",
+    ):
+        count += 1
+
+    # 7. Compact single-row horizontal episode range pills in DownloadGridTabView
+    def _transform_download_grid_tab_view(s: str) -> str:
+        s = _sub_regex(
+            s,
+            r"new-instance p2, Lcom/tn/lib/view/layoutmanager/NpaGridLayoutManager;\s+"
+            r"invoke-virtual \{p1\}, Landroid/view/View;->getContext\(\)Landroid/content/Context;\s+"
+            r"move-result-object p3\s+"
+            r"const/4 v0, 0x4\s+"
+            r"invoke-direct \{p2, p3, v0\}, Lcom/tn/lib/view/layoutmanager/NpaGridLayoutManager;-><init>\(Landroid/content/Context;I\)V",
+            "new-instance p2, Lcom/tn/lib/view/layoutmanager/NpaLinearLayoutManager;\n\n    "
+            "invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;\n\n    "
+            "move-result-object p3\n\n    "
+            "const/4 v0, 0x0\n\n    "
+            "invoke-direct {p2, p3, v0, v0}, Lcom/tn/lib/view/layoutmanager/NpaLinearLayoutManager;-><init>(Landroid/content/Context;IZ)V\n\n    "
+            "const/16 p3, 0xc\n\n    "
+            "invoke-static {p3}, Ldk/a;->b(I)I\n\n    "
+            "move-result p3\n\n    "
+            "const/4 v0, 0x4\n\n    "
+            "invoke-static {v0}, Ldk/a;->b(I)I\n\n    "
+            "move-result v0\n\n    "
+            "invoke-virtual {p1, p3, v0, p3, v0}, Landroid/view/View;->setPadding(IIII)V\n\n    "
+            "const/4 p3, 0x0\n\n    "
+            "invoke-virtual {p1, p3}, Landroidx/recyclerview/widget/RecyclerView;->setClipToPadding(Z)V",
+            label="DownloadGridTabView single-row horizontal layout",
+        )
+        s = s.replace("const/16 p3, 0x8\n\n    invoke-static {p3}", "const/4 p3, 0x4\n\n    invoke-static {p3}")
+        if "smoothScrollToPosition" not in s:
+            s = _sub_regex(
+                s,
+                r"(:cond_1\s+iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadGridTabView;->d:Lkotlin/jvm/functions/Function2;)",
+                r":cond_1\n    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadGridTabView;->a:Lpy/v0;\n\n    iget-object v0, v0, Lpy/v0;->b:Landroidx/recyclerview/widget/RecyclerView;\n\n    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V\n\n    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadGridTabView;->d:Lkotlin/jvm/functions/Function2;",
+                label="DownloadGridTabView smoothScrollToPosition on select",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/widget/DownloadGridTabView.smali",
+        _transform_download_grid_tab_view,
+        verbose=verbose,
+        tag="DownloadGridTabView horizontal range tabs",
+    ):
+        count += 1
+
+    def _transform_download_grid_tab_adapter(s: str) -> str:
+        if "selector_download_resolution_bg" in s:
+            return s
+        s = _sub_regex(
+            s,
+            r"(iget-object v0, p1, Landroidx/recyclerview/widget/RecyclerView\$b0;->itemView:Landroid/view/View;\s+invoke-virtual \{v0, p2\}, Landroid/view/View;->setSelected\(Z\)V\s+)",
+            r"\g<1>sget v1, Lcom/transsnet/downloader/R$drawable;->selector_download_resolution_bg:I\n\n    "
+            r"invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundResource(I)V\n\n    "
+            r"invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;\n\n    "
+            r"move-result-object v1\n\n    "
+            r"if-eqz v1, :cond_d1_lp_done\n\n    "
+            r"const/16 v2, 0x58\n\n    "
+            r"invoke-static {v2}, Ldk/a;->b(I)I\n\n    "
+            r"move-result v2\n\n    "
+            r"iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->width:I\n\n    "
+            r"const/16 v2, 0x22\n\n    "
+            r"invoke-static {v2}, Ldk/a;->b(I)I\n\n    "
+            r"move-result v2\n\n    "
+            r"iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I\n\n    "
+            r"instance-of v2, v1, Landroid/view/ViewGroup$MarginLayoutParams;\n\n    "
+            r"if-eqz v2, :cond_d1_set_lp\n\n    "
+            r"move-object v2, v1\n\n    "
+            r"check-cast v2, Landroid/view/ViewGroup$MarginLayoutParams;\n\n    "
+            r"const/4 v3, 0x5\n\n    "
+            r"invoke-static {v3}, Ldk/a;->b(I)I\n\n    "
+            r"move-result v3\n\n    "
+            r"iput v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I\n\n    "
+            r"iput v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I\n\n    "
+            r":cond_d1_set_lp\n    "
+            r"invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V\n\n    "
+            r":cond_d1_lp_done\n    "
+            r"const/16 v1, 0x8\n\n    "
+            r"invoke-static {v1}, Ldk/a;->b(I)I\n\n    "
+            r"move-result v1\n\n    "
+            r"const/4 v2, 0x0\n\n    "
+            r"invoke-virtual {v0, v1, v2, v1, v2}, Landroid/view/View;->setPadding(IIII)V\n\n    ",
+            label="DownloadGridTabAdapter bordered pill width & background",
+        )
+        s = _sub_regex(
+            s,
+            r"(invoke-virtual \{v0, v3\}, Landroid/view/View;->setVisibility\(I\)V\s+)",
+            r"\g<1>instance-of v1, v0, Landroid/widget/TextView;\n\n    "
+            r"if-eqz v1, :cond_d1_tv_color\n\n    "
+            r"check-cast v0, Landroid/widget/TextView;\n\n    "
+            r"const v1, -0x2f2b24\n\n    "
+            r"invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V\n\n    "
+            r":cond_d1_tv_color\n    ",
+            label="DownloadGridTabAdapter readable text color",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/widget/d.smali",
+        _transform_download_grid_tab_adapter,
+        verbose=verbose,
+        tag="DownloadGridTabAdapter bordered horizontal pills",
+    ):
+        count += 1
+
+    def _transform_get_download_list_vm(s: str) -> str:
+        if "DownloadSpeedHelper;->tryGetCachedOrJoinBlocking" in s:
+            return s
+        s = _sub_regex(
+            s,
+            r"(\.method public final invokeSuspend\(Ljava/lang/Object;\)Ljava/lang/Object;\s+\.locals 20[\s\S]*?check-cast v11, Lkotlinx/coroutines/flow/c;\s+)",
+            r"\g<1>iget-object v0, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$subjectId:Ljava/lang/String;\n\n    "
+            r"iget-object v1, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$nextPage:Ljava/lang/String;\n\n    "
+            r"iget v2, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$perPage:I\n\n    "
+            r"const/4 v3, 0x0\n\n    "
+            r"iget v4, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$startPosition:I\n\n    "
+            r"iget v5, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$endPosition:I\n\n    "
+            r"iget v6, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$pagerMode:I\n\n    "
+            r"iget v7, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$resolution:I\n\n    "
+            r"iget v8, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$se:I\n\n    "
+            r"iget v9, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$epFrom:I\n\n    "
+            r"iget v10, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$epTo:I\n\n    "
+            r"invoke-static/range {v0 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->tryGetCachedOrJoinBlocking(Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;\n\n    "
+            r"move-result-object v0\n\n    "
+            r"if-eqz v0, :cond_miss_cache\n\n    "
+            r"move-object v2, v11\n\n    "
+            r"move-object v1, v14\n\n    "
+            r"goto :goto_1\n\n    "
+            r":cond_miss_cache\n    "
+            r"move-object/from16 v16, v11\n\n    "
+            r"move-object/from16 v19, v14\n\n    "
+            r"iget-object v0, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->this$0:Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n    "
+            r"invoke-static {v0}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->e(Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;)Lqy/a;\n\n    "
+            r"move-result-object v0\n\n    "
+            r"iget-object v1, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$subjectId:Ljava/lang/String;\n\n    "
+            r"iget-object v2, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$nextPage:Ljava/lang/String;\n\n    "
+            r"iget v3, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$perPage:I\n\n    "
+            r"const/4 v4, 0x0\n\n    "
+            r"iget v5, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$startPosition:I\n\n    "
+            r"iget v6, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$endPosition:I\n\n    "
+            r"iget v7, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$pagerMode:I\n\n    "
+            r"iget v8, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$resolution:I\n\n    "
+            r"iget v9, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$se:I\n\n    "
+            r"iget v10, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$epFrom:I\n\n    "
+            r"iget v11, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$epTo:I\n\n    "
+            r"invoke-static/range {v0 .. v11}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchBlockBlocking(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;\n\n    "
+            r"move-result-object v0\n\n    "
+            r"move-object/from16 v1, v19\n\n    "
+            r"move-object/from16 v2, v16\n\n    "
+            r"goto :goto_1\n\n    ",
+            label="getDownloadList cache check before network",
+        )
+        s = _sub_regex(
+            s,
+            r"(:cond_miss_cache\s+move-object/from16 v16, v11[\s\S]*?goto :goto_1\s+)"
+            r"iget-object v0, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel\$getDownloadList\$1\$1;->this\$0:[\s\S]*?"
+            r":goto_1",
+            r"\g<1>:goto_1",
+            label="getDownloadList replace single call with fetchBlockBlocking",
+        )
+        return _sub_regex(
+            s,
+            r"(:goto_1\s+check-cast v0, Lcom/tn/lib/net/bean/BaseDto;\s+)",
+            r"\g<1>move-object/from16 v16, v1\n\n    "
+            r"move-object/from16 v17, v2\n\n    "
+            r"move-object/from16 v3, p0\n\n    "
+            r"iget-object v4, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$subjectId:Ljava/lang/String;\n\n    "
+            r"iget-object v5, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$nextPage:Ljava/lang/String;\n\n    "
+            r"iget v6, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$perPage:I\n\n    "
+            r"const/4 v7, 0x0\n\n    "
+            r"iget v8, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$startPosition:I\n\n    "
+            r"iget v9, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$endPosition:I\n\n    "
+            r"iget v10, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$pagerMode:I\n\n    "
+            r"iget v11, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$resolution:I\n\n    "
+            r"iget v12, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$se:I\n\n    "
+            r"iget v13, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$epFrom:I\n\n    "
+            r"iget v14, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->$epTo:I\n\n    "
+            r"move-object v3, v0\n\n    "
+            r"invoke-static/range {v3 .. v14}, Lapp/patches/downloader/DownloadSpeedHelper;->onDtoReceived(Lcom/tn/lib/net/bean/BaseDto;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V\n\n    "
+            r"move-object/from16 v1, v16\n\n    "
+            r"move-object/from16 v2, v17\n\n    "
+            r"if-nez v0, :cond_dto_ok\n\n    "
+            r"move-object/from16 v3, p0\n\n    "
+            r"const/4 v4, 0x0\n\n    "
+            r"iput-object v4, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->L$0:Ljava/lang/Object;\n\n    "
+            r"const/4 v0, 0x2\n\n    "
+            r"iput v0, v3, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->label:I\n\n    "
+            r"invoke-interface {v2, v4, v3}, Lkotlinx/coroutines/flow/c;->emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;\n\n    "
+            r"move-result-object v0\n\n    "
+            r"if-ne v0, v1, :goto_2\n\n    "
+            r"return-object v1\n\n    "
+            r":cond_dto_ok\n    ",
+            label="getDownloadList store and prefetch all resolutions",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1.smali",
+        _transform_get_download_list_vm,
+        verbose=verbose,
+        tag="DownloadResourcesDetectorViewModel episode cache and all-quality prefetch",
+    ):
+        count += 1
+
+    return count
+
+
+def _patch_local_download_player(root: Path, verbose: bool) -> int:
+    count = 0
+
+    def _transform_local_middle_layer(s: str) -> str:
+        if "attachLocalMiddleControls" not in s:
+            s = _sub_regex(
+                s,
+                r"(invoke-static \{p1\}, Lso/b0;->a\(Landroid/view/View;\)Lso/b0;\s+move-result-object v0\s+iput-object v0, p0, Lcom/transsion/postdetail/layer/local/LocalVideoMiddleLayer;->c0:Lso/b0;\s+)",
+                r"\g<1>invoke-static {p0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->attachLocalMiddleControls(Ljava/lang/Object;Landroid/view/View;)V\n\n    ",
+                label="LocalVideoMiddleLayer attachLocalMiddleControls",
+            )
+        if "updateLocalPlayPauseMorph" not in s:
+            s = _replace_method(
+                s,
+                ".method public u2(Z)V",
+                ".method public u2(Z)V\n"
+                "    .locals 1\n\n"
+                "    invoke-super {p0, p1}, Lcom/transsion/postdetail/layer/local/a0;->u2(Z)V\n\n"
+                "    iget-object v0, p0, Lcom/transsion/postdetail/layer/local/LocalVideoMiddleLayer;->c0:Lso/b0;\n\n"
+                "    if-eqz v0, :cond_done_mid_morph\n\n"
+                "    iget-object v0, v0, Lso/b0;->N:Landroidx/appcompat/widget/AppCompatImageView;\n\n"
+                "    if-eqz v0, :cond_done_mid_morph\n\n"
+                "    invoke-static {v0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->updateLocalPlayPauseMorph(Landroid/view/View;Z)V\n\n"
+                "    :cond_done_mid_morph\n"
+                "    return-void\n"
+                ".end method",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/postdetail/layer/local/LocalVideoMiddleLayer.smali",
+        _transform_local_middle_layer,
+        verbose=verbose,
+        tag="LocalVideoMiddleLayer controls & morph",
+    ):
+        count += 1
+
+    def _transform_local_land_layer(s: str) -> str:
+        # Prevent VideoSubtitleControl.b0() from clobbering tvPlayNext via R2() and prevent Group snapping via Z2()
+        s = _replace_method(
+            s,
+            ".method public R2()Landroid/widget/TextView;",
+            ".method public R2()Landroid/widget/TextView;\n"
+            "    .locals 1\n\n"
+            "    const/4 v0, 0x0\n\n"
+            "    return-object v0\n"
+            ".end method",
+        )
+        s = _replace_method(
+            s,
+            ".method public Z2()Landroidx/constraintlayout/widget/Group;",
+            ".method public Z2()Landroidx/constraintlayout/widget/Group;\n"
+            "    .locals 1\n\n"
+            "    const/4 v0, 0x0\n\n"
+            "    return-object v0\n"
+            ".end method",
+        )
+        s = _replace_method(
+            s,
+            ".method protected J2(Z)V",
+            ".method protected J2(Z)V\n"
+            "    .locals 0\n\n"
+            "    invoke-super {p0, p1}, Lcom/transsion/postdetail/layer/local/a0;->J2(Z)V\n\n"
+            "    return-void\n"
+            ".end method",
+        )
+        if "bindLocalLandControls" not in s:
+            s = _sub_regex(
+                s,
+                r"(invoke-direct \{p0\}, Lcom/transsion/postdetail/layer/local/u0;->F3\(\)V\s+)(return-void)",
+                r"\g<1>iget-object p1, p0, Lcom/transsion/postdetail/layer/local/u0;->c0:Lso/z;\n\n    if-eqz p1, :cond_skip_bind_local_land\n\n    invoke-virtual {p1}, Lso/z;->b()Landroidx/constraintlayout/widget/ConstraintLayout;\n\n    move-result-object p1\n\n    invoke-static {p0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->bindLocalLandControls(Ljava/lang/Object;Landroid/view/View;)V\n\n    :cond_skip_bind_local_land\n    \g<2>",
+                label="u0 r() bindLocalLandControls",
+            )
+        if "onLockToggleV2" not in s:
+            # Remove legacy F3() clearing Language/Fit/NextEp labels when !D3()
+            s = _sub_regex(
+                s,
+                r"if-nez v1, :cond_0\s+iget-object v1, v0, Lso/z;->h:[\s\S]*?:cond_0",
+                ":cond_0",
+                label="u0 F3 preserve Language/Fit/NextEp labels",
+            )
+            # Use JioPlayerUiV2Helper.onLockToggleV2 & syncLockPill pill on lock toggle
+            s = _sub_regex(
+                s,
+                r"invoke-static \{p3, v1\}, Lcom/transsion/player/longvideo/ui/LandscapeAnimationHelper;->animateLock\(Landroid/view/View;Z\)V",
+                "invoke-static {p3, v1}, Lapp/patches/ui/JioPlayerUiV2Helper;->onLockToggleV2(Landroid/view/View;Z)V",
+                label="u0 J3 onLockToggleV2",
+            )
+            s = _sub_regex(
+                s,
+                r":goto_3\s+invoke-virtual \{p1, p0\}, Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)V",
+                ":goto_3\n    invoke-virtual {p1}, Landroid/view/View;->isSelected()Z\n\n    move-result p0\n\n    invoke-static {p1, p0}, Lapp/patches/ui/JioPlayerUiV2Helper;->syncLockPill(Landroid/view/View;Z)V",
+                label="u0 J3 syncLockPill",
+            )
+            # Route >> (M3) and << (N3) click listeners through PlayerV2FixesHelper.onLocalSkipButtonClick
+            s = _replace_method(
+                s,
+                ".method private static final M3(Lcom/transsion/postdetail/layer/local/u0;Landroid/view/View;)V",
+                ".method private static final M3(Lcom/transsion/postdetail/layer/local/u0;Landroid/view/View;)V\n"
+                "    .locals 1\n\n"
+                "    const/4 v0, 0x1\n\n"
+                "    invoke-static {p0, p1, v0}, Lapp/patches/ui/PlayerV2FixesHelper;->onLocalSkipButtonClick(Ljava/lang/Object;Landroid/view/View;Z)V\n\n"
+                "    return-void\n"
+                ".end method",
+            )
+            s = _replace_method(
+                s,
+                ".method private static final N3(Lcom/transsion/postdetail/layer/local/u0;Landroid/view/View;)V",
+                ".method private static final N3(Lcom/transsion/postdetail/layer/local/u0;Landroid/view/View;)V\n"
+                "    .locals 1\n\n"
+                "    const/4 v0, 0x0\n\n"
+                "    invoke-static {p0, p1, v0}, Lapp/patches/ui/PlayerV2FixesHelper;->onLocalSkipButtonClick(Ljava/lang/Object;Landroid/view/View;Z)V\n\n"
+                "    return-void\n"
+                ".end method",
+            )
+            # Restore classic Play/Pause button on Landscape center control and sync cleanly without stale loading overwrite
+            s = _replace_method(
+                s,
+                ".method public u2(Z)V",
+                ".method public u2(Z)V\n"
+                "    .locals 1\n\n"
+                "    invoke-super {p0, p1}, Lcom/transsion/postdetail/layer/local/a0;->u2(Z)V\n\n"
+                "    iget-object v0, p0, Lcom/transsion/postdetail/layer/local/u0;->c0:Lso/z;\n\n"
+                "    if-eqz v0, :cond_done_u0_morph\n\n"
+                "    iget-object v0, v0, Lso/z;->b:Lbk/e;\n\n"
+                "    if-eqz v0, :cond_done_u0_morph\n\n"
+                "    iget-object v0, v0, Lbk/e;->d:Landroidx/appcompat/widget/AppCompatImageView;\n\n"
+                "    if-eqz v0, :cond_done_u0_morph\n\n"
+                "    invoke-static {p0, v0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->onLocalLandPlayPauseChanged(Ljava/lang/Object;Landroid/view/View;Z)V\n\n"
+                "    :cond_done_u0_morph\n"
+                "    return-void\n"
+                ".end method",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/postdetail/layer/local/u0.smali",
+        _transform_local_land_layer,
+        verbose=verbose,
+        tag="LocalVideoLandLayer controls & animations",
+    ):
+        count += 1
+
+    def _transform_local_base_layer(s: str) -> str:
+        if "onLocalLoadingChanged" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method protected J2\(Z\)V[\s\S]*?sget-object v1, Lcom/transsion/postdetail/layer/local/LocalUiType;->LAND:Lcom/transsion/postdetail/layer/local/LocalUiType;\s+if-ne v0, v1, :cond_portrait_loading\s+)(return-void)",
+                r"\g<1>invoke-static {p0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->onLocalLoadingChanged(Ljava/lang/Object;Z)V\n\n    \g<2>",
+                label="a0 J2 onLocalLoadingChanged for LAND",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public onProgress\(JLao/e;\)V\s+\.locals \d+\s+)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->onLocalProgressTick(Ljava/lang/Object;)V\n\n    ",
+                label="a0 onProgress sync play/pause icon & visibility",
+            )
+        if "formatLocalRemainingTime" not in s:
+            s = _replace_method(
+                s,
+                ".method private final f3(JJ)V",
+                ".method private final f3(JJ)V\n"
+                "    .locals 1\n\n"
+                "    invoke-virtual {p0}, Lcom/transsion/postdetail/layer/local/a0;->h3()Landroid/widget/TextView;\n\n"
+                "    move-result-object v0\n\n"
+                "    invoke-virtual {p0}, Lcom/transsion/postdetail/layer/local/a0;->k3()Landroid/widget/TextView;\n\n"
+                "    move-result-object p0\n\n"
+                "    invoke-static/range {v0 .. p4}, Lapp/patches/ui/PlayerV2FixesHelper;->formatLocalRemainingTime(Landroid/widget/TextView;Landroid/widget/TextView;JJ)V\n\n"
+                "    return-void\n"
+                ".end method",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public x1\(\)V[\s\S]*?invoke-virtual \{p0\}, Lcom/transsion/postdetail/layer/local/a0;->b1\(\)Landroid/view/View;[\s\S]*?:cond_8\s+)(return-void)",
+                r"\g<1>invoke-virtual {p0}, Lcom/transsion/postdetail/layer/local/a0;->D0()Landroid/view/ViewGroup;\n\n    move-result-object v0\n\n    const/4 v1, 0x0\n\n    invoke-static {v0, v1}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLocalControlsAnimated(Landroid/view/View;Z)V\n\n    \g<2>",
+                label="a0 x1 syncLocalControlsAnimated hide",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public A2\(Z\)V[\s\S]*?invoke-virtual \{p0\}, Lcom/transsion/postdetail/layer/local/a0;->W2\(\)Landroid/widget/TextView;[\s\S]*?:cond_fade_done\s+)(return-void)",
+                r"\g<1>invoke-virtual {p0}, Lcom/transsion/postdetail/layer/local/a0;->D0()Landroid/view/ViewGroup;\n\n    move-result-object v0\n\n    const/4 v1, 0x1\n\n    invoke-static {v0, v1}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLocalControlsAnimated(Landroid/view/View;Z)V\n\n    \g<2>",
+                label="a0 A2 syncLocalControlsAnimated show",
+            )
+        if "updateLocalPlayPauseMorph" not in s:
+            s = _replace_method(
+                s,
+                ".method public u2(Z)V",
+                ".method public u2(Z)V\n"
+                "    .locals 1\n\n"
+                "    invoke-virtual {p0, p1}, Lcom/transsion/postdetail/layer/local/a0;->W1(Z)V\n\n"
+                "    invoke-virtual {p0}, Lcom/transsion/postdetail/layer/local/a0;->f2()Landroid/widget/ImageView;\n\n"
+                "    move-result-object v0\n\n"
+                "    if-eqz v0, :cond_done_a0_morph\n\n"
+                "    invoke-static {v0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->updateLocalPlayPauseMorph(Landroid/view/View;Z)V\n\n"
+                "    :cond_done_a0_morph\n"
+                "    if-eqz p1, :cond_u2_skip_kick\n\n"
+                "    invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V\n\n"
+                "    :cond_u2_skip_kick\n"
+                "    return-void\n"
+                ".end method",
+            )
+            s = _sub_regex(
+                s,
+                r"(iput-object p1, p0, Lcom/transsion/postdetail/layer/local/a0;->H:Lcom/transsion/baselib/db/download/DownloadBean;\s+)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->refreshLocalEpisodeNav(Ljava/lang/Object;)V\n\n    ",
+                label="a0 r2 refreshLocalEpisodeNav",
+            )
+        if "onLocalLoadingEnded" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method public onLoadingEnd\(Lao/e;\)V[\s\S]*?invoke-direct \{p0, p1\}, Lcom/transsion/postdetail/layer/local/a0;->w1\(Z\)V\s+)(return-void)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->onLocalLoadingEnded(Ljava/lang/Object;)V\n\n    \g<2>",
+                label="a0 onLoadingEnd -> onLocalLoadingEnded",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public x1\(\)V[\s\S]*?invoke-static \{v0, v1\}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLocalControlsAnimated\(Landroid/view/View;Z\)V\s+)(return-void)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->cancelAutoHide(Ljava/lang/Object;)V\n\n    \g<2>",
+                label="a0 x1 cancelAutoHide",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public A2\(Z\)V[\s\S]*?:cond_lock_show\s+invoke-static \{v0\}, Lcom/transsion/player/longvideo/ui/PlayerAnimationHelper;->fadeIn\(Landroid/view/View;\)V\s+)(return-void)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V\n\n    \g<2>",
+                label="a0 A2 locked show kickAutoHide",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public A2\(Z\)V[\s\S]*?:cond_fade_done\s+invoke-virtual \{p0\}, Lcom/transsion/postdetail/layer/local/a0;->D0\(\)Landroid/view/ViewGroup;\s+move-result-object v0\s+const/4 v1, 0x1\s+invoke-static \{v0, v1\}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLocalControlsAnimated\(Landroid/view/View;Z\)V\s+)(return-void)",
+                r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V\n\n    \g<2>",
+                label="a0 A2 show kickAutoHide",
+            )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/postdetail/layer/local/a0.smali",
+        _transform_local_base_layer,
+        verbose=verbose,
+        tag="LocalVideoBaseLayer time, morph & control sync",
+    ):
+        count += 1
+
+    def _transform_local_gesture_listener(s: str) -> str:
+        if "handleLocalDoubleTap" in s:
+            return s
+        return _replace_method(
+            s,
+            ".method public onDoubleTap(Landroid/view/MotionEvent;)V",
+            ".method public onDoubleTap(Landroid/view/MotionEvent;)V\n"
+            "    .locals 1\n\n"
+            '    const-string v0, "e"\n\n'
+            "    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+            "    iget-object v0, p0, Lcom/transsion/postdetail/layer/local/a0$b;->h:Lcom/transsion/postdetail/layer/local/a0;\n\n"
+            "    invoke-static {v0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->handleLocalDoubleTap(Ljava/lang/Object;Landroid/view/MotionEvent;)V\n\n"
+            "    return-void\n"
+            ".end method",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/postdetail/layer/local/a0$b.smali",
+        _transform_local_gesture_listener,
+        verbose=verbose,
+        tag="LocalVideoBaseLayer onDoubleTap -> v2",
+    ):
+        count += 1
+
+    def _transform_local_middle_header_view(s: str) -> str:
+        if "syncLocalHeaderAllButton" in s:
+            return s
+        return _sub_regex(
+            s,
+            r"(:cond_5\s+sget-object p0, Lkotlin/Unit;->a:Lkotlin/Unit;)",
+            r":cond_5\n    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLocalHeaderAllButton(Landroid/view/View;)V\n\n    sget-object p0, Lkotlin/Unit;->a:Lkotlin/Unit;",
+            label="LocalVideoMiddleHeaderView syncLocalHeaderAllButton",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/postdetail/ui/view/LocalVideoMiddleHeaderView.smali",
+        _transform_local_middle_header_view,
+        verbose=verbose,
+        tag="LocalVideoMiddleHeaderView header All sync",
     ):
         count += 1
 
@@ -1871,6 +3200,8 @@ def apply_hook(decompiled_dir: str | Path, app_profile, verbose: bool = False) -
     total_changes += _patch_action_bar(root, verbose)
     total_changes += _patch_episode_strip(root, verbose)
     total_changes += _patch_for_you_feed(root, verbose)
+    total_changes += _patch_download_ui_redesign(root, verbose)
+    total_changes += _patch_local_download_player(root, verbose)
 
     if verbose:
         print(f"  [OK] modern_video_player_redesign applied across {total_changes} file edits")

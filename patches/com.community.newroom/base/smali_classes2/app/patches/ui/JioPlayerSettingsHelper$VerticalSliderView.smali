@@ -170,18 +170,8 @@
     .line 773
     iget-object v5, p0, Lapp/patches/ui/JioPlayerSettingsHelper$VerticalSliderView;->fillPaint:Landroid/graphics/Paint;
 
-    iget v7, p0, Lapp/patches/ui/JioPlayerSettingsHelper$VerticalSliderView;->progress:I
-
-    if-le v7, v6, :cond_1
-
-    const v6, -0x1af6ec
-
-    goto :goto_0
-
-    :cond_1
     const/4 v6, -0x1
 
-    :goto_0
     invoke-virtual {v5, v6}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 774
@@ -217,7 +207,7 @@
     .locals 1
 
     .line 756
-    const/16 v0, 0xc8
+    const/16 v0, 0x64
 
     invoke-static {v0, p1}, Ljava/lang/Math;->min(II)I
 

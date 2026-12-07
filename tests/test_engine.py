@@ -21,6 +21,7 @@ from mikupatches.extractor import Extractor
 from mikupatches.cli import parse_cli_options, build_parser
 from mikupatches.bundler import Bundler
 from mikupatches.adb import AdbManager
+from mikupatches.apktool import ApktoolRunner
 from mikupatches.constants import SUPPORTED_ARCHITECTURES, DEFAULT_PATCHES_DIR
 
 
@@ -1867,6 +1868,1396 @@ OFFLINE_DEVICE_99      offline
         self.assertTrue(
             os.path.isfile(os.path.join(self.temp_dir, "smali_classes2/app/patches/ui/PredictiveBackHelper.smali"))
         )
+
+    def test_download_save_theme_and_remove_all_episodes(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        active = {g.id: g.default for g in profile.patch_groups}
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status=active,
+        )
+
+        with open(os.path.join(self.temp_dir, "res/drawable/bg_btn_save_new.xml"), "r", encoding="utf-8") as f:
+            save_bg = f.read()
+        self.assertIn("@color/brand_new_gradient_start", save_bg)
+        self.assertNotIn("yellow_dark", save_bg)
+
+        with open(os.path.join(self.temp_dir, "smali_classes7/ly/f.smali"), "r", encoding="utf-8") as f:
+            ly_f = f.read()
+        self.assertIn("invoke-virtual {v8, v4}, Landroid/widget/TextView;->setTextColor(I)V", ly_f)
+
+        with open(
+            os.path.join(self.temp_dir, "smali_classes7/com/transsnet/downloader/viewmodel/DownloadViewModel.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            dl_vm = f.read()
+        self.assertIn(".method private final p0(Ljava/util/List;)V\n    .locals 0\n\n    return-void\n.end method", dl_vm)
+
+        with open(
+            os.path.join(self.temp_dir, "res/layout/layout_download_re_resolution_tab.xml"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            tab_xml = f.read()
+        self.assertIn('android:id="@id/llLanguage"', tab_xml)
+        self.assertLess(tab_xml.index('android:id="@id/llLanguage"'), tab_xml.index('android:id="@id/quality_recycler_view"'))
+        self.assertIn('app:layout_constraintTop_toBottomOf="@id/llLanguage"', tab_xml)
+
+        with open(
+            os.path.join(self.temp_dir, "smali_classes7/com/transsnet/downloader/widget/DownloadResolutionTabView.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            tab_view_smali = f.read()
+        self.assertIn("NpaGridLayoutManager", tab_view_smali)
+        self.assertNotIn("NpaLinearLayoutManager", tab_view_smali)
+
+    def test_unified_menu_animations_and_backgrounds(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        active = {g.id: g.default for g in profile.patch_groups}
+        active["oled_mode"] = False
+
+        # Seed mock smali targets modified dynamically by modern_video_player_redesign
+        mock_smali = {
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadSeasonsSelectFragment.smali": (
+                ".class public Lcom/transsnet/downloader/dialog/DownloadSeasonsSelectFragment;\n"
+                ".super Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;\n"
+                ".method public initViewData()V\n"
+                "    .locals 7\n"
+                "    sget v6, Lcom/tn/lib/widget/R$color;->gray_dark_00:I\n"
+                "    :cond_3\n"
+                "    iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog.smali": (
+                ".class public Lcom/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog;\n"
+                ".super Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;\n"
+                ".method public initViewData()V\n"
+                "    .locals 6\n"
+                "    sget v4, Lcom/tn/lib/widget/R$color;->gray_dark_00:I\n"
+                "    :cond_0\n"
+                "    iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes6/com/transsion/play/detail/fragment/BaseBottomDialogFragment.smali": (
+                ".class public abstract Lcom/transsion/play/detail/fragment/BaseBottomDialogFragment;\n"
+                ".super Lcom/transsion/baseui/fragment/PageStatusFragment;\n"
+                ".method public onCreateAnimation(IZI)Landroid/view/animation/Animation;\n"
+                "    .locals 0\n"
+                "    const/4 p1, 0x0\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali": (
+                ".class public Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;\n"
+                ".super Lcom/transsion/baseui/dialog/BaseDialog;\n"
+                ".method public onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;\n"
+                "    .locals 3\n"
+                "    iget-boolean v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->p:Z\n\n"
+                "    if-eqz v1, :cond_0\n\n"
+                "    const/high16 v1, 0x3f000000    # 0.5f\n\n"
+                "    goto :goto_0\n\n"
+                "    :cond_0\n"
+                "    const/4 v1, 0x0\n\n"
+                "    :goto_0\n"
+                "    invoke-virtual {v0, v1}, Landroid/view/Window;->setDimAmount(F)V\n"
+                "    const/4 v2, 0x0\n\n"
+                "    invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V\n\n"
+                "    invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V\n\n"
+                "    :cond_2\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupFragment.smali": (
+                ".class public Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n"
+                ".method public constructor <init>()V\n"
+                "    .locals 2\n"
+                "    const/16 v0, 0x14\n\n"
+                "    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->J:I\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final Y0()I\n"
+                "    .locals 2\n"
+                "    add-int/lit8 v1, v1, 0x13\n"
+                "    return v1\n"
+                ".end method\n"
+                ".method private final startLoading()V\n"
+                "    .locals 2\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final hideLoading()V\n"
+                "    .locals 2\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private static final i1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;Lcom/transsnet/downloader/bean/DownloadListBean;)Lkotlin/Unit;\n"
+                "    .locals 17\n"
+                "    invoke-static/range {v6 .. v16}, Lcom/transsnet/downloader/util/DownloadUtil;->y(Lcom/transsnet/downloader/util/DownloadUtil;Lcom/transsnet/downloader/bean/DownloadListBean;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-direct {v0, v1, v2}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->y1(Ljava/util/List;Z)V\n\n"
+                "    return-object v0\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1.smali": (
+                ".class final Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;\n"
+                ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;\n"
+                "    .locals 20\n"
+                "    check-cast v11, Lkotlinx/coroutines/flow/c;\n\n"
+                "    iget-object v0, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->this$0:Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n"
+                "    :goto_1\n"
+                "    check-cast v0, Lcom/tn/lib/net/bean/BaseDto;\n\n"
+                "    return-object v0\n"
+                ".end method\n"
+            ),
+            "res/layout/long_vod_view_player.xml": (
+                '<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/clPlayer" '
+                'xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">'
+                '<androidx.appcompat.widget.AppCompatTextView android:id="@id/tv_center_progress" android:visibility="gone" />'
+                '<androidx.appcompat.widget.AppCompatTextView android:textColor="@color/white" android:id="@id/tvPressSpeed" android:background="@drawable/bg_radius4_black60" android:text="2x" />'
+                '</androidx.constraintlayout.widget.ConstraintLayout>'
+            ),
+        }
+        for rel, body in mock_smali.items():
+            full = os.path.join(self.temp_dir, rel)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8") as f:
+                f.write(body)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status=active,
+        )
+
+        # Unified enter/exit animations match PortraitSettingsSheetHelper (180ms enter / 140ms exit, Decelerate)
+        for anim_in in ("libui_base_dialog_in_vertical.xml", "enter_bottom_menu.xml"):
+            with open(os.path.join(self.temp_dir, "res/anim", anim_in), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn('android:duration="180"', txt)
+            self.assertIn('decelerate_interpolator', txt)
+            self.assertIn("<alpha", txt)
+        for anim_out in ("libui_base_dialog_out_vertical.xml", "exit_bottom_menu.xml"):
+            with open(os.path.join(self.temp_dir, "res/anim", anim_out), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn('android:duration="140"', txt)
+            self.assertIn('decelerate_interpolator', txt)
+            self.assertIn("<alpha", txt)
+
+        with open(os.path.join(self.temp_dir, "res/layout/dialog_download_res_main.xml"), "r", encoding="utf-8") as f:
+            dlg_xml = f.read()
+        self.assertIn('android:background="@android:color/transparent"', dlg_xml)
+        self.assertIn('android:layout_height="wrap_content"', dlg_xml)
+
+        with open(
+            os.path.join(self.temp_dir, "smali_classes6/com/transsion/play/detail/fragment/BaseBottomDialogFragment.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            base_btm = f.read()
+        self.assertIn("PortraitSettingsSheetHelper;->applyBottomDialogSurface(Landroid/view/View;)V", base_btm)
+
+        with open(
+            os.path.join(self.temp_dir, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            dl_main = f.read()
+        self.assertNotIn("0x3f000000", dl_main)
+        self.assertIn("const/4 v1, 0x0", dl_main)
+
+        for sub_rel in (
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadSeasonsSelectFragment.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog.smali",
+        ):
+            with open(os.path.join(self.temp_dir, sub_rel), "r", encoding="utf-8") as f:
+                content = f.read()
+            self.assertIn("PortraitSettingsSheetHelper;->applySheetSurface(Landroid/view/View;)V", content)
+            self.assertIn("R$color;->bg_01", content)
+
+        # With oled_mode disabled, base background stays #ff0b0b0f
+        with open(os.path.join(self.temp_dir, "res/values/colors.xml"), "r", encoding="utf-8") as f:
+            self.assertIn('<color name="bg_01">#ff0b0b0f</color>', f.read())
+
+    def test_independent_oled_mode_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        oled_group = next((g for g in profile.patch_groups if g.id == "oled_mode"), None)
+        self.assertIsNotNone(oled_group)
+        self.assertTrue(oled_group.default)
+
+        # Case 1: oled_mode enabled with default patches + upstream setting/app files
+        dir_with_dark = os.path.join(self.temp_dir, "oled_with_dark")
+        os.makedirs(os.path.join(dir_with_dark, "smali_classes7/com/transsion/usercenter/setting/adapter"), exist_ok=True)
+
+        adapter_g_src = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "scratch/apk_full/smali_classes7/com/transsion/usercenter/setting/adapter/g.smali",
+        )
+        if os.path.exists(adapter_g_src):
+            shutil.copy2(
+                adapter_g_src,
+                os.path.join(dir_with_dark, "smali_classes7/com/transsion/usercenter/setting/adapter/g.smali"),
+            )
+
+        active = {g.id: g.default for g in profile.patch_groups}
+        active["oled_mode"] = True
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_with_dark,
+            app_profile=profile,
+            active_status=active,
+        )
+
+        # Runtime OledModeHelper files and Settings toggle wiring exist
+        for rel in (
+            "smali_classes2/app/patches/ui/OledModeHelper.smali",
+            "smali_classes2/app/patches/ui/OledModeHelper$LifecycleCallbacks.smali",
+            "smali_classes2/app/patches/ui/OledModeHelper$FragmentCallbacks.smali",
+        ):
+            self.assertTrue(os.path.exists(os.path.join(dir_with_dark, rel)), rel)
+
+        # Ensure OledModeHelper never triggers premature DecorView/ActionBar creation before SplashScreen postSplashScreenTheme
+        with open(
+            os.path.join(dir_with_dark, "smali_classes2/app/patches/ui/OledModeHelper.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            oled_smali = f.read()
+        self.assertIn("Landroid/view/Window;->peekDecorView()Landroid/view/View;", oled_smali)
+        self.assertNotIn("Landroid/view/Window;->getDecorView()Landroid/view/View;", oled_smali)
+        self.assertIn("Landroid/graphics/drawable/LayerDrawable;->setDrawable(ILandroid/graphics/drawable/Drawable;)V", oled_smali)
+
+        # Base XML stays toggleable (#ff0b0b0f) so disabling OLED Mode in Settings restores default dark live
+        for rel in ("res/values/colors.xml", "res/values-night/colors.xml"):
+            with open(os.path.join(dir_with_dark, rel), "r", encoding="utf-8") as f:
+                cxml = f.read()
+            self.assertIn('<color name="bg_01">#ff0b0b0f</color>', cxml)
+            self.assertIn('<color name="module_02">#ff141414</color>', cxml)
+
+        with open(
+            os.path.join(dir_with_dark, "smali_classes7/com/mymovie/MyApp.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            self.assertIn("OledModeHelper;->install(Landroid/app/Application;)V", f.read())
+
+        with open(
+            os.path.join(dir_with_dark, "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            self.assertIn("OledModeHelper;->resolveBgColor(Landroid/content/Context;)I", f.read())
+
+        with open(
+            os.path.join(dir_with_dark, "smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            setting_smali = f.read()
+        self.assertIn("oledModeItem:Lvw/b;", setting_smali)
+        self.assertIn('"OLED Mode"', setting_smali)
+        self.assertIn('"Pure black background"', setting_smali)
+        self.assertIn("OledModeHelper;->isEnabled(Landroid/content/Context;)Z", setting_smali)
+        self.assertIn("OledModeHelper;->toggle(Landroid/app/Activity;)Z", setting_smali)
+
+        if os.path.exists(adapter_g_src):
+            with open(
+                os.path.join(dir_with_dark, "smali_classes7/com/transsion/usercenter/setting/adapter/g.smali"),
+                "r",
+                encoding="utf-8",
+            ) as f:
+                self.assertIn("setTextWithString(Ljava/lang/CharSequence;)V", f.read())
+
+        # Case 2: oled_mode enabled independently WITHOUT netflix_dark_theme
+        dir_standalone = os.path.join(self.temp_dir, "oled_standalone")
+        os.makedirs(os.path.join(dir_standalone, "res/values"), exist_ok=True)
+        os.makedirs(os.path.join(dir_standalone, "res/values-night"), exist_ok=True)
+        with open(os.path.join(dir_standalone, "res/values/colors.xml"), "w", encoding="utf-8") as f:
+            f.write('<resources><color name="bg_01">@color/white</color></resources>\n')
+        with open(os.path.join(dir_standalone, "res/values-night/colors.xml"), "w", encoding="utf-8") as f:
+            f.write('<resources><color name="bg_01">@color/gray_0</color><color name="gray_dark_00">#ff1c1e21</color></resources>\n')
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_standalone,
+            app_profile=profile,
+            active_status={"oled_mode": True},
+        )
+        with open(os.path.join(dir_standalone, "res/values/colors.xml"), "r", encoding="utf-8") as f:
+            self.assertIn('<color name="bg_01">#ff0b0b0f</color>', f.read())
+        with open(os.path.join(dir_standalone, "res/values-night/colors.xml"), "r", encoding="utf-8") as f:
+            c_night = f.read()
+            self.assertIn('<color name="bg_01">#ff0b0b0f</color>', c_night)
+            self.assertIn('<color name="gray_dark_00">#ff0b0b0f</color>', c_night)
+        self.assertTrue(
+            os.path.exists(os.path.join(dir_standalone, "smali_classes2/app/patches/ui/OledModeHelper.smali"))
+        )
+
+    def test_downloaded_skip_seekbar_next_ep_and_action_bar(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        active = {g.id: g.default for g in profile.patch_groups}
+
+        dir_player = os.path.join(self.temp_dir, "player_v2_fixes")
+        mock_smali = {
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadSeasonsSelectFragment.smali": (
+                ".class public Lcom/transsnet/downloader/dialog/DownloadSeasonsSelectFragment;\n"
+                ".super Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;\n"
+                ".method public initViewData()V\n"
+                "    .locals 7\n"
+                "    sget v6, Lcom/tn/lib/widget/R$color;->gray_dark_00:I\n"
+                "    :cond_3\n"
+                "    iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog.smali": (
+                ".class public Lcom/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog;\n"
+                ".super Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;\n"
+                ".method public initViewData()V\n"
+                "    .locals 6\n"
+                "    sget v4, Lcom/tn/lib/widget/R$color;->gray_dark_00:I\n"
+                "    :cond_0\n"
+                "    iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes6/com/transsion/play/detail/fragment/BaseBottomDialogFragment.smali": (
+                ".class public abstract Lcom/transsion/play/detail/fragment/BaseBottomDialogFragment;\n"
+                ".super Lcom/transsion/baseui/fragment/PageStatusFragment;\n"
+                ".method public onCreateAnimation(IZI)Landroid/view/animation/Animation;\n"
+                "    .locals 0\n"
+                "    const/4 p1, 0x0\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali": (
+                ".class public Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;\n"
+                ".super Lcom/transsion/baseui/dialog/BaseDialog;\n"
+                ".method public onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;\n"
+                "    .locals 3\n"
+                "    iget-boolean v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->p:Z\n\n"
+                "    if-eqz v1, :cond_0\n\n"
+                "    const/high16 v1, 0x3f000000    # 0.5f\n\n"
+                "    goto :goto_0\n\n"
+                "    :cond_0\n"
+                "    const/4 v1, 0x0\n\n"
+                "    :goto_0\n"
+                "    invoke-virtual {v0, v1}, Landroid/view/Window;->setDimAmount(F)V\n"
+                "    const/4 v2, 0x0\n\n"
+                "    invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V\n\n"
+                "    invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V\n\n"
+                "    :cond_2\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupFragment.smali": (
+                ".class public Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n"
+                ".method public constructor <init>()V\n"
+                "    .locals 2\n"
+                "    const/16 v0, 0x14\n\n"
+                "    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->J:I\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final Y0()I\n"
+                "    .locals 2\n"
+                "    add-int/lit8 v1, v1, 0x13\n"
+                "    return v1\n"
+                ".end method\n"
+                ".method private final startLoading()V\n"
+                "    .locals 2\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final hideLoading()V\n"
+                "    .locals 2\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private static final i1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;Lcom/transsnet/downloader/bean/DownloadListBean;)Lkotlin/Unit;\n"
+                "    .locals 17\n"
+                "    invoke-static/range {v6 .. v16}, Lcom/transsnet/downloader/util/DownloadUtil;->y(Lcom/transsnet/downloader/util/DownloadUtil;Lcom/transsnet/downloader/bean/DownloadListBean;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-direct {v0, v1, v2}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->y1(Ljava/util/List;Z)V\n\n"
+                "    return-object v0\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1.smali": (
+                ".class final Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;\n"
+                ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;\n"
+                "    .locals 20\n"
+                "    check-cast v11, Lkotlinx/coroutines/flow/c;\n\n"
+                "    iget-object v0, v15, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1;->this$0:Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n"
+                "    :goto_1\n"
+                "    check-cast v0, Lcom/tn/lib/net/bean/BaseDto;\n\n"
+                "    return-object v0\n"
+                ".end method\n"
+            ),
+            "res/layout/long_vod_view_player.xml": (
+                '<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/clPlayer" '
+                'xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">'
+                '<androidx.appcompat.widget.AppCompatTextView android:id="@id/tv_center_progress" android:visibility="gone" />'
+                '<androidx.appcompat.widget.AppCompatTextView android:textColor="@color/white" android:id="@id/tvPressSpeed" android:background="@drawable/bg_radius4_black60" android:text="2x" />'
+                '</androidx.constraintlayout.widget.ConstraintLayout>'
+            ),
+        }
+        for rel, body in mock_smali.items():
+            full = os.path.join(dir_player, rel)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8") as f:
+                f.write(body)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_player,
+            app_profile=profile,
+            active_status=active,
+        )
+
+        # 1. Downloaded badge vector drawable copied
+        icon_path = os.path.join(dir_player, "res/drawable/ic_downloaded_completed.xml")
+        self.assertTrue(os.path.exists(icon_path))
+        with open(icon_path, "r", encoding="utf-8") as f:
+            self.assertIn('strokeColor="#F2FFFFFF"', f.read())
+
+        # 2. PlayerV2FixesHelper has normalized seekbar sync, Downloaded badge, and Always-Disabled Next Ep / All
+        with open(os.path.join(dir_player, "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali"), "r", encoding="utf-8") as f:
+            helper_smali = f.read()
+        self.assertIn("getMaxProgress", helper_smali)
+        self.assertIn('"q2"', helper_smali)
+        self.assertIn("Ljava/lang/reflect/Field;->setLong(Ljava/lang/Object;J)V", helper_smali)
+        self.assertIn("applyDownloadedBadge", helper_smali)
+        self.assertIn('"Downloaded"', helper_smali)
+        self.assertIn('"ic_downloaded_completed"', helper_smali)
+        self.assertIn("syncOnlineNextEpisodeState", helper_smali)
+        self.assertNotIn('"recycler_view_ep"', helper_smali)
+
+        # 3. DoubleTapHelper offline skip falls back when position <= 0
+        with open(os.path.join(dir_player, "smali_classes6/com/transsion/player/longvideo/ui/DoubleTapHelper.smali"), "r", encoding="utf-8") as f:
+            dt_smali = f.read()
+        self.assertIn("if-gtz v0, :cond_a", dt_smali)
+
+        # 4. Local layer J0() keeps tvPlayNext visible & syncs disabled look
+        with open(os.path.join(dir_player, "smali_classes6/com/transsion/postdetail/layer/local/a0.smali"), "r", encoding="utf-8") as f:
+            a0_smali = f.read()
+        j0_start = a0_smali.index(".method private final J0()V")
+        j0_end = a0_smali.index(".end method", j0_start)
+        j0_body = a0_smali[j0_start:j0_end]
+        self.assertIn("syncLocalEpisodeNav", j0_body)
+        self.assertNotIn("0x8", j0_body)
+
+        # 5. Online LongVodPlayerView keeps tvPlayNext visible in hasNextEpisode and f2()
+        with open(os.path.join(dir_player, "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali"), "r", encoding="utf-8") as f:
+            lvp_smali = f.read()
+        hne_start = lvp_smali.index(".method public hasNextEpisode(Z)V")
+        hne_end = lvp_smali.index(".end method", hne_start)
+        self.assertIn("syncOnlineNextEpisodeState", lvp_smali[hne_start:hne_end])
+        f2_start = lvp_smali.index(".method private final f2(Z)V")
+        f2_end = lvp_smali.index(".end method", f2_start)
+        self.assertIn("syncOnlineNextEpisodeState", lvp_smali[f2_start:f2_end])
+
+        # 6. Episode fast loading cache, 50-per-page, parallel fetch & rock-solid fl_loading
+        with open(os.path.join(dir_player, "smali_classes2/app/patches/downloader/DownloadSpeedHelper.smali"), "r", encoding="utf-8") as f:
+            speed_smali = f.read()
+        self.assertIn("tryGetCachedOrJoinBlocking", speed_smali)
+        self.assertIn("prefetchResolutions", speed_smali)
+        self.assertIn("syncLoadingView", speed_smali)
+        self.assertIn("filterByTabResolution", speed_smali)
+        store_start = speed_smali.index(".method private static storeBean(")
+        store_end = speed_smali.index(".end method", store_start)
+        self.assertNotIn("DownloadListBean;->getResolution", speed_smali[store_start:store_end])
+
+        with open(os.path.join(dir_player, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment.smali"), "r", encoding="utf-8") as f:
+            main_dl_smali = f.read()
+        self.assertIn("DownloadSpeedHelper;->syncLoadingView", main_dl_smali)
+        self.assertIn("DownloadResourcesDetectorViewModel;->j(", main_dl_smali)
+
+        with open(os.path.join(dir_player, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupFragment.smali"), "r", encoding="utf-8") as f:
+            grp_dl_smali = f.read()
+        self.assertIn("const/16 v0, 0x32", grp_dl_smali)
+        self.assertIn("add-int/lit8 v1, v1, 0x31", grp_dl_smali)
+        self.assertIn("DownloadSpeedHelper;->markGroupLoading", grp_dl_smali)
+        self.assertIn("DownloadSpeedHelper;->filterByTabResolution", grp_dl_smali)
+
+        with open(os.path.join(dir_player, "smali_classes7/com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getDownloadList$1$1.smali"), "r", encoding="utf-8") as f:
+            dl_vm_smali = f.read()
+        self.assertIn("DownloadSpeedHelper;->tryGetCachedOrJoinBlocking", dl_vm_smali)
+        self.assertIn("DownloadSpeedHelper;->onDtoReceived", dl_vm_smali)
+
+        # 7. Download dialog stays open on player tap & passes outside touches through
+        with open(os.path.join(dir_player, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali"), "r", encoding="utf-8") as f:
+            dl_dlg_smali = f.read()
+        self.assertIn("setCanceledOnTouchOutside(Z)V", dl_dlg_smali)
+        self.assertIn("or-int/lit8 v2, v2, 0x20", dl_dlg_smali)
+
+        # 8. 2x badge bordered pill & app text color across vertical & horizontal online/local players
+        for layout_rel in (
+            "res/layout/long_vod_view_player.xml",
+            "res/layout/layout_local_video_portrait.xml",
+            "res/layout/layout_local_video_land.xml",
+            "res/layout/layout_local_video_middle.xml",
+        ):
+            with open(os.path.join(dir_player, layout_rel), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn("@drawable/bg_timeline_preview_pill", txt)
+            self.assertIn("@color/text_01", txt)
+
+        # 9. Unified sheet close cross & top/bottom borders + Description homepage-style cards
+        for sheet_xml in (
+            "res/layout/fragment_download_res_group_main.xml",
+            "res/layout/fragment_all_episodes.xml",
+            "res/layout/fragment_seasons.xml",
+            "res/layout/fragment_download_audio_track.xml",
+            "res/layout/fragment_video_detail_seasons.xml",
+            "res/layout/fragment_subject_detail_info_dialog.xml",
+        ):
+            with open(os.path.join(dir_player, sheet_xml), "r", encoding="utf-8") as f:
+                sxml = f.read()
+            self.assertIn("#18FFFFFF", sxml)
+            self.assertIn("#1AFFFFFF", sxml)
+            self.assertIn("@mipmap/video_detail_ic_dialog_close", sxml)
+            self.assertIn("@drawable/bg_sheet_row_ripple", sxml)
+            self.assertIn('android:padding="12.0dp"', sxml)
+
+        with open(os.path.join(dir_player, "res/layout/fragment_subject_detail_info_dialog.xml"), "r", encoding="utf-8") as f:
+            info_xml = f.read()
+        self.assertIn("com.transsion.baseui.widget.RoundedConstraintLayout", info_xml)
+        self.assertIn("@drawable/bg_filter_poster_card_border", info_xml)
+        with open(os.path.join(dir_player, "res/layout/view_info_extend_layout.xml"), "r", encoding="utf-8") as f:
+            self.assertIn("@drawable/bg_detail_surface_card", f.read())
+        with open(os.path.join(dir_player, "res/layout/adapter_crew.xml"), "r", encoding="utf-8") as f:
+            crew_xml = f.read()
+            self.assertIn("com.transsion.baseui.widget.RoundedConstraintLayout", crew_xml)
+            self.assertIn("@drawable/bg_filter_poster_card_border", crew_xml)
+
+    def test_independent_player_feed_filter_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        feed_group = next((g for g in profile.patch_groups if g.id == "filter_player_feed"), None)
+        nsfw_group = next((g for g in profile.patch_groups if g.id == "block_nsfw_suggestions"), None)
+        redesign_group = next((g for g in profile.patch_groups if g.id == "modern_video_player_redesign"), None)
+        self.assertIsNotNone(feed_group)
+        self.assertIsNotNone(nsfw_group)
+        self.assertIsNotNone(redesign_group)
+        self.assertTrue(feed_group.default)
+
+        fy_src = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "patches/com.community.newroom/base/smali_classes6/com/transsion/moviedetail/fragment/ForYouFragment.smali",
+        )
+
+        # Case 1: Standalone filter_player_feed=True with block_nsfw_suggestions=False & modern_video_player_redesign=False
+        dir_standalone = os.path.join(self.temp_dir, "feed_filter_standalone")
+        fy_dst = os.path.join(dir_standalone, "smali_classes6/com/transsion/moviedetail/fragment/ForYouFragment.smali")
+        os.makedirs(os.path.dirname(fy_dst), exist_ok=True)
+        shutil.copy2(fy_src, fy_dst)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_standalone,
+            app_profile=profile,
+            active_status={"filter_player_feed": True},
+        )
+        self.assertTrue(os.path.exists(os.path.join(dir_standalone, "smali_classes2/app/patches/ui/PlayerFeedFilterHelper.smali")))
+        self.assertTrue(os.path.exists(os.path.join(dir_standalone, "assets/filter_data.b64.txt")))
+        self.assertFalse(os.path.exists(os.path.join(dir_standalone, "smali/com/miku/filter/NsfwFilter.smali")))
+        with open(fy_dst, "r", encoding="utf-8") as f:
+            standalone_fy = f.read()
+        self.assertEqual(standalone_fy.count("PlayerFeedFilterHelper;->filterFeedItems("), 1)
+        self.assertEqual(standalone_fy.count("PlayerFeedFilterHelper;->shouldAutoLoadMoreOnEmpty("), 1)
+        self.assertEqual(standalone_fy.count("PlayerFeedFilterHelper;->isAdultSubject("), 1)
+        self.assertEqual(standalone_fy.count("PlayerFeedFilterHelper;->resetAutoLoadMoreState("), 1)
+
+        # Re-applying with filter_player_feed=True must stay idempotent
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_standalone,
+            app_profile=profile,
+            active_status={"filter_player_feed": True},
+        )
+        with open(fy_dst, "r", encoding="utf-8") as f:
+            reapplied_fy = f.read()
+        self.assertEqual(reapplied_fy.count("PlayerFeedFilterHelper;->filterFeedItems("), 1)
+        self.assertEqual(reapplied_fy.count("PlayerFeedFilterHelper;->shouldAutoLoadMoreOnEmpty("), 1)
+
+        # Case 2: Toggling filter_player_feed=False while block_nsfw_suggestions=True & modern_video_player_redesign=True
+        # leaves ForYouFragment unfiltered by PlayerFeedFilterHelper AND updates NsfwFilter for comma genres/tags/fields
+        dir_toggled_off = os.path.join(self.temp_dir, "feed_filter_off")
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_toggled_off,
+            app_profile=profile,
+            active_status={
+                "clean_video_details": True,
+                "block_nsfw_suggestions": True,
+                "modern_video_player_redesign": True,
+                "filter_player_feed": False,
+            },
+        )
+        with open(os.path.join(dir_toggled_off, "smali_classes6/com/transsion/moviedetail/fragment/ForYouFragment.smali"), "r", encoding="utf-8") as f:
+            off_fy = f.read()
+        self.assertNotIn("PlayerFeedFilterHelper", off_fy)
+        with open(os.path.join(dir_toggled_off, "smali/com/miku/filter/NsfwFilter.smali"), "r", encoding="utf-8") as f:
+            nsfw_smali = f.read()
+        self.assertIn("matchesDelimitedSet(Ljava/lang/String;Ljava/util/Set;)Z", nsfw_smali)
+        self.assertIn("checkExtraSubjectFields(Ljava/lang/Object;Ljava/lang/Class;)Z", nsfw_smali)
+
+        # Case 3: Both enabled together (default config) keeps redesign + feed filter working cleanly together
+        dir_combined = os.path.join(self.temp_dir, "feed_filter_combined")
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_combined,
+            app_profile=profile,
+            active_status={g.id: g.default for g in profile.patch_groups},
+        )
+        with open(os.path.join(dir_combined, "smali_classes6/com/transsion/moviedetail/fragment/ForYouFragment.smali"), "r", encoding="utf-8") as f:
+            combined_fy = f.read()
+        self.assertIn("PlayerFeedFilterHelper;->filterFeedItems(", combined_fy)
+        self.assertIn("PlayerFeedFilterHelper;->shouldAutoLoadMoreOnEmpty(", combined_fy)
+        self.assertIn("invoke-direct {p0}, Lcom/transsion/moviedetail/fragment/ForYouFragment;->I0()V", combined_fy)
+
+    def test_loading_seek_buttons_and_auto_hide_sync_all_modes(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.join(repo_root, "patches/com.community.newroom/base")
+
+        redesign_group = next((g for g in profile.patch_groups if g.id == "modern_video_player_redesign"), None)
+        self.assertIsNotNone(redesign_group)
+        self.assertIn("smali_classes2/app/patches/ui/PlayerControlsSyncHelper.smali", redesign_group.files)
+        self.assertIn("smali_classes2/app/patches/ui/PlayerControlsSyncHelper$AutoHideRunnable.smali", redesign_group.files)
+
+        dir_sync = os.path.join(self.temp_dir, "player_controls_sync")
+        target_files = [
+            "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali",
+            "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView$k.smali",
+            "smali_classes6/com/transsion/player/longvideo/ui/DoubleTapHelper.smali",
+            "smali_classes6/com/transsion/player/longvideo/ui/PlayerAnimationHelper.smali",
+            "smali_classes6/com/transsion/postdetail/layer/local/a0.smali",
+        ]
+        for rel in target_files:
+            src = os.path.join(base_dir, rel)
+            dst = os.path.join(dir_sync, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_sync,
+            app_profile=profile,
+            active_status={"modern_video_player_redesign": True},
+        )
+
+        # Sync helper artifacts copied
+        self.assertTrue(os.path.exists(os.path.join(dir_sync, "smali_classes2/app/patches/ui/PlayerControlsSyncHelper.smali")))
+        self.assertTrue(os.path.exists(os.path.join(dir_sync, "smali_classes2/app/patches/ui/PlayerControlsSyncHelper$AutoHideRunnable.smali")))
+
+        # Online loading end preserves auto-hide runnable & syncs loading buttons
+        with open(os.path.join(dir_sync, "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView$k.smali"), "r", encoding="utf-8") as f:
+            k_smali = f.read()
+        on_loading_end = k_smali.split(".method public onLoadingEnd(Lao/e;)V")[1].split(".end method")[0]
+        self.assertIn("PlayerControlsSyncHelper;->onOnlineLoadingEnded(Ljava/lang/Object;)V", on_loading_end)
+        self.assertNotIn("removeCallbacksAndMessages", on_loading_end)
+
+        # Online show/lock/hide wiring in LongVodPlayerView
+        with open(os.path.join(dir_sync, "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali"), "r", encoding="utf-8") as f:
+            lp_smali = f.read()
+        self.assertGreaterEqual(lp_smali.count("PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V"), 2)
+        self.assertIn("PlayerControlsSyncHelper;->cancelAutoHide(Ljava/lang/Object;)V", lp_smali)
+
+        # Local player (Portrait/Middle & Landscape) loading end, resume, show/lock, hide wiring in a0
+        with open(os.path.join(dir_sync, "smali_classes6/com/transsion/postdetail/layer/local/a0.smali"), "r", encoding="utf-8") as f:
+            a0_smali = f.read()
+        self.assertIn("PlayerControlsSyncHelper;->onLocalLoadingEnded(Ljava/lang/Object;)V", a0_smali)
+        self.assertIn("PlayerControlsSyncHelper;->cancelAutoHide(Ljava/lang/Object;)V", a0_smali)
+        self.assertGreaterEqual(a0_smali.count("PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V"), 3)
+
+        # JioPlayerUiV2Helper: end action keeps seek/pause INVISIBLE (0x4), Portrait skip hides opposite seek, show restores & kicks
+        with open(os.path.join(dir_sync, "smali_classes2/app/patches/ui/JioPlayerUiV2Helper$4.smali"), "r", encoding="utf-8") as f:
+            jio4 = f.read()
+        self.assertIn("const/4 v3, 0x4", jio4)
+        self.assertNotIn("const/4 v3, 0x0", jio4)
+        with open(os.path.join(dir_sync, "smali_classes2/app/patches/ui/JioPlayerUiV2Helper.smali"), "r", encoding="utf-8") as f:
+            jio = f.read()
+        self.assertIn("PlayerControlsSyncHelper;->restoreCenterButtonsOnShow(Landroid/view/View;)V", jio)
+        self.assertIn("PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V", jio)
+        self.assertIn(':cond_opp_port_fwd', jio)
+
+        # PlayerV2FixesHelper + DoubleTapHelper: loading wrapper, native resume kick, local portrait/land skip isolation, safe reflection
+        with open(os.path.join(dir_sync, "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali"), "r", encoding="utf-8") as f:
+            fixes = f.read()
+        self.assertIn("applyLoadingUiCore(Landroid/view/View;Z)V", fixes)
+        self.assertIn("PlayerControlsSyncHelper;->syncLoadingButtons(Landroid/view/View;Z)V", fixes)
+        self.assertIn(':cond_local_port_hide', fixes)
+        with open(os.path.join(dir_sync, "smali_classes2/app/patches/ui/PlayerV2FixesHelper$15.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V", f.read())
+        with open(os.path.join(dir_sync, "smali_classes6/com/transsion/player/longvideo/ui/DoubleTapHelper.smali"), "r", encoding="utf-8") as f:
+            dt = f.read()
+        self.assertIn("DoubleTapHelper;->kickAutoHideSafe(Ljava/lang/Object;)V", dt)
+        self.assertIn("app.patches.ui.PlayerControlsSyncHelper", dt)
+
+        # Toggle safety: smooth_player_animations enabled alone without modern_video_player_redesign does not ship redesign helper
+        dir_smooth_only = os.path.join(self.temp_dir, "smooth_only_toggle")
+        os.makedirs(os.path.dirname(os.path.join(dir_smooth_only, "smali_classes6/com/transsion/player/longvideo/ui/PlayerAnimationHelper.smali")), exist_ok=True)
+        shutil.copy2(
+            os.path.join(base_dir, "smali_classes6/com/transsion/player/longvideo/ui/PlayerAnimationHelper.smali"),
+            os.path.join(dir_smooth_only, "smali_classes6/com/transsion/player/longvideo/ui/PlayerAnimationHelper.smali"),
+        )
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_smooth_only,
+            app_profile=profile,
+            active_status={"smooth_player_animations": True, "modern_video_player_redesign": False},
+        )
+        self.assertFalse(os.path.exists(os.path.join(dir_smooth_only, "smali_classes2/app/patches/ui/PlayerControlsSyncHelper.smali")))
+        with open(os.path.join(dir_smooth_only, "smali_classes6/com/transsion/player/longvideo/ui/PlayerAnimationHelper.smali"), "r", encoding="utf-8") as f:
+            pa = f.read()
+        self.assertIn("onLoadingChanged(Landroid/view/View;Landroid/view/View;Landroid/view/View;ZZ)V", pa)
+        self.assertNotIn("PlayerControlsSyncHelper", pa)
+
+    def test_modern_dialogs_redesign(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.join(repo_root, "patches/com.community.newroom/base")
+        decompiled_src = os.path.join(repo_root, "scratch/apk_full")
+
+        group = next((g for g in profile.patch_groups if g.id == "modern_dialogs_redesign"), None)
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertEqual(group.hooks, ["patch_dialogs_redesign.py"])
+
+        # Ensure every mapped overlay exists and does not collide with rounded_corners_ui
+        rounded_group = next((g for g in profile.patch_groups if g.id == "rounded_corners_ui"), None)
+        self.assertIsNotNone(rounded_group)
+        self.assertEqual(set(group.files.keys()) & set(rounded_group.files.keys()), set())
+        for rel in group.files:
+            self.assertTrue(os.path.isfile(os.path.join(base_dir, rel)), f"Missing overlay file: {rel}")
+
+        dir_dialogs = os.path.join(self.temp_dir, "modern_dialogs_test")
+        smali_targets = [
+            "smali_classes7/vw/a.smali",
+            "smali_classes7/com/transsion/usercenter/setting/adapter/a.smali",
+            "smali_classes7/com/transsion/usercenter/setting/adapter/c.smali",
+            "smali_classes7/com/transsion/usercenter/setting/dialog/LocaleLanguageListDialog.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadConfirmDialog.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadMoreDialog.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/l.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/ClearHistoryDialog.smali",
+        ]
+        for rel in smali_targets:
+            src = os.path.join(decompiled_src, rel)
+            dst = os.path.join(dir_dialogs, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_dialogs,
+            app_profile=profile,
+            active_status={"rounded_corners_ui": True, "modern_dialogs_redesign": True},
+        )
+
+        # Shared hook-written layouts & drawables take modern dark glass + capsule pills
+        with open(os.path.join(dir_dialogs, "res/layout/dialog_download_more.xml"), "r", encoding="utf-8") as f:
+            more_xml = f.read()
+        self.assertIn("@drawable/bg_modern_bottom_sheet", more_xml)
+        self.assertIn("@drawable/bg_modern_pill_secondary", more_xml)
+        self.assertIn("@id/recycler_view", more_xml)
+        self.assertIn("@id/tv_cancel", more_xml)
+
+        with open(os.path.join(dir_dialogs, "res/drawable/libui_common_dialog_bg.xml"), "r", encoding="utf-8") as f:
+            dlg_bg = f.read()
+        self.assertIn("#ff14141c", dlg_bg)
+        self.assertIn("#2effffff", dlg_bg)
+
+        with open(os.path.join(dir_dialogs, "res/drawable/bg_shape_confirm_dialog_btn.xml"), "r", encoding="utf-8") as f:
+            confirm_btn_bg = f.read()
+        self.assertIn("#ff1e1e28", confirm_btn_bg)
+        self.assertIn("22.0dp", confirm_btn_bg)
+
+        # Static layout overlays copied and preserve ViewBinding IDs
+        with open(os.path.join(dir_dialogs, "res/layout/dialog_locale_language.xml"), "r", encoding="utf-8") as f:
+            lang_xml = f.read()
+        self.assertIn("@drawable/bg_modern_bottom_sheet", lang_xml)
+        self.assertIn("@drawable/bg_modern_pill_secondary", lang_xml)
+
+        with open(os.path.join(dir_dialogs, "res/layout/dialog_download_confirm.xml"), "r", encoding="utf-8") as f:
+            cfm_xml = f.read()
+        self.assertIn("@drawable/bg_modern_dialog_card", cfm_xml)
+        self.assertIn("@drawable/bg_modern_pill_secondary", cfm_xml)
+        self.assertIn("@drawable/bg_modern_pill_crimson", cfm_xml)
+
+        # Smali hooks wired cleanly and vw/a.c exposed
+        with open(os.path.join(dir_dialogs, "smali_classes7/vw/a.smali"), "r", encoding="utf-8") as f:
+            self.assertIn(".field public c:Z", f.read())
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsion/usercenter/setting/adapter/a.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("DialogRedesignHelper;->bindLanguageOption(", f.read())
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsion/usercenter/setting/adapter/c.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("DialogRedesignHelper;->bindLanguageOption(", f.read())
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsion/usercenter/setting/dialog/LocaleLanguageListDialog.smali"), "r", encoding="utf-8") as f:
+            ld_smali = f.read()
+            self.assertIn("DialogRedesignHelper;->attachPressBounce(", ld_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", ld_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/DownloadConfirmDialog.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("DialogRedesignHelper;->styleConfirmButtons(", f.read())
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/DownloadMoreDialog.smali"), "r", encoding="utf-8") as f:
+            dm_smali = f.read()
+            self.assertIn("DialogRedesignHelper;->attachPressBounce(", dm_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", dm_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/l.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("DialogRedesignHelper;->bindMoreActionItem(", f.read())
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/ClearHistoryDialog.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("DialogRedesignHelper;->styleClearHistoryViews(", f.read())
+
+        # Toggle safety: rounded_corners_ui without modern_dialogs_redesign leaves DialogRedesignHelper unapplied
+        dir_off = os.path.join(self.temp_dir, "modern_dialogs_off_test")
+        for rel in smali_targets:
+            dst = os.path.join(dir_off, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(os.path.join(decompiled_src, rel), dst)
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_off,
+            app_profile=profile,
+            active_status={"rounded_corners_ui": True, "modern_dialogs_redesign": False},
+        )
+        self.assertFalse(os.path.exists(os.path.join(dir_off, "smali_classes2/app/patches/ui/DialogRedesignHelper.smali")))
+        with open(os.path.join(dir_off, "smali_classes7/com/transsnet/downloader/dialog/DownloadConfirmDialog.smali"), "r", encoding="utf-8") as f:
+            self.assertNotIn("DialogRedesignHelper", f.read())
+
+    def test_set_local_app_version_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+
+        group = next((g for g in profile.patch_groups if g.id == "set_local_app_version"), None)
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertEqual(group.hooks, ["patch_local_app_version.py"])
+        self.assertEqual(group.files, {})
+
+        # Case 1: Standalone enabled updates apktool.yml & plain XML attributes without altering server classes
+        dir_on = os.path.join(self.temp_dir, "local_version_on")
+        os.makedirs(dir_on, exist_ok=True)
+        with open(os.path.join(dir_on, "apktool.yml"), "w", encoding="utf-8") as f:
+            f.write(
+                "version: 3.0.3\n"
+                "apkFileName: MovieBox_4.0.apk\n"
+                "versionInfo:\n"
+                "  versionCode: 90020128\n"
+                "  versionName: 4.0.02.0903.02\n"
+            )
+        with open(os.path.join(dir_on, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
+            f.write(
+                '<?xml version="1.0" encoding="utf-8"?>\n'
+                '<manifest xmlns:android="http://schemas.android.com/apk/res/android" '
+                'package="com.community.newroom" android:versionCode="90020128" android:versionName="4.0.02.0903.02">\n'
+                "    <application/>\n"
+                "</manifest>\n"
+            )
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_on,
+            app_profile=profile,
+            active_status={"set_local_app_version": True},
+        )
+        pkg, ver_name, ver_code = ApktoolRunner.parse_package_and_version(dir_on)
+        self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "1.0", "90020129"))
+        with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
+            yml = f.read()
+        self.assertEqual(yml.count("versionInfo:"), 1)
+        self.assertIn("  versionCode: 90020129\n", yml)
+        self.assertIn("  versionName: 1.0\n", yml)
+        with open(os.path.join(dir_on, "AndroidManifest.xml"), "r", encoding="utf-8") as f:
+            xml = f.read()
+        self.assertIn('android:versionCode="90020129"', xml)
+        self.assertIn('android:versionName="1.0"', xml)
+        self.assertFalse(os.path.exists(os.path.join(dir_on, "smali_classes5/com/transsion/core/utils/a.smali")))
+
+        # Idempotent re-apply keeps single versionInfo block
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_on,
+            app_profile=profile,
+            active_status={"set_local_app_version": True},
+        )
+        with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
+            self.assertEqual(f.read().count("versionInfo:"), 1)
+
+        # Case 2: Toggling OFF leaves apktool.yml untouched even while server spoofing is active
+        dir_off = os.path.join(self.temp_dir, "local_version_off")
+        os.makedirs(dir_off, exist_ok=True)
+        with open(os.path.join(dir_off, "apktool.yml"), "w", encoding="utf-8") as f:
+            f.write("version: 3.0.3\nversionInfo:\n  versionCode: 90020128\n  versionName: 4.0.02.0903.02\n")
+        with open(os.path.join(dir_off, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
+            f.write('<manifest package="com.community.newroom"/>\n')
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_off,
+            app_profile=profile,
+            active_status={"set_local_app_version": False, "spoof_app_version": True},
+        )
+        _, off_name, off_code = ApktoolRunner.parse_package_and_version(dir_off)
+        self.assertEqual((off_name, off_code), ("4.0.02.0903.02", "90020128"))
+
+        # Case 3: Combined with spoof_app_version & bypass_download_stream_ads keeps server versions intact
+        dir_comb = os.path.join(self.temp_dir, "local_version_combined")
+        os.makedirs(dir_comb, exist_ok=True)
+        with open(os.path.join(dir_comb, "apktool.yml"), "w", encoding="utf-8") as f:
+            f.write("version: 3.0.3\napkFileName: MovieBox_4.0.apk\n")
+        with open(os.path.join(dir_comb, "AndroidManifest.xml"), "wb") as f:
+            f.write(b"\x03\x00\x08\x00binary")
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_comb,
+            app_profile=profile,
+            active_status={
+                "set_local_app_version": True,
+                "spoof_app_version": True,
+                "bypass_download_stream_ads": True,
+            },
+        )
+        _, comb_name, comb_code = ApktoolRunner.parse_package_and_version(dir_comb)
+        self.assertEqual((comb_name, comb_code), ("1.0", "90020129"))
+        with open(os.path.join(dir_comb, "AndroidManifest.xml"), "rb") as f:
+            self.assertEqual(f.read(), b"\x03\x00\x08\x00binary")
+        with open(os.path.join(dir_comb, "smali_classes2/com/blankj/utilcode/util/c.smali"), "r", encoding="utf-8") as f:
+            self.assertIn('"99.9.99"', f.read())
+        with open(os.path.join(dir_comb, "smali_classes5/com/transsion/core/utils/a.smali"), "r", encoding="utf-8") as f:
+            self.assertIn('"4.0.04.1127.03"', f.read())
+        with open(os.path.join(dir_comb, "smali_classes4/pg/b.smali"), "r", encoding="utf-8") as f:
+            self.assertIn('"4.0.04.1127.03"', f.read())
+
+    def test_modern_ranking_blur_header(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.join(repo_root, "patches/com.community.newroom/base")
+        decompiled_src = os.path.join(repo_root, "scratch/apk_full")
+
+        group = next((g for g in profile.patch_groups if g.id == "modern_ranking_blur_header"), None)
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertEqual(group.hooks, ["patch_ranking_blur_header.py"])
+        for rel in group.files:
+            self.assertTrue(os.path.isfile(os.path.join(base_dir, rel)), f"Missing overlay file: {rel}")
+
+        dir_rank = os.path.join(self.temp_dir, "modern_ranking_test")
+        for rel in (
+            "smali_classes5/com/transsion/home/fragment/rank/RankAllFragment.smali",
+            "smali_classes5/com/transsion/home/fragment/rank/RankListFragment.smali",
+        ):
+            src = os.path.join(decompiled_src, rel)
+            dst = os.path.join(dir_rank, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_rank,
+            app_profile=profile,
+            active_status={"modern_home_top_header": True, "modern_ranking_blur_header": True},
+        )
+
+        # Layout places blur target behind ProgressiveBlurHeaderView behind rank_all_title
+        with open(os.path.join(dir_rank, "res/layout/fragment_rank_all.xml"), "r", encoding="utf-8") as f:
+            rank_all_xml = f.read()
+        self.assertLess(rank_all_xml.index('android:tag="miku_blur_target"'), rank_all_xml.index("ProgressiveBlurHeaderView"))
+        self.assertLess(rank_all_xml.index("ProgressiveBlurHeaderView"), rank_all_xml.index("@id/rank_all_title"))
+
+        with open(os.path.join(dir_rank, "res/layout/fragment_rank_list.xml"), "r", encoding="utf-8") as f:
+            self.assertIn('android:clipToPadding="false"', f.read())
+
+        # ProgressiveBlurHeaderView recognizes miku_blur_target
+        with open(os.path.join(dir_rank, "smali_classes2/app/patches/ui/ProgressiveBlurHeaderView.smali"), "r", encoding="utf-8") as f:
+            self.assertIn('"miku_blur_target"', f.read())
+
+        # RankAllFragment wired transparent TitleLayout, bounce, header sizing, and Compose contentPadding (0xfa)
+        with open(os.path.join(dir_rank, "smali_classes5/com/transsion/home/fragment/rank/RankAllFragment.smali"), "r", encoding="utf-8") as f:
+            raf = f.read()
+        self.assertIn("setTitleBackgroundColor(I)Lcom/tn/lib/view/TitleLayout;", raf)
+        self.assertIn("setViewLineVisible(Z)Lcom/tn/lib/view/TitleLayout;", raf)
+        self.assertIn("RankingBlurHelper;->setupHeaderAndBounce(", raf)
+        self.assertIn("RankingBlurHelper;->getSidebarTopPaddingDp(", raf)
+        self.assertIn("const/16 v16, 0xfa", raf)
+
+        # RankListFragment applies full-bleed top clearance
+        with open(os.path.join(dir_rank, "smali_classes5/com/transsion/home/fragment/rank/RankListFragment.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("RankingBlurHelper;->applyListTopPadding(", f.read())
+
+        # Toggle off leaves Ranking untouched
+        dir_off = os.path.join(self.temp_dir, "modern_ranking_off_test")
+        src = os.path.join(decompiled_src, "smali_classes5/com/transsion/home/fragment/rank/RankAllFragment.smali")
+        dst = os.path.join(dir_off, "smali_classes5/com/transsion/home/fragment/rank/RankAllFragment.smali")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(src, dst)
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_off,
+            app_profile=profile,
+            active_status={"modern_home_top_header": True, "modern_ranking_blur_header": False},
+        )
+        self.assertFalse(os.path.exists(os.path.join(dir_off, "smali_classes2/app/patches/ui/RankingBlurHelper.smali")))
+        with open(dst, "r", encoding="utf-8") as f:
+            self.assertNotIn("RankingBlurHelper", f.read())
+
+    def test_local_download_player_play_pause_sync(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.join(repo_root, "patches/com.community.newroom/base")
+        dir_local = os.path.join(self.temp_dir, "local_play_pause_sync")
+        target_files = [
+            "smali_classes2/app/patches/ui/JioPlayerSettingsHelper.smali",
+            "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali",
+            "smali_classes6/com/transsion/postdetail/layer/local/a0.smali",
+            "smali_classes6/com/transsion/postdetail/layer/local/u0.smali",
+            "smali_classes6/com/transsion/postdetail/layer/local/LocalVideoMiddleLayer.smali",
+        ]
+        for rel in target_files:
+            src = os.path.join(base_dir, rel)
+            dst = os.path.join(dir_local, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_local,
+            app_profile=profile,
+            active_status={"modern_video_player_redesign": True},
+        )
+
+        # Offline ConstraintLayout$b brightness/volume slider positioning (no ConstraintLayout$LayoutParams crash)
+        with open(os.path.join(dir_local, "smali_classes2/app/patches/ui/JioPlayerSettingsHelper.smali"), "r", encoding="utf-8") as f:
+            jio_settings = f.read()
+        self.assertIn("Landroidx/constraintlayout/widget/ConstraintLayout$b;->i:I", jio_settings)
+        self.assertIn("Landroidx/constraintlayout/widget/ConstraintLayout$b;->t:I", jio_settings)
+        self.assertNotIn("Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;", jio_settings)
+
+        # Landscape u0.u2(Z) restores classic button sync via onLocalLandPlayPauseChanged
+        with open(os.path.join(dir_local, "smali_classes6/com/transsion/postdetail/layer/local/u0.smali"), "r", encoding="utf-8") as f:
+            u0_smali = f.read()
+        u0_u2 = u0_smali.split(".method public u2(Z)V")[1].split(".end method")[0]
+        self.assertIn("PlayerV2FixesHelper;->onLocalLandPlayPauseChanged(Ljava/lang/Object;Landroid/view/View;Z)V", u0_u2)
+        self.assertNotIn("onLocalLoadingChanged", u0_u2)
+
+        # Base a0.onIsPlayingChanged(Z) remains clean (no buffering flicker) and a0.u2 delegates updateLocalPlayPauseMorph
+        with open(os.path.join(dir_local, "smali_classes6/com/transsion/postdetail/layer/local/a0.smali"), "r", encoding="utf-8") as f:
+            a0_smali = f.read()
+        a0_u2 = a0_smali.split(".method public u2(Z)V")[1].split(".end method")[0]
+        self.assertIn("PlayerV2FixesHelper;->updateLocalPlayPauseMorph(Landroid/view/View;Z)V", a0_u2)
+        a0_ipc = a0_smali.split(".method public onIsPlayingChanged(Z)V")[1].split(".end method")[0]
+        self.assertNotIn("onLocalIsPlayingChanged", a0_ipc)
+
+        # PlayerV2FixesHelper restores classic ic_player_pause/play and clean progress sync
+        with open(os.path.join(dir_local, "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali"), "r", encoding="utf-8") as f:
+            fixes = f.read()
+        for sym in (
+            "applyLocalLandPauseIcon(Landroid/view/View;ZZ)V",
+            "syncLocalLandPauseFromPlayer(Ljava/lang/Object;Landroid/view/View;)V",
+            "onLocalLandPlayPauseChanged(Ljava/lang/Object;Landroid/view/View;Z)V",
+            "resolveLocalLoadingEndPlaying(Ljava/lang/Object;Landroid/view/View;)Z",
+            "hasRecentMorphTransition(Landroid/view/View;)Z",
+        ):
+            self.assertIn(sym, fixes)
+
+    def test_download_dub_season_grid_borders_and_overlay_selectors(self):
+        """Verify dub/season multi-episode fixes, horizontal range pills, OLED-safe borders, and overlay selectors."""
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.join(repo_root, "patches/com.community.newroom/base")
+
+        dir_dl = os.path.join(self.temp_dir, "dl_six_fixes_test")
+        # Seed static files that our hooks expect or that we assert directly
+        for rel in (
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment.smali",
+            "smali_classes2/app/patches/downloader/DownloadSpeedHelper.smali",
+            "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper.smali",
+        ):
+            src = os.path.join(base_dir, rel)
+            dst = os.path.join(dir_dl, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+
+        mock_smali = {
+            "smali/com/transsnet/downloader/util/DownloadUtil.smali": (
+                ".class public final Lcom/transsnet/downloader/util/DownloadUtil;\n"
+                ".method public final A(Ljava/util/List;II)Lkotlin/Pair;\n"
+                "    .locals 1\n"
+                "    const/4 v0, 0x0\n"
+                "    return-object v0\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupFragment.smali": (
+                ".class public Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n"
+                ".method public constructor <init>()V\n"
+                "    .locals 2\n"
+                "    const/16 v0, 0x14\n\n"
+                "    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->J:I\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final Y0()I\n"
+                "    .locals 2\n"
+                "    add-int/lit8 v1, v1, 0x13\n"
+                "    return v1\n"
+                ".end method\n"
+                ".method private final Z0()I\n"
+                "    .locals 2\n"
+                "    iget v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->E:I\n"
+                "    return v0\n"
+                ".end method\n"
+                ".method public final loadData()V\n"
+                "    .locals 18\n"
+                "    const/16 v16, 0x78\n\n"
+                "    const/16 v17, 0x0\n\n"
+                "    const/4 v7, 0x2\n\n"
+                "    const/4 v8, 0x0\n\n"
+                "    const/4 v9, 0x0\n\n"
+                "    const/16 v14, 0x398\n\n"
+                "    const/4 v15, 0x0\n\n"
+                "    const/4 v5, 0x1\n\n"
+                "    const/4 v6, 0x0\n\n"
+                "    const/4 v7, 0x0\n\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final startLoading()V\n"
+                "    .locals 2\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final hideLoading()V\n"
+                "    .locals 2\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private static final i1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;Lcom/transsnet/downloader/bean/DownloadListBean;)Lkotlin/Unit;\n"
+                "    .locals 17\n"
+                "    invoke-static/range {v6 .. v16}, Lcom/transsnet/downloader/util/DownloadUtil;->y(Lcom/transsnet/downloader/util/DownloadUtil;Lcom/transsnet/downloader/bean/DownloadListBean;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-direct {v0, v1, v2}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->y1(Ljava/util/List;Z)V\n\n"
+                "    return-object v0\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/widget/DownloadGridTabView.smali": (
+                ".class public final Lcom/transsnet/downloader/widget/DownloadGridTabView;\n"
+                ".method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V\n"
+                "    .locals 2\n"
+                "    new-instance p2, Lcom/tn/lib/view/layoutmanager/NpaGridLayoutManager;\n\n"
+                "    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;\n\n"
+                "    move-result-object p3\n\n"
+                "    const/4 v0, 0x4\n\n"
+                "    invoke-direct {p2, p3, v0}, Lcom/tn/lib/view/layoutmanager/NpaGridLayoutManager;-><init>(Landroid/content/Context;I)V\n"
+                "    const/16 p3, 0x8\n\n"
+                "    invoke-static {p3}, Ldk/a;->b(I)I\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method private final b(ILcom/transsnet/downloader/widget/e;)V\n"
+                "    .locals 3\n"
+                "    :cond_1\n"
+                "    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadGridTabView;->d:Lkotlin/jvm/functions/Function2;\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/widget/d.smali": (
+                ".class public final Lcom/transsnet/downloader/widget/d;\n"
+                ".method private final D1(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z)V\n"
+                "    .locals 4\n"
+                "    iget-object v0, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;\n\n"
+                "    invoke-virtual {v0, p2}, Landroid/view/View;->setSelected(Z)V\n\n"
+                "    invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V\n\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog.smali": (
+                ".class public Lcom/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog;\n"
+                ".method public initViewData()V\n"
+                "    .locals 6\n"
+                "    # Lcom/transsnet/downloader/dialog/c;\n"
+                "    iget-boolean v1, p0, Lcom/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog;->p:Z\n"
+                "    :cond_0\n"
+                "    iget-object v1, v0, Lpy/u;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n"
+                "    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0()I\n\n"
+                "    move-result v2\n\n"
+                "    iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method public retryLoadData()V\n"
+                "    .locals 0\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadSeasonsSelectFragment.smali": (
+                ".class public Lcom/transsnet/downloader/dialog/DownloadSeasonsSelectFragment;\n"
+                ".method public initViewData()V\n"
+                "    .locals 8\n"
+                "    # Lcom/transsnet/downloader/dialog/x;\n"
+                "    iget-boolean v3, p0, Lcom/transsnet/downloader/dialog/DownloadSeasonsSelectFragment;->n:Z\n"
+                "    :cond_3\n"
+                "    iget-object v3, v1, Lpy/j0;->b:Lcom/noober/background/view/BLConstraintLayout;\n\n"
+                "    invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;\n\n"
+                "    move-result-object v3\n\n"
+                "    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->o0()I\n\n"
+                "    move-result v4\n\n"
+                "    iput v4, v3, Landroid/view/ViewGroup$LayoutParams;->height:I\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali": (
+                ".class public Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;\n"
+                ".method private final B0(I)V\n"
+                "    .locals 7\n"
+                '    const-string v0, "download_ana_series"\n'
+                "    invoke-virtual {p0, v2}, Landroidx/fragment/app/DialogFragment;->setCancelable(Z)V\n\n"
+                "    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->t0()V\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method public onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;\n"
+                "    .locals 3\n"
+                "    iget-boolean v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->p:Z\n\n"
+                "    if-eqz v1, :cond_0\n\n"
+                "    const/high16 v1, 0x3f000000    # 0.5f\n\n"
+                "    :cond_0\n"
+                "    const/4 v2, 0x0\n\n"
+                "    invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V\n\n"
+                "    invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V\n\n"
+                "    :cond_2\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+        }
+        for rel, body in mock_smali.items():
+            full = os.path.join(dir_dl, rel)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8") as f:
+                f.write(body)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_dl,
+            app_profile=profile,
+            active_status={
+                "rounded_corners_ui": True,
+                "modern_dialogs_redesign": True,
+                "modern_video_player_redesign": True,
+            },
+        )
+
+        # 1. DownloadUtil.A falls back when saved resolution missing & takes max(epNum, maxEp)
+        with open(os.path.join(dir_dl, "smali/com/transsnet/downloader/util/DownloadUtil.smali"), "r", encoding="utf-8") as f:
+            du = f.read()
+        self.assertIn(":cond_fallback_max", du)
+        self.assertIn("ResourcesSeason;->getMaxEp()I", du)
+
+        # 2. GroupMainFragment R1 uses z->A, per-season epFrom=1..min(50), resets F/B/G/C/D on dub change
+        with open(os.path.join(dir_dl, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment.smali"), "r", encoding="utf-8") as f:
+            gm = f.read()
+        self.assertIn(":cond_r1_ep_cap", gm)
+        self.assertIn("sub-int v2, v19, v18", gm)
+        self.assertIn("iput-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->B:Lcom/transsion/baseui/widget/magicindicator/ORCommonNavigator;", gm)
+        self.assertIn(":cond_b2_maxep_ok", gm)
+
+        # 3. GroupFragment Z0 & loadData perPage=50
+        with open(os.path.join(dir_dl, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorGroupFragment.smali"), "r", encoding="utf-8") as f:
+            gf = f.read()
+        self.assertNotIn("DownloadReDetectorGroupFragment;->E:I", gf.split(".method private final Z0()I")[1].split(".end method")[0])
+        self.assertIn("const/16 v16, 0x68", gf)
+        self.assertIn("const/16 v9, 0x32", gf)
+        self.assertIn("const/16 v14, 0x388", gf)
+        self.assertIn("const/16 v7, 0x32", gf)
+
+        # 4. Horizontal single-row range tabs & bordered pills
+        with open(os.path.join(dir_dl, "smali_classes7/com/transsnet/downloader/widget/DownloadGridTabView.smali"), "r", encoding="utf-8") as f:
+            gt = f.read()
+        self.assertIn("NpaLinearLayoutManager;-><init>(Landroid/content/Context;IZ)V", gt)
+        self.assertIn("smoothScrollToPosition(I)V", gt)
+        with open(os.path.join(dir_dl, "smali_classes7/com/transsnet/downloader/widget/d.smali"), "r", encoding="utf-8") as f:
+            da = f.read()
+        self.assertIn("selector_download_resolution_bg:I", da)
+        self.assertIn("const/4 v2, -0x2", da)
+
+        # 5. OLED-safe borders on pills, dropdowns, episode rows, and selector rows
+        for res_rel, token in (
+            ("res/drawable/p_v2_resolution_ratio_1_bg.xml", "<stroke"),
+            ("res/drawable/p_v2_resolution_ratio_2_bg.xml", "#80FFDFB0"),
+            ("res/drawable/p_v2_resolution_ratio_3_bg.xml", "#30FFFFFF"),
+            ("res/drawable/selector_download_resolution_bg.xml", "#30FFFFFF"),
+            ("res/drawable/selector_download_episode_card_bg.xml", "#26FFFFFF"),
+            ("res/drawable/selector_download_sel_option_bg.xml", "#2BFFFFFF"),
+            ("res/drawable/bg_modern_bottom_sheet.xml", "#14141C"),
+            ("res/layout/item_bottom_dialog_download_ana_group.xml", "@drawable/selector_download_episode_card_bg"),
+            ("res/layout/item_download_sel_dialog.xml", "@drawable/selector_download_sel_option_bg"),
+            ("res/layout/layout_download_re_resolution_tab.xml", 'app:bl_stroke_width="1.0dp"'),
+        ):
+            with open(os.path.join(dir_dl, res_rel), "r", encoding="utf-8") as f:
+                self.assertIn(token, f.read())
+
+        # 6. Overlay selectors + unified slide animation
+        with open(os.path.join(dir_dl, "smali_classes7/com/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog.smali"), "r", encoding="utf-8") as f:
+            aud = f.read()
+        self.assertIn("onCreateAnimation(IZI)Landroid/view/animation/Animation;", aud)
+        self.assertIn("R$anim;->enter_bottom_menu:I", aud)
+        self.assertIn("mul-int/lit8 v2, v2, 0x3e", aud)
+        with open(os.path.join(dir_dl, "smali_classes7/com/transsnet/downloader/dialog/DownloadSeasonsSelectFragment.smali"), "r", encoding="utf-8") as f:
+            sea = f.read()
+        self.assertIn("mul-int/lit8 v4, v4, 0x3e", sea)
+        self.assertIn("const/high16 v4, -0x80000000", sea)
+        with open(os.path.join(dir_dl, "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali"), "r", encoding="utf-8") as f:
+            md = f.read()
+        self.assertIn(":cond_overlay_open", md)
+        self.assertIn(":cond_close_overlay", md)
+        self.assertIn("invoke-virtual {v4, v2}, Landroidx/fragment/app/w;->r(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;", md)
+        self.assertIn(":cond_overlay_tag_ready", md)
+        self.assertIn("applyBorderedSheetSurface", aud)
+        self.assertIn("applyBorderedSheetSurface", sea)
+
+    def test_unified_loading_blocks_play_pause_and_oled_sheet_matching(self):
+        import importlib.util
+
+        with open(
+            os.path.join(WORKSPACE, "patches", "com.community.newroom", "base", "smali_classes2", "app", "patches", "ui", "PlayerV2FixesHelper.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            p2 = f.read()
+        self.assertIn("sFetchLoadingActive:Z", p2)
+        self.assertIn(".method public static isPlayPauseBlockedByLoading(Landroid/view/View;)Z", p2)
+        self.assertIn(".method public static setStreamFetchLoading(Ljava/lang/Object;Landroid/view/ViewGroup;Z)Z", p2)
+        self.assertIn("miku_fetch_loading", p2)
+
+        with open(
+            os.path.join(WORKSPACE, "patches", "com.community.newroom", "base", "smali_classes6", "com", "transsion", "player", "longvideo", "ui", "PlayerAnimationHelper.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            pah = f.read()
+        self.assertIn("PlayerV2FixesHelper;->isPlayPauseBlockedByLoading(Landroid/view/View;)Z", pah)
+
+        with open(
+            os.path.join(WORKSPACE, "patches", "com.community.newroom", "base", "smali_classes2", "app", "patches", "ui", "OledModeHelper.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            oled = f.read()
+        self.assertIn("0x14141c", oled)
+        self.assertIn("0xa0a0c", oled)
+
+        with open(
+            os.path.join(WORKSPACE, "patches", "com.community.newroom", "base", "smali_classes2", "app", "patches", "ui", "PortraitSettingsSheetHelper.smali"),
+            "r",
+            encoding="utf-8",
+        ) as f:
+            ps = f.read()
+        self.assertIn(".method public static applyBorderedSheetSurface(Landroid/view/View;)V", ps)
+        self.assertIn("applyOledIfEnabled", ps)
+
+        dir_stream = tempfile.mkdtemp(prefix="test_stream_load_")
+        self.addCleanup(shutil.rmtree, dir_stream, True)
+        for rel in (
+            "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali",
+            "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali",
+        ):
+            src = os.path.join(WORKSPACE, "patches", "com.community.newroom", "base", rel)
+            dst = os.path.join(dir_stream, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+        hook_path = os.path.join(WORKSPACE, "patches", "com.community.newroom", "hooks", "patch_video_player_redesign.py")
+        spec = importlib.util.spec_from_file_location("patch_video_player_redesign_test", hook_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.apply_hook(dir_stream, None, verbose=False)
+        with open(os.path.join(dir_stream, "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali"), "r", encoding="utf-8") as f:
+            sd = f.read()
+        self.assertIn("PlayerV2FixesHelper;->setStreamFetchLoading", sd)
+        self.assertIn('"miku_fetch_loading"', sd)
+        with open(os.path.join(dir_stream, "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali"), "r", encoding="utf-8") as f:
+            lv = f.read()
+        self.assertIn("PlayerV2FixesHelper;->isPlayPauseBlockedByLoading", lv)
 
 
 if __name__ == "__main__":

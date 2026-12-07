@@ -46,6 +46,17 @@
     .line 534
     iget-object v0, p0, Lapp/patches/ui/JioPlayerUiV2Helper$4;->val$centerLayout:Landroid/view/View;
 
+    invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->handleCenterHideIfLoading(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_proceed_skip_end
+
+    return-void
+
+    :cond_proceed_skip_end
+    iget-object v0, p0, Lapp/patches/ui/JioPlayerUiV2Helper$4;->val$centerLayout:Landroid/view/View;
+
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
@@ -87,7 +98,7 @@
     move-result-object v0
 
     .line 541
-    const/4 v3, 0x0
+    const/4 v3, 0x4
 
     if-eqz v1, :cond_0
 

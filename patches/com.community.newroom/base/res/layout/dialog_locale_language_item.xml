@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="46.0dp"
+    android:layout_marginBottom="2.0dp"
+    android:background="@drawable/bg_modern_sheet_option_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="14.0dp"
+    android:paddingRight="14.0dp">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/tv_language"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical|start"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="#ffd8d8df"
+        android:textSize="15.0sp" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_width="18.0dp"
+        android:layout_height="18.0dp"
+        android:layout_marginStart="12.0dp"
+        android:src="@drawable/ic_modern_sheet_check"
+        android:tag="miku_check_icon"
+        android:visibility="gone" />
+</LinearLayout>

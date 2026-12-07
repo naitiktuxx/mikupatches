@@ -720,7 +720,89 @@
     return-void
 .end method
 
-.method private static varargs applyPressFeedback([Landroid/view/View;)V
+.method public static attachPressFeedbackView(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x1
+
+    new-array v0, v0, [Landroid/view/View;
+
+    const/4 v1, 0x0
+
+    aput-object p0, v0, v1
+
+    invoke-static {v0}, Lapp/patches/ui/JioPlayerSettingsHelper;->applyPressFeedback([Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private static syncRestrictedScrollLock(Landroid/view/View;Z)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/view/View;->getRootView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    move-object v0, p0
+
+    :cond_1
+    const-string v1, "ivBack"
+
+    invoke-static {v0, v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->attachPressFeedbackView(Landroid/view/View;)V
+
+    const-string v1, "toolbar_layout"
+
+    invoke-static {v0, v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    instance-of p0, v1, Lcom/google/android/material/appbar/AppBarLayout$e;
+
+    if-eqz p0, :cond_3
+
+    check-cast v1, Lcom/google/android/material/appbar/AppBarLayout$e;
+
+    if-eqz p1, :cond_2
+
+    const/4 p0, 0x0
+
+    goto :goto_0
+
+    :cond_2
+    const/16 p0, 0x15
+
+    :goto_0
+    invoke-virtual {v1, p0}, Lcom/google/android/material/appbar/AppBarLayout$e;->g(I)V
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_3
+    return-void
+.end method
+
+.method public static varargs applyPressFeedback([Landroid/view/View;)V
     .locals 5
 
     .line 211
@@ -1281,6 +1363,52 @@
 
     invoke-static {v4}, Lapp/patches/ui/JioPlayerSettingsHelper;->applyPressFeedback([Landroid/view/View;)V
 
+    move-object/from16 v0, p0
+
+    invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getRootView()Landroid/view/View;
+
+    move-result-object v1
+
+    const-string v2, "layout_top_tool_bar"
+
+    invoke-static {v0, v2}, Lapp/patches/ui/JioPlayerSettingsHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-nez v2, :cond_13_top_back
+
+    if-eqz v1, :cond_13_top_back
+
+    const-string v2, "layout_top_tool_bar"
+
+    invoke-static {v1, v2}, Lapp/patches/ui/JioPlayerSettingsHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v2
+
+    :cond_13_top_back
+    if-eqz v2, :cond_13_top_back_done
+
+    const-string v3, "iv_back"
+
+    invoke-static {v2, v3}, Lapp/patches/ui/JioPlayerSettingsHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lapp/patches/ui/JioPlayerSettingsHelper;->attachPressFeedbackView(Landroid/view/View;)V
+
+    :cond_13_top_back_done
+    if-eqz v1, :cond_13_back
+
+    const-string v2, "ivBack"
+
+    invoke-static {v1, v2}, Lapp/patches/ui/JioPlayerSettingsHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->attachPressFeedbackView(Landroid/view/View;)V
+
+    :cond_13_back
+
     .line 387
     move-object/from16 v0, p0
 
@@ -1419,6 +1547,17 @@
     .line 871
     :cond_3
     :goto_1
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->isLocalDetailScreen(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_online_hot_zone
+
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->neutralizeLocalHeaderDescription(Landroid/view/View;)V
+
+    return-void
+
+    :cond_online_hot_zone
     const-string v0, "v_detail_hot_zone"
 
     invoke-static {p0, v0}, Lapp/patches/ui/JioPlayerSettingsHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -3260,6 +3399,8 @@
     .line 968
     invoke-virtual {p1, v3}, Landroid/view/View;->setEnabled(Z)V
 
+    invoke-virtual {p1, v3}, Landroid/view/View;->setClickable(Z)V
+
     .line 970
     :cond_6
     if-eqz p2, :cond_8
@@ -3281,6 +3422,8 @@
     .line 973
     invoke-virtual {p2, v1}, Landroid/view/View;->setEnabled(Z)V
 
+    invoke-virtual {p2, v1}, Landroid/view/View;->setClickable(Z)V
+
     .line 975
     :cond_8
     return-void
@@ -3300,6 +3443,8 @@
 
     invoke-virtual {p1, p0}, Landroid/view/View;->setEnabled(Z)V
 
+    invoke-virtual {p1, p0}, Landroid/view/View;->setClickable(Z)V
+
     .line 959
     :cond_a
     if-eqz p2, :cond_b
@@ -3309,6 +3454,8 @@
     invoke-virtual {p2, v0}, Landroid/view/View;->setAlpha(F)V
 
     invoke-virtual {p2, p0}, Landroid/view/View;->setEnabled(Z)V
+
+    invoke-virtual {p2, p0}, Landroid/view/View;->setClickable(Z)V
 
     .line 960
     :cond_b
@@ -4298,6 +4445,8 @@
 
     move-result v1
 
+    invoke-static {p0, v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->syncRestrictedScrollLock(Landroid/view/View;Z)V
+
     if-eqz v1, :cond_not_restricted
 
     const-string v1, "resourceDetectorGroup"
@@ -4317,6 +4466,11 @@
     goto :goto_share
 
     :cond_not_restricted
+    if-nez p1, :cond_has_subj
+
+    invoke-static {p0, v0}, Lapp/patches/ui/JioPlayerSettingsHelper;->syncRestrictedScrollLock(Landroid/view/View;Z)V
+
+    :cond_has_subj
     if-eqz p2, :cond_1
 
     .line 900
@@ -5085,6 +5239,144 @@
     return-object p0
 .end method
 
+.method private static getSafeLandscapeSliderMargin(Landroid/content/Context;Landroid/view/View;Landroid/view/ViewGroup;Z)I
+    .locals 4
+
+    const/high16 v0, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v0}, Lapp/patches/ui/JioPlayerSettingsHelper;->dp(Landroid/content/Context;F)I
+
+    move-result v0
+
+    const/high16 v1, 0x42880000    # 68.0f
+
+    invoke-static {p0, v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->dp(Landroid/content/Context;F)I
+
+    move-result p0
+
+    if-eqz p2, :cond_layout_dir
+
+    invoke-virtual {p2}, Landroid/view/View;->getLayoutDirection()I
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_layout_dir
+
+    xor-int/lit8 p3, p3, 0x1
+
+    :cond_layout_dir
+    const/4 v1, 0x0
+
+    if-eqz p2, :cond_try_view_insets
+
+    invoke-virtual {p2}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
+
+    move-result-object p2
+
+    goto :goto_check_insets
+
+    :cond_try_view_insets
+    const/4 p2, 0x0
+
+    :goto_check_insets
+    if-nez p2, :cond_have_insets
+
+    if-eqz p1, :cond_have_insets
+
+    invoke-virtual {p1}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
+
+    move-result-object p2
+
+    :cond_have_insets
+    if-eqz p2, :cond_done
+
+    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x1e
+
+    if-lt p1, v2, :cond_api28
+
+    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
+
+    move-result p1
+
+    invoke-static {}, Landroid/view/WindowInsets$Type;->displayCutout()I
+
+    move-result v1
+
+    or-int/2addr p1, v1
+
+    invoke-virtual {p2, p1}, Landroid/view/WindowInsets;->getInsetsIgnoringVisibility(I)Landroid/graphics/Insets;
+
+    move-result-object p1
+
+    if-eqz p3, :cond_api30_left
+
+    iget v1, p1, Landroid/graphics/Insets;->right:I
+
+    goto :goto_0
+
+    :cond_api30_left
+    iget v1, p1, Landroid/graphics/Insets;->left:I
+
+    :goto_0
+    goto :cond_done
+
+    :cond_api28
+    if-eqz p3, :cond_stable_left
+
+    invoke-virtual {p2}, Landroid/view/WindowInsets;->getStableInsetRight()I
+
+    move-result v1
+
+    goto :goto_1
+
+    :cond_stable_left
+    invoke-virtual {p2}, Landroid/view/WindowInsets;->getStableInsetLeft()I
+
+    move-result v1
+
+    :goto_1
+    const/16 v2, 0x1c
+
+    if-lt p1, v2, :cond_done
+
+    invoke-virtual {p2}, Landroid/view/WindowInsets;->getDisplayCutout()Landroid/view/DisplayCutout;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_done
+
+    if-eqz p3, :cond_cutout_left
+
+    invoke-virtual {p1}, Landroid/view/DisplayCutout;->getSafeInsetRight()I
+
+    move-result p1
+
+    goto :goto_2
+
+    :cond_cutout_left
+    invoke-virtual {p1}, Landroid/view/DisplayCutout;->getSafeInsetLeft()I
+
+    move-result p1
+
+    :goto_2
+    invoke-static {v1, p1}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    :cond_done
+    add-int/2addr v1, v0
+
+    invoke-static {p0, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result p0
+
+    return p0
+.end method
+
 .method public static updateBrightnessVolume(Landroid/view/View;Landroid/view/ViewGroup;ZI)V
     .locals 10
 
@@ -5102,7 +5394,7 @@
     move-result-object v0
 
     .line 658
-    const/16 v1, 0xc8
+    const/16 v1, 0x64
 
     invoke-static {v1, p3}, Ljava/lang/Math;->min(II)I
 
@@ -5117,64 +5409,28 @@
     .line 661
     move-object/from16 v8, p1
 
-    invoke-virtual {p1}, Landroid/view/ViewGroup;->getWidth()I
-
-    move-result v2
-
-    int-to-float v2, v2
-
-    invoke-virtual {p1}, Landroid/view/ViewGroup;->getHeight()I
+    invoke-static {v8}, Lapp/patches/ui/PlayerV2FixesHelper;->isLandscape(Landroid/view/View;)Z
 
     move-result p1
 
-    int-to-float p1, p1
-
-    const v3, 0x3f933333    # 1.15f
-
-    mul-float/2addr p1, v3
-
-    cmpl-float p1, v2, p1
-
     const/4 v2, 0x1
 
-    if-lez p1, :cond_1
-
-    move p1, v2
+    if-eqz p1, :cond_1
 
     goto :goto_0
 
     :cond_1
-    invoke-static {p0, v8, p2, p3}, Lapp/patches/ui/PlayerV2FixesHelper;->renderPortraitBrightnessVolume(Landroid/view/View;Landroid/view/ViewGroup;ZI)V
-
     return-void
 
     .line 662
     :goto_0
-    if-eqz p1, :cond_2
-
-    const/high16 v3, 0x41c00000    # 24.0f
-
-    goto :goto_1
-
-    :cond_2
-    const/high16 v3, 0x41400000    # 12.0f
-
-    :goto_1
-    invoke-static {v0, v3}, Lapp/patches/ui/JioPlayerSettingsHelper;->dp(Landroid/content/Context;F)I
+    invoke-static {v0, p0, v8, p2}, Lapp/patches/ui/JioPlayerSettingsHelper;->getSafeLandscapeSliderMargin(Landroid/content/Context;Landroid/view/View;Landroid/view/ViewGroup;Z)I
 
     move-result v3
 
     .line 663
-    if-eqz p1, :cond_3
-
     const/high16 p1, 0x42ec0000    # 118.0f
 
-    goto :goto_2
-
-    :cond_3
-    const/high16 p1, 0x429c0000    # 78.0f
-
-    :goto_2
     invoke-static {v0, p1}, Lapp/patches/ui/JioPlayerSettingsHelper;->dp(Landroid/content/Context;F)I
 
     move-result p1
@@ -5252,27 +5508,31 @@
 
     .line 676
     :cond_7
-    instance-of v5, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;
+    instance-of v5, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;
 
     if-eqz v5, :cond_c
 
     .line 677
-    check-cast v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;
+    check-cast v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;
 
     .line 678
-    iput v6, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->width:I
+    iput v6, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->width:I
 
     .line 679
-    iput v6, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->height:I
+    iput v6, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->height:I
 
     .line 680
-    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->topToTop:I
+    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->i:I
 
     .line 681
-    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->bottomToBottom:I
+    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->l:I
 
     .line 682
     const/4 v5, -0x1
+
+    iput v5, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->e:I
+
+    iput v5, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->h:I
 
     if-eqz p2, :cond_8
 
@@ -5284,7 +5544,7 @@
     move v7, v1
 
     :goto_6
-    iput v7, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->startToStart:I
+    iput v7, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->t:I
 
     .line 683
     if-eqz p2, :cond_9
@@ -5292,13 +5552,13 @@
     move v5, v1
 
     :cond_9
-    iput v5, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->endToEnd:I
+    iput v5, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->v:I
 
     .line 684
-    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->topMargin:I
+    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->topMargin:I
 
     .line 685
-    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->bottomMargin:I
+    iput v1, v4, Landroidx/constraintlayout/widget/ConstraintLayout$b;->bottomMargin:I
 
     .line 686
     if-eqz p2, :cond_a
@@ -5311,7 +5571,7 @@
     move v5, v3
 
     :goto_7
-    invoke-virtual {v4, v5}, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->setMarginStart(I)V
+    invoke-virtual {v4, v5}, Landroidx/constraintlayout/widget/ConstraintLayout$b;->setMarginStart(I)V
 
     .line 687
     if-eqz p2, :cond_b
@@ -5322,7 +5582,7 @@
     move v3, v1
 
     :goto_8
-    invoke-virtual {v4, v3}, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->setMarginEnd(I)V
+    invoke-virtual {v4, v3}, Landroidx/constraintlayout/widget/ConstraintLayout$b;->setMarginEnd(I)V
 
     .line 688
     invoke-virtual {p0, v4}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V

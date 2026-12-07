@@ -186,6 +186,15 @@
 
     .line 606
     :cond_0
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->handleCenterHideIfLoading(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_proceed_hide
+
+    return-void
+
+    :cond_proceed_hide
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     const v1, 0x7f0a9832
@@ -228,6 +237,8 @@
 
     .line 608
     :cond_2
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncDimOverlayOnControlHide(Landroid/view/View;)V
+
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {p0, v1, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
@@ -331,6 +342,10 @@
     return-void
 
     :cond_allow_show
+    invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->restoreCenterButtonsOnShow(Landroid/view/View;)V
+
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncDimOverlayOnControlShow(Landroid/view/View;)V
+
     const v0, 0x7f0a9834
 
     const/4 v1, 0x0
@@ -396,20 +411,13 @@
 
     .line 595
     :cond_2
-    invoke-virtual {p0}, Landroid/view/View;->isEnabled()Z
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->resolveControlShowAlpha(Landroid/view/View;)F
 
     move-result v0
 
-    if-eqz v0, :cond_disabled_alpha
-
-    const/high16 v0, 0x3f800000    # 1.0f
-
-    goto :goto_alpha
-
-    :cond_disabled_alpha
-    const v0, 0x3ec28f5c    # 0.38f
-
     :goto_alpha
+    invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V
+
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p0
@@ -593,6 +601,24 @@
     move-result-object v0
 
     .line 724
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->isLocalDetailScreen(Landroid/view/View;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_chevron_online
+
+    if-eqz v0, :cond_chevron_neutralize
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_chevron_neutralize
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->neutralizeLocalHeaderDescription(Landroid/view/View;)V
+
+    goto :cond_3
+
+    :cond_chevron_online
     if-eqz v0, :cond_3
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
@@ -925,25 +951,7 @@
     move-result-wide p2
 
     .line 678
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string p0, "-"
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
     invoke-static {p2, p3}, Lapp/patches/ui/JioPlayerUiV2Helper;->formatSec(J)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
@@ -1174,7 +1182,7 @@
     return-object v0
 .end method
 
-.method private static getActivityRoot(Landroid/view/View;)Landroid/view/View;
+.method public static getActivityRoot(Landroid/view/View;)Landroid/view/View;
     .locals 2
 
     .line 202
@@ -1301,6 +1309,54 @@
 
     if-nez v1, :cond_4
 
+    const-string v1, "land_view1"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    const-string v1, "vd_land_iv_back"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    const-string v1, "vd_title"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    const-string v1, "tvSubtitleSetting"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    const-string v1, "tvRotate"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    const-string v1, "vd_screen_change"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
     const-string v1, "iv_lock"
 
     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1322,6 +1378,22 @@
     if-nez v1, :cond_3
 
     const-string v1, "ll_middle_bottom_controller"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    const-string v1, "vd_land_bottom_controller"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    const-string v1, "land_view2"
 
     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1386,6 +1458,19 @@
     move-result-object p0
 
     .line 566
+    const-string v1, "local_btn_settings"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_tag_not_local_settings
+
+    const/4 v0, -0x1
+
+    return v0
+
+    :cond_tag_not_local_settings
     const-string v1, "jio_player_settings_overlay"
 
     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1838,6 +1923,15 @@
     .line 531
     if-eqz v0, :cond_4
 
+    invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->handleCenterHideIfLoading(Landroid/view/View;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_hide_center_skip
+
+    goto :goto_0
+
+    :cond_hide_center_skip
     .line 532
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -1905,6 +1999,13 @@
     .line 558
     :cond_5
     :goto_1
+    sget-object v0, Lapp/patches/ui/JioPlayerUiV2Helper;->sLastPlayerRoot:Landroid/view/View;
+
+    if-eqz v0, :cond_ret_hide_skip
+
+    invoke-static {v0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V
+
+    :cond_ret_hide_skip
     return-void
 .end method
 
@@ -2854,12 +2955,11 @@
     if-eqz v3, :cond_3
 
     .line 244
-    if-eqz v0, :cond_2
-
     const/16 v1, 0x8
 
-    :cond_2
     invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v1, 0x0
 
     .line 249
     :cond_3
@@ -3500,9 +3600,25 @@
     :cond_8
     if-eqz v4, :cond_9
 
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->isAnyLoadingActive(Landroid/view/View;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_skip_hide_pb
+
+    invoke-virtual {v4, v2}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v4, v1}, Landroid/view/View;->setVisibility(I)V
+
+    goto :goto_pb_done
+
+    :cond_skip_hide_pb
     const/16 v3, 0x8
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :goto_pb_done
+    nop
 
     .line 435
     :cond_9
@@ -3538,15 +3654,28 @@
     move-result-object v3
 
     .line 440
-    if-eqz v3, :cond_d
-
-    invoke-virtual {v3}, Landroid/view/View;->getVisibility()I
-
-    move-result v4
-
-    if-eqz v4, :cond_d
+    if-eqz v3, :cond_opp_port_check
 
     .line 441
+    invoke-virtual {v3, p4}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_opp_port_check
+    if-eqz p2, :cond_opp_port_fwd
+
+    const-string v3, "iv_float"
+
+    goto :goto_opp_port
+
+    :cond_opp_port_fwd
+    const-string v3, "iv_middle_screen_change"
+
+    :goto_opp_port
+    invoke-static {p0, v3}, Lapp/patches/ui/JioPlayerUiV2Helper;->find(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_d
+
     invoke-virtual {v3, p4}, Landroid/view/View;->setVisibility(I)V
 
     .line 446
@@ -3676,6 +3805,13 @@
 
     invoke-virtual {p0, p1, p2, p3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
+    sget-object p0, Lapp/patches/ui/JioPlayerUiV2Helper;->sLastPlayerRoot:Landroid/view/View;
+
+    if-eqz p0, :cond_ret_trig_skip
+
+    invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V
+
+    :cond_ret_trig_skip
     .line 470
     return-void
 .end method

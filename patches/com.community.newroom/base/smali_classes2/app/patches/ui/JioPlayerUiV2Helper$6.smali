@@ -46,6 +46,17 @@
     .line 619
     iget-object v0, p0, Lapp/patches/ui/JioPlayerUiV2Helper$6;->val$v:Landroid/view/View;
 
+    invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->handleCenterHideIfLoading(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_proceed_run
+
+    return-void
+
+    :cond_proceed_run
+    iget-object v0, p0, Lapp/patches/ui/JioPlayerUiV2Helper$6;->val$v:Landroid/view/View;
+
     const v1, 0x7f0a9834
 
     const/4 v2, 0x0

@@ -1795,6 +1795,19 @@
 
     .line 193
     :cond_0
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->findLongVodPlayerView(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_lang_fallback
+
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->openSettings(Landroid/view/View;I)V
+
+    return-void
+
+    :cond_lang_fallback
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0

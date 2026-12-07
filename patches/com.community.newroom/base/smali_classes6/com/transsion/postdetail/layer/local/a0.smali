@@ -927,19 +927,15 @@
 
     if-eqz v1, :cond_1
 
-    if-eqz v0, :cond_0
-
     const/4 v2, 0x0
 
-    goto :goto_0
-
-    :cond_0
-    const/16 v2, 0x8
-
-    :goto_0
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
     :cond_1
+    const/4 v2, 0x0
+
+    invoke-static {p0, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->syncLocalEpisodeNav(Ljava/lang/Object;Landroid/view/View;)V
+
     if-eqz v0, :cond_2
 
     invoke-virtual {p0}, Lcom/transsion/postdetail/layer/local/a0;->D0()Landroid/view/ViewGroup;

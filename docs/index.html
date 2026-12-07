@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0b0f">
   <title>Miku — Movies, Series &amp; Anime</title>
-  <meta name="description" content="Movies, series &amp; anime. Ad-free. Download Miku Universal APK for Android.">
+  <meta name="description" content="Movies, series &amp; anime. Ad-free. Download Miku APK for Android.">
   <link rel="icon" type="image/png" href="icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -279,14 +279,14 @@
       <a
         id="download-btn"
         class="download-btn"
-        href="https://github.com/naitiktuxx/miku-release/releases/latest"
-        target="_blank"
+        href="https://github.com/naitiktuxx/miku-release/releases/latest/download/Miku-v4.0.02.0903.02-arm64-v8a.apkm"
+        download="Miku-v4.0.02.0903.02-arm64-v8a.apkm"
         rel="noopener"
       >
         <span class="material-symbols-rounded" aria-hidden="true">download</span>
         <span id="download-label">Download APK</span>
       </a>
-      <p id="release-meta" class="release-meta">Universal APK</p>
+      <p id="release-meta" class="release-meta">ARM64 • v4.0.02.0903.02</p>
     </div>
   </main>
 
@@ -327,50 +327,140 @@
   </nav>
 
   <script>
-    (async function loadLatestUniversalApk() {
-      const apiUrl = 'https://api.github.com/repos/naitiktuxx/miku-release/releases/latest';
+    (function initArchDownload() {
+      const DEFAULT_VERSION = '4.0.02.0903.02';
+      const API_URL = 'https://api.github.com/repos/naitiktuxx/miku-release/releases/latest';
+      const LATEST_DL_BASE = 'https://github.com/naitiktuxx/miku-release/releases/latest/download/';
       const btn = document.getElementById('download-btn');
       const meta = document.getElementById('release-meta');
 
-      try {
-        const res = await fetch(apiUrl);
-        if (!res.ok) return;
-        const data = await res.json();
+      function archLabel(arch) {
+        return arch === 'armeabi-v7a' ? 'ARM32' : 'ARM64';
+      }
 
-        let ver = (data.tag_name || data.name || '').replace(/^v/i, '');
-        if (ver.includes('-')) ver = ver.split('-')[0];
+      function normalizeVersion(raw) {
+        const m = String(raw || '').match(/(\d+(?:\.\d+)+)/);
+        return m ? m[1] : DEFAULT_VERSION;
+      }
 
-        const assets = Array.isArray(data.assets) ? data.assets : [];
-        const universalAsset =
-          assets.find(a => {
+      function detectArchFromUAData(high) {
+        if (!high) return null;
+        const arch = String(high.architecture || '').toLowerCase();
+        const bitness = String(high.bitness || '');
+        const wow64 = Boolean(high.wow64);
+
+        if (arch.includes('arm64') || arch === 'aarch64') return 'arm64-v8a';
+        if (arch.includes('arm')) {
+          if (bitness === '64' || wow64) return 'arm64-v8a';
+          if (bitness === '32') return 'armeabi-v7a';
+        }
+        return null;
+      }
+
+      function detectArchFromStrings(platform, userAgent) {
+        const sig = `${platform || ''} ${userAgent || ''}`.toLowerCase();
+        if (/\b(?:armeabi-v7a|armeabi|armv7l|armv7|armv6l|armv6|arm32)\b/.test(sig)) {
+          return 'armeabi-v7a';
+        }
+        if (/\b(?:aarch64|arm64-v8a|arm64|arm_64|armv8l|armv8)\b/.test(sig)) {
+          return 'arm64-v8a';
+        }
+        return 'arm64-v8a';
+      }
+
+      async function detectAndroidArch(nav) {
+        const n = nav || (typeof navigator !== 'undefined' ? navigator : {});
+        try {
+          if (n.userAgentData && typeof n.userAgentData.getHighEntropyValues === 'function') {
+            const high = await n.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'wow64']);
+            const uaArch = detectArchFromUAData(high);
+            if (uaArch) return uaArch;
+          }
+        } catch (err) {
+          // Fall back to userAgent/platform parsing
+        }
+        return detectArchFromStrings(n.platform, n.userAgent);
+      }
+
+      function matchAssetForArch(assets, arch) {
+        if (!Array.isArray(assets) || assets.length === 0) return null;
+        const isApkOrApkm = (name) => name.endsWith('.apk') || name.endsWith('.apkm');
+        const matchesArch = (name) => {
+          if (arch === 'armeabi-v7a') {
+            return name.includes('armeabi-v7a') || name.includes('armeabi') || name.includes('armv7');
+          }
+          return name.includes('arm64-v8a') || name.includes('arm64') || name.includes('aarch64');
+        };
+        const findBy = (ext, predicate) =>
+          assets.find((a) => {
+            if (!a || !a.name || !a.browser_download_url) return false;
             const n = a.name.toLowerCase();
-            return n.includes('universal') && n.endsWith('.apk');
-          }) ||
-          assets.find(a => a.name.toLowerCase() === 'base.apk') ||
-          assets.find(a => {
-            const n = a.name.toLowerCase();
-            return (
-              n.endsWith('.apk') &&
-              !n.includes('arm64') &&
-              !n.includes('armeabi') &&
-              !n.includes('x86')
-            );
+            return n.endsWith(ext) && predicate(n);
           });
 
-        if (universalAsset && universalAsset.browser_download_url) {
-          btn.href = universalAsset.browser_download_url;
-          btn.removeAttribute('target');
-          btn.setAttribute('download', universalAsset.name);
-          const sizeMb = (universalAsset.size / (1024 * 1024)).toFixed(1);
-          meta.textContent = ver
-            ? `Universal APK • v${ver} • ${sizeMb} MB`
-            : `Universal APK • ${sizeMb} MB`;
-        } else if (ver) {
-          meta.textContent = `Universal APK • v${ver}`;
-        }
-      } catch (err) {
-        // Keep direct fallback to latest GitHub release page
+        return (
+          findBy('.apk', matchesArch) ||
+          findBy('.apkm', matchesArch) ||
+          findBy('.apk', (n) => n.includes('universal') || n === 'base.apk') ||
+          findBy('.apk', (n) => !n.includes('arm64') && !n.includes('armeabi') && !n.includes('x86')) ||
+          assets.find((a) => a && a.name && a.browser_download_url && isApkOrApkm(a.name.toLowerCase())) ||
+          null
+        );
       }
+
+      function applyDownloadTarget(arch, version, asset) {
+        const ver = normalizeVersion(version);
+        const label = archLabel(arch);
+        if (asset && asset.browser_download_url) {
+          btn.href = asset.browser_download_url;
+          btn.setAttribute('download', asset.name);
+          const sizeMb = asset.size ? (asset.size / (1024 * 1024)).toFixed(1) : '';
+          meta.textContent = sizeMb ? `${label} • v${ver} • ${sizeMb} MB` : `${label} • v${ver}`;
+        } else {
+          const fallbackName = `Miku-v${ver}-${arch}.apkm`;
+          btn.href = `${LATEST_DL_BASE}${fallbackName}`;
+          btn.setAttribute('download', fallbackName);
+          meta.textContent = `${label} • v${ver}`;
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.__MIKU_TEST_EXPORT__) {
+        window.__MIKU_TEST_EXPORT__({
+          archLabel,
+          normalizeVersion,
+          detectArchFromUAData,
+          detectArchFromStrings,
+          detectAndroidArch,
+          matchAssetForArch,
+        });
+        return;
+      }
+
+      const initialArch = detectArchFromStrings(navigator.platform, navigator.userAgent);
+      applyDownloadTarget(initialArch, DEFAULT_VERSION, null);
+
+      let resolved = false;
+      const readyPromise = (async () => {
+        const [arch, releaseData] = await Promise.all([
+          detectAndroidArch(navigator),
+          fetch(API_URL)
+            .then((res) => (res.ok ? res.json() : null))
+            .catch(() => null),
+        ]);
+
+        const ver = releaseData ? normalizeVersion(releaseData.tag_name || releaseData.name) : DEFAULT_VERSION;
+        const assets = releaseData && Array.isArray(releaseData.assets) ? releaseData.assets : [];
+        const matched = matchAssetForArch(assets, arch);
+        applyDownloadTarget(arch, ver, matched);
+        resolved = true;
+      })();
+
+      btn.addEventListener('click', async (e) => {
+        if (resolved) return;
+        e.preventDefault();
+        await readyPromise;
+        window.location.assign(btn.href);
+      });
     })();
   </script>
 </body>

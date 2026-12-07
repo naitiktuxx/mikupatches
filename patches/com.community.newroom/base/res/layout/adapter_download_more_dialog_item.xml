@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="48.0dp"
+    android:layout_marginLeft="10.0dp"
+    android:layout_marginRight="10.0dp"
+    android:layout_marginBottom="2.0dp"
+    android:background="@drawable/bg_modern_sheet_option_card">
+
+    <TextView
+        android:id="@id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_vertical"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_vertical|start"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingStart="14.0dp"
+        android:paddingEnd="14.0dp"
+        android:textColor="#fff2f2f7"
+        android:textSize="15.0sp" />
+</FrameLayout>

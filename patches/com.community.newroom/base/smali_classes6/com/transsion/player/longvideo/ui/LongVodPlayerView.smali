@@ -12940,35 +12940,15 @@
 
     move-result p1
 
-    if-nez p1, :cond_1
+    if-nez p1, :cond_0
 
-    iget-object p1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->a:Lho/j;
+    iget-boolean p1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->D:Z
 
-    iget-object p1, p1, Lho/j;->h:Lho/k;
-
-    iget-object p1, p1, Lho/k;->y:Landroidx/appcompat/widget/AppCompatTextView;
-
-    const-string v0, "tvPlayNext"
-
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iget-boolean v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->D:Z
-
-    if-eqz v0, :cond_0
-
-    const/4 v0, 0x0
-
-    goto :goto_0
-
-    :cond_0
-    const/16 v0, 0x8
-
-    :goto_0
-    invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
+    invoke-static {p0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->syncOnlineNextEpisodeState(Landroid/view/View;Z)V
 
     invoke-direct {p0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->N1()V
 
-    :cond_1
+    :cond_0
     return-void
 .end method
 

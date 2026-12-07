@@ -288,6 +288,33 @@
 
     if-eqz p0, :cond_45
 
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "com.transsnet.downloader."
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_45
+
+    const-string v1, "Download"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_dl_ok
+
+    goto :goto_45
+
+    :cond_dl_ok
     invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->isCancelable()Z
 
     move-result v0

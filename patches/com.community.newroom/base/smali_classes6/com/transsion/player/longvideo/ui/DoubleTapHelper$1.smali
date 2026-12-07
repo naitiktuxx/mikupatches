@@ -35,23 +35,23 @@
     .line 38
     const/4 v0, 0x0
 
-    invoke-static {v0}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->-$$Nest$sfputcumulativeActive(Z)V
+    invoke-static {v0}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->access$002(Z)Z
 
     .line 39
-    invoke-static {v0}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->-$$Nest$sfputaccumulatedSeconds(I)V
+    invoke-static {v0}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->access$102(I)I
 
     .line 40
     const-wide/16 v1, -0x1
 
-    invoke-static {v1, v2}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->-$$Nest$sfputbasePosition(J)V
+    invoke-static {v1, v2}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->access$202(J)J
 
     .line 41
     const/4 v1, 0x0
 
-    invoke-static {v1}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->-$$Nest$sfputactivePlayer(Ljava/lang/Object;)V
+    invoke-static {v1}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->access$302(Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 42
-    invoke-static {v0}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->-$$Nest$sfputdownIntercepted(Z)V
+    invoke-static {v0}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->access$402(Z)Z
 
     .line 43
     return-void

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="2.0dp"
+    android:background="@drawable/bg_modern_sheet_option_card"
+    android:gravity="center_vertical"
+    android:minHeight="52.0dp"
+    android:orientation="horizontal"
+    android:paddingLeft="14.0dp"
+    android:paddingTop="8.0dp"
+    android:paddingRight="14.0dp"
+    android:paddingBottom="8.0dp">
+
+    <LinearLayout
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:text="@string/auto"
+            android:textColor="#ffebebf0"
+            android:textSize="15.0sp" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@id/tv_language"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2.0dp"
+            android:fontFamily="sans-serif"
+            android:includeFontPadding="false"
+            android:text="@string/system_language"
+            android:textColor="#809898a2"
+            android:textSize="12.0sp" />
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_width="18.0dp"
+        android:layout_height="18.0dp"
+        android:layout_marginStart="12.0dp"
+        android:src="@drawable/ic_modern_sheet_check"
+        android:tag="miku_check_icon"
+        android:visibility="gone" />
+</LinearLayout>

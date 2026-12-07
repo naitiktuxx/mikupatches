@@ -691,7 +691,8 @@
       "res/drawable/post_detail_episode_bg.xml": "Rounded (10dp) post detail episode tiles",
       "res/drawable/selector_download_episode_bg.xml": "Rounded (10dp) episode download selector tiles",
       "res/drawable/selector_video_seasons_bg.xml": "Rounded (10dp) season selector tiles",
-      "res/drawable/bg_toast.xml": "Rounded (10dp) toast popup overlays",
+      "res/drawable/bg_toast.xml": "Rounded (20dp) frosted pill toast popup overlays",
+      "res/layout/libui_common_toast_layout.xml": "Redesigned sleek frosted pill layout for app & watchlist toasts",
       "res/drawable/bg_download_toast.xml": "Rounded (10dp) download toast popup overlays",
       "res/drawable/libui_common_dialog_bg.xml": "Rounded (16dp) dialog backgrounds",
       "res/drawable/libui_common_bottom_dialog_bg.xml": "Rounded (16dp) bottom dialog backgrounds",
@@ -1175,12 +1176,39 @@
       "res/drawable/ic_action_watchlist_added.xml": "Crimson checkmark icon for added Watchlist state",
       "res/drawable/selector_action_watchlist.xml": "Selector switching Watchlist plus/check icons",
       "res/drawable/ic_action_download.xml": "Clean downward tray arrow icon for Download action column",
+      "res/drawable/ic_downloaded_completed.xml": "Clean download-completed checkmark tray vector icon for downloaded video action bar",
       "res/drawable/ic_action_episodes.xml": "Grid episodes icon for All action column",
       "res/drawable/ic_action_language.xml": "Globe audio-dubbing icon for Language action column",
       "res/drawable/bg_episode_pill_selector.xml": "Episode selector with dark #1C1C24 pills and active crimson #33E50914 pill",
       "res/drawable/bg_episode_all_pill.xml": "Rounded #1C1C24 background for episode dialog pills",
       "res/drawable/ic_header_chevron_right.xml": "Right chevron indicator next to portrait movie/series header title",
       "res/drawable/bg_header_bottom_divider.xml": "Dock-style subtle 1dp specular hairline outline separating pinned header from scrolling feed",
+      "res/drawable/selector_download_group_check.xml": "Crimson Miku checkmark selector replacing invisible/green download episode selection ticks",
+      "res/drawable/p_v2_download_bg.xml": "Crimson gradient background for Download CTA button when episodes are selected",
+      "res/drawable/progress_download_analyzing.xml": "Crimson gradient progress bar for redesigned Fetching your download sheet",
+      "res/drawable/ic_sheet_check_red.xml": "Crisp Miku Crimson checkmark matching Language sheet selection rows",
+      "res/drawable/bg_sheet_row_ripple.xml": "Minimal dark sheet row ripple matching Language sheet items",
+      "res/drawable/p_v2_resolution_ratio_1_bg.xml": "10dp crimson-tinted pill background with border for selected Download quality tile",
+      "res/drawable/p_v2_resolution_ratio_2_bg.xml": "10dp crimson-tinted pill background with gold border for selected HD Download quality tile",
+      "res/drawable/p_v2_resolution_ratio_3_bg.xml": "10dp OLED-safe bordered dark pill background for unselected Download quality tiles",
+      "res/drawable/selector_download_episode_card_bg.xml": "12dp OLED-safe bordered card background with touch ripple for download episode rows",
+      "res/drawable/selector_download_sel_option_bg.xml": "12dp OLED-safe bordered option card selector for Download Season and Language pickers",
+      "res/anim/libui_base_dialog_in_vertical.xml": "Unified 180ms upward deceleration + fade enter animation matching Language sheet",
+      "res/anim/libui_base_dialog_out_vertical.xml": "Unified 140ms downward deceleration + fade exit animation matching Language sheet",
+      "res/anim/enter_bottom_menu.xml": "Unified 180ms upward deceleration + fade enter animation across Download and Season sheets",
+      "res/anim/exit_bottom_menu.xml": "Unified 140ms downward deceleration + fade exit animation across Download and Season sheets",
+      "res/layout/dialog_download_res_main.xml": "Transparent bottom-gravity wrapper preventing Download dialog from covering or dimming portrait player",
+      "res/layout/fragment_download_res_ana.xml": "Redesigned dark Miku Fetching your download sheet replacing green Lottie logo and raw stream URL",
+      "res/layout/fragment_download_res_group_main.xml": "Download sheet keeping original proportions with Language-style flat header, dividers, and sans-serif white text",
+      "res/layout/downloading_tips_dialog_fragment_layout.xml": "Updated Watch Now crimson pill button contrast in background download toast sheet",
+      "res/layout/fragment_all_episodes.xml": "Language-style flat All Episodes sheet with season tab strip and hairline dividers",
+      "res/layout/fragment_video_detail_seasons.xml": "Language-style flat Seasons picker sheet for Video Detail",
+      "res/layout/fragment_seasons.xml": "Download Seasons picker sheet with original proportions and Language-style flat header/text",
+      "res/layout/fragment_download_audio_track.xml": "Download Audio Language picker sheet with original proportions and Language-style flat header/text",
+      "res/layout/item_download_sel_dialog.xml": "Bordered OLED-safe selection card row with crimson checkmark for Seasons & Audio pickers",
+      "res/layout/item_bottom_dialog_download_ana_group.xml": "Bordered OLED-safe touchable card rows for download episode list items",
+      "res/layout/layout_download_re_resolution_tab.xml": "Original top Language/Season pills above quality grid with Language-style sans-serif text",
+      "res/layout/item_download_re_resolution.xml": "Original 28dp 4-col Download quality grid tile with Language-style sans-serif text",
       "smali_classes2/app/patches/ui/VideoPlayerUiHelper.smali": "Metadata formatting, All/Language dialog triggers, portrait/landscape play-pause & skip animations, double-tap handler, timeline preview pill, and ForYou card helper",
       "smali_classes2/app/patches/ui/VideoPlayerUiHelper$1.smali": "Skip button chevron spring return animator listener",
       "smali_classes2/app/patches/ui/JioPlayerSettingsHelper.smali": "Unified JioHotstar settings, vertical brightness/volume sliders, integrated skip badges, Play/Pause morphing, tactile press feedback, header description click, and movie episode-strip hiding",
@@ -1233,12 +1261,43 @@
       "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$3.smali": "Portrait Settings tab click listener",
       "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$4.smali": "Portrait Settings header close click listener",
       "smali_classes2/app/patches/ui/PortraitSettingsSheetHelper$5.smali": "Portrait Settings slide-down dismissal cleanup runnable",
-      "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali": "Auto-stall buffering watchdog, Play/Pause icon morphing sync, portrait horizontal top gesture slider, landscape back suppression, and zero-gap action bar scroll collapse",
-      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$1.smali": "Buffering stall detection runnable triggering loading spinner automatically",
-      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$2.smali": "Play/Pause morph drawable post-animation settle verification runnable",
-      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$FeedScrollListener.smali": "ForYou feed scroll listener collapsing Watchlist/Download/Language bar while keeping Episode Switcher pinned",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali": "Auto-stall buffering watchdog, seekbar loading spinner + Play/Pause restore, unified top-bar back button, portrait horizontal top gesture slider, skeleton alignment, and zero-gap action bar scroll collapse",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$1.smali": "Seekbar loading safety timeout runnable ensuring Play/Pause always restores cleanly",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$2.smali": "Buffering stall detection runnable triggering loading spinner automatically",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$3.smali": "Play/Pause morph drawable post-animation settle verification runnable",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$CrimsonDownloadEmblemView$1.smali": "60fps animator updater for crimson animated download emblem",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$CrimsonDownloadEmblemView.smali": "Animated crimson orbital ring and downloading arrow emblem replacing green analyzer logo",
       "smali_classes2/app/patches/ui/PlayerV2FixesHelper$PortraitGestureBarView.smali": "Top-center horizontal pill slider for portrait brightness and volume gestures",
-      "smali_classes2/app/patches/ui/PlayerV2FixesHelper-IA.smali": "Synthetic access marker for PlayerV2FixesHelper inner classes"
+      "res/layout/fragment_local_video_middle_ep.xml": "Flat dark sheet chrome matching redesigned All episodes and Language dialogs for offline episodes",
+      "res/layout/item_local_video_middle_ep.xml": "Crimson active styling on downloaded episode pills matching online episode strip",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$4.smali": "Smooth scroll runnable centering active season tab in All Episodes sheet",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$5.smali": "Click listener triggering All button in downloaded header extension bar",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$6.smali": "Skip rewind/forward button click listener in downloaded portrait video player",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$7.smali": "Post-attach runnable syncing downloaded header All button state",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$8.smali": "Prev episode click listener in landscape downloaded player",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$9.smali": "Next episode click listener in landscape downloaded player",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$10.smali": "Post-switch runnable refreshing prev/next episode state in downloaded player",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$11.smali": "Delayed hide runnable fading out double-tap skip arrow & badge in downloaded player",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$12.smali": "Fade-out end runnable hiding badge after skip in downloaded player",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$13.smali": "Post-layout runnable neutralizing description click & setting Downloaded label on local header",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$14.smali": "Fade-out end runnable hiding control dim overlay after hide animation",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$15.smali": "Fade-out end runnable hiding local skip arrow and syncing center container after skip",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$SeasonTabClickListener.smali": "Click listener switching season in Language-style All Episodes tab bar",
+      "smali_classes2/app/patches/ui/PlayerControlsSyncHelper.smali": "Unified loading seek-button isolation and 3s auto-hide coordinator across online and local portrait/landscape players",
+      "smali_classes2/app/patches/ui/PlayerControlsSyncHelper$AutoHideRunnable.smali": "Auto-hide timer runnable for synchronized player control hiding",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper.smali": "In-memory multi-quality episode cache, request coalescing, parallel 50-ep multi-page fetcher, parallel quality prefetcher, and loading spinner state coordinator",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$1.smali": "Synthetic constructor marker for DownloadSpeedHelper inner helper classes",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$CacheEntry.smali": "Timed cache entry for prefetched DownloadListBean responses",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$CallContinuation.smali": "Kotlin Continuation bridge for Retrofit coroutine suspend call",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$ChunkCallable.smali": "Parallel episode chunk worker for 20-ep sub-ranges with pagination loop",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$EpComparator.smali": "Ascending episode comparator for merged chunk items",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$PoolThreadFactory.smali": "Daemon ThreadFactory for parallel episode chunk and prefetch pools",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$PrefetchTask.smali": "Async worker fetching missing episode qualities in parallel",
+      "res/drawable/bg_detail_surface_card.xml": "Homepage-styled #16161D 12dp rounded card surface with 1dp border for video info dialog",
+      "res/layout/fragment_subject_detail_info_dialog.xml": "Redesigned Description bottom sheet with unified header, close icon, borders, and Homepage hero cover card",
+      "res/layout/view_info_extend_layout.xml": "Homepage-styled bordered card and typography for video info synopsis",
+      "res/layout/fragment_starring.xml": "Homepage-styled section heading and spacing for starring cast list",
+      "res/layout/adapter_crew.xml": "Homepage-styled bordered poster card for starring cast grid items"
     },
     "hooks": [
       "patch_video_player_redesign.py"
@@ -1319,5 +1378,122 @@
       "patch_cache_management.py"
     ],
     "desc": "Prevents multi-gigabyte cache bloat by enforcing AliPlayer global eviction (256 MB / 24h TTL / 512 MB free floor), capping Media3 SimpleCache and Glide disk cache at 100 MB each, auto-pruning stale caches over 400 MB LRU, and adding a native Clear cache row with live size display in Settings without touching user downloads"
+  },
+  {
+    "id": "oled_mode",
+    "name": "OLED Mode (Pure Black)",
+    "default": true,
+    "files": {
+      "smali_classes2/app/patches/ui/OledModeHelper.smali": "Runtime pure OLED black (#000000) theme helper with live zero-restart switching, default-ON pref, and View/Window/Drawable tracking",
+      "smali_classes2/app/patches/ui/OledModeHelper-IA.smali": "Java synthetic nestmate helper for OledModeHelper",
+      "smali_classes2/app/patches/ui/OledModeHelper$1.smali": "Main-thread runnable refreshing all active activities on OLED toggle",
+      "smali_classes2/app/patches/ui/OledModeHelper$2.smali": "Activity DecorView OnGlobalLayoutListener keeping dynamically added views OLED black",
+      "smali_classes2/app/patches/ui/OledModeHelper$LifecycleCallbacks.smali": "Application ActivityLifecycleCallbacks attaching live OLED theming",
+      "smali_classes2/app/patches/ui/OledModeHelper$FragmentCallbacks.smali": "FragmentLifecycleCallbacks theming Fragments and DialogFragment windows",
+      "smali_classes2/app/patches/ui/OledModeHelper$FragmentCallbacks$1.smali": "Dialog DecorView OnGlobalLayoutListener for live OLED updates"
+    },
+    "hooks": [
+      "patch_oled_mode.py"
+    ],
+    "desc": "Enables a pure OLED black (#000000) background by default with an instant live OLED Mode toggle switch in Settings (no restart required)"
+  },
+  {
+    "id": "filter_player_feed",
+    "name": "Filter Player Bottom Feed (NSFW & Played Video)",
+    "default": true,
+    "files": {
+      "smali_classes2/app/patches/ui/PlayerFeedFilterHelper.smali": "Standalone adult/NSFW and duplicate/currently-playing video filter engine for the player bottom suggestion feed",
+      "assets/filter_data.b64.txt": "Compressed NSFW/adult content keyword, genre, tag, rating, and allowlist ruleset"
+    },
+    "hooks": [
+      "patch_player_feed_filter.py"
+    ],
+    "desc": "Removes 18+/adult/NSFW content suggestions and hides the currently playing video (including alternate-language/dubbed variants and feed duplicates) from the bottom suggestions feed in the video player"
+  },
+  {
+    "id": "modern_dialogs_redesign",
+    "name": "Minimal OLED Dialogs & Smooth Sheets",
+    "default": true,
+    "files": {
+      "res/anim/base_anim_trans_from_bottom.xml": "Smooth 250ms full-height slide-up enter animation without fade shutter",
+      "res/anim/base_anim_layout_bottom_out.xml": "Smooth 200ms full-height slide-down exit animation replacing 500ms lag",
+      "res/anim/enter_bottom_menu.xml": "Smooth 250ms full-height slide-up enter animation for bottom sheets",
+      "res/anim/exit_bottom_menu.xml": "Smooth 200ms full-height slide-down exit animation for bottom sheets",
+      "res/anim/libui_base_dialog_in_vertical.xml": "Smooth 250ms full-height slide-up enter animation for vertical dialogs",
+      "res/anim/libui_base_dialog_out_vertical.xml": "Smooth 200ms full-height slide-down exit animation for vertical dialogs",
+      "res/drawable/bg_modern_bottom_sheet.xml": "Minimal OLED #0A0A0C bottom sheet surface with 20dp top corners and whisper top hairline",
+      "res/drawable/bg_modern_dialog_card.xml": "Minimal OLED #101012 modal dialog surface with 18dp rounded corners",
+      "res/drawable/bg_modern_pill_crimson.xml": "Miku Crimson (#E50914) 22dp capsule CTA pill button with touch ripple",
+      "res/drawable/bg_modern_pill_secondary.xml": "Borderless translucent #14FFFFFF 22dp capsule secondary/cancel pill button",
+      "res/drawable/bg_modern_sheet_option_card.xml": "Flat borderless translucent ripple row for action sheets and pickers",
+      "res/drawable/bg_modern_sheet_option_selected.xml": "Subtle borderless #12FFFFFF highlight pill for selected sheet options",
+      "res/drawable/bg_modern_sheet_option_danger.xml": "Flat borderless danger ripple row for Delete and Clear actions",
+      "res/drawable/bg_modern_sheet_handle.xml": "Minimal translucent drag-handle pill for bottom action sheets",
+      "res/drawable/ic_modern_sheet_check.xml": "Crisp Miku crimson checkmark vector icon for active sheet selections",
+      "res/drawable/ic_sheet_phone_save.xml": "Crisp white vector icon for Save to my phone action row",
+      "res/drawable/ic_sheet_trash_red.xml": "Crisp crimson trash vector icon for Delete and Clear action rows",
+      "res/layout/dialog_locale_language.xml": "Minimal OLED App Language bottom sheet with header, divider, flat rows, and Cancel pill",
+      "res/layout/dialog_locale_language_item_auto.xml": "Flat borderless Auto System language row with active selection checkmark",
+      "res/layout/dialog_locale_language_item.xml": "Flat borderless Language list row with active selection checkmark",
+      "res/layout/adapter_download_more_dialog_item.xml": "Flat borderless action row for Downloaded More action sheet items",
+      "res/layout/dialog_download_confirm.xml": "Minimal OLED confirmation modal with borderless Cancel pill and Miku Crimson Confirm pill",
+      "res/layout/download_clear_history_dialog_layout.xml": "Minimal OLED Clear Watch History bottom sheet with danger action row and Cancel pill",
+      "res/layout/downloading_tips_dialog_fragment_layout.xml": "Compact minimal OLED Downloading tips bottom sheet with View Downloads and Watch Now pills",
+      "smali_classes2/app/patches/ui/DialogRedesignHelper.smali": "Shared runtime helper styling active language selection checkmarks, action icons, edge-to-edge OLED sheet chrome, and spring press-bounce",
+      "smali_classes2/app/patches/ui/DialogRedesignHelper$1.smali": "Touch listener applying scale-down and spring overshoot press-bounce to dialog pills and sheet rows"
+    },
+    "hooks": [
+      "patch_dialogs_redesign.py"
+    ],
+    "desc": "Redesigns bottom sheets and modal dialogs (Language, Downloading tips, Downloaded More, Clear History, Delete confirm) in a minimal pure-OLED style with smooth slide-up/slide-down transitions, balanced dim scrims, and tactile press-bounce"
+  },
+  {
+    "id": "set_local_app_version",
+    "name": "Set Local APK Version to 1.0",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "patch_local_app_version.py"
+    ],
+    "desc": "Changes only the local APK and Android PackageManager app metadata (apktool.yml / AndroidManifest.xml attributes if present) to versionName 1.0 and versionCode 90020129 without modifying the app versions reported to MovieBox servers"
+  },
+  {
+    "id": "modern_ranking_blur_header",
+    "name": "Modern Frosted Ranking & Collection Header Blur",
+    "default": true,
+    "files": {
+      "res/layout/fragment_rank_all.xml": "Full-bleed Ranking category sidebar and list container behind Home-style ProgressiveBlurHeaderView extending through status bar and transparent Ranking TitleLayout",
+      "res/layout/fragment_rank_list.xml": "Enable clipToPadding=false on Ranking list RecyclerView so cards scroll full-bleed behind the header blur",
+      "res/layout/fragment_play_list.xml": "Overlay Toolbar above PlayList CoordinatorLayout blur target and ProgressiveBlurHeaderView for frosted scroll blur",
+      "res/layout/fragment_category.xml": "Overlay Toolbar above Category CoordinatorLayout blur target and ProgressiveBlurHeaderView for frosted scroll blur",
+      "res/layout/short_tv_fragment_category.xml": "Overlay Toolbar above ShortTV Category CoordinatorLayout blur target and ProgressiveBlurHeaderView for frosted scroll blur",
+      "res/layout/short_tv_fragment_play_list.xml": "Overlay Toolbar above ShortTV PlayList CoordinatorLayout blur target and ProgressiveBlurHeaderView for frosted scroll blur",
+      "res/layout/activity_operate_page.xml": "Place ProgressiveBlurHeaderView between Operate container and transparent TitleLayout",
+      "smali_classes2/app/patches/ui/RankingBlurHelper.smali": "Coordinates Ranking and Collection ProgressiveBlurHeaderView sizing, scroll blur alpha fade, clearances, circular avatars, and back bounce",
+      "smali_classes2/app/patches/ui/RankingBlurHelper$1.smali": "Fallback press-down and spring overshoot touch listener for Ranking/Collection back button",
+      "smali_classes2/app/patches/ui/RankingBlurHelper$2.smali": "Circular ViewOutlineProvider for collapsed Actor/Staff toolbar portrait"
+    },
+    "hooks": [
+      "patch_ranking_blur_header.py"
+    ],
+    "desc": "Adds the Home-style seamless progressive header blur to Ranking and Collection (PlayList) screens extending continuously under the notification bar behind the transparent title bar, plus back button press-bounce"
+  },
+  {
+    "id": "modern_movie_staff_redesign",
+    "name": "Minimal OLED Actors & Filmography Redesign",
+    "default": true,
+    "files": {
+      "res/drawable/bg_staff_card_border.xml": "12dp rounded whisper hairline border overlay for Actor filmography and related cards",
+      "res/drawable/bg_staff_show_more_pill.xml": "Minimal OLED pill background for Actor Filmography Show More button",
+      "res/layout/activity_movie_staff.xml": "Redesigned Actor profile layout with scrolling ProgressiveBlurHeaderView, circular collapsed avatar, and OLED Filmography header",
+      "res/layout/movie_staff_item_subject.xml": "12dp rounded dark OLED Filmography card with bottom scrim and clean title replacing blocky grey strip",
+      "res/layout/movie_staff_item_more.xml": "Sleek compact OLED pill Show More CTA button",
+      "res/layout/movie_staff_item_related.xml": "Refined Related Celebrities section spacing and OLED typography",
+      "res/layout/adapter_crew_related.xml": "12dp rounded dark OLED portrait card for Related Celebrities items"
+    },
+    "hooks": [
+      "patch_movie_staff_redesign.py"
+    ],
+    "desc": "Redesigns the Actors/Staff profile screen (MovieStaffActivity) with Homepage-style progressive header blur, circular collapsed actor avatar, 12dp OLED filmography & related cards, sleek Show More pill, and tactile press-bounce"
   }
 ]

@@ -253,23 +253,15 @@
 
     invoke-static {v0}, Ljg/c;->g(Landroid/view/View;)V
 
-    const-string p3, "#FFDFB0"
+    if-eqz p2, :cond_6
+
+    const-string p3, "#FFFFFFFF"
 
     invoke-static {p3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
     move-result v0
 
-    invoke-static {p3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-static {p3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-
-    move-result p3
-
-    invoke-virtual {v1, v0, v2, p3}, Lcom/transsion/baseui/widget/GradientTextView;->setGradientColors(III)V
-
-    if-eqz p2, :cond_6
+    invoke-virtual {v1, v0, v0, v0}, Lcom/transsion/baseui/widget/GradientTextView;->setGradientColors(III)V
 
     iget-object p1, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;
 
@@ -280,6 +272,10 @@
     goto :goto_5
 
     :cond_6
+    const p3, -0x73000001
+
+    invoke-virtual {v1, p3, p3, p3}, Lcom/transsion/baseui/widget/GradientTextView;->setGradientColors(III)V
+
     iget-object p1, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;
 
     sget p2, Lcom/transsnet/downloader/R$drawable;->p_v2_resolution_ratio_3_bg:I
@@ -293,37 +289,13 @@
 
     if-eqz p2, :cond_8
 
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    const-string p2, "#FFFFFFFF"
 
-    move-result-object p2
-
-    sget p3, Lcom/tn/lib/widget/R$color;->brand_gradient_start:I
-
-    invoke-static {p2, p3}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
-
-    move-result p2
-
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p3
-
-    sget v2, Lcom/tn/lib/widget/R$color;->brand_gradient_center:I
-
-    invoke-static {p3, v2}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
+    invoke-static {p2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
     move-result p3
 
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    sget v2, Lcom/tn/lib/widget/R$color;->brand_gradient_end:I
-
-    invoke-static {v0, v2}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
-
-    move-result v0
-
-    invoke-virtual {v1, p2, p3, v0}, Lcom/transsion/baseui/widget/GradientTextView;->setGradientColors(III)V
+    invoke-virtual {v1, p3, p3, p3}, Lcom/transsion/baseui/widget/GradientTextView;->setGradientColors(III)V
 
     iget-object p1, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;
 
@@ -334,37 +306,9 @@
     goto :goto_5
 
     :cond_8
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    const p2, -0x73000001
 
-    move-result-object p2
-
-    sget p3, Lcom/tn/lib/widget/R$color;->white_80:I
-
-    invoke-static {p2, p3}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
-
-    move-result p2
-
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p3
-
-    sget v2, Lcom/tn/lib/widget/R$color;->white_80:I
-
-    invoke-static {p3, v2}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
-
-    move-result p3
-
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    sget v2, Lcom/tn/lib/widget/R$color;->white_80:I
-
-    invoke-static {v0, v2}, Landroidx/core/content/b;->getColor(Landroid/content/Context;I)I
-
-    move-result v0
-
-    invoke-virtual {v1, p2, p3, v0}, Lcom/transsion/baseui/widget/GradientTextView;->setGradientColors(III)V
+    invoke-virtual {v1, p2, p2, p2}, Lcom/transsion/baseui/widget/GradientTextView;->setGradientColors(III)V
 
     iget-object p1, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;
 

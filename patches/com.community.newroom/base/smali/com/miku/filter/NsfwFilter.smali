@@ -1438,7 +1438,7 @@
     .line 492
     sget-object v6, Lcom/miku/filter/NsfwFilter;->sGenreBlocklist:Ljava/util/Set;
 
-    invoke-interface {v6, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-static {v1, v6}, Lcom/miku/filter/NsfwFilter;->matchesDelimitedSet(Ljava/lang/String;Ljava/util/Set;)Z
 
     move-result v6
 
@@ -1513,7 +1513,7 @@
     .line 505
     sget-object v6, Lcom/miku/filter/NsfwFilter;->sTagBlocklist:Ljava/util/Set;
 
-    invoke-interface {v6, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-static {v1, v6}, Lcom/miku/filter/NsfwFilter;->matchesDelimitedSet(Ljava/lang/String;Ljava/util/Set;)Z
 
     move-result v6
 
@@ -1590,7 +1590,7 @@
     .line 518
     sget-object v6, Lcom/miku/filter/NsfwFilter;->sGenreBlocklist:Ljava/util/Set;
 
-    invoke-interface {v6, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-static {v1, v6}, Lcom/miku/filter/NsfwFilter;->matchesDelimitedSet(Ljava/lang/String;Ljava/util/Set;)Z
 
     move-result v6
 
@@ -1627,6 +1627,15 @@
     :cond_d
     nop
 
+    invoke-static {p0, v4}, Lcom/miku/filter/NsfwFilter;->checkExtraSubjectFields(Ljava/lang/Object;Ljava/lang/Class;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e_extra_ok
+
+    return v5
+
+    :cond_e_extra_ok
     .line 527
     :try_start_c
     const-string v0, "getTopicType"
@@ -3152,4 +3161,361 @@
     move-result-object p0
 
     return-object p0
+.end method
+
+.method private static matchesDelimitedSet(Ljava/lang/String;Ljava/util/Set;)Z
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;)Z"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_52
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a
+
+    goto :goto_52
+
+    :cond_a
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1b
+
+    return v0
+
+    :cond_1b
+    invoke-interface {p1, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_23
+
+    return v2
+
+    :cond_23
+    const-string v1, "[,/|;\\n]+"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    move v1, v0
+
+    :goto_2a
+    array-length v3, p0
+
+    if-ge v1, v3, :cond_51
+
+    aget-object v3, p0, v1
+
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_40
+
+    goto :goto_4d
+
+    :cond_40
+    invoke-interface {p1, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_50
+
+    invoke-static {v3}, Lcom/miku/filter/NsfwFilter;->isNsfwText(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_4d
+
+    goto :goto_50
+
+    :cond_4d
+    :goto_4d
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2a
+
+    :cond_50
+    :goto_50
+    return v2
+
+    :cond_51
+    return v0
+
+    :cond_52
+    :goto_52
+    return v0
+.end method
+
+.method private static checkExtraSubjectFields(Ljava/lang/Object;Ljava/lang/Class;)Z
+    .locals 8
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            "Ljava/lang/Class<",
+            "*>;)Z"
+        }
+    .end annotation
+
+    const-string v0, "getPostTitle"
+
+    const-string v1, "getAka"
+
+    filled-new-array {v0, v1}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_a
+    const/4 v4, 0x1
+
+    const/4 v5, 0x2
+
+    if-ge v3, v5, :cond_4d
+
+    :try_start_e
+    aget-object v5, v0, v3
+
+    new-array v6, v2, [Ljava/lang/Class;
+
+    invoke-virtual {p1, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v5
+
+    new-array v6, v2, [Ljava/lang/Object;
+
+    invoke-virtual {v5, p0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    instance-of v6, v5, Ljava/lang/String;
+
+    if-eqz v6, :cond_48
+
+    check-cast v5, Ljava/lang/String;
+
+    aget-object v6, v0, v3
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_40
+
+    const-string v6, "[,/|;\\n]+"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v5
+
+    move v6, v2
+
+    :goto_31
+    array-length v7, v5
+
+    if-ge v6, v7, :cond_47
+
+    aget-object v7, v5, v6
+
+    invoke-static {v7}, Lcom/miku/filter/NsfwFilter;->isNsfwText(Ljava/lang/String;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_3d
+
+    return v4
+
+    :cond_3d
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_31
+
+    :cond_40
+    invoke-static {v5}, Lcom/miku/filter/NsfwFilter;->isNsfwText(Ljava/lang/String;)Z
+
+    move-result v5
+    :try_end_44
+    .catchall {:try_start_e .. :try_end_44} :catchall_49
+
+    if-eqz v5, :cond_47
+
+    return v4
+
+    :cond_47
+    nop
+
+    :cond_48
+    goto :goto_4a
+
+    :catchall_49
+    move-exception v4
+
+    :goto_4a
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_a
+
+    :cond_4d
+    :try_start_4d
+    const-string v0, "getTags"
+
+    new-array v1, v2, [Ljava/lang/Class;
+
+    invoke-virtual {p1, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    new-array v1, v2, [Ljava/lang/Object;
+
+    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    instance-of v1, v0, Ljava/util/List;
+
+    if-eqz v1, :cond_7e
+
+    check-cast v0, Ljava/util/List;
+
+    move v1, v2
+
+    :goto_62
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    if-ge v1, v3, :cond_7e
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_7b
+
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v5, Lcom/miku/filter/NsfwFilter;->sTagBlocklist:Ljava/util/Set;
+
+    invoke-static {v3, v5}, Lcom/miku/filter/NsfwFilter;->matchesDelimitedSet(Ljava/lang/String;Ljava/util/Set;)Z
+
+    move-result v3
+    :try_end_78
+    .catchall {:try_start_4d .. :try_end_78} :catchall_7f
+
+    if-eqz v3, :cond_7b
+
+    return v4
+
+    :cond_7b
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_62
+
+    :cond_7e
+    goto :goto_80
+
+    :catchall_7f
+    move-exception v0
+
+    :goto_80
+    :try_start_80
+    const-string v0, "getRestrictLevel"
+
+    new-array v1, v2, [Ljava/lang/Class;
+
+    invoke-virtual {p1, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object p1
+
+    new-array v0, v2, [Ljava/lang/Object;
+
+    invoke-virtual {p1, p0, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    instance-of p1, p0, Ljava/lang/String;
+
+    if-eqz p1, :cond_ad
+
+    check-cast p0, Ljava/lang/String;
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    sget-object p1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_ad
+
+    sget-object p1, Lcom/miku/filter/NsfwFilter;->sRatingAlwaysBlock:Ljava/util/Set;
+
+    invoke-interface {p1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result p0
+    :try_end_aa
+    .catchall {:try_start_80 .. :try_end_aa} :catchall_ae
+
+    if-eqz p0, :cond_ad
+
+    return v4
+
+    :cond_ad
+    goto :goto_af
+
+    :catchall_ae
+    move-exception p0
+
+    :goto_af
+    return v2
 .end method

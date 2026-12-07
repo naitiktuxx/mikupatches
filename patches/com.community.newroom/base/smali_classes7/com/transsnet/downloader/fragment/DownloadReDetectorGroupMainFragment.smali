@@ -519,6 +519,20 @@
     :cond_0
     iput-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;
 
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;
+
+    iput-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->B:Lcom/transsion/baseui/widget/magicindicator/ORCommonNavigator;
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G:I
+
+    iput v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->C:I
+
+    iput v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I
+
     invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
 
     move-result-object v1
@@ -596,6 +610,20 @@
 
     :cond_0
     iput-object p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;
+
+    iput-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->B:Lcom/transsion/baseui/widget/magicindicator/ORCommonNavigator;
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G:I
+
+    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->C:I
+
+    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I
 
     invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
 
@@ -942,6 +970,18 @@
     invoke-virtual {v0, v1}, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->setSeason(I)V
 
     :cond_0
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->z:I
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G:I
+
+    iput v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->C:I
+
     iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;
 
     if-eqz v0, :cond_1
@@ -995,6 +1035,17 @@
 
     check-cast p1, Lcom/transsnet/downloader/bean/DownloadListBean;
 
+    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;
+
+    if-eqz v0, :cond_j1_fallback_res
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    goto :goto_2
+
+    :cond_j1_fallback_res
     if-eqz p1, :cond_2
 
     invoke-virtual {p1}, Lcom/transsnet/downloader/bean/DownloadListBean;->getResolution()Ljava/lang/Integer;
@@ -1288,18 +1339,6 @@
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;
-
-    if-eqz v0, :cond_7
-
-    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_7
-
-    invoke-virtual {v2, v0}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->u(Ljava/lang/String;)V
-
     goto :goto_2
 
     :cond_0
@@ -1401,24 +1440,6 @@
     move-result v1
 
     :cond_6
-    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->n:Lcom/transsion/moviedetailapi/bean/Subject;
-
-    if-eqz v0, :cond_7
-
-    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/Subject;->getSubjectId()Ljava/lang/String;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_7
-
-    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_7
-
-    invoke-virtual {v2, v0}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->u(Ljava/lang/String;)V
-
     :cond_7
     :goto_2
     check-cast p1, Ljava/util/Collection;
@@ -1434,17 +1455,19 @@
     :cond_9
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
 
-    move-result-object p0
+    move-result-object p1
 
-    check-cast p0, Lpy/a0;
+    check-cast p1, Lpy/a0;
 
-    if-eqz p0, :cond_8
+    if-eqz p1, :cond_8
 
-    iget-object p0, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+    iget-object p1, p1, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
 
-    if-eqz p0, :cond_8
+    if-eqz p1, :cond_8
 
-    invoke-static {p0}, Ljg/c;->g(Landroid/view/View;)V
+    iget-object p0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;
+
+    invoke-static {p1, p0}, Lapp/patches/downloader/DownloadSpeedHelper;->syncLoadingView(Landroid/view/View;Ljava/lang/Object;)V
 
     :goto_3
     :cond_8
@@ -1559,6 +1582,13 @@
 
     if-eqz v8, :cond_15
 
+    iget v1, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->z:I
+
+    if-lez v1, :cond_r1_use_a
+
+    iput v1, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->A:I
+
+    :cond_r1_use_a
     move-object v1, v8
 
     check-cast v1, Ljava/lang/Iterable;
@@ -1686,6 +1716,8 @@
     :goto_3
     iput v1, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->A:I
 
+    iput v1, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->z:I
+
     sget-object v3, Lcom/transsnet/downloader/util/DownloadUtil;->a:Lcom/transsnet/downloader/util/DownloadUtil;
 
     invoke-virtual {v3, v8, v1, v0}, Lcom/transsnet/downloader/util/DownloadUtil;->A(Ljava/util/List;II)Lkotlin/Pair;
@@ -1702,6 +1734,8 @@
 
     move-result v3
 
+    move/from16 v17, v3
+
     invoke-virtual {v1}, Lkotlin/Pair;->getSecond()Ljava/lang/Object;
 
     move-result-object v1
@@ -1712,11 +1746,15 @@
 
     move-result v1
 
-    add-int/lit8 v4, v1, 0x13
+    move/from16 v18, v1
+
+    add-int/lit8 v4, v1, 0x31
 
     invoke-static {v4, v3}, Lkotlin/ranges/RangesKt;->i(II)I
 
     move-result v4
+
+    move/from16 v19, v4
 
     sget-object v10, Llg/a;->a:Llg/a$a;
 
@@ -1885,31 +1923,103 @@
     move-object v12, v2
 
     :goto_6
-    const/16 v22, 0x3e8
+    move-object/from16 v22, v8
 
-    const/16 v23, 0x0
+    const-string v14, "1"
 
-    const/4 v13, 0x0
+    const/16 v15, 0x32
 
-    const/4 v14, 0x0
+    const/16 v1, 0x32
 
-    const/4 v15, 0x1
+    move/from16 v2, v17
+
+    if-le v2, v1, :cond_r1_mode2
 
     const/16 v16, 0x0
 
     const/16 v17, 0x0
 
-    const/16 v18, 0x0
+    const/16 v13, 0x2
 
-    const/16 v19, 0x0
+    const/16 v20, 0x1
 
-    const/16 v20, 0x0
+    sub-int v2, v19, v18
 
-    move/from16 v21, p1
+    add-int/lit8 v2, v2, 0x1
 
-    invoke-static/range {v10 .. v23}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->k(Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIIIIIIILjava/lang/Object;)V
+    if-gtz v2, :cond_r1_ep_ok
 
-    move-object v11, v8
+    move v2, v1
+
+    :cond_r1_ep_ok
+    if-le v2, v1, :cond_r1_ep_cap
+
+    move v2, v1
+
+    :cond_r1_ep_cap
+    move/from16 v21, v2
+
+    goto :goto_r1_call
+
+    :cond_r1_mode2
+    move/from16 v16, v18
+
+    move/from16 v17, v19
+
+    const/16 v13, 0x1
+
+    const/16 v20, 0x1
+
+    sub-int v2, v19, v18
+
+    add-int/lit8 v2, v2, 0x1
+
+    if-gtz v2, :cond_r1_ep2_ok
+
+    move v2, v1
+
+    :cond_r1_ep2_ok
+    if-le v2, v1, :cond_r1_ep2_cap
+
+    move v2, v1
+
+    :cond_r1_ep2_cap
+    move/from16 v21, v2
+
+    :goto_r1_call
+    iget v1, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->z:I
+
+    move-object/from16 v23, v10
+
+    move-object v2, v11
+
+    move-object v3, v12
+
+    move v4, v13
+
+    move-object v5, v14
+
+    move v6, v15
+
+    move/from16 v7, v16
+
+    move/from16 v8, v17
+
+    move v9, v1
+
+    move/from16 v10, v20
+
+    move/from16 v11, v21
+
+    move/from16 v12, p1
+
+    move-object/from16 v1, v23
+
+    invoke-virtual/range {v1 .. v12}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->j(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIIIIII)V
+
+    move-object/from16 v9, p0
+
+    move-object/from16 v11, v22
 
     goto :goto_8
 
@@ -2631,8 +2741,6 @@
 
     move-result-object v0
 
-    invoke-direct/range {p0 .. p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->I1()V
-
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v1
@@ -2835,6 +2943,8 @@
 
     invoke-static/range {v0 .. v8}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->e2(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;IILjava/lang/String;Ljava/lang/Integer;IZILjava/lang/Object;)V
 
+    invoke-direct/range {p0 .. p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->I1()V
+
     goto :goto_b
 
     :cond_e
@@ -2877,6 +2987,8 @@
     move-object/from16 v0, p0
 
     invoke-static/range {v0 .. v8}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->e2(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;IILjava/lang/String;Ljava/lang/Integer;IZILjava/lang/Object;)V
+
+    invoke-direct/range {p0 .. p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->I1()V
 
     goto :goto_b
 
@@ -3486,7 +3598,7 @@
 
     if-eqz p2, :cond_16
 
-    sget v0, Lcom/transsnet/downloader/R$mipmap;->p_v2_ic_download_group_selected:I
+    sget v0, Lcom/transsnet/downloader/R$drawable;->ic_download_group_selected:I
 
     invoke-virtual {p2, v0}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource(I)V
 
@@ -3505,7 +3617,7 @@
 
     if-eqz p2, :cond_16
 
-    sget v0, Lcom/transsnet/downloader/R$mipmap;->ic_download_group_selected:I
+    sget v0, Lcom/transsnet/downloader/R$drawable;->ic_download_group_selected:I
 
     invoke-virtual {p2, v0}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource(I)V
 
@@ -3836,7 +3948,9 @@
 .end method
 
 .method private final b2(I)V
-    .locals 8
+    .locals 9
+
+    const/4 v8, 0x0
 
     invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
 
@@ -3904,6 +4018,10 @@
     check-cast v2, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;
 
     if-eqz v2, :cond_a
+
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getMaxEp()I
+
+    move-result v8
 
     if-nez p1, :cond_6
 
@@ -4067,6 +4185,13 @@
     :goto_3
     iget p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I
 
+    if-ge p1, v8, :cond_b2_maxep_ok
+
+    iput v8, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I
+
+    move p1, v8
+
+    :cond_b2_maxep_ok
     add-int/lit8 p1, p1, 0x31
 
     div-int/lit8 p1, p1, 0x32
@@ -4727,7 +4852,9 @@
 
     if-eqz p1, :cond_ret
 
-    invoke-static {p1}, Ljg/c;->g(Landroid/view/View;)V
+    iget-object p2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;
+
+    invoke-static {p1, p2}, Lapp/patches/downloader/DownloadSpeedHelper;->syncLoadingView(Landroid/view/View;Ljava/lang/Object;)V
 
     :cond_ret
     return-void
@@ -4942,11 +5069,28 @@
 
     if-eqz p1, :cond_a
 
-    invoke-static {p1}, Ljg/c;->g(Landroid/view/View;)V
+    iget-object p2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;
+
+    invoke-static {p1, p2}, Lapp/patches/downloader/DownloadSpeedHelper;->syncLoadingView(Landroid/view/View;Ljava/lang/Object;)V
 
     goto :goto_2
 
     :cond_9
+    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
+
+    move-result-object p1
+
+    check-cast p1, Lpy/a0;
+
+    if-eqz p1, :cond_9_add
+
+    iget-object p1, p1, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    if-eqz p1, :cond_9_add
+
+    invoke-static {p1}, Lapp/patches/downloader/DownloadSpeedHelper;->showLoading(Landroid/view/View;)V
+
+    :cond_9_add
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;
 
     move-result-object p1
@@ -5193,7 +5337,7 @@
 
     move-result-object v2
 
-    sget v3, Lcom/tn/lib/widget/R$color;->gray_dark_00:I
+    sget v3, Lcom/tn/lib/widget/R$color;->bg_01:I
 
     invoke-virtual {v2, v3}, Landroid/content/res/Resources;->getColor(I)I
 
@@ -5221,6 +5365,8 @@
     iget-object v0, v0, Lpy/a0;->c:Lcom/noober/background/view/BLConstraintLayout;
 
     if-eqz v0, :cond_1
+
+    invoke-static {v0}, Lapp/patches/ui/PortraitSettingsSheetHelper;->applySheetSurface(Landroid/view/View;)V
 
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -6408,6 +6554,8 @@
     if-eqz v1, :cond_4
 
     invoke-virtual {v1, v0}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->t(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->u(Ljava/lang/String;)V
 
     :cond_4
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getParentFragment()Landroidx/fragment/app/Fragment;

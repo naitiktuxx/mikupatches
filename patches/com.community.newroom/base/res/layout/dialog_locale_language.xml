@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_modern_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingTop="10.0dp"
+    android:paddingBottom="18.0dp">
+
+    <View
+        android:layout_width="32.0dp"
+        android:layout_height="3.5dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="10.0dp"
+        android:background="@drawable/bg_modern_sheet_handle" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="match_parent"
+        android:layout_height="38.0dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_vertical|start"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingLeft="20.0dp"
+        android:paddingRight="20.0dp"
+        android:text="@string/Select_language"
+        android:textColor="#fff5f5f7"
+        android:textSize="15.5sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.75dp"
+        android:layout_marginStart="20.0dp"
+        android:layout_marginEnd="20.0dp"
+        android:background="#10ffffff" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingLeft="10.0dp"
+        android:paddingTop="6.0dp"
+        android:paddingRight="10.0dp"
+        android:paddingBottom="6.0dp" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/tv_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="46.0dp"
+        android:layout_marginLeft="16.0dp"
+        android:layout_marginTop="4.0dp"
+        android:layout_marginRight="16.0dp"
+        android:background="@drawable/bg_modern_pill_secondary"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/cancel"
+        android:textColor="#ffd8d8df"
+        android:textSize="14.5sp" />
+</androidx.appcompat.widget.LinearLayoutCompat>
