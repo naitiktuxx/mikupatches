@@ -3762,9 +3762,17 @@
     nop
 
     .line 364
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->findLocalRootFromAnchor(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-nez v2, :cond_local_hide_root
+
     invoke-virtual {p0}, Landroid/view/View;->getRootView()Landroid/view/View;
 
     move-result-object v2
+
+    :cond_local_hide_root
 
     .line 365
     const-string v3, "centerControlLayout"
@@ -4800,9 +4808,74 @@
     .locals 3
 
     .line 346
-    sget-boolean v0, Lapp/patches/ui/PlayerV2FixesHelper;->sExplicitLoading:Z
-
     const/4 v1, 0x1
+
+    if-eqz p0, :cond_online_flags
+
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->findLocalRootFromAnchor(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_check_local_tree
+
+    move-object p0, v0
+
+    goto :cond_0
+
+    :cond_check_local_tree
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->findLongVodPlayerView(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_online_flags
+
+    const-string v0, "land_root"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerV2FixesHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_check_middle_tree
+
+    invoke-virtual {v0}, Landroid/view/View;->isShown()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_check_middle_tree
+
+    move-object p0, v0
+
+    goto :cond_0
+
+    :cond_check_middle_tree
+    const-string v2, "middle_root"
+
+    invoke-static {p0, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_local_marker
+
+    invoke-virtual {v2}, Landroid/view/View;->isShown()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    move-object p0, v2
+
+    goto :cond_0
+
+    :cond_local_marker
+    if-eqz v0, :cond_online_flags
+
+    goto :goto_local_spinner
+
+    :goto_local_spinner
+    goto :cond_0
+
+    :cond_online_flags
+    sget-boolean v0, Lapp/patches/ui/PlayerV2FixesHelper;->sExplicitLoading:Z
 
     if-nez v0, :cond_4
 
@@ -5013,7 +5086,7 @@
 .end method
 
 .method private static isAnySpinnerViewVisible(Landroid/view/View;)Z
-    .locals 2
+    .locals 3
 
     .line 527
     invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->findPortraitLoadingContainer(Landroid/view/View;)Landroid/view/View;
@@ -5027,9 +5100,15 @@
 
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    invoke-virtual {v0}, Landroid/view/View;->isShown()Z
+
     move-result v0
 
-    if-nez v0, :cond_0
+    if-eqz v0, :cond_0
 
     .line 529
     return v1
@@ -5047,9 +5126,15 @@
 
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    invoke-virtual {v0}, Landroid/view/View;->isShown()Z
+
     move-result v0
 
-    if-nez v0, :cond_1
+    if-eqz v0, :cond_1
 
     return v1
 
@@ -5073,9 +5158,15 @@
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
 
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    invoke-virtual {p0}, Landroid/view/View;->isShown()Z
+
     move-result p0
 
-    if-nez p0, :cond_3
+    if-eqz p0, :cond_3
 
     goto :goto_0
 
@@ -5693,7 +5784,7 @@
 .end method
 
 .method private static applyLocalLandPauseIcon(Landroid/view/View;ZZ)V
-    .locals 5
+    .locals 2
 
     instance-of v0, p0, Landroid/widget/ImageView;
 
@@ -5702,122 +5793,18 @@
     return-void
 
     :cond_0
-    check-cast p0, Landroid/widget/ImageView;
-
-    sget-object v0, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
-
-    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0, v0, v0, v0}, Landroid/widget/ImageView;->setPadding(IIII)V
-
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {p0, v1}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
+    invoke-virtual {p0, v0}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
-    const v2, 0x7f0a9837
+    const v1, 0x7f0a9837
 
-    invoke-virtual {p0, v2, v1}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
+    invoke-virtual {p0, v1, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
+    invoke-static {p0, p1, p2}, Lapp/patches/ui/PlayerV2FixesHelper;->updatePlayPauseIcon(Landroid/view/View;ZZ)V
 
-    move-result-object v1
-
-    if-nez v1, :cond_1
-
-    return-void
-
-    :cond_1
-    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    if-eqz p1, :cond_2
-
-    const-string v3, "ic_player_pause"
-
-    goto :goto_0
-
-    :cond_2
-    const-string v3, "ic_player_play"
-
-    :goto_0
-    const-string v4, "drawable"
-
-    invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v2, v3, v4, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v1
-
-    if-eqz v1, :cond_3
-
-    invoke-virtual {p0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
-
-    :cond_3
-    if-eqz p2, :cond_4
-
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getVisibility()I
-
-    move-result p2
-
-    if-nez p2, :cond_4
-
-    :try_start_0
-    const-string p2, "com.transsion.player.longvideo.ui.LandscapeAnimationHelper"
-
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/Context;->getClassLoader()Ljava/lang/ClassLoader;
-
-    move-result-object v1
-
-    invoke-static {p2, v0, v1}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
-
-    move-result-object p2
-
-    const-string v0, "animatePlayPause"
-
-    const-class v1, Landroid/widget/ImageView;
-
-    sget-object v2, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
-
-    filled-new-array {v1, v2}, [Ljava/lang/Class;
-
-    move-result-object v1
-
-    invoke-virtual {p2, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object p2
-
-    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object p1
-
-    filled-new-array {p0, p1}, [Ljava/lang/Object;
-
-    move-result-object p0
-
-    const/4 p1, 0x0
-
-    invoke-virtual {p2, p1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_1
-
-    :catchall_0
-    move-exception p0
-
-    :cond_4
-    :goto_1
     return-void
 .end method
 
@@ -6596,6 +6583,33 @@
     goto :goto_0
 
     :cond_1
+    const-string v1, "progressBar"
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PlayerV2FixesHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_skip_clear_spinner
+
+    invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
+
+    move-result v1
+
+    if-nez v1, :cond_skip_clear_spinner
+
+    const-string v1, "z"
+
+    const/4 v2, 0x0
+
+    invoke-static {p0, v1, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->getBooleanField(Ljava/lang/Object;Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-nez v1, :cond_skip_clear_spinner
+
+    invoke-static {p0, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->onLocalLoadingChanged(Ljava/lang/Object;Z)V
+
+    :cond_skip_clear_spinner
     const-string v1, "ivCenterPause"
 
     invoke-static {v0, v1}, Lapp/patches/ui/PlayerV2FixesHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
@@ -8630,25 +8644,15 @@
     invoke-virtual {v9, v1}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 
     .line 1075
-    new-instance v1, Landroid/graphics/drawable/RippleDrawable;
-
-    .line 1076
-    const v24, 0x20ffffff
-
     move-object/from16 v25, v3
-
-    invoke-static/range {v24 .. v24}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v3
 
     move-object/from16 v24, v4
 
-    const/4 v4, 0x0
+    const/4 v1, 0x0
 
-    invoke-direct {v1, v3, v4, v4}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    .line 1075
     invoke-virtual {v9, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-static {v9}, Lapp/patches/ui/JioPlayerSettingsHelper;->attachPressFeedbackView(Landroid/view/View;)V
 
     .line 1078
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
@@ -9135,10 +9139,17 @@
     move-result-object v1
 
     .line 440
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->findLocalRootFromAnchor(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-nez v2, :cond_local_block_root
+
     invoke-virtual {p0}, Landroid/view/View;->getRootView()Landroid/view/View;
 
     move-result-object v2
 
+    :cond_local_block_root
     invoke-static {v2}, Lapp/patches/ui/PlayerV2FixesHelper;->isAnyLoadingActive(Landroid/view/View;)Z
 
     move-result v2
@@ -9197,21 +9208,19 @@
     .line 428
     :cond_7
     :goto_2
+    invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->findLocalRootFromAnchor(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-nez v1, :cond_8
+
     invoke-virtual {p0}, Landroid/view/View;->getRootView()Landroid/view/View;
 
     move-result-object v1
 
-    .line 429
-    if-eqz v1, :cond_8
-
+    :cond_8
     move-object v2, v1
 
-    goto :goto_3
-
-    :cond_8
-    move-object v2, p0
-
-    :goto_3
     invoke-static {v2}, Lapp/patches/ui/PlayerV2FixesHelper;->findPortraitLoadingContainer(Landroid/view/View;)Landroid/view/View;
 
     move-result-object v2
@@ -9230,6 +9239,12 @@
     move-result v1
 
     if-nez v1, :cond_9
+
+    invoke-virtual {v2}, Landroid/view/View;->isShown()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_9
 
     goto :goto_4
 

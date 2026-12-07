@@ -139,7 +139,7 @@
       "smali_classes7/com/transsnet/downloader/activity/TransferActivity.smali": "Auto-finish TransferActivity on launch",
       "smali_classes7/com/transsnet/downloader/popup/PopupManager.smali": "Remove Help button from downloading and downloaded video more/delete menu and route click directly to delete",
       "res/layout/fragment_download_main.xml": "Hide top Downloads title header and top bar divider line",
-      "res/layout/fragment_file_manager.xml": "Pin Downloaded and available storage header, remove scroll flags so header never scrolls, hide Miku badge MagicIndicator",
+      "res/layout/fragment_file_manager.xml": "Pin Downloads and available storage header, remove scroll flags so header never scrolls, hide Miku badge MagicIndicator",
       "res/layout/view_download_top_tab.xml": "Hide Miku badge tab view and dot",
       "res/layout/fragment_ugc_my_downloads.xml": "Hide MagicIndicator and divider line in UGC downloads",
       "res/drawable/bg_shape_download_tab_selected.xml": "Transparent background for download tab badge",
@@ -528,6 +528,7 @@
       "smali_classes7/com/transsnet/downloader/widget/PlaybackResolutionView.smali": "Hide premium icon and keep resolution text white in downloader playback view",
       "res/drawable/ic_download_speed_up_small_premium.xml": "Make download speed boost crown icon transparent",
       "res/drawable/ic_download_speed_up_premium.xml": "Make download speed up premium icon transparent",
+      "res/drawable/bg_progress_bar_svip.xml": "Theme downloading progress bar with Miku crimson gradient instead of beige SVIP bar",
       "res/layout/adapter_downloading_item.xml": "Hide VIP crown icon and restyle speed boost text in downloading items"
     },
     "desc": "Removes VIP/Premium crown badges and golden borders from buttons, episode list cards, and resolution selectors so all buttons look uniform with regular app styling"
@@ -1183,7 +1184,8 @@
       "res/drawable/bg_episode_all_pill.xml": "Rounded #1C1C24 background for episode dialog pills",
       "res/drawable/ic_header_chevron_right.xml": "Right chevron indicator next to portrait movie/series header title",
       "res/drawable/bg_header_bottom_divider.xml": "Dock-style subtle 1dp specular hairline outline separating pinned header from scrolling feed",
-      "res/drawable/selector_download_group_check.xml": "Crimson Miku checkmark selector replacing invisible/green download episode selection ticks",
+      "res/drawable/ic_download_group_unable.xml": "Muted gray checkmark circle for already-downloaded episodes in quality list",
+      "res/drawable/selector_download_group_check.xml": "Crimson Miku checkmark selector and gray downloaded badge replacing invisible/green ticks",
       "res/drawable/p_v2_download_bg.xml": "Crimson gradient background for Download CTA button when episodes are selected",
       "res/drawable/progress_download_analyzing.xml": "Crimson gradient progress bar for redesigned Fetching your download sheet",
       "res/drawable/ic_sheet_check_red.xml": "Crisp Miku Crimson checkmark matching Language sheet selection rows",
@@ -1291,6 +1293,7 @@
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper$CallContinuation.smali": "Kotlin Continuation bridge for Retrofit coroutine suspend call",
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper$ChunkCallable.smali": "Parallel episode chunk worker for 20-ep sub-ranges with pagination loop",
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper$EpComparator.smali": "Ascending episode comparator for merged chunk items",
+      "smali_classes2/app/patches/downloader/DownloadSpeedHelper$InFlightHandle.smali": "In-flight prefetch handle allowing immediate cancellation if user selects a queued quality",
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper$PoolThreadFactory.smali": "Daemon ThreadFactory for parallel episode chunk and prefetch pools",
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper$PrefetchTask.smali": "Async worker fetching missing episode qualities in parallel",
       "res/drawable/bg_detail_surface_card.xml": "Homepage-styled #16161D 12dp rounded card surface with 1dp border for video info dialog",
@@ -1421,24 +1424,26 @@
       "res/anim/exit_bottom_menu.xml": "Smooth 200ms full-height slide-down exit animation for bottom sheets",
       "res/anim/libui_base_dialog_in_vertical.xml": "Smooth 250ms full-height slide-up enter animation for vertical dialogs",
       "res/anim/libui_base_dialog_out_vertical.xml": "Smooth 200ms full-height slide-down exit animation for vertical dialogs",
-      "res/drawable/bg_modern_bottom_sheet.xml": "Minimal OLED #0A0A0C bottom sheet surface with 20dp top corners and whisper top hairline",
-      "res/drawable/bg_modern_dialog_card.xml": "Minimal OLED #101012 modal dialog surface with 18dp rounded corners",
-      "res/drawable/bg_modern_pill_crimson.xml": "Miku Crimson (#E50914) 22dp capsule CTA pill button with touch ripple",
-      "res/drawable/bg_modern_pill_secondary.xml": "Borderless translucent #14FFFFFF 22dp capsule secondary/cancel pill button",
-      "res/drawable/bg_modern_sheet_option_card.xml": "Flat borderless translucent ripple row for action sheets and pickers",
-      "res/drawable/bg_modern_sheet_option_selected.xml": "Subtle borderless #12FFFFFF highlight pill for selected sheet options",
-      "res/drawable/bg_modern_sheet_option_danger.xml": "Flat borderless danger ripple row for Delete and Clear actions",
+      "res/drawable/bg_modern_bottom_sheet.xml": "Unified OLED/Normal @color/bg_01 bottom sheet surface with 20dp top corners and whisper top hairline",
+      "res/drawable/bg_modern_dialog_card.xml": "Unified OLED/Normal @color/bg_01 modal dialog surface with 20dp rounded corners",
+      "res/drawable/bg_modern_pill_crimson.xml": "Miku Crimson (#E50914) full-capsule CTA pill button with touch ripple",
+      "res/drawable/bg_modern_pill_secondary.xml": "Borderless translucent #22FFFFFF full-capsule secondary/cancel pill button with high OLED contrast",
+      "res/drawable/bg_modern_sheet_option_card.xml": "Borderless #1CFFFFFF full-capsule pill row for action sheets and pickers",
+      "res/drawable/bg_modern_sheet_option_selected.xml": "Borderless Miku crimson-tinted full-capsule pill for selected sheet options",
+      "res/drawable/bg_modern_sheet_option_danger.xml": "Borderless Miku crimson-tinted full-capsule danger pill for Delete and Clear actions",
       "res/drawable/bg_modern_sheet_handle.xml": "Minimal translucent drag-handle pill for bottom action sheets",
       "res/drawable/ic_modern_sheet_check.xml": "Crisp Miku crimson checkmark vector icon for active sheet selections",
+      "res/drawable/ic_modern_bg_download.xml": "Miku crimson-tinted glass vector emblem for background download permission sheet",
       "res/drawable/ic_sheet_phone_save.xml": "Crisp white vector icon for Save to my phone action row",
       "res/drawable/ic_sheet_trash_red.xml": "Crisp crimson trash vector icon for Delete and Clear action rows",
-      "res/layout/dialog_locale_language.xml": "Minimal OLED App Language bottom sheet with header, divider, flat rows, and Cancel pill",
-      "res/layout/dialog_locale_language_item_auto.xml": "Flat borderless Auto System language row with active selection checkmark",
-      "res/layout/dialog_locale_language_item.xml": "Flat borderless Language list row with active selection checkmark",
-      "res/layout/adapter_download_more_dialog_item.xml": "Flat borderless action row for Downloaded More action sheet items",
-      "res/layout/dialog_download_confirm.xml": "Minimal OLED confirmation modal with borderless Cancel pill and Miku Crimson Confirm pill",
-      "res/layout/download_clear_history_dialog_layout.xml": "Minimal OLED Clear Watch History bottom sheet with danger action row and Cancel pill",
+      "res/layout/dialog_locale_language.xml": "Unified OLED/Normal App Language bottom sheet with capsule option pills and Cancel pill",
+      "res/layout/dialog_locale_language_item_auto.xml": "Borderless capsule Auto System language pill with active selection checkmark",
+      "res/layout/dialog_locale_language_item.xml": "Borderless capsule Language list pill with active selection checkmark",
+      "res/layout/adapter_download_more_dialog_item.xml": "Borderless capsule action pill for Downloaded More action sheet items",
+      "res/layout/dialog_download_confirm.xml": "Unified OLED/Normal confirmation bottom sheet with Cancel and Miku Crimson Confirm pills",
+      "res/layout/download_clear_history_dialog_layout.xml": "Unified OLED/Normal Clear Watch History bottom sheet with danger pill and Cancel pill",
       "res/layout/downloading_tips_dialog_fragment_layout.xml": "Compact minimal OLED Downloading tips bottom sheet with View Downloads and Watch Now pills",
+      "res/layout/dialog_request_authorization.xml": "Rethemed Miku OLED background download permission sheet with rewritten non-clone copy and Allow capsule pill",
       "smali_classes2/app/patches/ui/DialogRedesignHelper.smali": "Shared runtime helper styling active language selection checkmarks, action icons, edge-to-edge OLED sheet chrome, and spring press-bounce",
       "smali_classes2/app/patches/ui/DialogRedesignHelper$1.smali": "Touch listener applying scale-down and spring overshoot press-bounce to dialog pills and sheet rows"
     },
@@ -1495,5 +1500,20 @@
       "patch_movie_staff_redesign.py"
     ],
     "desc": "Redesigns the Actors/Staff profile screen (MovieStaffActivity) with Homepage-style progressive header blur, circular collapsed actor avatar, 12dp OLED filmography & related cards, sleek Show More pill, and tactile press-bounce"
+  },
+  {
+    "id": "filter_home_and_filter_content",
+    "name": "Filter Home & Filter Screen Content",
+    "default": true,
+    "files": {
+      "smali/com/miku/filter/HomeAndFilterGuard.smali": "Standalone Home & Filter screen guard blocking Nigeria/South Africa regional content, NSFW/erotic titles, and unrated India Drama softcore without affecting Search",
+      "assets/filter_data.b64.txt": "Compressed NSFW/adult, studio, and allowlist ruleset",
+      "smali_classes5/com/transsion/home/fragment/tab/SubTabFragment.smali": "Filter Home sub-tab operate sections and trending transfer lists via HomeAndFilterGuard",
+      "smali/com/transsion/home/fragment/tab/TrendingFragment.smali": "Filter Trending home sections, cards, and preloaded items via HomeAndFilterGuard"
+    },
+    "hooks": [
+      "patch_home_and_filter_guard.py"
+    ],
+    "desc": "Blocks Nigerian and South African content, adult/erotic items, and unrated India Drama softcore titles across the Home screen, Rankings, Movie Filters, and UGC Filters while keeping Search unrestricted for regional queries."
   }
 ]

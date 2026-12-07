@@ -2638,6 +2638,13 @@ OFFLINE_DEVICE_99      offline
             "smali_classes7/com/transsnet/downloader/dialog/DownloadMoreDialog.smali",
             "smali_classes7/com/transsnet/downloader/dialog/l.smali",
             "smali_classes7/com/transsnet/downloader/dialog/ClearHistoryDialog.smali",
+            "smali_classes7/com/transsnet/downloader/view/DownloadingTipsDialogFragment.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/RequestAuthorizationDialog.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadTaskControlManagerDialog.smali",
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadBottomAnalyzeFragment.smali",
+            "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorAnalysingFragment.smali",
+            "smali_classes4/com/tn/lib/view/StateView.smali",
+            "smali_classes7/ly/g.smali",
         ]
         for rel in smali_targets:
             src = os.path.join(decompiled_src, rel)
@@ -2661,13 +2668,26 @@ OFFLINE_DEVICE_99      offline
 
         with open(os.path.join(dir_dialogs, "res/drawable/libui_common_dialog_bg.xml"), "r", encoding="utf-8") as f:
             dlg_bg = f.read()
-        self.assertIn("#ff14141c", dlg_bg)
-        self.assertIn("#2effffff", dlg_bg)
+        self.assertIn("@color/bg_01", dlg_bg)
+        self.assertIn("#1affffff", dlg_bg)
 
         with open(os.path.join(dir_dialogs, "res/drawable/bg_shape_confirm_dialog_btn.xml"), "r", encoding="utf-8") as f:
             confirm_btn_bg = f.read()
-        self.assertIn("#ff1e1e28", confirm_btn_bg)
-        self.assertIn("22.0dp", confirm_btn_bg)
+        self.assertIn("#22ffffff", confirm_btn_bg)
+        self.assertIn("999.0dp", confirm_btn_bg)
+
+        with open(os.path.join(dir_dialogs, "res/layout/dialog_request_authorization.xml"), "r", encoding="utf-8") as f:
+            auth_xml = f.read()
+        self.assertIn("@drawable/bg_modern_bottom_sheet", auth_xml)
+        self.assertIn("@drawable/ic_modern_bg_download", auth_xml)
+        self.assertIn("@drawable/bg_modern_pill_crimson", auth_xml)
+        self.assertNotIn("MovieBox", auth_xml)
+
+        with open(os.path.join(dir_dialogs, "res/layout/dialog_download_task_control_manager_layout.xml"), "r", encoding="utf-8") as f:
+            ctrl_xml = f.read()
+        self.assertIn("@drawable/bg_modern_bottom_sheet", ctrl_xml)
+        self.assertIn("@drawable/bg_modern_sheet_option_card", ctrl_xml)
+        self.assertIn("@drawable/bg_modern_pill_secondary", ctrl_xml)
 
         # Static layout overlays copied and preserve ViewBinding IDs
         with open(os.path.join(dir_dialogs, "res/layout/dialog_locale_language.xml"), "r", encoding="utf-8") as f:
@@ -2677,7 +2697,7 @@ OFFLINE_DEVICE_99      offline
 
         with open(os.path.join(dir_dialogs, "res/layout/dialog_download_confirm.xml"), "r", encoding="utf-8") as f:
             cfm_xml = f.read()
-        self.assertIn("@drawable/bg_modern_dialog_card", cfm_xml)
+        self.assertIn("@drawable/bg_modern_bottom_sheet", cfm_xml)
         self.assertIn("@drawable/bg_modern_pill_secondary", cfm_xml)
         self.assertIn("@drawable/bg_modern_pill_crimson", cfm_xml)
 
@@ -2692,8 +2712,14 @@ OFFLINE_DEVICE_99      offline
             ld_smali = f.read()
             self.assertIn("DialogRedesignHelper;->attachPressBounce(", ld_smali)
             self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", ld_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetSurface(", ld_smali)
         with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/DownloadConfirmDialog.smali"), "r", encoding="utf-8") as f:
-            self.assertIn("DialogRedesignHelper;->styleConfirmButtons(", f.read())
+            dc_smali = f.read()
+            self.assertIn("DialogRedesignHelper;->styleConfirmButtons(", dc_smali)
+            self.assertIn("BottomDialogTheme", dc_smali)
+            self.assertIn("onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;", dc_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", dc_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetSurface(", dc_smali)
         with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/DownloadMoreDialog.smali"), "r", encoding="utf-8") as f:
             dm_smali = f.read()
             self.assertIn("DialogRedesignHelper;->attachPressBounce(", dm_smali)
@@ -2702,6 +2728,30 @@ OFFLINE_DEVICE_99      offline
             self.assertIn("DialogRedesignHelper;->bindMoreActionItem(", f.read())
         with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/ClearHistoryDialog.smali"), "r", encoding="utf-8") as f:
             self.assertIn("DialogRedesignHelper;->styleClearHistoryViews(", f.read())
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/RequestAuthorizationDialog.smali"), "r", encoding="utf-8") as f:
+            ra_smali = f.read()
+            self.assertIn("DialogRedesignHelper;->attachPressBounce(", ra_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", ra_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetSurface(", ra_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/DownloadTaskControlManagerDialog.smali"), "r", encoding="utf-8") as f:
+            ctrl_smali = f.read()
+            self.assertIn("DialogRedesignHelper;->attachPressBounce(", ctrl_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", ctrl_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetSurface(", ctrl_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/view/DownloadingTipsDialogFragment.smali"), "r", encoding="utf-8") as f:
+            tips_smali = f.read()
+            self.assertIn("const/4 p1, -0x2", tips_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetSurface(", tips_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/fragment/DownloadBottomAnalyzeFragment.smali"), "r", encoding="utf-8") as f:
+            ana_smali = f.read()
+            self.assertIn("DialogRedesignHelper;->applySheetSurface(", ana_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", ana_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes4/com/tn/lib/view/StateView.smali"), "r", encoding="utf-8") as f:
+            self.assertIn("DialogRedesignHelper;->attachPressBounce(", f.read())
+        with open(os.path.join(dir_dialogs, "smali_classes7/ly/g.smali"), "r", encoding="utf-8") as f:
+            g_smali = f.read()
+            self.assertIn("miku_single_real_speed", g_smali)
+            self.assertNotIn('const-string v0, "+"', g_smali)
 
         # Toggle safety: rounded_corners_ui without modern_dialogs_redesign leaves DialogRedesignHelper unapplied
         dir_off = os.path.join(self.temp_dir, "modern_dialogs_off_test")
@@ -3258,6 +3308,106 @@ OFFLINE_DEVICE_99      offline
         with open(os.path.join(dir_stream, "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali"), "r", encoding="utf-8") as f:
             lv = f.read()
         self.assertIn("PlayerV2FixesHelper;->isPlayPauseBlockedByLoading", lv)
+
+    def test_enhanced_filter_and_home_guard_patch(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.join(repo_root, "patches/com.community.newroom/base")
+        decompiled_src = os.path.join(repo_root, "scratch/apk_full")
+
+        # 1. Verify filter_home_and_filter_content group registration and overlay files
+        group = next((g for g in profile.patch_groups if g.id == "filter_home_and_filter_content"), None)
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertEqual(group.hooks, ["patch_home_and_filter_guard.py"])
+        for rel in group.files:
+            self.assertTrue(os.path.isfile(os.path.join(base_dir, rel)), f"Missing overlay file: {rel}")
+
+        # 2. Verify toggle isolation across filter helpers
+        with open(os.path.join(base_dir, "smali/com/miku/filter/HomeAndFilterGuard.smali"), "r", encoding="utf-8") as f:
+            guard_smali = f.read()
+        self.assertNotIn("Lcom/miku/filter/NsfwFilter;", guard_smali)
+        self.assertNotIn("Lapp/patches/ui/PlayerFeedFilterHelper;", guard_smali)
+
+        with open(os.path.join(base_dir, "smali/com/miku/filter/NsfwFilter.smali"), "r", encoding="utf-8") as f:
+            nsfw_smali = f.read()
+        self.assertNotIn("HomeAndFilterGuard", nsfw_smali)
+        self.assertNotIn("PlayerFeedFilterHelper", nsfw_smali)
+        self.assertIn("checkExtraSubjectFields", nsfw_smali)
+
+        # 3. Verify Search bar suggest, Search results, and Home SubTab/Trending wiring in base Smali
+        with open(os.path.join(base_dir, "smali_classes6/com/transsion/search/fragment/suggest/SearchSuggestFragment.smali"), "r", encoding="utf-8") as f:
+            suggest_smali = f.read()
+        self.assertIn("SearchMovieFilter;->filterSuggestEntities(Ljava/util/List;)Ljava/util/List;", suggest_smali)
+        self.assertIn("NsfwFilter;->filterSuggestEntities(Ljava/util/List;)Ljava/util/List;", suggest_smali)
+        self.assertIn("NsfwFilter;->isNsfwText(Ljava/lang/String;)Z", suggest_smali)
+
+        with open(os.path.join(base_dir, "smali_classes6/com/transsion/search/fragment/result/SearchResultViewModel.smali"), "r", encoding="utf-8") as f:
+            result_vm_smali = f.read()
+        self.assertIn("SearchMovieFilter;->shouldKeepSearchSubject(Lcom/transsion/search/bean/SearchList;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;)Z", result_vm_smali)
+        self.assertIn(".field public g:Ljava/lang/String;", result_vm_smali)
+
+        with open(os.path.join(base_dir, "smali_classes5/com/transsion/home/fragment/tab/SubTabFragment.smali"), "r", encoding="utf-8") as f:
+            subtab_smali = f.read()
+        self.assertEqual(subtab_smali.count("HomeAndFilterGuard;->filterOperateItems(Ljava/util/List;)Ljava/util/List;"), 2)
+
+        with open(os.path.join(base_dir, "smali/com/transsion/home/fragment/tab/TrendingFragment.smali"), "r", encoding="utf-8") as f:
+            trending_smali = f.read()
+        self.assertIn("HomeAndFilterGuard;->filterOperateItem(Ljava/lang/Object;)Ljava/lang/Object;", trending_smali)
+        self.assertEqual(trending_smali.count("HomeAndFilterGuard;->filterOperateItems(Ljava/util/List;)Ljava/util/List;"), 2)
+
+        # 4. Standalone apply test for filter_home_and_filter_content hook + idempotency
+        dir_hf = os.path.join(self.temp_dir, "home_filter_guard_test")
+        hook_targets = (
+            "smali_classes5/com/transsion/home/fragment/filter/FilterFragment.smali",
+            "smali_classes5/com/transsion/home/fragment/tab/MovieFragment.smali",
+            "smali_classes5/com/transsion/home/fragment/filter/UGCFilterFragment.smali",
+            "smali_classes5/com/transsion/home/fragment/rank/RankAllFragment.smali",
+            "smali_classes5/com/transsion/home/fragment/rank/RankListFragment.smali",
+        )
+        for rel in hook_targets:
+            src = os.path.join(base_dir, rel) if os.path.isfile(os.path.join(base_dir, rel)) else os.path.join(decompiled_src, rel)
+            dst = os.path.join(dir_hf, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_hf,
+            app_profile=profile,
+            active_status={"filter_home_and_filter_content": True},
+        )
+        # Re-applying must remain idempotent
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_hf,
+            app_profile=profile,
+            active_status={"filter_home_and_filter_content": True},
+        )
+
+        self.assertTrue(os.path.isfile(os.path.join(dir_hf, "smali/com/miku/filter/HomeAndFilterGuard.smali")))
+        self.assertFalse(os.path.exists(os.path.join(dir_hf, "smali/com/miku/filter/NsfwFilter.smali")))
+
+        for rel in (
+            "smali_classes5/com/transsion/home/fragment/filter/FilterFragment.smali",
+            "smali_classes5/com/transsion/home/fragment/tab/MovieFragment.smali",
+        ):
+            with open(os.path.join(dir_hf, rel), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertEqual(txt.count("HomeAndFilterGuard;->sanitizeFilterItems(Ljava/lang/Object;)V"), 1)
+            self.assertEqual(txt.count("HomeAndFilterGuard;->filterMovieBean(Ljava/lang/Object;)V"), 1)
+            self.assertEqual(txt.count("HomeAndFilterGuard;->shouldAutoLoadMoreOnEmpty(Ljava/lang/Object;Ljava/lang/Object;)Z"), 2)
+            self.assertEqual(txt.count("HomeAndFilterGuard;->resetAutoLoadStreak(Ljava/lang/Object;)V"), 1)
+
+        with open(os.path.join(dir_hf, "smali_classes5/com/transsion/home/fragment/filter/UGCFilterFragment.smali"), "r", encoding="utf-8") as f:
+            ugc = f.read()
+        self.assertEqual(ugc.count("HomeAndFilterGuard;->sanitizeFilterItems(Ljava/lang/Object;)V"), 1)
+        self.assertEqual(ugc.count("HomeAndFilterGuard;->filterUGCContentList(Ljava/lang/Object;)V"), 1)
+
+        with open(os.path.join(dir_hf, "smali_classes5/com/transsion/home/fragment/rank/RankAllFragment.smali"), "r", encoding="utf-8") as f:
+            self.assertEqual(f.read().count("HomeAndFilterGuard;->filterRankAllData(Ljava/lang/Object;)V"), 1)
+
+        with open(os.path.join(dir_hf, "smali_classes5/com/transsion/home/fragment/rank/RankListFragment.smali"), "r", encoding="utf-8") as f:
+            self.assertEqual(f.read().count("HomeAndFilterGuard;->filterRankAllData(Ljava/lang/Object;)V"), 3)
 
 
 if __name__ == "__main__":

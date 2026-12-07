@@ -7,6 +7,7 @@
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
         Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;,
+        Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;,
         Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;,
         Lapp/patches/downloader/DownloadSpeedHelper$CallContinuation;,
         Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;,
@@ -17,8 +18,6 @@
 
 
 # static fields
-.field private static final ACTIVE_FOREGROUND_EPOCH:Ljava/util/concurrent/atomic/AtomicLong;
-
 .field private static final CACHE:Ljava/util/concurrent/ConcurrentHashMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -45,15 +44,25 @@
     .end annotation
 .end field
 
+.field private static final INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/IdentityHashMap<",
+            "Lcom/tn/lib/net/bean/BaseDto<",
+            "*>;",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/concurrent/ConcurrentHashMap<",
             "Ljava/lang/String;",
-            "Ljava/util/concurrent/CompletableFuture<",
-            "Lcom/tn/lib/net/bean/BaseDto<",
-            "Lcom/transsnet/downloader/bean/DownloadListBean;",
-            ">;>;>;"
+            "Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;",
+            ">;"
         }
     .end annotation
 .end field
@@ -67,12 +76,12 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .locals 2
 
-    .line 43
+    .line 38
     nop
 
-    .line 44
+    .line 39
     const-string v0, "(?:\\(|\\b)(240|360|480|720|1080|1440|2160)[pP](?:\\)|\\b)"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -81,33 +90,40 @@
 
     sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->RES_TAG_PATTERN:Ljava/util/regex/Pattern;
 
-    .line 46
+    .line 41
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
 
-    .line 47
+    .line 42
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    .line 50
+    .line 44
+    new-instance v0, Ljava/util/IdentityHashMap;
+
+    invoke-direct {v0}, Ljava/util/IdentityHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+
+    .line 47
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
-    .line 51
+    .line 48
     invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
 
     move-result-object v0
 
     sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->GROUP_LOADING_STATE:Ljava/util/Map;
 
-    .line 53
+    .line 50
     new-instance v0, Lapp/patches/downloader/DownloadSpeedHelper$PoolThreadFactory;
 
     const-string v1, "dl-ep-prefetch-"
@@ -120,14 +136,14 @@
 
     sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->PREFETCH_POOL:Ljava/util/concurrent/ExecutorService;
 
-    .line 54
+    .line 51
     new-instance v0, Lapp/patches/downloader/DownloadSpeedHelper$PoolThreadFactory;
 
     const-string v1, "dl-ep-chunk-"
 
     invoke-direct {v0, v1}, Lapp/patches/downloader/DownloadSpeedHelper$PoolThreadFactory;-><init>(Ljava/lang/String;)V
 
-    const/4 v1, 0x3
+    const/4 v1, 0x2
 
     invoke-static {v1, v0}, Ljava/util/concurrent/Executors;->newFixedThreadPool(ILjava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ExecutorService;
 
@@ -135,52 +151,45 @@
 
     sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->CHUNK_POOL:Ljava/util/concurrent/ExecutorService;
 
-    .line 55
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
-
-    const-wide/16 v1, 0x0
-
-    invoke-direct {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
-
-    sput-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->ACTIVE_FOREGROUND_EPOCH:Ljava/util/concurrent/atomic/AtomicLong;
-
     return-void
 .end method
 
 .method private constructor <init>()V
     .locals 0
 
-    .line 120
+    .line 124
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 121
+    .line 125
     return-void
 .end method
 
-.method static synthetic access$000(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;)Ljava/util/List;
+.method static synthetic access$000(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[Z)Ljava/util/List;
     .locals 0
 
-    .line 39
-    invoke-static/range {p0 .. p8}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRange(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;)Ljava/util/List;
+    .line 34
+    invoke-static/range {p0 .. p9}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRange(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[Z)Ljava/util/List;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method static synthetic access$100()Ljava/util/concurrent/atomic/AtomicLong;
-    .locals 1
-
-    .line 39
-    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->ACTIVE_FOREGROUND_EPOCH:Ljava/util/concurrent/atomic/AtomicLong;
-
-    return-object v0
-.end method
-
-.method static synthetic access$200(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIIIZ)Lcom/tn/lib/net/bean/BaseDto;
+.method static synthetic access$200(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
     .locals 0
 
-    .line 39
+    .line 34
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$300(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIIIZ)Lcom/tn/lib/net/bean/BaseDto;
+    .locals 0
+
+    .line 34
     invoke-static/range {p0 .. p12}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchBlockInternal(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIIIZ)Lcom/tn/lib/net/bean/BaseDto;
 
     move-result-object p0
@@ -188,19 +197,30 @@
     return-object p0
 .end method
 
-.method static synthetic access$300(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
+.method static synthetic access$400(Lcom/tn/lib/net/bean/BaseDto;)Z
     .locals 0
 
-    .line 39
+    .line 34
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSpeedHelper;->isIncomplete(Lcom/tn/lib/net/bean/BaseDto;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$500(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
+    .locals 0
+
+    .line 34
     invoke-static/range {p0 .. p12}, Lapp/patches/downloader/DownloadSpeedHelper;->storeBean(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
 
     return-void
 .end method
 
-.method static synthetic access$400()Ljava/util/concurrent/ConcurrentHashMap;
+.method static synthetic access$600()Ljava/util/concurrent/ConcurrentHashMap;
     .locals 1
 
-    .line 39
+    .line 34
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
 
     return-object v0
@@ -209,7 +229,7 @@
 .method private static buildKey(Ljava/lang/String;IIIIIIIILjava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    .line 313
+    .line 225
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -295,7 +315,7 @@
 
     move-result-object p0
 
-    .line 322
+    .line 234
     if-nez p9, :cond_1
 
     move-object p9, v1
@@ -309,14 +329,14 @@
 
     move-result-object p0
 
-    .line 313
+    .line 225
     return-object p0
 .end method
 
 .method private static buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
     .locals 2
 
-    .line 332
+    .line 244
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -385,58 +405,158 @@
     return-object p0
 .end method
 
-.method private static dp(Landroid/view/View;F)I
-    .locals 1
+.method private static cancelStalePrefetches(Ljava/lang/String;I)V
+    .locals 5
 
-    .line 150
-    if-eqz p0, :cond_1
+    .line 479
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    if-nez p0, :cond_0
+
+    const-string p0, ""
+
+    :cond_0
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v0, "|"
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 480
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "loose|"
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 481
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->entrySet()Ljava/util/Set;
 
     move-result-object v0
 
-    if-nez v0, :cond_0
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
-    goto :goto_0
+    move-result-object v0
 
-    .line 153
-    :cond_0
-    nop
-
-    .line 154
-    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object p0
-
-    .line 153
-    const/4 v0, 0x1
-
-    invoke-static {v0, p1, p0}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
-
-    move-result p0
-
-    invoke-static {p0}, Ljava/lang/Math;->round(F)I
-
-    move-result p0
-
-    return p0
-
-    .line 151
     :cond_1
     :goto_0
-    const/high16 p0, 0x40400000    # 3.0f
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    mul-float/2addr p1, p0
+    move-result v1
 
-    invoke-static {p1}, Ljava/lang/Math;->round(F)I
+    if-eqz v1, :cond_5
 
-    move-result p0
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    return p0
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Map$Entry;
+
+    .line 482
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    .line 483
+    invoke-virtual {v2, p0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_1
+
+    invoke-virtual {v2, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    .line 484
+    goto :goto_0
+
+    .line 486
+    :cond_2
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    .line 487
+    if-eqz v1, :cond_4
+
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->started:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v3
+
+    if-nez v3, :cond_4
+
+    .line 488
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->scheduled:Ljava/util/concurrent/Future;
+
+    .line 489
+    if-eqz v3, :cond_3
+
+    .line 490
+    const/4 v4, 0x0
+
+    invoke-interface {v3, v4}, Ljava/util/concurrent/Future;->cancel(Z)Z
+
+    .line 492
+    :cond_3
+    sget-object v3, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v3, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 493
+    iget-object v1, v1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 495
+    :cond_4
+    goto :goto_0
+
+    .line 496
+    :cond_5
+    return-void
 .end method
 
 .method public static fetchBlockBlocking(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;
@@ -454,7 +574,7 @@
         }
     .end annotation
 
-    .line 795
+    .line 789
     const/4 v12, 0x1
 
     move-object v0, p0
@@ -483,13 +603,13 @@
 
     invoke-static/range {v0 .. v12}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchBlockInternal(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIIIZ)Lcom/tn/lib/net/bean/BaseDto;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 .end method
 
 .method private static fetchBlockInternal(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIIIZ)Lcom/tn/lib/net/bean/BaseDto;
-    .locals 21
+    .locals 19
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -503,32 +623,42 @@
         }
     .end annotation
 
-    .line 813
-    move/from16 v0, p5
+    .line 807
+    move/from16 v5, p5
 
-    move/from16 v10, p7
+    move/from16 v3, p7
 
-    move/from16 v11, p10
+    move/from16 v10, p10
 
-    const/4 v12, 0x0
+    const/4 v11, 0x0
 
     if-nez p0, :cond_0
 
-    .line 814
-    return-object v12
+    .line 808
+    return-object v11
 
-    .line 816
+    .line 810
     :cond_0
     if-eqz p12, :cond_1
 
-    .line 817
-    sget-object v1, Lapp/patches/downloader/DownloadSpeedHelper;->ACTIVE_FOREGROUND_EPOCH:Ljava/util/concurrent/atomic/AtomicLong;
+    .line 811
+    move-object/from16 v1, p1
 
-    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    move/from16 v6, p9
 
-    .line 819
+    invoke-static {v1, v6}, Lapp/patches/downloader/DownloadSpeedHelper;->cancelStalePrefetches(Ljava/lang/String;I)V
+
+    goto :goto_0
+
+    .line 810
     :cond_1
-    const-string v1, "1"
+    move-object/from16 v1, p1
+
+    move/from16 v6, p9
+
+    .line 813
+    :goto_0
+    const-string v0, "1"
 
     if-eqz p2, :cond_3
 
@@ -538,297 +668,336 @@
 
     if-eqz v2, :cond_2
 
-    goto :goto_0
-
-    :cond_2
-    move-object/from16 v3, p2
-
     goto :goto_1
 
-    :cond_3
-    :goto_0
-    move-object v3, v1
-
-    .line 820
-    :goto_1
-    const/4 v2, 0x2
-
-    const/4 v13, 0x0
-
-    const/4 v14, 0x1
-
-    if-ne v10, v2, :cond_4
-
-    if-lez v11, :cond_4
-
-    move/from16 v15, p11
-
-    if-lt v15, v11, :cond_5
-
-    move/from16 v16, v14
+    :cond_2
+    move-object/from16 v2, p2
 
     goto :goto_2
 
+    :cond_3
+    :goto_1
+    move-object v2, v0
+
+    .line 814
+    :goto_2
+    const/4 v4, 0x2
+
+    const/4 v13, 0x1
+
+    if-ne v3, v4, :cond_4
+
+    if-lez v10, :cond_4
+
+    move/from16 v4, p11
+
+    if-lt v4, v10, :cond_5
+
+    move v14, v13
+
+    goto :goto_3
+
     :cond_4
-    move/from16 v15, p11
+    move/from16 v4, p11
 
     :cond_5
-    move/from16 v16, v13
+    const/4 v14, 0x0
 
-    .line 821
-    :goto_2
-    if-ne v10, v14, :cond_6
+    .line 815
+    :goto_3
+    if-ne v3, v13, :cond_6
 
-    if-lez v0, :cond_6
+    if-lez v5, :cond_6
 
     move/from16 v7, p6
 
-    if-le v7, v0, :cond_7
+    if-le v7, v5, :cond_7
 
-    move v2, v14
+    move v8, v13
 
-    goto :goto_3
+    goto :goto_4
 
     :cond_6
     move/from16 v7, p6
 
     :cond_7
-    move v2, v13
+    const/4 v8, 0x0
 
-    .line 822
-    :goto_3
-    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_26
-
-    if-nez v16, :cond_8
-
-    if-nez v2, :cond_8
-
-    goto/16 :goto_14
-
-    .line 826
-    :cond_8
-    if-eqz v16, :cond_9
-
-    goto :goto_4
-
-    :cond_9
-    move v11, v0
-
-    .line 827
+    .line 816
     :goto_4
-    if-eqz v16, :cond_a
-
-    move v7, v15
-
-    .line 828
-    :cond_a
-    new-instance v15, Ljava/util/ArrayList;
-
-    const/4 v0, 0x6
-
-    invoke-direct {v15, v0}, Ljava/util/ArrayList;-><init>(I)V
-
-    .line 829
-    nop
-
-    :goto_5
-    if-gt v11, v7, :cond_c
-
-    .line 830
-    add-int/lit8 v0, v11, 0x9
-
-    invoke-static {v0, v7}, Ljava/lang/Math;->min(II)I
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    .line 831
-    filled-new-array {v11, v0}, [I
+    if-eqz v0, :cond_23
+
+    if-nez v14, :cond_8
+
+    if-nez v8, :cond_8
+
+    goto/16 :goto_11
+
+    .line 820
+    :cond_8
+    if-eqz v14, :cond_9
+
+    move v5, v10
+
+    .line 821
+    :cond_9
+    if-eqz v14, :cond_a
+
+    goto :goto_5
+
+    :cond_a
+    move v4, v7
+
+    .line 822
+    :goto_5
+    new-instance v15, Ljava/util/ArrayList;
+
+    const/4 v0, 0x3
+
+    invoke-direct {v15, v0}, Ljava/util/ArrayList;-><init>(I)V
+
+    .line 823
+    nop
+
+    :goto_6
+    if-gt v5, v4, :cond_c
+
+    .line 824
+    add-int/lit8 v0, v5, 0x13
+
+    invoke-static {v0, v4}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    .line 825
+    filled-new-array {v5, v0}, [I
 
     move-result-object v0
 
     invoke-virtual {v15, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 832
+    .line 826
     invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    const/16 v1, 0x8
+    const/4 v2, 0x4
 
-    if-lt v0, v1, :cond_b
+    if-lt v0, v2, :cond_b
 
-    .line 833
+    .line 827
+    goto :goto_7
+
+    .line 823
+    :cond_b
+    add-int/lit8 v5, v5, 0x14
+
     goto :goto_6
 
-    .line 829
-    :cond_b
-    add-int/lit8 v11, v11, 0xa
-
-    goto :goto_5
-
-    .line 837
+    .line 831
     :cond_c
-    :goto_6
-    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    const-string v11, "0"
-
-    if-eq v0, v14, :cond_1b
-
-    if-nez p12, :cond_d
-
-    goto/16 :goto_f
-
-    .line 881
-    :cond_d
-    new-instance v9, Ljava/util/ArrayList;
-
-    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    invoke-direct {v9, v0}, Ljava/util/ArrayList;-><init>(I)V
-
-    .line 882
-    new-instance v8, Ljava/util/ArrayList;
-
-    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    invoke-direct {v8, v0}, Ljava/util/ArrayList;-><init>(I)V
-
-    .line 883
-    move v7, v13
-
     :goto_7
     invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    if-ge v7, v0, :cond_e
+    const-string v2, "0"
 
-    .line 884
-    invoke-virtual {v15, v7}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    if-eq v0, v13, :cond_1a
 
-    move-result-object v0
+    if-nez p12, :cond_d
 
-    check-cast v0, [I
+    move/from16 v17, v14
 
-    .line 885
-    new-array v6, v14, [Lcom/tn/lib/net/bean/BaseDto;
+    move-object/from16 p3, v15
 
-    .line 886
-    invoke-virtual {v8, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    const/16 p2, 0x0
 
-    .line 887
-    sget-object v5, Lapp/patches/downloader/DownloadSpeedHelper;->CHUNK_POOL:Ljava/util/concurrent/ExecutorService;
+    move-object v15, v2
 
-    new-instance v4, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;
+    goto/16 :goto_e
 
-    aget v17, v0, v13
+    .line 873
+    :cond_d
+    new-instance v4, Ljava/util/ArrayList;
 
-    aget v18, v0, v14
+    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
 
-    move-object v0, v4
+    move-result v0
 
-    move-object/from16 v1, p0
+    invoke-direct {v4, v0}, Ljava/util/ArrayList;-><init>(I)V
 
-    move-object/from16 v2, p1
+    .line 874
+    new-instance v5, Ljava/util/ArrayList;
 
-    move/from16 v3, p4
+    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
 
-    move-object v14, v4
+    move-result v0
 
-    move/from16 v4, p7
+    invoke-direct {v5, v0}, Ljava/util/ArrayList;-><init>(I)V
 
-    move-object v12, v5
+    .line 875
+    new-instance v7, Ljava/util/ArrayList;
+
+    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    invoke-direct {v7, v0}, Ljava/util/ArrayList;-><init>(I)V
+
+    .line 876
+    const/4 v0, 0x0
+
+    :goto_8
+    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
+
+    move-result v8
+
+    if-ge v0, v8, :cond_e
+
+    .line 877
+    invoke-virtual {v15, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, [I
+
+    .line 878
+    new-array v9, v13, [Lcom/tn/lib/net/bean/BaseDto;
+
+    .line 879
+    new-array v10, v13, [Z
+
+    .line 880
+    invoke-virtual {v5, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 881
+    invoke-virtual {v7, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 882
+    const/16 p2, 0x0
+
+    sget-object v12, Lapp/patches/downloader/DownloadSpeedHelper;->CHUNK_POOL:Ljava/util/concurrent/ExecutorService;
+
+    move/from16 v16, v0
+
+    new-instance v0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;
+
+    move-object/from16 v17, v7
+
+    aget v7, v8, p2
+
+    aget v8, v8, v13
+
+    move-object/from16 p3, v17
+
+    move/from16 v17, v14
+
+    move-object/from16 v14, p3
+
+    move-object v11, v4
+
+    move-object v13, v5
+
+    move-object/from16 p3, v15
+
+    move/from16 v18, v16
 
     move/from16 v5, p8
 
-    move-object/from16 v19, v6
+    move-object v15, v2
 
-    move/from16 v6, p9
+    move v4, v3
 
-    move/from16 v20, v7
+    move/from16 v3, p4
 
-    move/from16 v7, v17
+    move-object v2, v1
 
-    move-object v13, v8
+    move-object/from16 v1, p0
 
-    move/from16 v8, v18
+    invoke-direct/range {v0 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;-><init>(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[Z)V
 
-    move-object v10, v9
-
-    move-object/from16 v9, v19
-
-    invoke-direct/range {v0 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;-><init>(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;)V
-
-    invoke-interface {v12, v14}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+    invoke-interface {v12, v0}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
 
     move-result-object v0
 
-    invoke-virtual {v10, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 883
-    add-int/lit8 v7, v20, 0x1
+    .line 876
+    add-int/lit8 v0, v18, 0x1
 
-    move-object v9, v10
+    move-object/from16 v1, p1
 
-    move-object v8, v13
+    move/from16 v3, p7
 
-    const/4 v12, 0x0
+    move/from16 v6, p9
 
-    const/4 v13, 0x0
+    move-object v4, v11
 
-    const/4 v14, 0x1
+    move-object v5, v13
 
-    move/from16 v10, p7
+    move-object v7, v14
 
-    goto :goto_7
+    move-object v2, v15
 
-    .line 890
+    move/from16 v14, v17
+
+    const/4 v11, 0x0
+
+    const/4 v13, 0x1
+
+    move-object/from16 v15, p3
+
+    goto :goto_8
+
+    .line 885
     :cond_e
-    move-object v13, v8
+    move-object v15, v2
 
-    move-object v10, v9
+    move-object v11, v4
 
-    .line 891
+    move-object v13, v5
+
+    move/from16 v17, v14
+
+    const/16 p2, 0x0
+
+    move-object v14, v7
+
+    .line 886
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 892
+    .line 887
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 893
+    .line 888
     nop
 
-    .line 894
-    const/4 v0, 0x0
+    .line 889
+    move/from16 v0, p2
+
+    move v4, v0
 
     const/4 v3, 0x0
 
-    const/4 v4, 0x0
-
-    :goto_8
-    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
+    :goto_9
+    invoke-virtual {v11}, Ljava/util/ArrayList;->size()I
 
     move-result v5
 
-    if-ge v3, v5, :cond_14
+    if-ge v4, v5, :cond_13
 
-    .line 896
+    .line 891
     :try_start_0
-    invoke-virtual {v10, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v11, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v5
 
@@ -836,7 +1005,7 @@
 
     sget-object v6, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
-    const-wide/16 v7, 0x2d
+    const-wide/16 v7, 0x23
 
     invoke-interface {v5, v7, v8, v6}, Ljava/util/concurrent/Future;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
 
@@ -844,25 +1013,40 @@
 
     check-cast v5, Ljava/util/List;
 
-    .line 897
-    invoke-virtual {v13, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    .line 892
+    invoke-virtual {v14, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, [Z
+
+    aget-boolean v6, v6, p2
+
+    if-eqz v6, :cond_f
+
+    .line 893
+    const/4 v0, 0x1
+
+    .line 895
+    :cond_f
+    invoke-virtual {v13, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v6
 
     check-cast v6, [Lcom/tn/lib/net/bean/BaseDto;
 
-    const/4 v7, 0x0
+    aget-object v6, v6, p2
 
-    aget-object v6, v6, v7
+    .line 896
+    if-nez v3, :cond_10
 
-    .line 898
     if-eqz v6, :cond_10
 
     invoke-virtual {v6}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
 
     move-result-object v7
 
-    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v15, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
@@ -872,48 +1056,34 @@
 
     move-result-object v7
 
-    if-nez v7, :cond_f
+    if-eqz v7, :cond_10
 
-    goto :goto_9
-
-    .line 900
-    :cond_f
-    if-nez v4, :cond_11
-
-    .line 901
-    move-object v4, v6
-
-    goto :goto_a
+    .line 897
+    move-object v3, v6
 
     .line 899
     :cond_10
-    :goto_9
-    const/4 v0, 0x1
+    if-eqz v5, :cond_12
 
-    .line 903
-    :cond_11
+    .line 900
+    move/from16 v6, p2
+
     :goto_a
-    if-eqz v5, :cond_13
-
-    .line 904
-    const/4 v6, 0x0
-
-    :goto_b
     invoke-interface {v5}, Ljava/util/List;->size()I
 
     move-result v7
 
-    if-ge v6, v7, :cond_13
+    if-ge v6, v7, :cond_12
 
-    .line 905
+    .line 901
     invoke-interface {v5, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v7
 
     check-cast v7, Lcom/transsion/moviedetailapi/DownloadItem;
 
-    .line 906
-    if-eqz v7, :cond_12
+    .line 902
+    if-eqz v7, :cond_11
 
     invoke-static {v7}, Lapp/patches/downloader/DownloadSpeedHelper;->itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
 
@@ -923,31 +1093,31 @@
 
     move-result v8
 
-    if-eqz v8, :cond_12
+    if-eqz v8, :cond_11
 
-    .line 907
+    .line 903
     invoke-virtual {v1, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 904
-    :cond_12
+    .line 900
+    :cond_11
     add-int/lit8 v6, v6, 0x1
 
+    goto :goto_a
+
+    .line 910
+    :cond_12
     goto :goto_b
 
-    .line 914
-    :cond_13
-    goto :goto_c
-
-    .line 911
+    .line 907
     :catchall_0
     move-exception v0
 
-    .line 912
+    .line 908
     nop
 
-    .line 913
+    .line 909
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -958,7 +1128,7 @@
 
     move-result-object v5
 
-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v5
 
@@ -968,11 +1138,7 @@
 
     move-result-object v5
 
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object v0
 
@@ -990,207 +1156,183 @@
 
     const/4 v0, 0x1
 
-    .line 894
+    .line 889
+    :goto_b
+    add-int/lit8 v4, v4, 0x1
+
+    goto/16 :goto_9
+
+    .line 912
+    :cond_13
+    if-nez v3, :cond_16
+
+    .line 913
+    move/from16 v0, p2
+
     :goto_c
-    add-int/lit8 v3, v3, 0x1
-
-    goto/16 :goto_8
-
-    .line 916
-    :cond_14
-    invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_15
-
-    if-eqz v0, :cond_15
-
-    .line 917
-    const/4 v1, 0x0
-
-    return-object v1
-
-    .line 919
-    :cond_15
-    if-nez v4, :cond_18
-
-    .line 920
-    const/4 v0, 0x0
-
-    :goto_d
     invoke-virtual {v13}, Ljava/util/ArrayList;->size()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_17
+    if-ge v0, v1, :cond_15
 
-    .line 921
+    .line 914
     invoke-virtual {v13, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, [Lcom/tn/lib/net/bean/BaseDto;
 
-    const/4 v2, 0x0
+    aget-object v1, v1, p2
 
-    aget-object v1, v1, v2
+    if-eqz v1, :cond_14
 
-    if-eqz v1, :cond_16
-
-    .line 922
+    .line 915
     invoke-virtual {v13, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, [Lcom/tn/lib/net/bean/BaseDto;
 
-    aget-object v4, v0, v2
+    aget-object v3, v0, p2
 
-    .line 923
-    goto :goto_e
-
-    .line 920
-    :cond_16
-    add-int/lit8 v0, v0, 0x1
-
+    .line 916
     goto :goto_d
 
-    .line 926
-    :cond_17
-    :goto_e
-    return-object v4
+    .line 913
+    :cond_14
+    add-int/lit8 v0, v0, 0x1
 
-    .line 928
-    :cond_18
-    if-eqz v16, :cond_19
+    goto :goto_c
+
+    .line 919
+    :cond_15
+    :goto_d
+    return-object v3
+
+    .line 921
+    :cond_16
+    if-eqz v17, :cond_17
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
-    move-result v0
+    move-result v2
 
-    const/4 v2, 0x1
+    const/4 v4, 0x1
 
-    if-le v0, v2, :cond_19
+    if-le v2, v4, :cond_17
+
+    .line 922
+    new-instance v2, Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;
+
+    const/4 v4, 0x0
+
+    invoke-direct {v2, v4}, Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;-><init>(Lapp/patches/downloader/DownloadSpeedHelper$1;)V
+
+    invoke-static {v1, v2}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+
+    .line 924
+    :cond_17
+    invoke-virtual {v3}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/transsnet/downloader/bean/DownloadListBean;
+
+    invoke-virtual {v2, v1}, Lcom/transsnet/downloader/bean/DownloadListBean;->setItems(Ljava/util/List;)V
+
+    .line 925
+    invoke-virtual {v3}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsnet/downloader/bean/DownloadListBean;
+
+    invoke-virtual {v1}, Lcom/transsnet/downloader/bean/DownloadListBean;->getPager()Lcom/transsion/moviedetailapi/bean/Pager;
+
+    move-result-object v1
+
+    .line 926
+    if-eqz v1, :cond_18
+
+    .line 927
+    sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-virtual {v1, v2}, Lcom/transsion/moviedetailapi/bean/Pager;->setHasMore(Ljava/lang/Boolean;)V
 
     .line 929
-    new-instance v0, Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;
+    :cond_18
+    if-eqz v0, :cond_19
 
-    invoke-direct {v0}, Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;-><init>()V
-
-    invoke-static {v1, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
-
-    .line 931
-    :cond_19
-    invoke-virtual {v4}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Lcom/transsnet/downloader/bean/DownloadListBean;
-
-    invoke-virtual {v0, v1}, Lcom/transsnet/downloader/bean/DownloadListBean;->setItems(Ljava/util/List;)V
+    .line 930
+    invoke-static {v3}, Lapp/patches/downloader/DownloadSpeedHelper;->markIncomplete(Lcom/tn/lib/net/bean/BaseDto;)V
 
     .line 932
-    invoke-virtual {v4}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+    :cond_19
+    return-object v3
 
-    move-result-object v0
-
-    check-cast v0, Lcom/transsnet/downloader/bean/DownloadListBean;
-
-    invoke-virtual {v0}, Lcom/transsnet/downloader/bean/DownloadListBean;->getPager()Lcom/transsion/moviedetailapi/bean/Pager;
-
-    move-result-object v0
-
-    .line 933
-    if-eqz v0, :cond_1a
-
-    .line 934
-    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-
-    invoke-virtual {v0, v1}, Lcom/transsion/moviedetailapi/bean/Pager;->setHasMore(Ljava/lang/Boolean;)V
-
-    .line 936
+    .line 831
     :cond_1a
-    return-object v4
+    move/from16 v17, v14
 
-    .line 838
-    :cond_1b
+    move-object/from16 p3, v15
+
+    const/16 p2, 0x0
+
+    move-object v15, v2
+
+    .line 832
+    :goto_e
+    new-instance v10, Ljava/util/ArrayList;
+
+    invoke-direct {v10}, Ljava/util/ArrayList;-><init>()V
+
+    .line 833
+    new-instance v11, Ljava/util/HashSet;
+
+    invoke-direct {v11}, Ljava/util/HashSet;-><init>()V
+
+    .line 834
+    nop
+
+    .line 835
+    nop
+
+    .line 836
+    move/from16 v13, p2
+
+    move v14, v13
+
+    const/4 v12, 0x0
+
     :goto_f
-    new-instance v9, Ljava/util/ArrayList;
-
-    invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
-
-    .line 839
-    new-instance v10, Ljava/util/HashSet;
-
-    invoke-direct {v10}, Ljava/util/HashSet;-><init>()V
-
-    .line 840
-    nop
-
-    .line 841
-    nop
-
-    .line 842
-    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->ACTIVE_FOREGROUND_EPOCH:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v12
-
-    .line 843
-    const/4 v8, 0x0
-
-    const/4 v14, 0x0
-
-    const/16 v18, 0x0
-
-    :goto_10
-    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
+    invoke-virtual/range {p3 .. p3}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    if-ge v8, v0, :cond_22
+    if-ge v14, v0, :cond_1f
 
-    .line 844
-    if-nez p12, :cond_1c
+    .line 837
+    move-object/from16 v0, p3
 
-    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->ACTIVE_FOREGROUND_EPOCH:Ljava/util/concurrent/atomic/AtomicLong;
+    invoke-virtual {v0, v14}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+    move-result-object v1
 
-    move-result-wide v0
+    check-cast v1, [I
 
-    cmp-long v0, v0, v12
+    .line 838
+    const/4 v4, 0x1
 
-    if-eqz v0, :cond_1c
+    new-array v8, v4, [Lcom/tn/lib/net/bean/BaseDto;
 
-    .line 845
-    const/4 v1, 0x0
+    .line 839
+    new-array v9, v4, [Z
 
-    return-object v1
+    .line 840
+    aget v6, v1, p2
 
-    .line 847
-    :cond_1c
-    invoke-virtual {v15, v8}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [I
-
-    .line 848
-    const/4 v1, 0x1
-
-    new-array v7, v1, [Lcom/tn/lib/net/bean/BaseDto;
-
-    .line 849
-    const/4 v2, 0x0
-
-    aget v6, v0, v2
-
-    aget v19, v0, v1
-
-    move-object/from16 v0, p0
+    aget v7, v1, v4
 
     move-object/from16 v1, p1
 
@@ -1202,157 +1344,137 @@
 
     move/from16 v5, p9
 
-    move-object/from16 v20, v7
+    move-object/from16 v18, v0
 
-    move/from16 v7, v19
+    move-object/from16 v0, p0
 
-    move/from16 v19, v8
+    invoke-static/range {v0 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRange(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[Z)Ljava/util/List;
 
-    move-object/from16 v8, v20
+    move-result-object v6
 
-    invoke-static/range {v0 .. v8}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRange(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;)Ljava/util/List;
+    .line 841
+    aget-boolean v0, v9, p2
 
-    move-result-object v0
+    if-eqz v0, :cond_1b
+
+    .line 842
+    const/4 v13, 0x1
+
+    .line 844
+    :cond_1b
+    aget-object v0, v8, p2
+
+    .line 845
+    if-nez v12, :cond_1c
+
+    if-eqz v0, :cond_1c
+
+    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v15, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1c
+
+    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1c
+
+    .line 846
+    move-object v12, v0
+
+    .line 848
+    :cond_1c
+    if-eqz v6, :cond_1e
+
+    .line 849
+    move/from16 v0, p2
+
+    :goto_10
+    invoke-interface {v6}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge v0, v1, :cond_1e
 
     .line 850
-    const/4 v7, 0x0
+    invoke-interface {v6, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    aget-object v1, v20, v7
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/moviedetailapi/DownloadItem;
 
     .line 851
-    if-eqz v1, :cond_1e
+    if-eqz v1, :cond_1d
 
-    invoke-virtual {v1}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
+    invoke-static {v1}, Lapp/patches/downloader/DownloadSpeedHelper;->itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-virtual {v11, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1e
-
-    invoke-virtual {v1}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
-
-    move-result-object v2
-
-    if-nez v2, :cond_1d
-
-    goto :goto_11
-
-    .line 853
-    :cond_1d
-    if-nez v14, :cond_1f
-
-    .line 854
-    move-object v14, v1
-
-    goto :goto_12
+    if-eqz v2, :cond_1d
 
     .line 852
-    :cond_1e
-    :goto_11
-    const/16 v18, 0x1
+    invoke-virtual {v10, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 856
-    :cond_1f
-    :goto_12
-    if-eqz v0, :cond_21
-
-    .line 857
-    move v1, v7
-
-    :goto_13
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-ge v1, v2, :cond_21
-
-    .line 858
-    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/transsion/moviedetailapi/DownloadItem;
-
-    .line 859
-    if-eqz v2, :cond_20
-
-    invoke-static {v2}, Lapp/patches/downloader/DownloadSpeedHelper;->itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v10, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_20
-
-    .line 860
-    invoke-virtual {v9, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 857
-    :cond_20
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_13
-
-    .line 843
-    :cond_21
-    add-int/lit8 v8, v19, 0x1
+    .line 849
+    :cond_1d
+    add-int/lit8 v0, v0, 0x1
 
     goto :goto_10
 
-    .line 865
-    :cond_22
-    invoke-virtual {v9}, Ljava/util/ArrayList;->isEmpty()Z
+    .line 836
+    :cond_1e
+    add-int/lit8 v14, v14, 0x1
+
+    move-object/from16 p3, v18
+
+    goto :goto_f
+
+    .line 857
+    :cond_1f
+    if-eqz v12, :cond_22
+
+    .line 858
+    if-eqz v17, :cond_20
+
+    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    if-eqz v0, :cond_23
+    const/4 v4, 0x1
 
-    if-eqz v18, :cond_23
+    if-le v0, v4, :cond_20
 
-    .line 866
-    const/4 v1, 0x0
-
-    return-object v1
-
-    .line 868
-    :cond_23
-    if-eqz v14, :cond_25
-
-    .line 869
-    if-eqz v16, :cond_24
-
-    invoke-virtual {v9}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-le v0, v1, :cond_24
-
-    .line 870
+    .line 859
     new-instance v0, Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;
 
-    invoke-direct {v0}, Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;-><init>()V
+    const/4 v4, 0x0
 
-    invoke-static {v9, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+    invoke-direct {v0, v4}, Lapp/patches/downloader/DownloadSpeedHelper$EpComparator;-><init>(Lapp/patches/downloader/DownloadSpeedHelper$1;)V
 
-    .line 872
-    :cond_24
-    invoke-virtual {v14}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+    invoke-static {v10, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+
+    .line 861
+    :cond_20
+    invoke-virtual {v12}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/transsnet/downloader/bean/DownloadListBean;
 
-    invoke-virtual {v0, v9}, Lcom/transsnet/downloader/bean/DownloadListBean;->setItems(Ljava/util/List;)V
+    invoke-virtual {v0, v10}, Lcom/transsnet/downloader/bean/DownloadListBean;->setItems(Ljava/util/List;)V
 
-    .line 873
-    invoke-virtual {v14}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+    .line 862
+    invoke-virtual {v12}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
     move-result-object v0
 
@@ -1362,52 +1484,55 @@
 
     move-result-object v0
 
-    .line 874
-    if-eqz v0, :cond_25
+    .line 863
+    if-eqz v0, :cond_21
 
-    .line 875
+    .line 864
     sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     invoke-virtual {v0, v1}, Lcom/transsion/moviedetailapi/bean/Pager;->setHasMore(Ljava/lang/Boolean;)V
 
-    .line 878
-    :cond_25
-    return-object v14
+    .line 866
+    :cond_21
+    if-eqz v13, :cond_22
 
-    .line 823
-    :cond_26
-    :goto_14
-    move-object/from16 v1, p0
+    .line 867
+    invoke-static {v12}, Lapp/patches/downloader/DownloadSpeedHelper;->markIncomplete(Lcom/tn/lib/net/bean/BaseDto;)V
 
-    move-object/from16 v2, p1
+    .line 870
+    :cond_22
+    return-object v12
 
-    move/from16 v4, p3
+    .line 817
+    :cond_23
+    :goto_11
+    move-object/from16 v0, p0
 
-    move/from16 v5, p4
+    move-object/from16 v1, p1
 
-    move/from16 v6, p5
+    move/from16 v3, p3
 
-    move/from16 v7, p6
+    move/from16 v8, p8
 
-    move/from16 v8, p7
+    move/from16 v9, p9
 
-    move/from16 v9, p8
+    move v11, v4
 
-    move/from16 v10, p9
+    move v6, v7
 
-    move/from16 v11, p10
+    move/from16 v4, p4
 
-    move/from16 v12, p11
+    move/from16 v7, p7
 
-    invoke-static/range {v1 .. v12}, Lapp/patches/downloader/DownloadSpeedHelper;->invokeApiSingle(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;
+    invoke-static/range {v0 .. v11}, Lapp/patches/downloader/DownloadSpeedHelper;->invokeApiSingle(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;
 
     move-result-object v0
 
     return-object v0
 .end method
 
-.method private static fetchSubRange(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;)Ljava/util/List;
-    .locals 10
+.method private static fetchSubRange(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[Z)Ljava/util/List;
+    .locals 11
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1416,15 +1541,15 @@
             "IIIIII[",
             "Lcom/tn/lib/net/bean/BaseDto<",
             "Lcom/transsnet/downloader/bean/DownloadListBean;",
-            ">;)",
+            ">;[Z)",
             "Ljava/util/List<",
             "Lcom/transsion/moviedetailapi/DownloadItem;",
             ">;"
         }
     .end annotation
 
-    .line 604
-    const/4 v9, 0x0
+    .line 596
+    const/4 v10, 0x0
 
     move-object v0, p0
 
@@ -1436,7 +1561,7 @@
 
     move v4, p4
 
-    move v5, p5
+    move/from16 v5, p5
 
     move/from16 v6, p6
 
@@ -1444,15 +1569,17 @@
 
     move-object/from16 v8, p8
 
-    invoke-static/range {v0 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;I)Ljava/util/List;
+    move-object/from16 v9, p9
 
-    move-result-object v0
+    invoke-static/range {v0 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[ZI)Ljava/util/List;
 
-    return-object v0
+    move-result-object p0
+
+    return-object p0
 .end method
 
-.method private static fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;I)Ljava/util/List;
-    .locals 29
+.method private static fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[ZI)Ljava/util/List;
+    .locals 24
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1461,406 +1588,390 @@
             "IIIIII[",
             "Lcom/tn/lib/net/bean/BaseDto<",
             "Lcom/transsnet/downloader/bean/DownloadListBean;",
-            ">;I)",
+            ">;[ZI)",
             "Ljava/util/List<",
             "Lcom/transsion/moviedetailapi/DownloadItem;",
             ">;"
         }
     .end annotation
 
+    .line 611
+    move/from16 v3, p3
+
+    move/from16 v12, p6
+
+    move/from16 v13, p7
+
+    new-instance v15, Ljava/util/ArrayList;
+
+    invoke-direct {v15}, Ljava/util/ArrayList;-><init>()V
+
+    .line 612
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    .line 613
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    .line 614
+    new-instance v2, Ljava/util/HashSet;
+
+    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
+
+    .line 615
+    nop
+
+    .line 616
+    nop
+
+    .line 617
+    const-string v4, "1"
+
+    invoke-virtual {v1, v4}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
     .line 618
-    move/from16 v12, p3
-
-    move/from16 v13, p6
-
-    move/from16 v14, p7
-
-    move/from16 v15, p9
-
-    new-instance v11, Ljava/util/ArrayList;
-
-    invoke-direct {v11}, Ljava/util/ArrayList;-><init>()V
-
-    .line 619
-    new-instance v10, Ljava/util/HashSet;
-
-    invoke-direct {v10}, Ljava/util/HashSet;-><init>()V
-
-    .line 620
-    new-instance v9, Ljava/util/HashSet;
-
-    invoke-direct {v9}, Ljava/util/HashSet;-><init>()V
-
-    .line 621
-    new-instance v8, Ljava/util/HashSet;
-
-    invoke-direct {v8}, Ljava/util/HashSet;-><init>()V
-
-    .line 622
-    nop
-
-    .line 623
-    nop
-
-    .line 624
-    const-string v7, "1"
-
-    invoke-virtual {v9, v7}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    .line 625
     const/16 v16, 0x0
 
-    move-object v5, v7
+    move-object v7, v2
 
-    move v6, v13
+    move-object v2, v4
 
-    move/from16 v0, v16
+    move v5, v12
 
-    .line 627
+    move/from16 v6, v16
+
+    .line 620
     :goto_0
-    if-gt v6, v14, :cond_1e
+    if-gt v5, v13, :cond_1e
 
-    const/16 v1, 0xc
+    const/16 v8, 0xc
 
-    if-ge v0, v1, :cond_1e
+    if-ge v6, v8, :cond_1e
 
-    .line 628
-    add-int/lit8 v17, v0, 0x1
+    .line 621
+    add-int/lit8 v17, v6, 0x1
 
-    .line 629
-    const/4 v4, 0x2
+    .line 622
+    const/4 v6, 0x2
 
-    if-ne v12, v4, :cond_0
+    if-ne v3, v6, :cond_0
 
-    move/from16 v18, v6
+    move v10, v5
 
     goto :goto_1
 
     :cond_0
-    move/from16 v18, v16
+    move/from16 v10, v16
 
-    .line 630
+    .line 623
     :goto_1
-    if-ne v12, v4, :cond_1
+    if-ne v3, v6, :cond_1
 
-    move/from16 v19, v14
+    move v11, v13
 
     goto :goto_2
 
     :cond_1
-    move/from16 v19, v16
+    move/from16 v11, v16
 
-    .line 631
+    .line 624
     :goto_2
-    const/4 v3, 0x1
+    const/4 v8, 0x1
 
-    if-ne v12, v3, :cond_2
+    move v9, v5
 
-    move/from16 v20, v6
+    if-ne v3, v8, :cond_2
 
     goto :goto_3
 
     :cond_2
-    move/from16 v20, v16
+    move/from16 v5, v16
 
-    .line 632
+    .line 625
     :goto_3
-    if-ne v12, v3, :cond_3
+    move/from16 v18, v6
 
-    move/from16 v21, v14
+    if-ne v3, v8, :cond_3
+
+    move v6, v13
 
     goto :goto_4
 
     :cond_3
-    move/from16 v21, v16
+    move/from16 v6, v16
 
-    .line 633
+    .line 626
     :goto_4
-    const/16 v22, 0xa
+    const/16 v3, 0x14
+
+    move/from16 v8, p4
+
+    move-object/from16 v23, v0
+
+    move-object/from16 v21, v1
+
+    move/from16 v20, v9
+
+    move-object/from16 v22, v15
+
+    move/from16 v14, v18
 
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
 
-    move-object v2, v5
+    move/from16 v9, p5
 
-    move v15, v3
+    move-object/from16 v18, v4
 
-    move/from16 v3, v22
-
-    move v15, v4
+    move-object v15, v7
 
     move/from16 v4, p2
 
-    move-object/from16 v23, v5
-
-    move/from16 v5, v20
-
-    move/from16 v24, v6
-
-    move/from16 v6, v21
-
-    move-object/from16 v25, v7
-
     move/from16 v7, p3
-
-    move-object v15, v8
-
-    move/from16 v8, p4
-
-    move-object/from16 v26, v9
-
-    move/from16 v9, p5
-
-    move-object/from16 v27, v10
-
-    move/from16 v10, v18
-
-    move-object/from16 v28, v11
-
-    move/from16 v11, v19
 
     invoke-static/range {v0 .. v11}, Lapp/patches/downloader/DownloadSpeedHelper;->invokeApiSingle(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;
 
-    move-result-object v0
+    move-result-object v3
 
-    .line 646
-    if-eqz v0, :cond_18
+    .line 639
+    if-eqz v3, :cond_18
 
-    const-string v1, "0"
+    const-string v0, "0"
 
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_18
-
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+    invoke-virtual {v3}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
 
     move-result-object v1
 
-    if-nez v1, :cond_4
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move/from16 v8, v24
+    move-result v0
 
-    move-object/from16 v10, v27
+    if-eqz v0, :cond_18
 
-    move-object/from16 v11, v28
+    invoke-virtual {v3}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-nez v0, :cond_4
+
+    move/from16 v6, v20
+
+    move-object/from16 v10, v22
+
+    move-object/from16 v11, v23
 
     const/4 v2, 0x1
 
-    goto/16 :goto_b
+    goto/16 :goto_c
 
-    .line 676
+    .line 670
     :cond_4
-    aget-object v1, p8, v16
+    aget-object v0, p8, v16
 
-    if-nez v1, :cond_5
+    if-nez v0, :cond_5
 
-    .line 677
-    aput-object v0, p8, v16
+    .line 671
+    aput-object v3, p8, v16
 
-    .line 679
+    .line 673
     :cond_5
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+    invoke-virtual {v3}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/transsnet/downloader/bean/DownloadListBean;
 
-    .line 680
+    .line 674
     invoke-virtual {v0}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
 
     move-result-object v1
 
-    .line 681
+    .line 675
     if-nez v1, :cond_6
 
-    move/from16 v2, v16
+    move/from16 v3, v16
 
     goto :goto_5
 
     :cond_6
     invoke-interface {v1}, Ljava/util/List;->size()I
 
-    move-result v2
+    move-result v3
 
-    .line 682
+    .line 676
     :goto_5
     nop
 
-    .line 683
+    .line 677
     nop
 
-    .line 684
-    new-instance v3, Ljava/util/HashSet;
+    .line 678
+    new-instance v4, Ljava/util/HashSet;
 
-    invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
+    invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
 
-    .line 686
-    const/4 v4, -0x1
+    .line 680
+    const/4 v5, -0x1
 
     if-eqz v1, :cond_e
 
-    .line 687
-    move/from16 v5, v16
+    .line 681
+    move/from16 v6, v16
 
-    move v6, v5
+    move v8, v6
 
     :goto_6
     invoke-interface {v1}, Ljava/util/List;->size()I
 
-    move-result v7
+    move-result v9
 
-    if-ge v5, v7, :cond_d
+    if-ge v6, v9, :cond_d
 
-    .line 688
-    invoke-interface {v1, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    .line 682
+    invoke-interface {v1, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v7
+    move-result-object v9
 
-    check-cast v7, Lcom/transsion/moviedetailapi/DownloadItem;
+    check-cast v9, Lcom/transsion/moviedetailapi/DownloadItem;
 
-    .line 689
-    if-nez v7, :cond_7
+    .line 683
+    if-nez v9, :cond_7
 
-    .line 690
-    move-object/from16 v10, v27
+    .line 684
+    move-object/from16 v10, v22
 
-    move-object/from16 v11, v28
+    move-object/from16 v11, v23
 
     goto :goto_7
 
-    .line 692
+    .line 686
     :cond_7
-    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getEp()I
+    invoke-virtual {v9}, Lcom/transsion/moviedetailapi/DownloadItem;->getEp()I
 
-    move-result v8
-
-    .line 693
-    if-le v8, v4, :cond_8
-
-    .line 694
-    move v4, v8
-
-    .line 696
-    :cond_8
-    if-lez v8, :cond_9
-
-    .line 697
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v9
-
-    invoke-virtual {v3, v9}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    .line 698
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v9
-
-    invoke-virtual {v15, v9}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    .line 700
-    :cond_9
-    const/4 v9, 0x2
-
-    if-ne v12, v9, :cond_b
-
-    if-lez v8, :cond_b
-
-    if-lt v8, v13, :cond_a
-
-    if-le v8, v14, :cond_b
-
-    .line 701
-    move-object/from16 v10, v27
-
-    move-object/from16 v11, v28
-
-    goto :goto_7
-
-    .line 700
-    :cond_a
-    move-object/from16 v10, v27
-
-    move-object/from16 v11, v28
-
-    goto :goto_7
-
-    .line 703
-    :cond_b
-    invoke-static {v7}, Lapp/patches/downloader/DownloadSpeedHelper;->itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
-
-    move-result-object v8
-
-    move-object/from16 v10, v27
-
-    invoke-virtual {v10, v8}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_c
-
-    .line 704
-    move-object/from16 v11, v28
-
-    invoke-virtual {v11, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 705
-    add-int/lit8 v6, v6, 0x1
-
-    goto :goto_7
-
-    .line 703
-    :cond_c
-    move-object/from16 v11, v28
+    move-result v10
 
     .line 687
+    if-le v10, v5, :cond_8
+
+    .line 688
+    move v5, v10
+
+    .line 690
+    :cond_8
+    if-lez v10, :cond_9
+
+    .line 691
+    invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v11
+
+    invoke-virtual {v4, v11}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    .line 692
+    invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v11
+
+    invoke-virtual {v15, v11}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    .line 694
+    :cond_9
+    if-ne v7, v14, :cond_b
+
+    if-lez v10, :cond_b
+
+    if-lt v10, v12, :cond_a
+
+    if-le v10, v13, :cond_b
+
+    .line 695
+    move-object/from16 v10, v22
+
+    move-object/from16 v11, v23
+
+    goto :goto_7
+
+    .line 694
+    :cond_a
+    move-object/from16 v10, v22
+
+    move-object/from16 v11, v23
+
+    goto :goto_7
+
+    .line 697
+    :cond_b
+    invoke-static {v9}, Lapp/patches/downloader/DownloadSpeedHelper;->itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
+
+    move-result-object v10
+
+    move-object/from16 v11, v23
+
+    invoke-virtual {v11, v10}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_c
+
+    .line 698
+    move-object/from16 v10, v22
+
+    invoke-virtual {v10, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 699
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_7
+
+    .line 697
+    :cond_c
+    move-object/from16 v10, v22
+
+    .line 681
     :goto_7
-    add-int/lit8 v5, v5, 0x1
+    add-int/lit8 v6, v6, 0x1
 
-    move-object/from16 v27, v10
+    move-object/from16 v22, v10
 
-    move-object/from16 v28, v11
+    move-object/from16 v23, v11
 
     goto :goto_6
 
     :cond_d
-    move-object/from16 v10, v27
+    move-object/from16 v10, v22
 
-    move-object/from16 v11, v28
+    move-object/from16 v11, v23
 
     goto :goto_8
 
-    .line 686
+    .line 680
     :cond_e
-    move-object/from16 v10, v27
+    move-object/from16 v10, v22
 
-    move-object/from16 v11, v28
+    move-object/from16 v11, v23
 
-    move/from16 v6, v16
+    move/from16 v8, v16
 
-    .line 710
+    .line 704
     :goto_8
     invoke-virtual {v0}, Lcom/transsnet/downloader/bean/DownloadListBean;->getPager()Lcom/transsion/moviedetailapi/bean/Pager;
 
     move-result-object v0
 
-    .line 711
+    .line 705
     if-eqz v0, :cond_f
 
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/Pager;->getHasMore()Ljava/lang/Boolean;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v1, v5}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v1, v6}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
@@ -1873,380 +1984,404 @@
     :cond_f
     move/from16 v1, v16
 
-    .line 712
+    .line 706
     :goto_9
     if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/Pager;->getNextPage()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v0
 
     goto :goto_a
 
     :cond_10
-    const/4 v5, 0x0
+    const/4 v0, 0x0
 
-    .line 713
+    .line 707
     :goto_a
     if-eqz v1, :cond_11
 
-    if-eqz v5, :cond_11
+    if-eqz v0, :cond_11
 
-    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v7
-
-    if-nez v7, :cond_11
-
-    move-object/from16 v7, v23
-
-    invoke-virtual {v5, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-nez v7, :cond_11
-
-    .line 714
-    move-object/from16 v7, v26
-
-    invoke-virtual {v7, v5}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_12
-
-    if-lez v6, :cond_12
-
-    .line 715
-    nop
-
-    .line 716
-    move-object v9, v7
-
-    move-object v8, v15
-
-    move/from16 v0, v17
-
-    move/from16 v6, v24
-
-    move-object/from16 v7, v25
-
-    move/from16 v15, p9
-
-    goto/16 :goto_0
-
-    .line 713
-    :cond_11
-    move-object/from16 v7, v26
-
-    .line 718
-    :cond_12
-    if-eqz v0, :cond_13
-
-    if-nez v1, :cond_13
-
-    .line 719
-    goto/16 :goto_e
-
-    .line 721
-    :cond_13
-    const/4 v0, 0x2
-
-    if-ne v12, v0, :cond_14
-
-    if-lez v6, :cond_14
-
-    move/from16 v8, v24
-
-    if-lt v4, v8, :cond_15
-
-    if-ge v4, v14, :cond_15
-
-    .line 722
-    add-int/lit8 v6, v4, 0x1
-
-    .line 723
-    nop
-
-    .line 724
-    invoke-virtual {v7}, Ljava/util/HashSet;->clear()V
-
-    .line 725
-    move-object/from16 v0, v25
-
-    invoke-virtual {v7, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    .line 726
-    move-object v5, v0
-
-    move-object v9, v7
-
-    move-object v8, v15
-
-    move/from16 v15, p9
-
-    move-object v7, v5
-
-    move/from16 v0, v17
-
-    goto/16 :goto_0
-
-    .line 721
-    :cond_14
-    move/from16 v8, v24
-
-    :cond_15
-    move-object/from16 v0, v25
-
-    .line 728
-    const/4 v1, 0x1
-
-    if-ne v12, v1, :cond_1e
-
-    if-lez v2, :cond_1e
-
-    if-lez v6, :cond_1e
-
-    .line 729
-    invoke-virtual {v3}, Ljava/util/HashSet;->isEmpty()Z
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_16
+    if-nez v1, :cond_11
 
-    invoke-virtual {v3}, Ljava/util/HashSet;->size()I
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v6
+    move-result v1
 
-    .line 730
-    :cond_16
-    sub-int v1, v14, v13
+    if-nez v1, :cond_11
 
+    .line 708
+    move-object/from16 v1, v21
+
+    invoke-virtual {v1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_12
+
+    if-lez v3, :cond_12
+
+    .line 709
+    nop
+
+    .line 710
+    move-object v2, v0
+
+    move v3, v7
+
+    move-object v0, v11
+
+    move-object v7, v15
+
+    move/from16 v6, v17
+
+    move-object/from16 v4, v18
+
+    move/from16 v5, v20
+
+    move-object v15, v10
+
+    goto/16 :goto_0
+
+    .line 707
+    :cond_11
+    move-object/from16 v1, v21
+
+    .line 712
+    :cond_12
+    if-ne v7, v14, :cond_14
+
+    if-lez v8, :cond_14
+
+    move/from16 v6, v20
+
+    if-lt v5, v6, :cond_13
+
+    if-ge v5, v13, :cond_13
+
+    .line 713
+    add-int/lit8 v5, v5, 0x1
+
+    .line 714
+    nop
+
+    .line 715
+    invoke-virtual {v1}, Ljava/util/HashSet;->clear()V
+
+    .line 716
+    move-object/from16 v0, v18
+
+    invoke-virtual {v1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    .line 717
+    move-object v2, v0
+
+    move-object v4, v2
+
+    move v3, v7
+
+    move-object v0, v11
+
+    move-object v7, v15
+
+    move/from16 v6, v17
+
+    move-object v15, v10
+
+    goto/16 :goto_0
+
+    .line 712
+    :cond_13
+    move-object/from16 v0, v18
+
+    goto :goto_b
+
+    :cond_14
+    move-object/from16 v0, v18
+
+    move/from16 v6, v20
+
+    .line 719
+    :goto_b
     const/4 v2, 0x1
 
-    add-int/2addr v1, v2
+    if-ne v7, v2, :cond_17
 
-    .line 731
-    if-lez v6, :cond_17
+    if-lez v3, :cond_17
 
-    add-int/2addr v6, v8
+    if-lez v8, :cond_17
 
-    if-gt v6, v14, :cond_17
+    .line 720
+    invoke-virtual {v4}, Ljava/util/HashSet;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_15
+
+    invoke-virtual {v4}, Ljava/util/HashSet;->size()I
+
+    move-result v8
+
+    .line 721
+    :cond_15
+    sub-int v3, v13, v12
+
+    add-int/2addr v3, v2
+
+    .line 722
+    if-lez v8, :cond_16
+
+    add-int v5, v6, v8
+
+    if-gt v5, v13, :cond_16
 
     invoke-virtual {v15}, Ljava/util/HashSet;->size()I
 
     move-result v2
 
-    if-ge v2, v1, :cond_17
+    if-ge v2, v3, :cond_16
 
-    invoke-virtual {v10}, Ljava/util/HashSet;->size()I
+    invoke-virtual {v11}, Ljava/util/HashSet;->size()I
 
     move-result v2
 
-    if-ge v2, v1, :cond_17
+    if-ge v2, v3, :cond_16
 
-    .line 732
+    .line 723
     nop
 
-    .line 733
+    .line 724
     nop
 
-    .line 734
-    invoke-virtual {v7}, Ljava/util/HashSet;->clear()V
+    .line 725
+    invoke-virtual {v1}, Ljava/util/HashSet;->clear()V
 
-    .line 735
-    invoke-virtual {v7, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    .line 726
+    invoke-virtual {v1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    .line 736
-    move-object v5, v0
+    .line 727
+    move-object v2, v0
 
-    move-object v9, v7
+    move-object v4, v2
 
-    move-object v8, v15
+    move v3, v7
 
-    move/from16 v15, p9
+    move-object v0, v11
 
-    move-object v7, v5
+    move-object v7, v15
 
-    move/from16 v0, v17
+    move/from16 v6, v17
+
+    move-object v15, v10
 
     goto/16 :goto_0
 
-    .line 738
+    .line 729
+    :cond_16
+    move-object v12, v10
+
+    goto/16 :goto_f
+
+    .line 719
     :cond_17
-    goto/16 :goto_e
+    move-object v12, v10
 
-    .line 646
+    goto/16 :goto_f
+
+    .line 639
     :cond_18
-    move/from16 v8, v24
+    move/from16 v6, v20
 
-    move-object/from16 v10, v27
+    move-object/from16 v10, v22
 
-    move-object/from16 v11, v28
+    move-object/from16 v11, v23
 
     const/4 v2, 0x1
 
-    .line 647
-    :goto_b
-    move/from16 v1, p9
+    .line 640
+    :goto_c
+    move/from16 v0, p10
 
-    move v13, v2
+    if-ge v0, v14, :cond_1c
 
-    const/4 v2, 0x2
+    if-le v13, v6, :cond_1c
 
-    if-ge v1, v2, :cond_1d
+    .line 641
+    sub-int v1, v13, v6
 
-    if-le v14, v8, :cond_1d
+    div-int/2addr v1, v14
 
-    .line 648
-    sub-int v0, v14, v8
+    add-int v5, v6, v1
 
-    div-int/2addr v0, v2
-
-    add-int v15, v8, v0
-
-    .line 649
-    add-int/lit8 v17, v1, 0x1
-
-    move-object/from16 v0, p0
+    .line 642
+    add-int/2addr v0, v2
 
     move-object/from16 v1, p1
 
-    move/from16 v2, p2
-
-    move/from16 v3, p3
-
     move/from16 v4, p4
-
-    move/from16 v5, p5
-
-    move v6, v8
-
-    move v7, v15
 
     move-object/from16 v8, p8
 
-    move/from16 v9, v17
+    move-object/from16 v9, p9
 
-    invoke-static/range {v0 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;I)Ljava/util/List;
+    move/from16 v19, v2
 
-    move-result-object v9
+    move v3, v7
 
-    .line 651
-    add-int/lit8 v6, v15, 0x1
+    move-object v12, v10
 
-    move/from16 v7, p7
+    move/from16 v2, p2
 
-    move-object v12, v9
+    move v10, v0
 
-    move/from16 v9, v17
+    move v7, v5
 
-    invoke-static/range {v0 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;I)Ljava/util/List;
+    move-object/from16 v0, p0
+
+    move/from16 v5, p5
+
+    invoke-static/range {v0 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[ZI)Ljava/util/List;
+
+    move-result-object v14
+
+    .line 643
+    add-int/lit8 v6, v7, 0x1
+
+    move/from16 v3, p3
+
+    move v7, v13
+
+    invoke-static/range {v0 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->fetchSubRangeDepth(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[ZI)Ljava/util/List;
 
     move-result-object v0
 
-    .line 653
-    if-eqz v12, :cond_1a
+    .line 644
+    if-eqz v14, :cond_1a
 
-    .line 654
+    .line 645
     move/from16 v1, v16
 
-    :goto_c
-    invoke-interface {v12}, Ljava/util/List;->size()I
+    :goto_d
+    invoke-interface {v14}, Ljava/util/List;->size()I
 
     move-result v2
 
     if-ge v1, v2, :cond_1a
 
-    .line 655
-    invoke-interface {v12, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    .line 646
+    invoke-interface {v14, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/transsion/moviedetailapi/DownloadItem;
 
-    .line 656
+    .line 647
     if-eqz v2, :cond_19
 
     invoke-static {v2}, Lapp/patches/downloader/DownloadSpeedHelper;->itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
 
     move-result-object v3
 
-    invoke-virtual {v10, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v3
 
     if-eqz v3, :cond_19
 
-    .line 657
-    invoke-virtual {v11, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    .line 648
+    invoke-virtual {v12, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 654
+    .line 645
     :cond_19
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_c
+    goto :goto_d
 
-    .line 661
+    .line 652
     :cond_1a
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_1f
 
-    .line 662
+    .line 653
     move/from16 v1, v16
 
-    :goto_d
+    :goto_e
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1c
+    if-ge v1, v2, :cond_1f
 
-    .line 663
+    .line 654
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/transsion/moviedetailapi/DownloadItem;
 
-    .line 664
+    .line 655
     if-eqz v2, :cond_1b
 
     invoke-static {v2}, Lapp/patches/downloader/DownloadSpeedHelper;->itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
 
     move-result-object v3
 
-    invoke-virtual {v10, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v3
 
     if-eqz v3, :cond_1b
 
-    .line 665
-    invoke-virtual {v11, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    .line 656
+    invoke-virtual {v12, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 662
+    .line 653
     :cond_1b
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_d
+    goto :goto_e
 
-    .line 669
+    .line 640
     :cond_1c
-    return-object v11
+    move-object/from16 v9, p9
 
-    .line 671
+    move/from16 v19, v2
+
+    move-object v12, v10
+
+    .line 662
+    if-eqz v9, :cond_1d
+
+    array-length v0, v9
+
+    if-lez v0, :cond_1d
+
+    .line 663
+    aput-boolean v19, v9, v16
+
+    .line 665
     :cond_1d
-    aget-object v1, p8, v16
+    aget-object v0, p8, v16
 
-    if-nez v1, :cond_1e
+    if-nez v0, :cond_1f
 
-    .line 672
-    aput-object v0, p8, v16
+    .line 666
+    aput-object v3, p8, v16
 
-    .line 741
+    goto :goto_f
+
+    .line 620
     :cond_1e
-    :goto_e
-    return-object v11
+    move-object v12, v15
+
+    .line 732
+    :cond_1f
+    :goto_f
+    return-object v12
 .end method
 
 .method public static filterByTabResolution(Ljava/util/List;I)Ljava/util/List;
@@ -2263,7 +2398,7 @@
         }
     .end annotation
 
-    .line 263
+    .line 175
     if-eqz p0, :cond_c
 
     invoke-interface {p0}, Ljava/util/List;->size()I
@@ -2278,14 +2413,14 @@
 
     goto/16 :goto_7
 
-    .line 266
+    .line 178
     :cond_0
     nop
 
-    .line 267
+    .line 179
     nop
 
-    .line 268
+    .line 180
     const/4 v0, 0x0
 
     move v2, v0
@@ -2299,20 +2434,20 @@
 
     if-ge v2, v4, :cond_4
 
-    .line 269
+    .line 181
     invoke-interface {p0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, Lcom/transsion/baselib/db/download/DownloadBean;
 
-    .line 270
+    .line 182
     if-nez v4, :cond_1
 
-    .line 271
+    .line 183
     goto :goto_1
 
-    .line 273
+    .line 185
     :cond_1
     invoke-virtual {v4}, Lcom/transsion/baselib/db/download/DownloadBean;->getName()Ljava/lang/String;
 
@@ -2322,28 +2457,28 @@
 
     move-result v4
 
-    .line 274
+    .line 186
     if-lez v4, :cond_3
 
-    .line 275
+    .line 187
     if-nez v3, :cond_2
 
-    .line 276
+    .line 188
     move v3, v4
 
     goto :goto_1
 
-    .line 277
+    .line 189
     :cond_2
     if-eq v4, v3, :cond_3
 
-    .line 278
+    .line 190
     nop
 
-    .line 279
+    .line 191
     goto :goto_2
 
-    .line 268
+    .line 180
     :cond_3
     :goto_1
     add-int/lit8 v2, v2, 0x1
@@ -2353,7 +2488,7 @@
     :cond_4
     move v1, v0
 
-    .line 283
+    .line 195
     :goto_2
     new-instance v2, Ljava/util/ArrayList;
 
@@ -2363,7 +2498,7 @@
 
     invoke-direct {v2, v3}, Ljava/util/ArrayList;-><init>(I)V
 
-    .line 284
+    .line 196
     nop
 
     :goto_3
@@ -2373,26 +2508,26 @@
 
     if-ge v0, v3, :cond_a
 
-    .line 285
+    .line 197
     invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Lcom/transsion/baselib/db/download/DownloadBean;
 
-    .line 286
+    .line 198
     if-nez v3, :cond_5
 
-    .line 287
+    .line 199
     goto :goto_6
 
-    .line 289
+    .line 201
     :cond_5
     invoke-virtual {v3}, Lcom/transsion/baselib/db/download/DownloadBean;->getResolution()I
 
     move-result v4
 
-    .line 290
+    .line 202
     invoke-virtual {v3}, Lcom/transsion/baselib/db/download/DownloadBean;->getName()Ljava/lang/String;
 
     move-result-object v5
@@ -2401,7 +2536,7 @@
 
     move-result v5
 
-    .line 291
+    .line 203
     if-eqz v1, :cond_6
 
     if-lez v5, :cond_7
@@ -2414,7 +2549,7 @@
     :cond_7
     goto :goto_5
 
-    .line 292
+    .line 204
     :cond_8
     :goto_4
     move v4, v5
@@ -2422,17 +2557,17 @@
     :goto_5
     if-ne v4, p1, :cond_9
 
-    .line 293
+    .line 205
     invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 284
+    .line 196
     :cond_9
     :goto_6
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3
 
-    .line 296
+    .line 208
     :cond_a
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -2450,71 +2585,73 @@
 
     if-ge p1, v0, :cond_b
 
-    .line 297
+    .line 209
     return-object v2
 
-    .line 299
+    .line 211
     :cond_b
     return-object p0
 
-    .line 264
+    .line 176
     :cond_c
     :goto_7
     return-object p0
 .end method
 
 .method private static getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
-    .locals 5
+    .locals 4
 
-    .line 337
+    .line 249
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
-    .line 338
+    .line 250
     return-object v0
 
-    .line 340
+    .line 252
     :cond_0
     sget-object v1, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-virtual {v1, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v1
 
-    check-cast v2, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
+    check-cast v1, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
 
-    .line 341
-    if-nez v2, :cond_1
+    .line 253
+    if-nez v1, :cond_1
 
-    .line 342
+    .line 254
     return-object v0
 
-    .line 344
+    .line 256
     :cond_1
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v3
+    move-result-wide v2
 
-    invoke-virtual {v2, v3, v4}, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->isExpired(J)Z
+    invoke-virtual {v1, v2, v3}, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->isExpired(J)Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_2
+    if-eqz v2, :cond_2
 
-    .line 345
+    .line 257
+    sget-object v1, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
     invoke-virtual {v1, p0}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 346
+    .line 258
     return-object v0
 
-    .line 348
+    .line 260
     :cond_2
-    return-object v2
+    return-object v1
 .end method
 
 .method private static invokeApiSingle(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;
-    .locals 16
+    .locals 23
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2528,17 +2665,24 @@
         }
     .end annotation
 
-    .line 552
-    const-string v1, "DL_SPEED"
+    .line 512
+    const-string v2, " ep="
 
-    :try_start_0
+    const-string v3, " se="
+
+    const-string v4, "api.g attempt="
+
+    const-string v5, ".."
+
+    const-string v6, "DL_SPEED"
+
     sget-object v0, Lvg/a;->a:Lvg/a$a;
 
     invoke-virtual {v0}, Lvg/a$a;->a()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v7
 
-    .line 553
+    .line 513
     if-eqz p2, :cond_1
 
     invoke-virtual/range {p2 .. p2}, Ljava/lang/String;->isEmpty()Z
@@ -2550,7 +2694,7 @@
     goto :goto_0
 
     :cond_0
-    move-object/from16 v5, p2
+    move-object/from16 v8, p2
 
     goto :goto_1
 
@@ -2558,31 +2702,54 @@
     :goto_0
     const-string v0, "1"
 
-    move-object v5, v0
+    move-object v8, v0
 
-    .line 554
+    .line 514
     :goto_1
     if-lez p3, :cond_2
 
-    move/from16 v6, p3
+    move/from16 v9, p3
 
     goto :goto_2
 
     :cond_2
     const/16 v0, 0x14
 
-    move v6, v0
+    move v9, v0
 
-    .line 555
+    .line 515
     :goto_2
+    nop
+
+    .line 516
+    const/4 v10, 0x0
+
+    const/16 v16, 0x0
+
+    move v11, v10
+
+    move-object/from16 v17, v16
+
+    :goto_3
+    const/4 v0, 0x2
+
+    if-ge v11, v0, :cond_d
+
+    .line 518
+    :try_start_0
     new-instance v0, Ljava/util/concurrent/CompletableFuture;
 
     invoke-direct {v0}, Ljava/util/concurrent/CompletableFuture;-><init>()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_13
 
-    .line 556
+    .line 519
     nop
 
-    .line 565
+    .line 528
+    move v12, v11
+
+    :try_start_1
     invoke-static/range {p8 .. p8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v11
@@ -2590,8 +2757,34 @@
     new-instance v15, Lapp/patches/downloader/DownloadSpeedHelper$CallContinuation;
 
     invoke-direct {v15, v0}, Lapp/patches/downloader/DownloadSpeedHelper$CallContinuation;-><init>(Ljava/util/concurrent/CompletableFuture;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_12
 
-    .line 556
+    .line 519
+    move/from16 v13, p10
+
+    move/from16 v14, p11
+
+    move-object/from16 v22, v2
+
+    move-object/from16 v21, v3
+
+    move-object/from16 v20, v4
+
+    move-object/from16 v19, v5
+
+    move-object/from16 v18, v6
+
+    move-object v3, v7
+
+    move-object v5, v8
+
+    move v6, v9
+
+    move v1, v10
+
+    move/from16 p2, v12
+
     move-object/from16 v2, p0
 
     move-object/from16 v4, p1
@@ -2606,73 +2799,18 @@
 
     move/from16 v12, p9
 
-    move/from16 v13, p10
-
-    move/from16 v14, p11
-
+    :try_start_2
     invoke-interface/range {v2 .. v15}, Lqy/a;->g(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIILjava/lang/Integer;IIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v11
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_11
 
-    .line 570
-    if-eqz v2, :cond_3
+    .line 533
+    if-eqz v11, :cond_3
 
-    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/Class;->getName()Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v4, "CoroutineSingletons"
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_3
-
-    .line 571
-    sget-object v2, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
-
-    const-wide/16 v3, 0x16
-
-    invoke-virtual {v0, v3, v4, v2}, Ljava/util/concurrent/CompletableFuture;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    .line 573
-    :cond_3
-    instance-of v0, v2, Lcom/tn/lib/net/bean/BaseDto;
-
-    if-eqz v0, :cond_4
-
-    .line 574
-    check-cast v2, Lcom/tn/lib/net/bean/BaseDto;
-
-    return-object v2
-
-    .line 576
-    :cond_4
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "api.g non-BaseDto raw="
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    if-nez v2, :cond_5
-
-    const-string v2, "null"
-
-    goto :goto_3
-
-    :cond_5
-    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    :try_start_3
+    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
 
@@ -2680,90 +2818,228 @@
 
     move-result-object v2
 
-    :goto_3
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "CoroutineSingletons"
+
+    invoke-virtual {v2, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    .line 534
+    sget-object v2, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    const-wide/16 v7, 0xa
+
+    invoke-virtual {v0, v7, v8, v2}, Ljava/util/concurrent/CompletableFuture;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+
+    move-result-object v11
+
+    .line 536
+    :cond_3
+    instance-of v0, v11, Lcom/tn/lib/net/bean/BaseDto;
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_10
+
+    const-string v2, "null"
+
+    if-eqz v0, :cond_a
+
+    .line 537
+    :try_start_4
+    check-cast v11, Lcom/tn/lib/net/bean/BaseDto;
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_c
+
+    .line 538
+    nop
+
+    .line 539
+    :try_start_5
+    invoke-virtual {v11}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    check-cast v0, Lcom/transsnet/downloader/bean/DownloadListBean;
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_b
+
+    .line 540
+    if-eqz v0, :cond_4
+
+    :try_start_6
+    invoke-virtual {v0}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
 
     move-result-object v0
 
-    invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 579
     goto :goto_4
 
-    .line 577
+    .line 558
     :catchall_0
     move-exception v0
 
-    .line 578
+    move/from16 v10, p2
+
+    move/from16 v15, p5
+
+    move/from16 v9, p7
+
+    move/from16 v1, p8
+
+    move-object/from16 p2, v3
+
+    move-object/from16 v17, v11
+
+    goto/16 :goto_11
+
+    .line 540
+    :cond_4
+    move-object/from16 v0, v16
+
+    .line 541
+    :goto_4
+    if-eqz v0, :cond_5
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+
+    goto :goto_5
+
+    :cond_5
+    const/4 v4, -0x1
+
+    .line 542
+    :goto_5
+    :try_start_7
+    const-string v7, ""
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_b
+
+    .line 543
+    if-eqz v0, :cond_8
+
+    :try_start_8
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v8
+
+    if-nez v8, :cond_8
+
+    .line 544
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Lcom/transsion/moviedetailapi/DownloadItem;
+
+    .line 545
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v8
+
+    add-int/lit8 v8, v8, -0x1
+
+    invoke-interface {v0, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/transsion/moviedetailapi/DownloadItem;
+
+    .line 546
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, " ["
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_0
+
+    const-string v9, ":"
+
+    const-string v10, "ep="
+
+    if-eqz v7, :cond_6
+
+    :try_start_9
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v15, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v15
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getEp()I
+
+    move-result v1
+
+    invoke-virtual {v15, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getName()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_6
+
+    :cond_6
+    move-object v1, v2
+
+    :goto_6
+    invoke-virtual {v8, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v7, " .. "
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    .line 547
+    if-eqz v0, :cond_7
+
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "api.g failed res="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    move/from16 v3, p8
+    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/DownloadItem;->getEp()I
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result v7
 
-    move-result-object v2
-
-    const-string v3, " se="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    move/from16 v3, p9
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    const-string v3, " ep="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    move/from16 v3, p10
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, ".."
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    move/from16 v3, p11
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, ": "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/DownloadItem;->getName()Ljava/lang/String;
 
     move-result-object v0
 
@@ -2773,29 +3049,727 @@
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
+    move-result-object v2
+
+    :cond_7
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
     move-result-object v0
 
-    invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "]"
 
-    .line 580
-    :goto_4
-    const/4 v0, 0x0
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    return-object v0
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_0
+
+    .line 549
+    :cond_8
+    :try_start_a
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "api.g a="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_b
+
+    move/from16 v10, p2
+
+    :try_start_b
+    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " res="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_a
+
+    move/from16 v1, p8
+
+    :try_start_c
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_9
+
+    move-object/from16 v8, v21
+
+    :try_start_d
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " mode="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_8
+
+    move/from16 v9, p7
+
+    :try_start_e
+    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " p="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, "/"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " pos="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_7
+
+    move/from16 v15, p5
+
+    :try_start_f
+    invoke-virtual {v0, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_6
+
+    move-object/from16 v2, v19
+
+    :try_start_10
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_5
+
+    move-object/from16 p2, v3
+
+    move/from16 v3, p6
+
+    :try_start_11
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_4
+
+    move-object/from16 v3, v22
+
+    :try_start_12
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_12
+    .catchall {:try_start_12 .. :try_end_12} :catchall_3
+
+    move-object/from16 v19, v2
+
+    :try_start_13
+    const-string v2, " -> code="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 551
+    invoke-virtual {v11}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " cnt="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_13
+    .catchall {:try_start_13 .. :try_end_13} :catchall_2
+
+    .line 549
+    move-object/from16 v4, v18
+
+    :try_start_14
+    invoke-static {v4, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 552
+    const-string v0, "0"
+
+    invoke-virtual {v11}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v11}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+
+    move-result-object v0
+    :try_end_14
+    .catchall {:try_start_14 .. :try_end_14} :catchall_1
+
+    if-eqz v0, :cond_9
+
+    .line 553
+    return-object v11
+
+    .line 555
+    :cond_9
+    move-object/from16 v17, v11
+
+    move-object/from16 v7, v19
+
+    move-object/from16 v2, v20
+
+    move-object/from16 v19, v5
+
+    goto/16 :goto_10
+
+    .line 558
+    :catchall_1
+    move-exception v0
+
+    goto :goto_d
+
+    :catchall_2
+    move-exception v0
+
+    goto :goto_7
+
+    :catchall_3
+    move-exception v0
+
+    move-object/from16 v19, v2
+
+    :goto_7
+    move-object/from16 v4, v18
+
+    goto :goto_d
+
+    :catchall_4
+    move-exception v0
+
+    move-object/from16 v19, v2
+
+    goto :goto_9
+
+    :catchall_5
+    move-exception v0
+
+    move-object/from16 v19, v2
+
+    goto :goto_8
+
+    :catchall_6
+    move-exception v0
+
+    goto :goto_8
+
+    :catchall_7
+    move-exception v0
+
+    move/from16 v15, p5
+
+    goto :goto_8
+
+    :catchall_8
+    move-exception v0
+
+    move/from16 v15, p5
+
+    move/from16 v9, p7
+
+    :goto_8
+    move-object/from16 p2, v3
+
+    :goto_9
+    move-object/from16 v4, v18
+
+    goto :goto_c
+
+    :catchall_9
+    move-exception v0
+
+    move/from16 v15, p5
+
+    move/from16 v9, p7
+
+    goto :goto_b
+
+    :catchall_a
+    move-exception v0
+
+    goto :goto_a
+
+    :catchall_b
+    move-exception v0
+
+    move/from16 v10, p2
+
+    :goto_a
+    move/from16 v15, p5
+
+    move/from16 v9, p7
+
+    move/from16 v1, p8
+
+    :goto_b
+    move-object/from16 p2, v3
+
+    move-object/from16 v4, v18
+
+    move-object/from16 v8, v21
+
+    :goto_c
+    move-object/from16 v3, v22
+
+    :goto_d
+    move-object/from16 v17, v11
+
+    goto :goto_e
+
+    :catchall_c
+    move-exception v0
+
+    move/from16 v10, p2
+
+    move/from16 v15, p5
+
+    move/from16 v9, p7
+
+    move/from16 v1, p8
+
+    move-object/from16 p2, v3
+
+    move-object/from16 v4, v18
+
+    move-object/from16 v8, v21
+
+    move-object/from16 v3, v22
+
+    :goto_e
+    move-object/from16 v7, v19
+
+    move-object/from16 v2, v20
+
+    goto/16 :goto_12
+
+    .line 556
+    :cond_a
+    move/from16 v10, p2
+
+    move/from16 v15, p5
+
+    move/from16 v9, p7
+
+    move/from16 v1, p8
+
+    move-object/from16 p2, v3
+
+    move-object/from16 v4, v18
+
+    move-object/from16 v7, v19
+
+    move-object/from16 v8, v21
+
+    move-object/from16 v3, v22
+
+    :try_start_15
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    :try_end_15
+    .catchall {:try_start_15 .. :try_end_15} :catchall_f
+
+    move-object/from16 v18, v2
+
+    move-object/from16 v2, v20
+
+    :try_start_16
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+    :try_end_16
+    .catchall {:try_start_16 .. :try_end_16} :catchall_e
+
+    move-object/from16 v19, v5
+
+    :try_start_17
+    const-string v5, " non-BaseDto raw="
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    if-nez v11, :cond_b
+
+    move-object/from16 v5, v18
+
+    goto :goto_f
+
+    :cond_b
+    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v5
+
+    :goto_f
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v4, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_17
+    .catchall {:try_start_17 .. :try_end_17} :catchall_d
+
+    .line 561
+    :goto_10
+    goto/16 :goto_15
+
+    .line 558
+    :catchall_d
+    move-exception v0
+
+    goto/16 :goto_14
+
+    :catchall_e
+    move-exception v0
+
+    goto :goto_12
+
+    :catchall_f
+    move-exception v0
+
+    move-object/from16 v19, v5
+
+    move-object/from16 v2, v20
+
+    goto/16 :goto_14
+
+    :catchall_10
+    move-exception v0
+
+    move/from16 v10, p2
+
+    move/from16 v15, p5
+
+    move/from16 v9, p7
+
+    move/from16 v1, p8
+
+    move-object/from16 p2, v3
+
+    :goto_11
+    move-object/from16 v4, v18
+
+    move-object/from16 v7, v19
+
+    move-object/from16 v2, v20
+
+    move-object/from16 v8, v21
+
+    move-object/from16 v3, v22
+
+    :goto_12
+    move-object/from16 v19, v5
+
+    goto :goto_14
+
+    :catchall_11
+    move-exception v0
+
+    move/from16 v1, p8
+
+    move v15, v8
+
+    move v9, v10
+
+    move-object/from16 v4, v18
+
+    move-object/from16 v7, v19
+
+    move-object/from16 v2, v20
+
+    move-object/from16 v8, v21
+
+    move/from16 v10, p2
+
+    move-object/from16 p2, v3
+
+    move-object/from16 v19, v5
+
+    move-object/from16 v3, v22
+
+    goto :goto_14
+
+    :catchall_12
+    move-exception v0
+
+    move/from16 v15, p5
+
+    move/from16 v1, p8
+
+    move/from16 v13, p10
+
+    move/from16 v14, p11
+
+    move-object/from16 p2, v7
+
+    move-object/from16 v19, v8
+
+    move v10, v12
+
+    move/from16 v12, p9
+
+    goto :goto_13
+
+    :catchall_13
+    move-exception v0
+
+    move/from16 v15, p5
+
+    move/from16 v1, p8
+
+    move/from16 v12, p9
+
+    move/from16 v13, p10
+
+    move/from16 v14, p11
+
+    move-object/from16 p2, v7
+
+    move-object/from16 v19, v8
+
+    move v10, v11
+
+    :goto_13
+    move-object v8, v3
+
+    move-object v7, v5
+
+    move-object v3, v2
+
+    move-object v2, v4
+
+    move-object v4, v6
+
+    move v6, v9
+
+    move/from16 v9, p7
+
+    .line 559
+    :goto_14
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v11, " failed res="
+
+    invoke-virtual {v5, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v11, ": "
+
+    invoke-virtual {v5, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v4, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 562
+    :goto_15
+    if-nez v10, :cond_c
+
+    .line 564
+    const-wide/16 v20, 0xfa
+
+    :try_start_18
+    invoke-static/range {v20 .. v21}, Ljava/lang/Thread;->sleep(J)V
+    :try_end_18
+    .catch Ljava/lang/InterruptedException; {:try_start_18 .. :try_end_18} :catch_0
+
+    .line 568
+    goto :goto_16
+
+    .line 565
+    :catch_0
+    move-exception v0
+
+    .line 566
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
+
+    .line 567
+    goto :goto_17
+
+    .line 516
+    :cond_c
+    :goto_16
+    add-int/lit8 v11, v10, 0x1
+
+    move v9, v6
+
+    move-object v5, v7
+
+    const/4 v10, 0x0
+
+    move-object/from16 v7, p2
+
+    move-object v6, v4
+
+    move-object v4, v2
+
+    move-object v2, v3
+
+    move-object v3, v8
+
+    move-object/from16 v8, v19
+
+    goto/16 :goto_3
+
+    .line 571
+    :cond_d
+    :goto_17
+    return-object v17
 .end method
 
 .method public static isGroupFinishedLoading(Ljava/lang/Object;)Z
     .locals 1
 
-    .line 131
+    .line 135
     if-nez p0, :cond_0
 
-    .line 132
+    .line 136
     const/4 p0, 0x0
 
     return p0
 
-    .line 134
+    .line 138
     :cond_0
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->GROUP_LOADING_STATE:Ljava/util/Map;
 
@@ -2805,7 +3779,7 @@
 
     check-cast p0, Ljava/lang/Boolean;
 
-    .line 135
+    .line 139
     sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     invoke-virtual {v0, p0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -2815,24 +3789,77 @@
     return p0
 .end method
 
+.method private static isIncomplete(Lcom/tn/lib/net/bean/BaseDto;)Z
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/tn/lib/net/bean/BaseDto<",
+            "*>;)Z"
+        }
+    .end annotation
+
+    .line 276
+    if-nez p0, :cond_0
+
+    .line 277
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 279
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+
+    monitor-enter v0
+
+    .line 280
+    :try_start_0
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    sget-object v2, Lapp/patches/downloader/DownloadSpeedHelper;->INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+
+    invoke-virtual {v2, p0}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    monitor-exit v0
+
+    return p0
+
+    .line 281
+    :catchall_0
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p0
+.end method
+
 .method private static itemDedupKey(Lcom/transsion/moviedetailapi/DownloadItem;)Ljava/lang/String;
     .locals 3
 
-    .line 584
+    .line 575
     if-nez p0, :cond_0
 
-    .line 585
+    .line 576
     const-string p0, ""
 
     return-object p0
 
-    .line 587
+    .line 578
     :cond_0
     invoke-virtual {p0}, Lcom/transsion/moviedetailapi/DownloadItem;->getResourceId()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 588
+    .line 579
     const-string v1, "|"
 
     if-eqz v0, :cond_1
@@ -2843,7 +3870,7 @@
 
     if-nez v2, :cond_1
 
-    .line 589
+    .line 580
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2870,7 +3897,7 @@
 
     return-object p0
 
-    .line 591
+    .line 582
     :cond_1
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2906,13 +3933,13 @@
 .method public static markGroupLoading(Ljava/lang/Object;Z)V
     .locals 1
 
-    .line 124
+    .line 128
     if-nez p0, :cond_0
 
-    .line 125
+    .line 129
     return-void
 
-    .line 127
+    .line 131
     :cond_0
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->GROUP_LOADING_STATE:Ljava/util/Map;
 
@@ -2922,8 +3949,72 @@
 
     invoke-interface {v0, p0, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 128
+    .line 132
     return-void
+.end method
+
+.method private static markIncomplete(Lcom/tn/lib/net/bean/BaseDto;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/tn/lib/net/bean/BaseDto<",
+            "*>;)V"
+        }
+    .end annotation
+
+    .line 264
+    if-nez p0, :cond_0
+
+    .line 265
+    return-void
+
+    .line 267
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+
+    monitor-enter v0
+
+    .line 268
+    :try_start_0
+    sget-object v1, Lapp/patches/downloader/DownloadSpeedHelper;->INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+
+    invoke-virtual {v1}, Ljava/util/IdentityHashMap;->size()I
+
+    move-result v1
+
+    const/16 v2, 0x40
+
+    if-lt v1, v2, :cond_1
+
+    .line 269
+    sget-object v1, Lapp/patches/downloader/DownloadSpeedHelper;->INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+
+    invoke-virtual {v1}, Ljava/util/IdentityHashMap;->clear()V
+
+    .line 271
+    :cond_1
+    sget-object v1, Lapp/patches/downloader/DownloadSpeedHelper;->INCOMPLETE_DTOS:Ljava/util/IdentityHashMap;
+
+    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v1, p0, v2}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 272
+    monitor-exit v0
+
+    .line 273
+    return-void
+
+    .line 272
+    :catchall_0
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p0
 .end method
 
 .method public static onDtoReceived(Lcom/tn/lib/net/bean/BaseDto;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
@@ -2940,7 +4031,7 @@
         }
     .end annotation
 
-    .line 410
+    .line 356
     if-eqz p0, :cond_2
 
     const-string v0, "0"
@@ -2957,27 +4048,54 @@
 
     goto :goto_0
 
-    .line 413
+    .line 359
     :cond_0
     invoke-virtual {p0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
     move-result-object v0
 
-    move-object v13, v0
+    move-object v1, v0
 
-    check-cast v13, Lcom/transsnet/downloader/bean/DownloadListBean;
+    check-cast v1, Lcom/transsnet/downloader/bean/DownloadListBean;
 
-    .line 414
-    if-nez v13, :cond_1
+    .line 360
+    if-nez v1, :cond_1
 
-    .line 415
+    .line 361
     return-void
 
-    .line 417
+    .line 363
     :cond_1
-    move-object v0, p0
+    move-object v3, p1
 
-    move-object v1, v13
+    move-object/from16 v4, p2
+
+    move/from16 v5, p3
+
+    move/from16 v6, p4
+
+    move/from16 v7, p5
+
+    move/from16 v8, p6
+
+    move/from16 v9, p7
+
+    move/from16 v10, p8
+
+    move/from16 v11, p9
+
+    move/from16 v12, p10
+
+    move/from16 v13, p11
+
+    move-object v2, v1
+
+    move-object v1, p0
+
+    invoke-static/range {v1 .. v13}, Lapp/patches/downloader/DownloadSpeedHelper;->storeBean(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
+
+    .line 364
+    move-object v1, v2
 
     move-object v2, p1
 
@@ -2993,23 +4111,18 @@
 
     move/from16 v8, p7
 
-    move/from16 v9, p8
+    move/from16 v9, p9
 
-    move/from16 v10, p9
+    move/from16 v10, p10
 
-    move/from16 v11, p10
+    move/from16 v11, p11
 
-    move/from16 v12, p11
+    invoke-static/range {v1 .. v11}, Lapp/patches/downloader/DownloadSpeedHelper;->prefetchResolutions(Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIII)V
 
-    invoke-static/range {v0 .. v12}, Lapp/patches/downloader/DownloadSpeedHelper;->storeBean(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
-
-    .line 418
-    invoke-static/range {v1 .. v12}, Lapp/patches/downloader/DownloadSpeedHelper;->prefetchResolutions(Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
-
-    .line 419
+    .line 365
     return-void
 
-    .line 411
+    .line 357
     :cond_2
     :goto_0
     return-void
@@ -3018,7 +4131,7 @@
 .method private static parseResolutionFromName(Ljava/lang/String;)I
     .locals 2
 
-    .line 248
+    .line 160
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2
@@ -3031,7 +4144,7 @@
 
     goto :goto_2
 
-    .line 251
+    .line 163
     :cond_0
     sget-object v1, Lapp/patches/downloader/DownloadSpeedHelper;->RES_TAG_PATTERN:Ljava/util/regex/Pattern;
 
@@ -3039,10 +4152,10 @@
 
     move-result-object p0
 
-    .line 252
+    .line 164
     nop
 
-    .line 253
+    .line 165
     :goto_0
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 
@@ -3050,7 +4163,7 @@
 
     if-eqz v1, :cond_1
 
-    .line 255
+    .line 167
     const/4 v1, 0x1
 
     :try_start_0
@@ -3066,31 +4179,29 @@
 
     goto :goto_1
 
-    .line 256
+    .line 168
     :catchall_0
     move-exception v1
 
-    .line 257
+    .line 169
     :goto_1
     goto :goto_0
 
-    .line 259
+    .line 171
     :cond_1
     return v0
 
-    .line 249
+    .line 161
     :cond_2
     :goto_2
     return v0
 .end method
 
-.method private static prefetchResolutions(Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
-    .locals 26
+.method private static prefetchResolutions(Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIII)V
+    .locals 17
 
-    .line 475
-    move/from16 v15, p7
-
-    if-eqz p1, :cond_11
+    .line 420
+    if-eqz p1, :cond_10
 
     invoke-virtual/range {p1 .. p1}, Ljava/lang/String;->isEmpty()Z
 
@@ -3098,34 +4209,27 @@
 
     if-eqz v0, :cond_0
 
-    goto/16 :goto_9
+    goto/16 :goto_8
 
-    .line 478
+    .line 423
     :cond_0
     invoke-virtual/range {p0 .. p0}, Lcom/transsnet/downloader/bean/DownloadListBean;->getResolutionList()Ljava/util/List;
 
-    move-result-object v14
+    move-result-object v15
 
-    .line 479
-    if-eqz v14, :cond_10
+    .line 424
+    if-eqz v15, :cond_f
 
-    invoke-interface {v14}, Ljava/util/List;->isEmpty()Z
+    invoke-interface {v15}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_1
 
-    goto/16 :goto_8
+    goto/16 :goto_7
 
-    .line 482
+    .line 427
     :cond_1
-    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->ACTIVE_FOREGROUND_EPOCH:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v18
-
-    .line 483
     if-eqz p2, :cond_3
 
     invoke-virtual/range {p2 .. p2}, Ljava/lang/String;->isEmpty()Z
@@ -3137,7 +4241,7 @@
     goto :goto_0
 
     :cond_2
-    move-object/from16 v20, p2
+    move-object/from16 v10, p2
 
     goto :goto_1
 
@@ -3145,95 +4249,70 @@
     :goto_0
     const-string v0, "1"
 
-    move-object/from16 v20, v0
+    move-object v10, v0
 
-    .line 484
+    .line 428
     :goto_1
     if-lez p3, :cond_4
 
-    move/from16 v21, p3
+    move/from16 v9, p3
 
     goto :goto_2
 
     :cond_4
     const/16 v0, 0x32
 
-    move/from16 v21, v0
+    move v9, v0
 
-    .line 485
+    .line 429
     :goto_2
-    nop
-
-    .line 486
     const/4 v0, 0x0
 
-    move v12, v0
-
-    move v13, v12
+    move v11, v0
 
     :goto_3
-    invoke-interface {v14}, Ljava/util/List;->size()I
+    invoke-interface {v15}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-ge v13, v0, :cond_f
+    if-ge v11, v0, :cond_e
 
-    const/4 v0, 0x3
-
-    if-ge v12, v0, :cond_f
-
-    .line 487
-    invoke-interface {v14, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    .line 430
+    invoke-interface {v15, v11}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;
 
-    .line 488
+    .line 431
     if-nez v0, :cond_5
 
-    .line 489
-    move/from16 v23, v12
+    .line 432
+    move/from16 v16, v11
 
-    move/from16 v24, v13
-
-    move-object/from16 v25, v14
+    move-object/from16 p0, v15
 
     goto/16 :goto_6
 
-    .line 491
+    .line 434
     :cond_5
     invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;->getResolution()I
 
-    move-result v11
+    move-result v3
 
-    .line 492
-    if-lez v11, :cond_e
+    .line 435
+    if-gtz v3, :cond_6
 
-    move/from16 v10, p8
+    .line 436
+    move/from16 v16, v11
 
-    if-ne v11, v10, :cond_6
-
-    .line 493
-    move/from16 v23, v12
-
-    move/from16 v24, v13
-
-    move-object/from16 v25, v14
+    move-object/from16 p0, v15
 
     goto/16 :goto_6
 
-    .line 495
+    .line 438
     :cond_6
     move-object/from16 v1, p1
-
-    move/from16 v2, p9
-
-    move v3, v11
-
-    move/from16 v4, p10
-
-    move/from16 v5, p11
 
     move/from16 v6, p5
 
@@ -3241,74 +4320,76 @@
 
     move/from16 v8, p7
 
-    move/from16 v9, v21
+    move/from16 v2, p8
 
-    move-object/from16 v10, v20
+    move/from16 v4, p9
+
+    move/from16 v5, p10
 
     invoke-static/range {v1 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->buildKey(Ljava/lang/String;IIIIIIIILjava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-result-object v12
 
-    .line 496
+    .line 439
+    move v7, v8
+
     const/4 v0, 0x2
 
-    const/4 v9, 0x0
+    const/4 v8, 0x0
 
-    if-ne v15, v0, :cond_7
+    if-ne v7, v0, :cond_7
 
-    .line 497
+    .line 440
     const/4 v4, 0x2
 
     move-object/from16 v1, p1
 
-    move/from16 v2, p9
+    move/from16 v2, p8
 
-    move v3, v11
+    move/from16 v5, p9
 
-    move/from16 v5, p10
-
-    move/from16 v6, p11
+    move/from16 v6, p10
 
     invoke-static/range {v1 .. v6}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
 
     move-result-object v0
 
-    move-object v8, v0
+    move-object v13, v0
 
     goto :goto_4
 
-    .line 498
+    .line 441
     :cond_7
     const/4 v0, 0x1
 
-    if-ne v15, v0, :cond_8
+    if-ne v7, v0, :cond_8
 
     const/4 v4, 0x1
 
     move-object/from16 v1, p1
 
-    move/from16 v2, p9
-
-    move v3, v11
-
     move/from16 v5, p5
 
     move/from16 v6, p6
+
+    move/from16 v2, p8
 
     invoke-static/range {v1 .. v6}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
 
     move-result-object v0
 
-    move-object v8, v0
+    move-object v13, v0
 
     goto :goto_4
 
     :cond_8
-    move-object v8, v9
+    move-object/from16 v1, p1
 
-    .line 499
+    move-object v13, v8
+
+    .line 442
     :goto_4
-    invoke-static {v10}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
+    invoke-static {v12}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
 
     move-result-object v0
 
@@ -3316,119 +4397,109 @@
 
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v0, v10}, Ljava/util/concurrent/ConcurrentHashMap;->containsKey(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v12}, Ljava/util/concurrent/ConcurrentHashMap;->containsKey(Ljava/lang/Object;)Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_9
+    if-eqz v0, :cond_9
 
-    .line 500
-    move/from16 v23, v12
+    .line 443
+    move/from16 v16, v11
 
-    move/from16 v24, v13
-
-    move-object/from16 v25, v14
+    move-object/from16 p0, v15
 
     goto/16 :goto_6
 
-    .line 502
+    .line 445
     :cond_9
-    new-instance v7, Ljava/util/concurrent/CompletableFuture;
+    new-instance v14, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
-    invoke-direct {v7}, Ljava/util/concurrent/CompletableFuture;-><init>()V
+    move/from16 v2, p8
 
-    .line 503
-    invoke-virtual {v0, v10, v7}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-direct {v14, v1, v2}, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;-><init>(Ljava/lang/String;I)V
 
-    move-result-object v1
+    .line 446
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    if-eqz v1, :cond_a
+    invoke-virtual {v0, v12, v14}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 504
-    move/from16 v23, v12
+    move-result-object v0
 
-    move/from16 v24, v13
+    if-eqz v0, :cond_a
 
-    move-object/from16 v25, v14
+    .line 447
+    move/from16 v16, v11
 
-    goto/16 :goto_6
+    move-object/from16 p0, v15
 
-    .line 506
+    goto :goto_6
+
+    .line 449
     :cond_a
-    if-eqz v8, :cond_b
+    if-eqz v13, :cond_b
 
-    .line 507
-    invoke-virtual {v0, v8, v7}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .line 450
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    .line 510
+    invoke-virtual {v0, v13, v14}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 453
     :cond_b
     :try_start_0
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->PREFETCH_POOL:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v6, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;
+    move-object v4, v0
+
+    new-instance v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    move-object v1, v6
+    move/from16 v5, p5
 
-    move-wide/from16 v2, v18
+    move/from16 v6, p6
 
-    move-object/from16 v4, p1
+    move v8, v3
 
-    move-object/from16 v5, v20
+    move v3, v9
 
-    move-object/from16 v22, v6
+    move/from16 v16, v11
 
-    move/from16 v6, v21
+    move-object/from16 p0, v15
 
-    move-object/from16 p0, v7
+    move/from16 v11, p10
 
-    move/from16 v7, p4
+    move v9, v2
 
-    move-object/from16 p2, v8
+    move-object v15, v4
 
-    move/from16 v8, p5
+    move-object v2, v10
 
-    move/from16 v9, p6
+    move/from16 v4, p4
 
-    move-object/from16 p3, v10
-
-    move/from16 v10, p7
-
-    move/from16 v23, v12
-
-    move/from16 v12, p9
-
-    move/from16 v24, v13
-
-    move/from16 v13, p10
-
-    move-object/from16 v25, v14
-
-    move/from16 v14, p11
-
-    move-object/from16 v15, p3
-
-    move-object/from16 v16, p2
-
-    move-object/from16 v17, p0
+    move/from16 v10, p9
 
     :try_start_1
-    invoke-direct/range {v1 .. v17}, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;-><init>(JLjava/lang/String;Ljava/lang/String;IIIIIIIIILjava/lang/String;Ljava/lang/String;Ljava/util/concurrent/CompletableFuture;)V
-
-    move-object/from16 v1, v22
-
-    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    invoke-direct/range {v0 .. v14}, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIILjava/lang/String;Ljava/lang/String;Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;)V
     :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 526
-    add-int/lit8 v12, v23, 0x1
+    move-object v10, v2
 
-    .line 533
-    goto :goto_7
+    move v9, v3
 
-    .line 527
+    :try_start_2
+    invoke-interface {v15, v0}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+
+    move-result-object v0
+
+    iput-object v0, v14, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->scheduled:Ljava/util/concurrent/Future;
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    .line 474
+    goto :goto_6
+
+    .line 468
     :catchall_0
     move-exception v0
 
@@ -3437,87 +4508,69 @@
     :catchall_1
     move-exception v0
 
-    move-object/from16 p0, v7
+    move-object v10, v2
 
-    move-object/from16 p2, v8
+    move v9, v3
 
-    move-object/from16 p3, v10
+    goto :goto_5
 
-    move/from16 v23, v12
+    :catchall_2
+    move-exception v0
 
-    move/from16 v24, v13
+    move/from16 v16, v11
 
-    move-object/from16 v25, v14
+    move-object/from16 p0, v15
 
-    .line 528
+    .line 469
     :goto_5
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    move-object/from16 v2, p0
+    invoke-virtual {v0, v12, v14}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    move-object/from16 v1, p3
+    .line 470
+    if-eqz v13, :cond_c
 
-    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+    .line 471
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    .line 529
-    move-object/from16 v9, p2
+    invoke-virtual {v0, v13, v14}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    if-eqz v9, :cond_c
-
-    .line 530
-    invoke-virtual {v0, v9, v2}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    .line 532
+    .line 473
     :cond_c
+    iget-object v0, v14, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
+
     const/4 v1, 0x0
 
-    invoke-virtual {v2, v1}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
 
     goto :goto_6
 
-    .line 499
+    .line 442
     :cond_d
-    move/from16 v23, v12
+    move/from16 v16, v11
 
-    move/from16 v24, v13
+    move-object/from16 p0, v15
 
-    move-object/from16 v25, v14
-
-    goto :goto_6
-
-    .line 492
-    :cond_e
-    move/from16 v23, v12
-
-    move/from16 v24, v13
-
-    move-object/from16 v25, v14
-
-    .line 486
+    .line 429
     :goto_6
-    move/from16 v12, v23
+    add-int/lit8 v11, v16, 0x1
 
-    :goto_7
-    add-int/lit8 v13, v24, 0x1
-
-    move/from16 v15, p7
-
-    move-object/from16 v14, v25
+    move-object/from16 v15, p0
 
     goto/16 :goto_3
 
-    .line 535
-    :cond_f
+    .line 476
+    :cond_e
     return-void
 
-    .line 480
+    .line 425
+    :cond_f
+    :goto_7
+    return-void
+
+    .line 421
     :cond_10
     :goto_8
-    return-void
-
-    .line 476
-    :cond_11
-    :goto_9
     return-void
 .end method
 
@@ -3533,23 +4586,25 @@
         }
     .end annotation
 
-    .line 448
+    .line 394
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->size()I
 
-    move-result v1
+    move-result v0
 
-    const/16 v2, 0x48
+    const/16 v1, 0x48
 
-    if-lt v1, v2, :cond_2
+    if-lt v0, v1, :cond_2
 
-    .line 449
+    .line 395
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v3
+    move-result-wide v2
 
-    .line 450
+    .line 396
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
     invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->entrySet()Ljava/util/Set;
 
     move-result-object v0
@@ -3561,56 +4616,58 @@
     :goto_0
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v1
+    move-result v4
 
-    if-eqz v1, :cond_1
+    if-eqz v4, :cond_1
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v4
 
-    check-cast v1, Ljava/util/Map$Entry;
+    check-cast v4, Ljava/util/Map$Entry;
 
-    .line 451
-    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    .line 397
+    invoke-interface {v4}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v5
 
     check-cast v5, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
 
-    invoke-virtual {v5, v3, v4}, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->isExpired(J)Z
+    invoke-virtual {v5, v2, v3}, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->isExpired(J)Z
 
     move-result v5
 
     if-eqz v5, :cond_0
 
-    .line 452
+    .line 398
     sget-object v5, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    invoke-interface {v4}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v4
 
-    invoke-virtual {v5, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v5, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 454
+    .line 400
     :cond_0
     goto :goto_0
 
-    .line 455
+    .line 401
     :cond_1
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->size()I
 
-    move-result v1
+    move-result v0
 
-    if-lt v1, v2, :cond_2
+    if-lt v0, v1, :cond_2
 
-    .line 456
+    .line 402
+    sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
     invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
 
-    .line 459
+    .line 405
     :cond_2
     sget-object v0, Lapp/patches/downloader/DownloadSpeedHelper;->CACHE:Ljava/util/concurrent/ConcurrentHashMap;
 
@@ -3624,14 +4681,14 @@
 
     invoke-virtual {v0, p0, v1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 460
+    .line 406
     return-void
 .end method
 
 .method public static showLoading(Landroid/view/View;)V
     .locals 1
 
-    .line 242
+    .line 154
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
@@ -3640,18 +4697,18 @@
 
     if-eqz v0, :cond_0
 
-    .line 243
+    .line 155
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 245
+    .line 157
     :cond_0
     return-void
 .end method
 
 .method private static storeBean(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
-    .locals 12
+    .locals 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -3665,438 +4722,110 @@
         }
     .end annotation
 
-    .line 435
-    move-object v0, p0
-
-    move/from16 v11, p8
-
+    .line 381
     if-lez p9, :cond_3
 
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSpeedHelper;->isIncomplete(Lcom/tn/lib/net/bean/BaseDto;)Z
+
+    move-result p5
+
+    if-nez p5, :cond_3
+
     invoke-virtual {p1}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
 
-    move-result-object v1
+    move-result-object p5
 
-    if-eqz v1, :cond_3
+    if-eqz p5, :cond_3
 
     invoke-virtual {p1}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    goto :goto_1
-
-    .line 438
-    :cond_0
-    move-object v1, p2
-
-    move/from16 v2, p10
-
-    move/from16 v3, p9
-
-    move/from16 v4, p11
-
-    move/from16 v5, p12
-
-    move/from16 v6, p6
-
-    move/from16 v7, p7
-
-    move/from16 v8, p8
-
-    move/from16 v9, p4
-
-    move-object v10, p3
-
-    invoke-static/range {v1 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->buildKey(Ljava/lang/String;IIIIIIIILjava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 439
-    invoke-static {v1, p0}, Lapp/patches/downloader/DownloadSpeedHelper;->putCache(Ljava/lang/String;Lcom/tn/lib/net/bean/BaseDto;)V
-
-    .line 440
-    const/4 v1, 0x2
-
-    if-ne v11, v1, :cond_1
-
-    .line 441
-    const/4 v1, 0x2
-
-    move-object p1, p2
-
-    move/from16 p2, p10
-
-    move/from16 p3, p9
-
-    move/from16 p4, v1
-
-    move/from16 p5, p11
-
-    move/from16 p6, p12
-
-    invoke-static/range {p1 .. p6}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1, p0}, Lapp/patches/downloader/DownloadSpeedHelper;->putCache(Ljava/lang/String;Lcom/tn/lib/net/bean/BaseDto;)V
-
-    goto :goto_0
-
-    .line 442
-    :cond_1
-    const/4 v1, 0x1
-
-    if-ne v11, v1, :cond_2
-
-    .line 443
-    const/4 v4, 0x1
-
-    move-object v1, p2
-
-    move/from16 v2, p10
-
-    move/from16 v3, p9
-
-    move/from16 v5, p6
-
-    move/from16 v6, p7
-
-    invoke-static/range {v1 .. v6}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1, p0}, Lapp/patches/downloader/DownloadSpeedHelper;->putCache(Ljava/lang/String;Lcom/tn/lib/net/bean/BaseDto;)V
-
-    .line 445
-    :cond_2
-    :goto_0
-    return-void
-
-    .line 436
-    :cond_3
-    :goto_1
-    return-void
-.end method
-
-.method public static styleGridTabItem(Landroid/view/View;Landroid/view/View;Landroid/view/View;Z)V
-    .locals 5
-
-    .line 174
-    if-nez p0, :cond_0
-
-    .line 175
-    return-void
-
-    .line 178
-    :cond_0
-    :try_start_0
-    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p3
-
-    invoke-virtual {p3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object p3
-
-    iget p3, p3, Landroid/util/DisplayMetrics;->widthPixels:I
-
-    .line 179
-    const/high16 v0, 0x42200000    # 40.0f
-
-    invoke-static {p0, v0}, Lapp/patches/downloader/DownloadSpeedHelper;->dp(Landroid/view/View;F)I
-
-    move-result v0
-
-    sub-int/2addr p3, v0
-
-    const/4 v0, 0x4
-
-    div-int/2addr p3, v0
-
-    const/high16 v1, 0x41000000    # 8.0f
-
-    invoke-static {p0, v1}, Lapp/patches/downloader/DownloadSpeedHelper;->dp(Landroid/view/View;F)I
-
-    move-result v1
-
-    sub-int/2addr p3, v1
-
-    .line 180
-    const/high16 v1, 0x42900000    # 72.0f
-
-    invoke-static {p0, v1}, Lapp/patches/downloader/DownloadSpeedHelper;->dp(Landroid/view/View;F)I
-
-    move-result v1
-
-    .line 181
-    if-ge p3, v1, :cond_1
-
-    .line 182
-    move p3, v1
-
-    .line 184
-    :cond_1
-    const/high16 v1, 0x42080000    # 34.0f
-
-    invoke-static {p0, v1}, Lapp/patches/downloader/DownloadSpeedHelper;->dp(Landroid/view/View;F)I
-
-    move-result v1
-
-    .line 185
-    const/high16 v2, 0x40800000    # 4.0f
-
-    invoke-static {p0, v2}, Lapp/patches/downloader/DownloadSpeedHelper;->dp(Landroid/view/View;F)I
-
-    move-result v2
-
-    .line 187
-    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v3
-
-    .line 188
-    const/4 v4, 0x0
-
-    if-eqz v3, :cond_3
-
-    .line 189
-    iput p3, v3, Landroid/view/ViewGroup$LayoutParams;->width:I
-
-    .line 190
-    iput v1, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 191
-    instance-of p3, v3, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    if-eqz p3, :cond_2
-
-    .line 192
-    move-object p3, v3
-
-    check-cast p3, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    .line 193
-    iput v2, p3, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
-
-    .line 194
-    iput v2, p3, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
-
-    .line 195
-    iput v4, p3, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
-
-    .line 196
-    iput v4, p3, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
-
-    .line 198
-    :cond_2
-    invoke-virtual {p0, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 200
-    :cond_3
-    invoke-virtual {p0, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 201
-    instance-of p3, p0, Landroidx/appcompat/widget/LinearLayoutCompat;
-
-    const/16 v1, 0x11
-
-    if-eqz p3, :cond_4
-
-    .line 202
-    move-object p3, p0
-
-    check-cast p3, Landroidx/appcompat/widget/LinearLayoutCompat;
-
-    .line 203
-    invoke-virtual {p3, v4}, Landroidx/appcompat/widget/LinearLayoutCompat;->setOrientation(I)V
-
-    .line 204
-    invoke-virtual {p3, v1}, Landroidx/appcompat/widget/LinearLayoutCompat;->setGravity(I)V
-
-    .line 207
-    :cond_4
-    filled-new-array {p1, p2}, [Landroid/view/View;
 
     move-result-object p1
 
-    .line 208
-    move p2, v4
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
-    :goto_0
-    const/4 p3, 0x2
+    move-result p1
 
-    if-ge p2, p3, :cond_9
+    if-eqz p1, :cond_0
 
-    .line 209
-    aget-object p3, p1, p2
-
-    .line 210
-    if-nez p3, :cond_5
-
-    .line 211
     goto :goto_1
 
-    .line 213
-    :cond_5
-    invoke-virtual {p3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v2
-
-    .line 214
-    if-eqz v2, :cond_7
-
-    .line 215
-    const/4 v3, -0x1
-
-    iput v3, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
-
-    .line 216
-    iput v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 217
-    instance-of v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    if-eqz v3, :cond_6
-
-    .line 218
-    move-object v3, v2
-
-    check-cast v3, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    .line 219
-    iput v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
-
-    .line 220
-    iput v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
-
-    .line 221
-    iput v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
-
-    .line 222
-    iput v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
-
-    .line 224
-    :cond_6
-    invoke-virtual {p3, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 226
-    :cond_7
-    invoke-virtual {p3, v4, v4, v4, v4}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 227
-    invoke-virtual {p3, v0}, Landroid/view/View;->setTextAlignment(I)V
-
-    .line 228
-    instance-of v2, p3, Landroid/widget/TextView;
-
-    if-eqz v2, :cond_8
-
-    .line 229
-    move-object v2, p3
-
-    check-cast v2, Landroid/widget/TextView;
-
-    .line 230
-    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 231
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-
-    .line 232
-    const/4 v3, 0x1
-
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 234
-    :cond_8
-    invoke-virtual {p3}, Landroid/view/View;->requestLayout()V
-
-    .line 208
-    :goto_1
-    add-int/lit8 p2, p2, 0x1
-
-    goto :goto_0
-
-    .line 236
-    :cond_9
-    invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 238
-    goto :goto_2
-
-    .line 237
-    :catchall_0
-    move-exception p0
-
-    .line 239
-    :goto_2
-    return-void
-.end method
-
-.method public static styleGridTabRecycler(Landroidx/recyclerview/widget/RecyclerView;)V
-    .locals 3
-
-    .line 158
-    if-nez p0, :cond_0
-
-    .line 159
-    return-void
-
-    .line 162
+    .line 384
     :cond_0
-    :goto_0
-    :try_start_0
-    invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getItemDecorationCount()I
+    move p5, p11
 
-    move-result v0
+    move-object p11, p3
 
-    const/4 v1, 0x0
+    move p3, p10
 
-    if-lez v0, :cond_1
+    move p10, p4
 
-    .line 163
-    invoke-virtual {p0, v1}, Landroidx/recyclerview/widget/RecyclerView;->removeItemDecorationAt(I)V
+    move p4, p9
+
+    move p9, p8
+
+    move p8, p7
+
+    move p7, p6
+
+    move p6, p12
+
+    invoke-static/range {p2 .. p11}, Lapp/patches/downloader/DownloadSpeedHelper;->buildKey(Ljava/lang/String;IIIIIIIILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 385
+    move v0, p8
+
+    move p8, p6
+
+    move p6, p7
+
+    move p7, v0
+
+    invoke-static {p1, p0}, Lapp/patches/downloader/DownloadSpeedHelper;->putCache(Ljava/lang/String;Lcom/tn/lib/net/bean/BaseDto;)V
+
+    .line 386
+    const/4 p1, 0x2
+
+    if-ne p9, p1, :cond_1
+
+    .line 387
+    move p6, p5
+
+    const/4 p5, 0x2
+
+    move p7, p8
+
+    invoke-static/range {p2 .. p7}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p1, p0}, Lapp/patches/downloader/DownloadSpeedHelper;->putCache(Ljava/lang/String;Lcom/tn/lib/net/bean/BaseDto;)V
 
     goto :goto_0
 
-    .line 165
+    .line 388
     :cond_1
-    const/high16 v0, 0x41a00000    # 20.0f
+    const/4 p1, 0x1
 
-    invoke-static {p0, v0}, Lapp/patches/downloader/DownloadSpeedHelper;->dp(Landroid/view/View;F)I
+    if-ne p9, p1, :cond_2
 
-    move-result v0
+    .line 389
+    const/4 p5, 0x1
 
-    .line 166
-    const/high16 v2, 0x40800000    # 4.0f
+    invoke-static/range {p2 .. p7}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
 
-    invoke-static {p0, v2}, Lapp/patches/downloader/DownloadSpeedHelper;->dp(Landroid/view/View;F)I
+    move-result-object p1
 
-    move-result v2
+    invoke-static {p1, p0}, Lapp/patches/downloader/DownloadSpeedHelper;->putCache(Ljava/lang/String;Lcom/tn/lib/net/bean/BaseDto;)V
 
-    .line 167
-    invoke-virtual {p0, v0, v2, v0, v2}, Landroidx/recyclerview/widget/RecyclerView;->setPadding(IIII)V
+    .line 391
+    :cond_2
+    :goto_0
+    return-void
 
-    .line 168
-    invoke-virtual {p0, v1}, Landroidx/recyclerview/widget/RecyclerView;->setClipToPadding(Z)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 170
-    goto :goto_1
-
-    .line 169
-    :catchall_0
-    move-exception p0
-
-    .line 171
+    .line 382
+    :cond_3
     :goto_1
     return-void
 .end method
@@ -4104,13 +4833,13 @@
 .method public static syncLoadingView(Landroid/view/View;Ljava/lang/Object;)V
     .locals 0
 
-    .line 139
+    .line 143
     if-nez p0, :cond_0
 
-    .line 140
+    .line 144
     return-void
 
-    .line 142
+    .line 146
     :cond_0
     invoke-static {p1}, Lapp/patches/downloader/DownloadSpeedHelper;->isGroupFinishedLoading(Ljava/lang/Object;)Z
 
@@ -4118,26 +4847,26 @@
 
     if-eqz p1, :cond_1
 
-    .line 143
+    .line 147
     const/16 p1, 0x8
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
     goto :goto_0
 
-    .line 145
+    .line 149
     :cond_1
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 147
+    .line 151
     :goto_0
     return-void
 .end method
 
 .method public static tryGetCachedOrJoinBlocking(Ljava/lang/String;Ljava/lang/String;IIIIIIIII)Lcom/tn/lib/net/bean/BaseDto;
-    .locals 11
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -4150,230 +4879,253 @@
         }
     .end annotation
 
-    .line 363
-    move/from16 v0, p6
+    .line 296
+    move p3, p9
 
-    move-object v1, p0
+    move-object p9, p1
 
-    move/from16 v2, p8
+    move p1, p8
 
-    move/from16 v3, p7
+    move p8, p2
 
-    move/from16 v4, p9
+    move p2, p7
 
-    move/from16 v5, p10
+    move p7, p6
 
-    move v6, p4
+    move p6, p5
 
-    move/from16 v7, p5
+    move p5, p4
 
-    move/from16 v8, p6
+    move p4, p10
 
-    move v9, p2
+    invoke-static/range {p0 .. p9}, Lapp/patches/downloader/DownloadSpeedHelper;->buildKey(Ljava/lang/String;IIIIIIIILjava/lang/String;)Ljava/lang/String;
 
-    move-object v10, p1
+    move-result-object p8
 
-    invoke-static/range {v1 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->buildKey(Ljava/lang/String;IIIIIIIILjava/lang/String;)Ljava/lang/String;
+    .line 297
+    move v1, p6
 
-    move-result-object v1
+    move p6, p4
 
-    .line 364
-    invoke-static {v1}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
+    move p4, p5
 
-    move-result-object v2
+    move p5, v1
 
-    .line 365
-    if-eqz v2, :cond_0
+    invoke-static {p8}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
 
-    .line 366
-    iget-object v0, v2, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
+    move-result-object p9
 
-    return-object v0
+    .line 298
+    if-eqz p9, :cond_0
 
-    .line 368
+    .line 299
+    iget-object p0, p9, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
+
+    return-object p0
+
+    .line 301
     :cond_0
-    const/4 v2, 0x1
-
-    const/4 v3, 0x2
-
-    if-ne v0, v3, :cond_1
-
-    .line 369
-    const/4 v7, 0x2
-
-    move-object v4, p0
-
-    move/from16 v5, p8
-
-    move/from16 v6, p7
-
-    move/from16 v8, p9
-
-    move/from16 v9, p10
-
-    invoke-static/range {v4 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v4}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
-
-    move-result-object v4
-
-    .line 370
-    if-eqz v4, :cond_2
-
-    .line 371
-    iget-object v0, v4, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
-
-    return-object v0
-
-    .line 373
-    :cond_1
-    if-ne v0, v2, :cond_2
-
-    .line 374
-    const/4 v7, 0x1
-
-    move-object v4, p0
-
-    move/from16 v5, p8
-
-    move/from16 v6, p7
-
-    move v8, p4
-
-    move/from16 v9, p5
-
-    invoke-static/range {v4 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v4}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
-
-    move-result-object v4
-
-    .line 375
-    if-eqz v4, :cond_3
-
-    .line 376
-    iget-object v0, v4, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
-
-    return-object v0
-
-    .line 373
-    :cond_2
     nop
 
-    .line 379
-    :cond_3
-    sget-object v4, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
+    .line 302
+    const/4 p9, 0x2
 
-    invoke-virtual {v4, v1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    const/4 p10, 0x0
 
-    move-result-object v1
+    if-ne p7, p9, :cond_1
 
-    check-cast v1, Ljava/util/concurrent/CompletableFuture;
+    .line 303
+    move p4, p3
 
-    .line 380
-    if-nez v1, :cond_4
+    const/4 p3, 0x2
 
-    if-ne v0, v3, :cond_4
-
-    .line 381
-    const/4 v0, 0x2
-
-    move/from16 p1, p8
-
-    move/from16 p2, p7
-
-    move p3, v0
-
-    move/from16 p4, p9
-
-    move/from16 p5, p10
+    move p5, p6
 
     invoke-static/range {p0 .. p5}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
 
-    move-result-object v0
-
-    invoke-virtual {v4, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    move-object v1, v0
-
-    check-cast v1, Ljava/util/concurrent/CompletableFuture;
+    move-result-object p0
 
     goto :goto_0
 
-    .line 382
-    :cond_4
-    if-nez v1, :cond_5
+    .line 304
+    :cond_1
+    const/4 p3, 0x1
 
-    if-ne v0, v2, :cond_5
+    if-ne p7, p3, :cond_2
 
-    .line 383
-    const/4 v8, 0x1
+    .line 305
+    const/4 p3, 0x1
 
-    move-object v5, p0
+    invoke-static/range {p0 .. p5}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
 
-    move/from16 v6, p8
+    move-result-object p0
 
-    move/from16 v7, p7
+    goto :goto_0
 
-    move v9, p4
+    .line 304
+    :cond_2
+    move-object p0, p10
 
-    move/from16 v10, p5
-
-    invoke-static/range {v5 .. v10}, Lapp/patches/downloader/DownloadSpeedHelper;->buildLooseKey(Ljava/lang/String;IIIII)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v4, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    move-object v1, v0
-
-    check-cast v1, Ljava/util/concurrent/CompletableFuture;
-
-    .line 385
-    :cond_5
+    .line 307
     :goto_0
-    if-eqz v1, :cond_7
+    if-eqz p0, :cond_3
 
-    .line 387
+    .line 308
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSpeedHelper;->getValidEntry(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
+
+    move-result-object p1
+
+    .line 309
+    if-eqz p1, :cond_3
+
+    .line 310
+    iget-object p0, p1, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
+
+    return-object p0
+
+    .line 313
+    :cond_3
+    sget-object p1, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p1, p8}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    .line 314
+    if-nez p1, :cond_4
+
+    if-eqz p0, :cond_4
+
+    .line 315
+    sget-object p1, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p1, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    .line 317
+    :cond_4
+    if-eqz p1, :cond_9
+
+    .line 319
+    iget-object p2, p1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->started:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {p2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result p2
+
+    if-nez p2, :cond_7
+
+    .line 320
+    iget-object p2, p1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->scheduled:Ljava/util/concurrent/Future;
+
+    .line 321
+    if-eqz p2, :cond_5
+
+    .line 322
+    const/4 p3, 0x0
+
+    invoke-interface {p2, p3}, Ljava/util/concurrent/Future;->cancel(Z)Z
+
+    .line 324
+    :cond_5
+    sget-object p2, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p2, p8, p1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 325
+    if-eqz p0, :cond_6
+
+    .line 326
+    sget-object p2, Lapp/patches/downloader/DownloadSpeedHelper;->IN_FLIGHT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p2, p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 328
+    :cond_6
+    iget-object p0, p1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-virtual {p0, p10}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 329
+    return-object p10
+
+    .line 332
+    :cond_7
     :try_start_0
-    sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+    iget-object p0, p1, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
 
-    const-wide/16 v2, 0x6
+    sget-object p1, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
-    invoke-virtual {v1, v2, v3, v0}, Ljava/util/concurrent/CompletableFuture;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+    const-wide/16 p2, 0x14
 
-    move-result-object v0
+    invoke-virtual {p0, p2, p3, p1}, Ljava/util/concurrent/CompletableFuture;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
 
-    check-cast v0, Lcom/tn/lib/net/bean/BaseDto;
+    move-result-object p0
+
+    check-cast p0, Lcom/tn/lib/net/bean/BaseDto;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 388
-    if-eqz v0, :cond_6
+    .line 333
+    if-eqz p0, :cond_8
 
-    .line 389
-    return-object v0
+    .line 334
+    return-object p0
 
-    .line 392
-    :cond_6
+    .line 338
+    :cond_8
     goto :goto_1
 
-    .line 391
+    .line 336
     :catchall_0
     move-exception v0
 
-    .line 394
-    :cond_7
-    :goto_1
-    const/4 v0, 0x0
+    move-object p0, v0
 
-    return-object v0
+    .line 337
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p2, "join future failed key="
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, ": "
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, "DL_SPEED"
+
+    invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 340
+    :cond_9
+    :goto_1
+    return-object p10
 .end method

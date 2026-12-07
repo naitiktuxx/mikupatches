@@ -883,6 +883,20 @@
     goto/16 :goto_0
 
     :cond_promo_ok
+    invoke-static {v4}, Lcom/miku/filter/HomeAndFilterGuard;->filterOperateItem(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/transsion/home/bean/OperateItem;
+
+    if-eqz v4, :cond_miku_skip_item
+
+    goto :goto_miku_ok
+
+    :cond_miku_skip_item
+    goto/16 :goto_0
+
+    :goto_miku_ok
     invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto/16 :goto_0
@@ -4499,6 +4513,10 @@
     goto :goto_3
 
     :cond_9
+    invoke-static {v0}, Lcom/miku/filter/HomeAndFilterGuard;->filterOperateItems(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v0
+
     return-object v0
 .end method
 
@@ -6628,6 +6646,10 @@
     move-result-object p2
 
     invoke-virtual {p2}, Lcom/transsion/home/viewmodel/preload/PreloadTrendingData;->L()Ljava/util/List;
+
+    move-result-object p2
+
+    invoke-static {p2}, Lcom/miku/filter/HomeAndFilterGuard;->filterOperateItems(Ljava/util/List;)Ljava/util/List;
 
     move-result-object p2
 

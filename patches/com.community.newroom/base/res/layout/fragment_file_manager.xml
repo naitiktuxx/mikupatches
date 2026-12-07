@@ -9,7 +9,7 @@
                 <FrameLayout android:id="@id/flDownloadingContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
             </LinearLayout>
             <LinearLayout android:gravity="center_vertical" android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="36.0dp">
-                <com.tn.lib.widget.TnTextView android:textSize="16.0sp" android:textColor="@color/text_01" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/str_downloaded_title" android:layout_weight="1.0" android:layout_marginStart="12.0sp" style="@style/style_import_text" />
+                <com.tn.lib.widget.TnTextView android:textSize="16.0sp" android:textColor="@color/text_01" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/str_downloads" android:layout_weight="1.0" android:layout_marginStart="12.0sp" style="@style/style_import_text" />
                 <androidx.appcompat.widget.AppCompatTextView android:textColor="@color/white_60" android:id="@id/tv_available_size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" style="@style/style_medium_small_text" />
                 <com.tn.lib.widget.TnTextView android:textColor="@color/white_60" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/available" android:includeFontPadding="false" android:layout_marginStart="4.0dp" android:layout_marginEnd="12.0dp" style="@style/style_regular_text" />
             </LinearLayout>

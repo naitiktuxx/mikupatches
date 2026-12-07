@@ -319,19 +319,11 @@
     invoke-virtual {v0, v1, v3, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1501
-    new-instance v1, Landroid/graphics/drawable/RippleDrawable;
-
-    const v2, 0x28ffffff
-
-    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v2
-
-    const/4 v3, 0x0
-
-    invoke-direct {v1, v2, v3, v3}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-static {v0}, Lapp/patches/ui/JioPlayerSettingsHelper;->attachPressFeedbackView(Landroid/view/View;)V
 
     .line 1502
     invoke-virtual {v0, p6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
@@ -1670,19 +1662,11 @@
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1540
-    new-instance p0, Landroid/graphics/drawable/RippleDrawable;
-
-    const v1, 0x33ffffff
-
-    invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v1
-
-    const/4 v2, 0x0
-
-    invoke-direct {p0, v1, v2, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    const/4 p0, 0x0
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-static {v0}, Lapp/patches/ui/JioPlayerSettingsHelper;->attachPressFeedbackView(Landroid/view/View;)V
 
     .line 1541
     new-instance p0, Lapp/patches/ui/JioPlayerSettingsHelper$25;

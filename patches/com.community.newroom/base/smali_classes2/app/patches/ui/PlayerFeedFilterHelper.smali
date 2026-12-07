@@ -6,39 +6,17 @@
 # static fields
 .field private static final ASSET_NAME:Ljava/lang/String; = "filter_data.b64.txt"
 
-.field private static final BUILTIN_EXPLICIT_REGEXES:[Ljava/lang/String;
-
 .field private static final COMBINING_MARKS:Ljava/util/regex/Pattern;
 
 .field private static final DELIM_SPLIT:Ljava/util/regex/Pattern;
 
-.field private static final END_BRACKET_GROUP:Ljava/util/regex/Pattern;
+.field private static final DUB_SUFFIX:Ljava/util/regex/Pattern;
 
-.field private static final LEADING_TRAILER_PREFIX:Ljava/util/regex/Pattern;
-
-.field private static final MAX_CONSECUTIVE_EMPTY_PAGES:I = 0x3
-
-.field private static final METADATA_INSIDE_BRACKET:Ljava/util/regex/Pattern;
+.field private static final EDITION_NOISE:Ljava/util/regex/Pattern;
 
 .field private static final MULTI_SPACE:Ljava/util/regex/Pattern;
 
-.field private static final NON_ALNUM_SPACE:Ljava/util/regex/Pattern;
-
-.field private static final PRESERVE_SEQUEL_MARKER:Ljava/util/regex/Pattern;
-
-.field private static final REPEATED_CHARS:Ljava/util/regex/Pattern;
-
-.field private static final TAG:Ljava/lang/String; = "MikuPlayerFeedFilter"
-
-.field private static final TOKEN_SPLIT:Ljava/util/regex/Pattern;
-
-.field private static final TRAILING_PAREN_DUB_PHRASE:Ljava/util/regex/Pattern;
-
-.field private static final TRAILING_SEP_METADATA:Ljava/util/regex/Pattern;
-
-.field private static final TRAILING_TRAILER_SUFFIX:Ljava/util/regex/Pattern;
-
-.field private static final YEAR_ONLY:Ljava/util/regex/Pattern;
+.field private static final NON_ALNUM_KEEP_DEV:Ljava/util/regex/Pattern;
 
 .field private static final sAllowlistExact:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
@@ -81,6 +59,36 @@
     .end annotation
 .end field
 
+.field private static final sIndiaDramaSoftcorePhrases:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final sIndiaDramaSoftcoreTitleOnlyWords:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final sIndiaDramaSoftcoreWords:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final sLeetMap:Ljava/util/Map;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -93,6 +101,8 @@
 .end field
 
 .field private static volatile sLoaded:Z
+
+.field private static final sLock:Ljava/lang/Object;
 
 .field private static final sModuleAStrongPhrases:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
@@ -154,6 +164,16 @@
     .end annotation
 .end field
 
+.field private static final sSafeSecondaryGenres:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final sTagBlocklist:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -177,262 +197,9 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 9
+    .registers 76
 
-    .line 42
-    const/4 v0, 0x0
-
-    sput-boolean v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLoaded:Z
-
-    .line 44
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
-
-    .line 45
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
-
-    .line 46
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
-
-    .line 47
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
-
-    .line 48
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
-
-    .line 49
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
-
-    .line 51
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
-
-    .line 52
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
-
-    .line 53
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
-
-    .line 54
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
-
-    .line 55
-    new-instance v0, Ljava/util/HashMap;
-
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
-
-    .line 57
-    new-instance v0, Ljava/util/HashSet;
-
-    const-string v1, "trailer"
-
-    const-string v2, "official"
-
-    const-string v3, "leaked"
-
-    const-string v4, "leak"
-
-    const-string v5, "viral"
-
-    filled-new-array {v3, v4, v5, v1, v2}, [Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 58
-    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sNeverBlockSingleWords:Ljava/util/Set;
-
-    .line 60
-    new-instance v0, Ljava/util/WeakHashMap;
-
-    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
-
-    .line 63
-    const-string v0, "[^\\p{L}\\p{M}\\p{N}&+]+"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->TOKEN_SPLIT:Ljava/util/regex/Pattern;
-
-    .line 64
-    const-string v0, "[,/|;\u2022\\n]+"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
-
-    .line 65
-    nop
-
-    .line 66
-    const-string v0, "^(?:official\\s+)?(?:trailer|teaser|promo|preview)\\s*[-:|\u2013\u2014/]+\\s*"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->LEADING_TRAILER_PREFIX:Ljava/util/regex/Pattern;
-
-    .line 67
-    nop
-
-    .line 68
-    const-string v0, "\\s*[-:|\u2013\u2014/]*\\s*(?:official\\s+)?(?:trailer|teaser|promo)\\s*$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->TRAILING_TRAILER_SUFFIX:Ljava/util/regex/Pattern;
-
-    .line 69
-    nop
-
-    .line 70
-    const-string v0, "\\s*(?:\\[([^\\]]+)\\]|\\(([^\\)]+)\\))\\s*$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->END_BRACKET_GROUP:Ljava/util/regex/Pattern;
-
-    .line 71
-    nop
-
-    .line 72
-    const-string v0, "\\s*(?:[-:|\u2013\u2014/]\\s*(?:(?:in\\s+)?(?:hindi|tamil|telugu|malayalam|kannada|bengali|marathi|punjabi|gujarati|urdu|english|korean|japanese|chinese|spanish|french|arabic|indonesian|russian|german|thai|dubbed|subbed|dual\\s*audio|multi\\s*audio|full\\s*movie|uncut|unrated|hd|cam|4k|1080p|720p))+)\\s*$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->TRAILING_SEP_METADATA:Ljava/util/regex/Pattern;
-
-    .line 78
-    nop
-
-    .line 79
-    const-string v0, "\\s+(?:in\\s+)?(?:hindi|tamil|telugu|malayalam|kannada|bengali|marathi|punjabi|english|korean|japanese|dual|multi)\\s+(?:dubbed|dub|audio|subbed|version|cut)\\s*$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->TRAILING_PAREN_DUB_PHRASE:Ljava/util/regex/Pattern;
-
-    .line 83
-    nop
-
-    .line 84
-    const-string v0, "^(?:part|vol\\.?|volume|chapter|season|episode|ep\\.?)\\s*\\d+.*$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->PRESERVE_SEQUEL_MARKER:Ljava/util/regex/Pattern;
-
-    .line 85
-    nop
-
-    .line 86
-    const-string v0, ".*\\b(?:hindi|tamil|telugu|malayalam|kannada|bengali|marathi|punjabi|gujarati|bhojpuri|urdu|english|eng|korean|japanese|chinese|spanish|french|arabic|indonesian|thai|dubbed|dub|subbed|sub|dual\\s*audio|multi\\s*audio|full\\s*movie|uncut|unrated|extended|remastered|director\'?s\\s*cut|cam|camrip|hdrip|webrip|web\\-?dl|bluray|4k|2160p|1080p|720p|480p|trailer|teaser|org|clean|19\\d\\d|20\\d\\d)\\b.*"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->METADATA_INSIDE_BRACKET:Ljava/util/regex/Pattern;
-
-    .line 93
-    const-string v0, "^(?:19|20)\\d\\d$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->YEAR_ONLY:Ljava/util/regex/Pattern;
-
-    .line 94
-    const-string v0, "[^\\p{L}\\p{M}\\p{N}]+"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->NON_ALNUM_SPACE:Ljava/util/regex/Pattern;
-
-    .line 95
-    const-string v0, "\\s+"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->MULTI_SPACE:Ljava/util/regex/Pattern;
-
-    .line 96
-    const-string v0, "(.)\\1{2,}"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->REPEATED_CHARS:Ljava/util/regex/Pattern;
-
-    .line 97
+    .line 29
     const-string v0, "\\p{M}+"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -441,42 +208,528 @@
 
     sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->COMBINING_MARKS:Ljava/util/regex/Pattern;
 
-    .line 99
-    const-string v7, "(?i)\\b(?:hot|bold|adult)\\s+(?:web\\s*series|scenes?|movie|movies|video|videos|film|films|content)\\b"
+    .line 30
+    const-string v0, "[,/|;\u2022\\n]+"
 
-    const-string v8, "(?i)\\bsecrets?\\s+of\\s+s\\W?e\\W?x\\b"
-
-    const-string v1, "(?i)(?:^|\\W)(?:18\\s*\\+|21\\s*\\+|r\\s*-?\\s*18)(?:$|\\W)"
-
-    const-string v2, "(?i)\\bs\\W?e\\W?x\\W?(y|ual)?\\b"
-
-    const-string v3, "(?i)\\bp\\W?[o0]\\W?r\\W?n(o|ography|star|hub)?\\b"
-
-    const-string v4, "(?i)\\bn\\W?s\\W?f\\W?w\\b"
-
-    const-string v5, "(?i)\\bx{3,}\\b"
-
-    const-string v6, "(?i)\\b(?:erotic|erotica|hentai|ecchi|uncensored|softcore|hardcore|jav|milf)\\b"
-
-    filled-new-array/range {v1 .. v8}, [Ljava/lang/String;
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
-    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->BUILTIN_EXPLICIT_REGEXES:[Ljava/lang/String;
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
 
-    .line 112
+    .line 31
+    const-string v0, "\\s+"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->MULTI_SPACE:Ljava/util/regex/Pattern;
+
+    .line 32
+    const-string v0, "[^\\p{L}\\p{Nd}+]+"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->NON_ALNUM_KEEP_DEV:Ljava/util/regex/Pattern;
+
+    .line 33
+    const-string v0, "\\s*(?:\\[[^\\]]*\\]|\\([^)]*\\))\\s*"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->EDITION_NOISE:Ljava/util/regex/Pattern;
+
+    .line 34
+    const-string v0, "\\s*[-:|]?\\s*\\b(?:hindi|english|tamil|telugu|malayalam|kannada|bengali|punjabi|marathi|gujarati|bhojpuri|urdu|arabic|spanish|french|korean|japanese|chinese|indonesian|thai|vietnamese|russian|portuguese|german|turkish|dubbed|sub|subs|subbed|dual\\s+audio|multi\\s+audio|camrip|hdrip|webrip|bluray|1080p|720p|480p|4k)\\b.*$"
+
+    const/4 v1, 0x2
+
+    invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->DUB_SUFFIX:Ljava/util/regex/Pattern;
+
+    .line 39
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLoaded:Z
+
+    .line 40
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLock:Ljava/lang/Object;
+
+    .line 42
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
+
+    .line 43
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
+
+    .line 44
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
+
+    .line 45
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
+
+    .line 46
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+
+    .line 47
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
+
+    .line 49
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
+
+    .line 50
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
+
+    .line 51
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
+
+    .line 52
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
+
+    .line 53
+    new-instance v0, Ljava/util/HashSet;
+
+    const-string v1, "leak"
+
+    const-string v2, "viral"
+
+    const-string v3, "leaked"
+
+    filled-new-array {v3, v1, v2}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sNeverBlockSingleWords:Ljava/util/Set;
+
+    .line 54
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
+
+    .line 55
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
+
+    .line 58
+    new-instance v0, Ljava/util/HashSet;
+
+    const-string v74, "18+"
+
+    const-string v75, "21+"
+
+    const-string v1, "tharki"
+
+    const-string v2, "bhabhi"
+
+    const-string v3, "devar"
+
+    const-string v4, "dever"
+
+    const-string v5, "nanad"
+
+    const-string v6, "jeth"
+
+    const-string v7, "jethani"
+
+    const-string v8, "sasur"
+
+    const-string v9, "sali"
+
+    const-string v10, "padosan"
+
+    const-string v11, "kamwali"
+
+    const-string v12, "naukrani"
+
+    const-string v13, "malkin"
+
+    const-string v14, "housekeeper"
+
+    const-string v15, "landlady"
+
+    const-string v16, "seduction"
+
+    const-string v17, "seductive"
+
+    const-string v18, "seduce"
+
+    const-string v19, "extramarital"
+
+    const-string v20, "lust"
+
+    const-string v21, "temptation"
+
+    const-string v22, "mistress"
+
+    const-string v23, "stepmom"
+
+    const-string v24, "stepsister"
+
+    const-string v25, "stepbrother"
+
+    const-string v26, "sensual"
+
+    const-string v27, "steamy"
+
+    const-string v28, "erotic"
+
+    const-string v29, "erotica"
+
+    const-string v30, "uncut"
+
+    const-string v31, "uncensored"
+
+    const-string v32, "unrated"
+
+    const-string v33, "honeymoon"
+
+    const-string v34, "suhagraat"
+
+    const-string v35, "suhagrat"
+
+    const-string v36, "rasleela"
+
+    const-string v37, "hawas"
+
+    const-string v38, "vasna"
+
+    const-string v39, "waasna"
+
+    const-string v40, "pyasi"
+
+    const-string v41, "pyaasi"
+
+    const-string v42, "badnaam"
+
+    const-string v43, "jism"
+
+    const-string v44, "tawaif"
+
+    const-string v45, "mujra"
+
+    const-string v46, "beparda"
+
+    const-string v47, "madhosh"
+
+    const-string v48, "sharmili"
+
+    const-string v49, "kotha"
+
+    const-string v50, "ullu"
+
+    const-string v51, "kooku"
+
+    const-string v52, "voovi"
+
+    const-string v53, "atrangii"
+
+    const-string v54, "primeplay"
+
+    const-string v55, "altbalaji"
+
+    const-string v56, "altt"
+
+    const-string v57, "moodx"
+
+    const-string v58, "fliz"
+
+    const-string v59, "flizmovies"
+
+    const-string v60, "neonx"
+
+    const-string v61, "hotmasti"
+
+    const-string v62, "kangan"
+
+    const-string v63, "hunters"
+
+    const-string v64, "shotflix"
+
+    const-string v65, "besharams"
+
+    const-string v66, "nuefliks"
+
+    const-string v67, "fugi"
+
+    const-string v68, "boomex"
+
+    const-string v69, "triflicks"
+
+    const-string v70, "mojflix"
+
+    const-string v71, "gupchup"
+
+    const-string v72, "mastram"
+
+    const-string v73, "charmsukh"
+
+    filled-new-array/range {v1 .. v75}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sIndiaDramaSoftcoreWords:Ljava/util/Set;
+
+    .line 72
+    new-instance v0, Ljava/util/HashSet;
+
+    const-string v9, "affair"
+
+    const-string v10, "bedroom"
+
+    const-string v1, "hot"
+
+    const-string v2, "bold"
+
+    const-string v3, "intimate"
+
+    const-string v4, "intimacy"
+
+    const-string v5, "bikini"
+
+    const-string v6, "lingerie"
+
+    const-string v7, "massage"
+
+    const-string v8, "roommate"
+
+    filled-new-array/range {v1 .. v10}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sIndiaDramaSoftcoreTitleOnlyWords:Ljava/util/Set;
+
+    .line 76
+    const-string v35, "hit prime"
+
+    const-string v36, "fliz movies"
+
+    const-string v2, "house keeping"
+
+    const-string v3, "housekeeping"
+
+    const-string v4, "nain sukh"
+
+    const-string v5, "chacha 420"
+
+    const-string v6, "paying guest"
+
+    const-string v7, "extra marital"
+
+    const-string v8, "wedding night"
+
+    const-string v9, "first night"
+
+    const-string v10, "romantic night"
+
+    const-string v11, "secret affair"
+
+    const-string v12, "hot scene"
+
+    const-string v13, "hot scenes"
+
+    const-string v14, "bold scene"
+
+    const-string v15, "bold scenes"
+
+    const-string v16, "bold web"
+
+    const-string v17, "hot web"
+
+    const-string v18, "love making"
+
+    const-string v19, "lovemaking"
+
+    const-string v20, "one night"
+
+    const-string v21, "web series"
+
+    const-string v22, "webseries"
+
+    const-string v23, "step sister"
+
+    const-string v24, "step mom"
+
+    const-string v25, "step brother"
+
+    const-string v26, "sasur bahu"
+
+    const-string v27, "devar bhabhi"
+
+    const-string v28, "kamwali bai"
+
+    const-string v29, "ras leela"
+
+    const-string v30, "prime play"
+
+    const-string v31, "alt balaji"
+
+    const-string v32, "mood x"
+
+    const-string v33, "neon x"
+
+    const-string v34, "hot masti"
+
+    filled-new-array/range {v2 .. v36}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sIndiaDramaSoftcorePhrases:Ljava/util/List;
+
+    .line 85
+    new-instance v0, Ljava/util/HashSet;
+
+    const-string v23, "war"
+
+    const-string v24, "western"
+
+    const-string v1, "action"
+
+    const-string v2, "adventure"
+
+    const-string v3, "animation"
+
+    const-string v4, "anime"
+
+    const-string v5, "biography"
+
+    const-string v6, "comedy"
+
+    const-string v7, "crime"
+
+    const-string v8, "documentary"
+
+    const-string v9, "family"
+
+    const-string v10, "fantasy"
+
+    const-string v11, "history"
+
+    const-string v12, "horror"
+
+    const-string v13, "music"
+
+    const-string v14, "musical"
+
+    const-string v15, "mystery"
+
+    const-string v16, "reality"
+
+    const-string v17, "reality-tv"
+
+    const-string v18, "sci-fi"
+
+    const-string v19, "science fiction"
+
+    const-string v20, "sport"
+
+    const-string v21, "sports"
+
+    const-string v22, "thriller"
+
+    filled-new-array/range {v1 .. v24}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    sput-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sSafeSecondaryGenres:Ljava/util/Set;
+
+    .line 93
     invoke-static {}, Lapp/patches/ui/PlayerFeedFilterHelper;->installDefaultFallbackRules()V
 
-    .line 113
+    .line 94
     return-void
 .end method
 
 .method private constructor <init>()V
     .registers 1
 
-    .line 115
+    .line 96
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    .line 97
     return-void
 .end method
 
@@ -493,31 +746,31 @@
         }
     .end annotation
 
-    .line 551
+    .line 863
     if-eqz p1, :cond_f
 
-    .line 552
+    .line 864
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 553
+    .line 865
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
     if-nez v0, :cond_f
 
-    .line 554
+    .line 866
     invoke-interface {p0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 557
+    .line 869
     :cond_f
     return-void
 .end method
 
 .method private static addNormalizedTitle(Ljava/util/Set;Ljava/lang/String;)V
-    .registers 4
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -529,44 +782,30 @@
         }
     .end annotation
 
-    .line 565
+    .line 872
     invoke-static {p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->normalizeMovieBaseTitle(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 566
-    invoke-virtual {p1}, Ljava/lang/String;->length()I
+    .line 873
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    const/4 v1, 0x2
+    if-nez v0, :cond_d
 
-    if-lt v0, v1, :cond_e
-
-    .line 567
+    .line 874
     invoke-interface {p0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 569
-    :cond_e
+    .line 876
+    :cond_d
     return-void
 .end method
 
 .method private static applyLeetAndCollapse(Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 856
-    if-eqz p0, :cond_56
-
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_9
-
-    goto :goto_56
-
-    .line 859
-    :cond_9
+    .line 901
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -575,22 +814,22 @@
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 860
+    .line 902
     const/4 v1, 0x0
 
-    :goto_13
+    :goto_a
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_35
+    if-ge v1, v2, :cond_2c
 
-    .line 861
+    .line 903
     invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
 
     move-result v2
 
-    .line 862
+    .line 904
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     invoke-static {v2}, Ljava/lang/Character;->valueOf(C)Ljava/lang/Character;
@@ -603,62 +842,26 @@
 
     check-cast v3, Ljava/lang/Character;
 
-    .line 863
-    if-eqz v3, :cond_2f
+    .line 905
+    if-eqz v3, :cond_26
 
     invoke-virtual {v3}, Ljava/lang/Character;->charValue()C
 
     move-result v2
 
-    :cond_2f
+    :cond_26
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 860
+    .line 902
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_13
+    goto :goto_a
 
-    .line 865
-    :cond_35
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->REPEATED_CHARS:Ljava/util/regex/Pattern;
-
+    .line 907
+    :cond_2c
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
-
-    invoke-virtual {p0, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
     move-result-object p0
-
-    const-string v0, "$1$1"
-
-    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 866
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->MULTI_SPACE:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object p0
-
-    const-string v0, " "
-
-    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    .line 857
-    :cond_56
-    :goto_56
-    const-string p0, ""
 
     return-object p0
 .end method
@@ -666,23 +869,28 @@
 .method private static basicNormalize(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 844
+    .line 893
     const-string v0, ""
 
     if-nez p0, :cond_5
 
-    .line 845
     return-object v0
 
-    .line 847
+    .line 894
     :cond_5
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
     sget-object v1, Ljava/text/Normalizer$Form;->NFKD:Ljava/text/Normalizer$Form;
 
     invoke-static {p0, v1}, Ljava/text/Normalizer;->normalize(Ljava/lang/CharSequence;Ljava/text/Normalizer$Form;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 848
+    .line 895
     sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->COMBINING_MARKS:Ljava/util/regex/Pattern;
 
     invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -693,23 +901,10 @@
 
     move-result-object p0
 
-    .line 849
-    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 850
+    .line 896
     const/16 v0, 0x27
 
     const/16 v1, 0x20
-
-    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
-
-    move-result-object p0
-
-    const/16 v0, 0x2019
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
@@ -721,19 +916,7 @@
 
     move-result-object p0
 
-    const/16 v0, 0x2013
-
-    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
-
-    move-result-object p0
-
-    const/16 v0, 0x5f
-
-    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 851
+    .line 897
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->MULTI_SPACE:Ljava/util/regex/Pattern;
 
     invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -750,146 +933,210 @@
 
     move-result-object p0
 
-    .line 852
     return-object p0
 .end method
 
 .method private static checkPhraseBoundary(Ljava/lang/String;Ljava/lang/String;)Z
-    .registers 9
+    .registers 8
 
-    .line 821
+    .line 926
     const/4 v0, 0x0
 
-    if-eqz p0, :cond_4f
+    move v1, v0
 
-    if-eqz p1, :cond_4f
-
-    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_c
-
-    goto :goto_4f
-
-    .line 824
-    :cond_c
-    nop
-
-    .line 825
-    invoke-virtual {p1}, Ljava/lang/String;->length()I
+    .line 927
+    :goto_2
+    invoke-virtual {p0, p1, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
 
     move-result v1
 
-    .line 826
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
+    const/4 v2, -0x1
 
-    move-result v2
+    if-eq v1, v2, :cond_3d
 
-    move v3, v0
+    .line 928
+    const/4 v2, 0x1
 
-    .line 827
-    :goto_16
-    sub-int v4, v2, v1
+    if-eqz v1, :cond_1b
 
-    if-gt v3, v4, :cond_4e
+    add-int/lit8 v3, v1, -0x1
 
-    .line 828
-    invoke-virtual {p0, p1, v3}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
+    invoke-virtual {p0, v3}, Ljava/lang/String;->charAt(I)C
 
     move-result v3
 
-    .line 829
-    if-gez v3, :cond_21
+    invoke-static {v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isWordChar(C)Z
 
-    .line 830
-    return v0
+    move-result v3
 
-    .line 832
-    :cond_21
-    const/4 v4, 0x1
+    if-nez v3, :cond_19
 
-    if-eqz v3, :cond_33
+    goto :goto_1b
 
-    add-int/lit8 v5, v3, -0x1
+    :cond_19
+    move v3, v0
 
-    invoke-virtual {p0, v5}, Ljava/lang/String;->charAt(I)C
+    goto :goto_1c
+
+    :cond_1b
+    :goto_1b
+    move v3, v2
+
+    .line 929
+    :goto_1c
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    add-int/2addr v4, v1
+
+    .line 930
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v5
 
-    invoke-static {v5}, Ljava/lang/Character;->isLetterOrDigit(C)Z
+    if-ge v4, v5, :cond_34
 
-    move-result v5
+    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
 
-    if-nez v5, :cond_31
+    move-result v4
 
-    goto :goto_33
+    invoke-static {v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->isWordChar(C)Z
 
-    :cond_31
-    move v5, v0
+    move-result v4
+
+    if-nez v4, :cond_32
 
     goto :goto_34
 
-    :cond_33
-    :goto_33
-    move v5, v4
+    :cond_32
+    move v4, v0
 
-    .line 833
+    goto :goto_35
+
+    :cond_34
     :goto_34
-    add-int v6, v3, v1
+    move v4, v2
 
-    .line 834
-    if-eq v6, v2, :cond_45
+    .line 931
+    :goto_35
+    if-eqz v3, :cond_3a
 
-    invoke-virtual {p0, v6}, Ljava/lang/String;->charAt(I)C
+    if-eqz v4, :cond_3a
 
-    move-result v6
+    .line 932
+    return v2
 
-    invoke-static {v6}, Ljava/lang/Character;->isLetterOrDigit(C)Z
+    .line 934
+    :cond_3a
+    add-int/lit8 v1, v1, 0x1
 
-    move-result v6
+    .line 935
+    goto :goto_2
 
-    if-nez v6, :cond_43
-
-    goto :goto_45
-
-    :cond_43
-    move v6, v0
-
-    goto :goto_46
-
-    :cond_45
-    :goto_45
-    move v6, v4
-
-    .line 835
-    :goto_46
-    if-eqz v5, :cond_4b
-
-    if-eqz v6, :cond_4b
-
-    .line 836
-    return v4
-
-    .line 838
-    :cond_4b
-    add-int/lit8 v3, v3, 0x1
-
-    .line 839
-    goto :goto_16
-
-    .line 840
-    :cond_4e
-    return v0
-
-    .line 822
-    :cond_4f
-    :goto_4f
+    .line 936
+    :cond_3d
     return v0
 .end method
 
+.method private static checkStaffAndTrailerNsfw(Ljava/lang/Object;)Z
+    .registers 7
+
+    .line 606
+    const-string v0, "getStaffList"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 607
+    instance-of v1, v0, Ljava/util/List;
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x1
+
+    if-eqz v1, :cond_2b
+
+    .line 608
+    check-cast v0, Ljava/util/List;
+
+    .line 609
+    move v1, v2
+
+    :goto_f
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    if-ge v1, v4, :cond_2b
+
+    .line 610
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    .line 611
+    if-eqz v4, :cond_28
+
+    .line 612
+    const-string v5, "getName"
+
+    invoke-static {v4, v5}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 613
+    invoke-static {v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_28
+
+    .line 614
+    return v3
+
+    .line 609
+    :cond_28
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_f
+
+    .line 619
+    :cond_2b
+    const-string v0, "getTrailer"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    .line 620
+    if-eqz p0, :cond_40
+
+    .line 621
+    const-string v0, "getMusicName"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 622
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_40
+
+    .line 623
+    return v3
+
+    .line 626
+    :cond_40
+    return v2
+.end method
+
 .method private static collectSubjectIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)V
-    .registers 4
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -903,13 +1150,12 @@
         }
     .end annotation
 
-    .line 535
+    .line 825
     if-nez p0, :cond_3
 
-    .line 536
     return-void
 
-    .line 538
+    .line 826
     :cond_3
     const-string v0, "getSubjectId"
 
@@ -919,7 +1165,7 @@
 
     invoke-static {p1, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->addIdIfPresent(Ljava/util/Set;Ljava/lang/String;)V
 
-    .line 539
+    .line 827
     const-string p1, "getTitle"
 
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
@@ -928,7 +1174,7 @@
 
     invoke-static {p2, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->addNormalizedTitle(Ljava/util/Set;Ljava/lang/String;)V
 
-    .line 540
+    .line 828
     const-string p1, "getPostTitle"
 
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
@@ -937,14 +1183,14 @@
 
     invoke-static {p2, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->addNormalizedTitle(Ljava/util/Set;Ljava/lang/String;)V
 
-    .line 541
+    .line 829
     const-string p1, "getAka"
 
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 542
+    .line 830
     if-eqz p0, :cond_3e
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
@@ -953,32 +1199,31 @@
 
     if-nez p1, :cond_3e
 
-    .line 543
+    .line 831
     sget-object p1, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
 
     invoke-virtual {p1, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 544
-    const/4 p1, 0x0
+    array-length p1, p0
 
-    :goto_33
-    array-length v0, p0
+    const/4 v0, 0x0
 
-    if-ge p1, v0, :cond_3e
+    :goto_34
+    if-ge v0, p1, :cond_3e
 
-    .line 545
-    aget-object v0, p0, p1
+    aget-object v1, p0, v0
 
-    invoke-static {p2, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->addNormalizedTitle(Ljava/util/Set;Ljava/lang/String;)V
+    .line 832
+    invoke-static {p2, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->addNormalizedTitle(Ljava/util/Set;Ljava/lang/String;)V
 
-    .line 544
-    add-int/lit8 p1, p1, 0x1
+    .line 831
+    add-int/lit8 v0, v0, 0x1
 
-    goto :goto_33
+    goto :goto_34
 
-    .line 548
+    .line 835
     :cond_3e
     return-void
 .end method
@@ -986,13 +1231,12 @@
 .method private static compilePatterns(Lorg/json/JSONArray;Z)V
     .registers 5
 
-    .line 350
+    .line 353
     if-nez p0, :cond_3
 
-    .line 351
     return-void
 
-    .line 353
+    .line 354
     :cond_3
     const/4 v0, 0x0
 
@@ -1001,80 +1245,67 @@
 
     move-result v1
 
-    if-ge v0, v1, :cond_34
+    if-ge v0, v1, :cond_2c
 
-    .line 354
-    const/4 v1, 0x0
+    .line 355
+    const-string v1, ""
 
     invoke-virtual {p0, v0, v1}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 355
-    if-eqz v1, :cond_31
-
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+    .line 356
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-eqz v2, :cond_1c
+    if-eqz v2, :cond_17
 
-    .line 356
-    goto :goto_31
+    goto :goto_29
 
-    .line 359
-    :cond_1c
-    nop
-
-    .line 360
-    const/16 v2, 0x42
-
-    :try_start_1f
-    invoke-static {v1, v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
+    .line 358
+    :cond_17
+    :try_start_17
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v1
 
-    .line 361
+    .line 359
     sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
 
     invoke-interface {v2, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 362
-    if-eqz p1, :cond_2f
+    .line 360
+    if-eqz p1, :cond_27
 
-    .line 363
+    .line 361
     sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
 
     invoke-interface {v2, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_2f
-    .catchall {:try_start_1f .. :try_end_2f} :catchall_30
+    :try_end_27
+    .catchall {:try_start_17 .. :try_end_27} :catchall_28
 
-    .line 366
-    :cond_2f
-    goto :goto_31
+    .line 364
+    :cond_27
+    goto :goto_29
 
-    .line 365
-    :catchall_30
+    .line 363
+    :catchall_28
     move-exception v1
 
-    .line 353
-    :cond_31
-    :goto_31
+    .line 354
+    :goto_29
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_4
 
-    .line 368
-    :cond_34
+    .line 366
+    :cond_2c
     return-void
 .end method
 
 .method private static containsBlockedWordToken(Ljava/lang/String;Ljava/util/Set;)Z
-    .registers 6
+    .registers 8
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1085,87 +1316,485 @@
         }
     .end annotation
 
-    .line 810
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->TOKEN_SPLIT:Ljava/util/regex/Pattern;
+    .line 911
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_52
+
+    invoke-interface {p1}, Ljava/util/Set;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e
+
+    goto :goto_52
+
+    .line 912
+    :cond_e
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 913
+    move v2, v1
+
+    :goto_14
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    const/4 v4, 0x1
+
+    if-ge v2, v3, :cond_40
+
+    .line 914
+    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
+
+    move-result v3
+
+    .line 915
+    invoke-static {v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isWordChar(C)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_29
+
+    .line 916
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_3d
+
+    .line 917
+    :cond_29
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v3
+
+    if-lez v3, :cond_3d
+
+    .line 918
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-interface {p1, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_3a
+
+    return v4
+
+    .line 919
+    :cond_3a
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->setLength(I)V
+
+    .line 913
+    :cond_3d
+    :goto_3d
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_14
+
+    .line 922
+    :cond_40
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result p0
+
+    if-lez p0, :cond_51
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 811
+    invoke-interface {p1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_51
+
+    move v1, v4
+
+    :cond_51
+    return v1
+
+    .line 911
+    :cond_52
+    :goto_52
+    return v1
+.end method
+
+.method private static containsGenreWord(Ljava/lang/String;Ljava/lang/String;)Z
+    .registers 7
+
+    .line 713
     const/4 v0, 0x0
 
-    move v1, v0
+    if-eqz p0, :cond_33
 
-    :goto_8
-    array-length v2, p0
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    if-ge v1, v2, :cond_26
+    move-result v1
 
-    .line 812
-    aget-object v2, p0, v1
+    if-eqz v1, :cond_a
 
-    .line 813
-    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+    goto :goto_33
+
+    .line 714
+    :cond_a
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 715
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 716
+    array-length v1, p0
+
+    move v2, v0
+
+    :goto_18
+    if-ge v2, v1, :cond_32
+
+    aget-object v3, p0, v2
+
+    .line 717
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 718
+    invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_30
+
+    invoke-virtual {v3, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v3
 
-    if-nez v3, :cond_23
+    if-eqz v3, :cond_2d
 
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sNeverBlockSingleWords:Ljava/util/Set;
+    goto :goto_30
 
-    invoke-interface {v3, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    .line 716
+    :cond_2d
+    add-int/lit8 v2, v2, 0x1
 
-    move-result v3
+    goto :goto_18
 
-    if-nez v3, :cond_23
-
-    invoke-interface {p1, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_23
-
-    .line 814
+    .line 719
+    :cond_30
+    :goto_30
     const/4 p0, 0x1
 
     return p0
 
-    .line 811
-    :cond_23
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_8
-
-    .line 817
-    :cond_26
+    .line 722
+    :cond_32
     return v0
+
+    .line 713
+    :cond_33
+    :goto_33
+    return v0
+.end method
+
+.method private static containsTokenWord(Ljava/lang/String;Ljava/lang/String;)Z
+    .registers 6
+
+    .line 702
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_2c
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a
+
+    goto :goto_2c
+
+    .line 703
+    :cond_a
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
+
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 704
+    array-length v1, p0
+
+    move v2, v0
+
+    :goto_18
+    if-ge v2, v1, :cond_2b
+
+    aget-object v3, p0, v2
+
+    .line 705
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_28
+
+    .line 706
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 704
+    :cond_28
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_18
+
+    .line 709
+    :cond_2b
+    return v0
+
+    .line 702
+    :cond_2c
+    :goto_2c
+    return v0
+.end method
+
+.method private static decodeBase64(Ljava/lang/String;)[B
+    .registers 9
+
+    .line 196
+    const-class v0, Ljava/lang/String;
+
+    const-string v1, "decode"
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x1
+
+    const/4 v4, 0x0
+
+    :try_start_7
+    const-string v5, "android.util.Base64"
+
+    invoke-static {v5}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v5
+
+    .line 197
+    const/4 v6, 0x2
+
+    new-array v6, v6, [Ljava/lang/Class;
+
+    aput-object v0, v6, v4
+
+    sget-object v7, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    aput-object v7, v6, v3
+
+    invoke-virtual {v5, v1, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v5
+
+    .line 198
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    filled-new-array {p0, v6}, [Ljava/lang/Object;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v2, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, [B
+    :try_end_28
+    .catchall {:try_start_7 .. :try_end_28} :catchall_29
+
+    return-object v5
+
+    .line 199
+    :catchall_29
+    move-exception v5
+
+    .line 201
+    :try_start_2a
+    const-string v5, "java.util.Base64"
+
+    invoke-static {v5}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v5
+
+    .line 202
+    const-string v6, "getDecoder"
+
+    new-array v7, v4, [Ljava/lang/Class;
+
+    invoke-virtual {v5, v6, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v5
+
+    new-array v6, v4, [Ljava/lang/Object;
+
+    invoke-virtual {v5, v2, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    .line 203
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    new-array v3, v3, [Ljava/lang/Class;
+
+    aput-object v0, v3, v4
+
+    invoke-virtual {v5, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    filled-new-array {p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {v0, v2, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, [B
+    :try_end_54
+    .catchall {:try_start_2a .. :try_end_54} :catchall_55
+
+    return-object p0
+
+    .line 204
+    :catchall_55
+    move-exception p0
+
+    .line 205
+    new-array p0, v4, [B
+
+    return-object p0
+.end method
+
+.method private static decodeBase64Gzip(Ljava/lang/String;)Ljava/lang/String;
+    .registers 5
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 182
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->decodeBase64(Ljava/lang/String;)[B
+
+    move-result-object p0
+
+    .line 183
+    new-instance v0, Ljava/util/zip/GZIPInputStream;
+
+    new-instance v1, Ljava/io/ByteArrayInputStream;
+
+    invoke-direct {v1, p0}, Ljava/io/ByteArrayInputStream;-><init>([B)V
+
+    invoke-direct {v0, v1}, Ljava/util/zip/GZIPInputStream;-><init>(Ljava/io/InputStream;)V
+
+    .line 184
+    new-instance p0, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {p0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    .line 185
+    const/16 v1, 0x1000
+
+    new-array v1, v1, [B
+
+    .line 187
+    :goto_1b
+    invoke-virtual {v0, v1}, Ljava/util/zip/GZIPInputStream;->read([B)I
+
+    move-result v2
+
+    const/4 v3, -0x1
+
+    if-eq v2, v3, :cond_27
+
+    .line 188
+    const/4 v3, 0x0
+
+    invoke-virtual {p0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :goto_1b
+
+    .line 190
+    :cond_27
+    invoke-virtual {v0}, Ljava/util/zip/GZIPInputStream;->close()V
+
+    .line 191
+    const-string v0, "UTF-8"
+
+    invoke-virtual {p0, v0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method private static ensureLoadedFromObject(Ljava/lang/Object;)V
     .registers 2
 
-    .line 371
+    .line 211
     sget-boolean v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLoaded:Z
 
     if-eqz v0, :cond_5
 
-    .line 372
+    .line 212
     return-void
 
-    .line 374
+    .line 214
     :cond_5
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->extractContext(Ljava/lang/Object;)Landroid/content/Context;
 
     move-result-object p0
 
-    .line 375
+    .line 215
     if-eqz p0, :cond_e
 
-    .line 376
+    .line 216
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->init(Landroid/content/Context;)V
 
-    .line 378
+    .line 218
     :cond_e
     return-void
 .end method
@@ -1173,28 +1802,39 @@
 .method private static extractContext(Ljava/lang/Object;)Landroid/content/Context;
     .registers 5
 
-    .line 381
+    .line 221
     instance-of v0, p0, Landroid/content/Context;
 
-    if-eqz v0, :cond_b
+    if-eqz v0, :cond_7
 
-    .line 382
+    .line 222
     check-cast p0, Landroid/content/Context;
 
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+    return-object p0
+
+    .line 224
+    :cond_7
+    instance-of v0, p0, Landroid/view/View;
+
+    if-eqz v0, :cond_12
+
+    .line 225
+    check-cast p0, Landroid/view/View;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p0
 
     return-object p0
 
-    .line 384
-    :cond_b
+    .line 227
+    :cond_12
     const/4 v0, 0x0
 
-    if-eqz p0, :cond_4c
+    if-eqz p0, :cond_4b
 
-    .line 386
-    :try_start_e
+    .line 229
+    :try_start_15
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -1207,40 +1847,36 @@
 
     move-result-object v1
 
-    .line 387
+    .line 230
     new-array v2, v0, [Ljava/lang/Object;
 
     invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 388
+    .line 231
     instance-of v2, v1, Landroid/content/Context;
 
-    if-eqz v2, :cond_2b
+    if-eqz v2, :cond_2e
 
-    .line 389
+    .line 232
     check-cast v1, Landroid/content/Context;
+    :try_end_2d
+    .catchall {:try_start_15 .. :try_end_2d} :catchall_2f
 
-    invoke-virtual {v1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+    return-object v1
 
-    move-result-object p0
-    :try_end_2a
-    .catchall {:try_start_e .. :try_end_2a} :catchall_2c
+    .line 235
+    :cond_2e
+    goto :goto_30
 
-    return-object p0
-
-    .line 392
-    :cond_2b
-    goto :goto_2d
-
-    .line 391
-    :catchall_2c
+    .line 234
+    :catchall_2f
     move-exception v1
 
-    .line 394
-    :goto_2d
-    :try_start_2d
+    .line 237
+    :goto_30
+    :try_start_30
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -1253,50 +1889,90 @@
 
     move-result-object v1
 
-    .line 395
+    .line 238
     new-array v2, v0, [Ljava/lang/Object;
 
     invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 396
-    instance-of v1, p0, Landroid/content/Context;
+    .line 239
+    instance-of v1, p0, Landroid/app/Activity;
 
-    if-eqz v1, :cond_4a
+    if-eqz v1, :cond_49
 
-    .line 397
+    .line 240
     check-cast p0, Landroid/content/Context;
-
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object p0
-    :try_end_49
-    .catchall {:try_start_2d .. :try_end_49} :catchall_4b
+    :try_end_48
+    .catchall {:try_start_30 .. :try_end_48} :catchall_4a
 
     return-object p0
 
-    .line 400
-    :cond_4a
-    goto :goto_4c
+    .line 243
+    :cond_49
+    goto :goto_4b
 
-    .line 399
-    :catchall_4b
+    .line 242
+    :catchall_4a
     move-exception p0
 
-    .line 403
-    :cond_4c
-    :goto_4c
+    .line 246
+    :cond_4b
+    :goto_4b
     const/4 p0, 0x0
 
-    :try_start_4d
+    :try_start_4c
+    const-string v1, "com.blankj.utilcode.util.Utils"
+
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    .line 247
+    const-string v2, "a"
+
+    new-array v3, v0, [Ljava/lang/Class;
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
+
+    new-array v2, v0, [Ljava/lang/Object;
+
+    invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    .line 248
+    instance-of v2, v1, Landroid/content/Context;
+
+    if-eqz v2, :cond_67
+
+    .line 249
+    check-cast v1, Landroid/content/Context;
+    :try_end_66
+    .catchall {:try_start_4c .. :try_end_66} :catchall_68
+
+    return-object v1
+
+    .line 252
+    :cond_67
+    goto :goto_69
+
+    .line 251
+    :catchall_68
+    move-exception v1
+
+    .line 254
+    :goto_69
+    :try_start_69
     const-string v1, "android.app.ActivityThread"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 404
+    .line 255
     const-string v2, "currentApplication"
 
     new-array v3, v0, [Ljava/lang/Class;
@@ -1305,39 +1981,34 @@
 
     move-result-object v1
 
-    .line 405
     new-array v0, v0, [Ljava/lang/Object;
 
     invoke-virtual {v1, p0, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 406
+    .line 256
     instance-of v1, v0, Landroid/content/Context;
 
-    if-eqz v1, :cond_6c
+    if-eqz v1, :cond_84
 
-    .line 407
+    .line 257
     check-cast v0, Landroid/content/Context;
+    :try_end_83
+    .catchall {:try_start_69 .. :try_end_83} :catchall_85
 
-    invoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+    return-object v0
 
-    move-result-object p0
-    :try_end_6b
-    .catchall {:try_start_4d .. :try_end_6b} :catchall_6d
+    .line 260
+    :cond_84
+    goto :goto_86
 
-    return-object p0
-
-    .line 410
-    :cond_6c
-    goto :goto_6e
-
-    .line 409
-    :catchall_6d
+    .line 259
+    :catchall_85
     move-exception v0
 
-    .line 411
-    :goto_6e
+    .line 261
+    :goto_86
     return-object p0
 .end method
 
@@ -1359,16 +2030,16 @@
         }
     .end annotation
 
-    .line 420
+    .line 396
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->ensureLoadedFromObject(Ljava/lang/Object;)V
 
-    .line 422
+    .line 397
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 423
-    if-eqz p1, :cond_66
+    .line 398
+    if-eqz p1, :cond_6c
 
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
@@ -1376,31 +2047,31 @@
 
     if-eqz v1, :cond_11
 
-    goto :goto_66
+    goto :goto_6c
 
-    .line 427
+    .line 402
     :cond_11
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
-    .line 428
+    .line 403
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 430
+    .line 404
     invoke-static {v1, p3}, Lapp/patches/ui/PlayerFeedFilterHelper;->addIdIfPresent(Ljava/util/Set;Ljava/lang/String;)V
 
-    .line 431
+    .line 405
     invoke-static {p2, v1, v2}, Lapp/patches/ui/PlayerFeedFilterHelper;->collectSubjectIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)V
 
-    .line 433
+    .line 407
     const/4 p2, 0x0
 
     if-eqz p4, :cond_35
 
-    .line 434
+    .line 408
     move p3, p2
 
     :goto_25
@@ -1410,19 +2081,19 @@
 
     if-ge p3, v3, :cond_35
 
-    .line 435
+    .line 409
     invoke-interface {p4, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     invoke-static {v3, v1, v2}, Lapp/patches/ui/PlayerFeedFilterHelper;->collectSubjectIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)V
 
-    .line 434
+    .line 408
     add-int/lit8 p3, p3, 0x1
 
     goto :goto_25
 
-    .line 439
+    .line 413
     :cond_35
     nop
 
@@ -1431,20 +2102,20 @@
 
     move-result p3
 
-    if-ge p2, p3, :cond_5a
+    if-ge p2, p3, :cond_60
 
-    .line 440
+    .line 414
     invoke-interface {p1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p3
 
-    .line 441
+    .line 415
     if-nez p3, :cond_43
 
-    .line 442
-    goto :goto_57
+    .line 416
+    goto :goto_5d
 
-    .line 444
+    .line 418
     :cond_43
     invoke-static {p3, v1, v2}, Lapp/patches/ui/PlayerFeedFilterHelper;->isExcludedByIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)Z
 
@@ -1452,78 +2123,89 @@
 
     if-eqz p4, :cond_4a
 
-    .line 445
-    goto :goto_57
+    .line 419
+    goto :goto_5d
 
-    .line 447
+    .line 421
     :cond_4a
     invoke-static {p3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isAdultSubject(Ljava/lang/Object;)Z
 
     move-result p4
 
-    if-eqz p4, :cond_51
+    if-nez p4, :cond_5d
 
-    .line 448
-    goto :goto_57
+    invoke-static {p3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isWeirdFeedSuggestion(Ljava/lang/Object;)Z
 
-    .line 450
-    :cond_51
+    move-result p4
+
+    if-eqz p4, :cond_57
+
+    .line 422
+    goto :goto_5d
+
+    .line 424
+    :cond_57
     invoke-static {p3, v1, v2}, Lapp/patches/ui/PlayerFeedFilterHelper;->collectSubjectIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)V
 
-    .line 451
+    .line 425
     invoke-interface {v0, p3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 439
-    :goto_57
+    .line 413
+    :cond_5d
+    :goto_5d
     add-int/lit8 p2, p2, 0x1
 
     goto :goto_36
 
-    .line 453
-    :cond_5a
+    .line 428
+    :cond_60
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result p1
 
-    if-nez p1, :cond_65
+    if-nez p1, :cond_6b
 
-    if-eqz p0, :cond_65
+    if-eqz p0, :cond_6b
 
-    .line 454
+    .line 429
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->resetAutoLoadMoreState(Ljava/lang/Object;)V
 
-    .line 456
-    :cond_65
+    .line 431
+    :cond_6b
     return-object v0
 
-    .line 424
-    :cond_66
-    :goto_66
+    .line 399
+    :cond_6c
+    :goto_6c
     return-object v0
 .end method
 
 .method public static declared-synchronized init(Landroid/content/Context;)V
-    .registers 5
+    .registers 6
 
     const-class v0, Lapp/patches/ui/PlayerFeedFilterHelper;
 
     monitor-enter v0
 
-    .line 164
+    .line 163
     :try_start_3
     sget-boolean v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sLoaded:Z
     :try_end_5
-    .catchall {:try_start_3 .. :try_end_5} :catchall_7e
+    .catchall {:try_start_3 .. :try_end_5} :catchall_46
 
-    if-nez v1, :cond_7c
+    if-nez v1, :cond_44
 
     if-nez p0, :cond_a
 
-    goto :goto_7c
+    goto :goto_44
 
-    .line 168
+    .line 167
     :cond_a
     :try_start_a
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p0
+
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object p0
@@ -1534,156 +2216,93 @@
 
     move-result-object p0
 
+    .line 168
+    new-instance v1, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
     .line 169
-    new-instance v1, Ljava/io/BufferedReader;
+    const/16 v2, 0x1000
 
-    new-instance v2, Ljava/io/InputStreamReader;
-
-    sget-object v3, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
-
-    invoke-direct {v2, p0, v3}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
-
-    invoke-direct {v1, v2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+    new-array v2, v2, [B
 
     .line 171
-    new-instance p0, Ljava/lang/StringBuilder;
+    :goto_21
+    invoke-virtual {p0, v2}, Ljava/io/InputStream;->read([B)I
 
-    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result v3
 
-    .line 173
-    :goto_25
-    invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+    const/4 v4, -0x1
 
-    move-result-object v2
+    if-eq v3, v4, :cond_2d
 
-    if-eqz v2, :cond_33
+    .line 172
+    const/4 v4, 0x0
+
+    invoke-virtual {v1, v2, v4, v3}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :goto_21
 
     .line 174
-    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+    :cond_2d
+    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
 
-    move-result-object v2
+    .line 175
+    const-string p0, "UTF-8"
 
-    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    goto :goto_25
-
-    .line 176
-    :cond_33
-    invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
-
-    .line 178
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1, p0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    const/4 v1, 0x0
-
-    invoke-static {p0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
-
-    move-result-object p0
-
-    .line 179
-    new-instance v1, Ljava/util/zip/GZIPInputStream;
-
-    new-instance v2, Ljava/io/ByteArrayInputStream;
-
-    invoke-direct {v2, p0}, Ljava/io/ByteArrayInputStream;-><init>([B)V
-
-    invoke-direct {v1, v2}, Ljava/util/zip/GZIPInputStream;-><init>(Ljava/io/InputStream;)V
-
-    .line 180
-    new-instance p0, Ljava/io/BufferedReader;
-
-    new-instance v2, Ljava/io/InputStreamReader;
-
-    sget-object v3, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
-
-    invoke-direct {v2, v1, v3}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
-
-    invoke-direct {p0, v2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
-
-    .line 182
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    .line 183
-    :goto_5a
-    invoke-virtual {p0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_64
-
-    .line 184
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    goto :goto_5a
-
-    .line 186
-    :cond_64
-    invoke-virtual {p0}, Ljava/io/BufferedReader;->close()V
-
-    .line 188
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->decodeBase64Gzip(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadFromJsonString(Ljava/lang/String;)V
 
-    .line 189
+    .line 176
     const/4 p0, 0x1
 
     sput-boolean p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLoaded:Z
-    :try_end_71
-    .catchall {:try_start_a .. :try_end_71} :catchall_72
+    :try_end_40
+    .catchall {:try_start_a .. :try_end_40} :catchall_41
 
-    .line 192
-    goto :goto_7a
+    .line 178
+    goto :goto_42
 
-    .line 190
-    :catchall_72
+    .line 177
+    :catchall_41
     move-exception p0
 
-    .line 191
-    :try_start_73
-    const-string v1, "MikuPlayerFeedFilter"
-
-    const-string v2, "Failed loading asset filter_data.b64.txt, keeping builtin rules"
-
-    invoke-static {v1, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_7a
-    .catchall {:try_start_73 .. :try_end_7a} :catchall_7e
-
-    .line 193
-    :goto_7a
+    .line 179
+    :goto_42
     monitor-exit v0
 
     return-void
 
-    .line 165
-    :cond_7c
-    :goto_7c
+    .line 164
+    :cond_44
+    :goto_44
     monitor-exit v0
 
     return-void
 
-    .line 163
-    :catchall_7e
+    .line 162
+    :catchall_46
     move-exception p0
 
-    :try_start_7f
+    :try_start_47
     monitor-exit v0
-    :try_end_80
-    .catchall {:try_start_7f .. :try_end_80} :catchall_7e
+    :try_end_48
+    .catchall {:try_start_47 .. :try_end_48} :catchall_46
 
     throw p0
 .end method
 
 .method private static installDefaultFallbackRules()V
-    .registers 21
+    .registers 84
 
-    .line 118
+    .line 100
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     const/16 v1, 0x30
@@ -1700,7 +2319,7 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 119
+    .line 101
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     const/16 v1, 0x31
@@ -1717,7 +2336,7 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 120
+    .line 102
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     const/16 v1, 0x33
@@ -1734,7 +2353,7 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 121
+    .line 103
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     const/16 v1, 0x34
@@ -1751,7 +2370,7 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 122
+    .line 104
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     const/16 v1, 0x35
@@ -1768,7 +2387,7 @@
 
     invoke-interface {v0, v1, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 123
+    .line 105
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     const/16 v1, 0x40
@@ -1779,7 +2398,7 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 124
+    .line 106
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLeetMap:Ljava/util/Map;
 
     const/16 v1, 0x24
@@ -1790,10 +2409,10 @@
 
     invoke-interface {v0, v1, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 126
-    const-string v18, "randi"
+    .line 108
+    const-string v82, "molest"
 
-    const-string v19, "bhabhi"
+    const-string v83, "molestation"
 
     const-string v4, "porn"
 
@@ -1803,233 +2422,492 @@
 
     const-string v7, "pornstar"
 
-    const-string v8, "erotic"
+    const-string v8, "xxx"
 
-    const-string v9, "erotica"
+    const-string v9, "nsfw"
 
     const-string v10, "hentai"
 
-    const-string v11, "nsfw"
+    const-string v11, "ecchi"
 
-    const-string v12, "xxx"
+    const-string v12, "erotic"
 
-    const-string v13, "18+"
+    const-string v13, "erotica"
 
-    const-string v14, "21+"
+    const-string v14, "erotism"
 
-    const-string v15, "nude"
+    const-string v15, "softcore"
 
-    const-string v16, "nudity"
+    const-string v16, "hardcore"
 
-    const-string v17, "chudai"
+    const-string v17, "nude"
 
-    filled-new-array/range {v4 .. v19}, [Ljava/lang/String;
+    const-string v18, "nudes"
+
+    const-string v19, "nudity"
+
+    const-string v20, "naked"
+
+    const-string v21, "topless"
+
+    const-string v22, "striptease"
+
+    const-string v23, "stripper"
+
+    const-string v24, "orgy"
+
+    const-string v25, "threesome"
+
+    const-string v26, "gangbang"
+
+    const-string v27, "bdsm"
+
+    const-string v28, "fetish"
+
+    const-string v29, "milf"
+
+    const-string v30, "cumshot"
+
+    const-string v31, "blowjob"
+
+    const-string v32, "handjob"
+
+    const-string v33, "vibrator"
+
+    const-string v34, "dildo"
+
+    const-string v35, "masturbation"
+
+    const-string v36, "masturbate"
+
+    const-string v37, "incest"
+
+    const-string v38, "stepmom"
+
+    const-string v39, "stepsister"
+
+    const-string v40, "escort"
+
+    const-string v41, "brothel"
+
+    const-string v42, "slut"
+
+    const-string v43, "whore"
+
+    const-string v44, "hooker"
+
+    const-string v45, "onlyfans"
+
+    const-string v46, "chudai"
+
+    const-string v47, "chod"
+
+    const-string v48, "randi"
+
+    const-string v49, "lund"
+
+    const-string v50, "lauda"
+
+    const-string v51, "gaand"
+
+    const-string v52, "bhosdi"
+
+    const-string v53, "bhosda"
+
+    const-string v54, "chut"
+
+    const-string v55, "ullu"
+
+    const-string v56, "kooku"
+
+    const-string v57, "voovi"
+
+    const-string v58, "atrangii"
+
+    const-string v59, "primeplay"
+
+    const-string v60, "altbalaji"
+
+    const-string v61, "altt"
+
+    const-string v62, "moodx"
+
+    const-string v63, "fliz"
+
+    const-string v64, "neonx"
+
+    const-string v65, "hotmasti"
+
+    const-string v66, "hotshots"
+
+    const-string v67, "primeshots"
+
+    const-string v68, "nuefliks"
+
+    const-string v69, "boomex"
+
+    const-string v70, "besharams"
+
+    const-string v71, "triflicks"
+
+    const-string v72, "mojflix"
+
+    const-string v73, "charmsukh"
+
+    const-string v74, "mastram"
+
+    const-string v75, "kamasutra"
+
+    const-string v76, "suhagraat"
+
+    const-string v77, "tharki"
+
+    const-string v78, "nainsukh"
+
+    const-string v79, "rape"
+
+    const-string v80, "rapist"
+
+    const-string v81, "gangrape"
+
+    filled-new-array/range {v4 .. v83}, [Ljava/lang/String;
 
     move-result-object v0
 
-    .line 131
+    .line 121
     const/4 v1, 0x0
 
-    move v2, v1
+    :goto_110
+    const/16 v2, 0x50
 
-    :goto_91
-    const/16 v3, 0x10
+    if-ge v1, v2, :cond_123
 
-    if-ge v2, v3, :cond_a6
+    aget-object v2, v0, v1
 
-    .line 132
+    .line 122
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
 
-    aget-object v4, v0, v2
+    invoke-interface {v3, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    invoke-interface {v3, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    .line 133
+    .line 123
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
 
-    aget-object v4, v0, v2
+    invoke-interface {v3, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    invoke-interface {v3, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    .line 131
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_91
-
-    .line 136
-    :cond_a6
-    const-string v19, "xxx"
-
-    const-string v20, "porn"
-
-    const-string v3, "adult"
-
-    const-string v4, "adults"
-
-    const-string v5, "adult only"
-
-    const-string v6, "adults only"
-
-    const-string v7, "adult content"
-
-    const-string v8, "adult movie"
-
-    const-string v9, "adult movies"
-
-    const-string v10, "adult series"
-
-    const-string v11, "adult video"
-
-    const-string v12, "18+"
-
-    const-string v13, "21+"
-
-    const-string v14, "erotic"
-
-    const-string v15, "erotica"
-
-    const-string v16, "hentai"
-
-    const-string v17, "ecchi"
-
-    const-string v18, "nsfw"
-
-    filled-new-array/range {v3 .. v20}, [Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 142
-    move v2, v1
-
-    :goto_cf
-    const/16 v3, 0x12
-
-    if-ge v2, v3, :cond_e4
-
-    .line 143
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
-
-    aget-object v4, v0, v2
-
-    invoke-interface {v3, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    .line 144
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
-
-    aget-object v4, v0, v2
-
-    invoke-interface {v3, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    .line 142
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_cf
-
-    .line 147
-    :cond_e4
-    const-string v15, "mature_18"
-
-    const-string v16, "adult"
-
-    const-string v3, "nc-17"
-
-    const-string v4, "x"
-
-    const-string v5, "xxx"
-
-    const-string v6, "r18"
-
-    const-string v7, "r18+"
-
-    const-string v8, "18+"
-
-    const-string v9, "21+"
-
-    const-string v10, "adults only"
-
-    const-string v11, "ao"
-
-    const-string v12, "a"
-
-    const-string v13, "a (adult)"
-
-    const-string v14, "r(a)"
-
-    filled-new-array/range {v3 .. v16}, [Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 152
-    move v2, v1
-
-    :goto_105
-    const/16 v3, 0xe
-
-    if-ge v2, v3, :cond_113
-
-    .line 153
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
-
-    aget-object v4, v0, v2
-
-    invoke-interface {v3, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    .line 152
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_105
-
-    .line 156
-    :cond_113
-    nop
-
-    :goto_114
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->BUILTIN_EXPLICIT_REGEXES:[Ljava/lang/String;
-
-    array-length v0, v0
-
-    if-ge v1, v0, :cond_130
-
-    .line 157
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->BUILTIN_EXPLICIT_REGEXES:[Ljava/lang/String;
-
-    aget-object v0, v0, v1
-
-    const/16 v2, 0x42
-
-    invoke-static {v0, v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    .line 158
-    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
-
-    invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 159
-    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
-
-    invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 156
+    .line 121
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_114
+    goto :goto_110
 
-    .line 161
-    :cond_130
+    .line 126
+    :cond_123
+    const-string v37, "steamy"
+
+    const-string v38, "sensual"
+
+    const-string v2, "adult"
+
+    const-string v3, "adults"
+
+    const-string v4, "adult only"
+
+    const-string v5, "adult content"
+
+    const-string v6, "adult movie"
+
+    const-string v7, "adult movies"
+
+    const-string v8, "adult series"
+
+    const-string v9, "adult animation"
+
+    const-string v10, "adult video"
+
+    const-string v11, "18+"
+
+    const-string v12, "21+"
+
+    const-string v13, "r18"
+
+    const-string v14, "r-18"
+
+    const-string v15, "erotic"
+
+    const-string v16, "erotica"
+
+    const-string v17, "erotic drama"
+
+    const-string v18, "erotic thriller"
+
+    const-string v19, "erotic romance"
+
+    const-string v20, "erotic comedy"
+
+    const-string v21, "hentai"
+
+    const-string v22, "ecchi"
+
+    const-string v23, "smut"
+
+    const-string v24, "xxx"
+
+    const-string v25, "nsfw"
+
+    const-string v26, "softcore"
+
+    const-string v27, "hardcore"
+
+    const-string v28, "hot"
+
+    const-string v29, "bold"
+
+    const-string v30, "uncut"
+
+    const-string v31, "uncensored"
+
+    const-string v32, "unrated"
+
+    const-string v33, "nudity"
+
+    const-string v34, "sexual content"
+
+    const-string v35, "sex comedy"
+
+    const-string v36, "sex drama"
+
+    filled-new-array/range {v2 .. v38}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 134
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
+
+    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    .line 136
+    const-string v37, "devar"
+
+    const-string v38, "tharki"
+
+    const-string v2, "adult"
+
+    const-string v3, "nsfw"
+
+    const-string v4, "18+"
+
+    const-string v5, "21+"
+
+    const-string v6, "xxx"
+
+    const-string v7, "erotic"
+
+    const-string v8, "erotica"
+
+    const-string v9, "sex"
+
+    const-string v10, "sexual"
+
+    const-string v11, "sexy"
+
+    const-string v12, "nudity"
+
+    const-string v13, "nude"
+
+    const-string v14, "softcore"
+
+    const-string v15, "hardcore"
+
+    const-string v16, "fetish"
+
+    const-string v17, "bdsm"
+
+    const-string v18, "hentai"
+
+    const-string v19, "ecchi"
+
+    const-string v20, "ullu"
+
+    const-string v21, "kooku"
+
+    const-string v22, "voovi"
+
+    const-string v23, "atrangii"
+
+    const-string v24, "primeplay"
+
+    const-string v25, "altbalaji"
+
+    const-string v26, "altt"
+
+    const-string v27, "moodx"
+
+    const-string v28, "fliz"
+
+    const-string v29, "neonx"
+
+    const-string v30, "hotmasti"
+
+    const-string v31, "hotshots"
+
+    const-string v32, "primeshots"
+
+    const-string v33, "uncut"
+
+    const-string v34, "uncensored"
+
+    const-string v35, "bhabhi"
+
+    const-string v36, "aunty"
+
+    filled-new-array/range {v2 .. v38}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 143
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
+
+    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    .line 145
+    const-string v14, "adult"
+
+    const-string v15, "mature_18"
+
+    const-string v2, "nc-17"
+
+    const-string v3, "x"
+
+    const-string v4, "xxx"
+
+    const-string v5, "r18"
+
+    const-string v6, "r18+"
+
+    const-string v7, "18+"
+
+    const-string v8, "21+"
+
+    const-string v9, "adults only"
+
+    const-string v10, "ao"
+
+    const-string v11, "a"
+
+    const-string v12, "a (adult)"
+
+    const-string v13, "r(a)"
+
+    filled-new-array/range {v2 .. v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 149
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
+
+    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    .line 152
+    :try_start_1fa
+    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+
+    const-string v1, "(?i)\\b(18\\s*\\+|21\\s*\\+|r\\s*-?\\s*18)\\b"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 153
+    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+
+    const-string v1, "(?i)\\bs\\W?e\\W?x\\W?(y|ual)?\\b"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 154
+    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+
+    const-string v1, "(?i)\\bp\\W?[o0]\\W?r\\W?n(o)?\\b"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 155
+    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+
+    const-string v1, "(?i)\\bn\\W?s\\W?f\\W?w\\b"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 156
+    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+
+    const-string v1, "(?i)\\bx{3,}\\b"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 157
+    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+
+    const-string v1, "(?i)\\b(tharki|chacha\\s*420|nain\\s*sukh)\\b"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_23c
+    .catchall {:try_start_1fa .. :try_end_23c} :catchall_23d
+
+    .line 159
+    goto :goto_23e
+
+    .line 158
+    :catchall_23d
+    move-exception v0
+
+    .line 160
+    :goto_23e
     return-void
 .end method
 
 .method private static invokeBool(Ljava/lang/Object;Ljava/lang/String;)Z
     .registers 2
 
-    .line 892
+    .line 957
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 893
+    .line 958
     instance-of p1, p0, Ljava/lang/Boolean;
 
     if-eqz p1, :cond_12
@@ -2056,12 +2934,12 @@
 .method private static invokeInt(Ljava/lang/Object;Ljava/lang/String;)I
     .registers 2
 
-    .line 887
+    .line 962
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 888
+    .line 963
     instance-of p1, p0, Ljava/lang/Number;
 
     if-eqz p1, :cond_f
@@ -2082,59 +2960,51 @@
 .end method
 
 .method private static invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-    .registers 6
+    .registers 5
 
-    .line 870
-    const/4 v0, 0x0
-
-    if-nez p0, :cond_4
-
-    .line 871
-    return-object v0
-
-    .line 874
-    :cond_4
-    :try_start_4
+    .line 945
+    :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v1
+    move-result-object v0
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    new-array v3, v2, [Ljava/lang/Class;
+    new-array v2, v1, [Ljava/lang/Class;
 
-    invoke-virtual {v1, p1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v0, p1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object p1
 
-    .line 875
-    new-array v1, v2, [Ljava/lang/Object;
+    new-array v0, v1, [Ljava/lang/Object;
 
-    invoke-virtual {p1, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p1, p0, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
-    :try_end_15
-    .catchall {:try_start_4 .. :try_end_15} :catchall_16
+    :try_end_11
+    .catchall {:try_start_0 .. :try_end_11} :catchall_12
 
     return-object p0
 
-    .line 876
-    :catchall_16
+    .line 946
+    :catchall_12
     move-exception p0
 
-    .line 877
-    return-object v0
+    .line 947
+    const/4 p0, 0x0
+
+    return-object p0
 .end method
 
 .method private static invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 882
+    .line 952
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 883
+    .line 953
     instance-of p1, p0, Ljava/lang/String;
 
     if-eqz p1, :cond_b
@@ -2153,26 +3023,26 @@
 .method public static isAdultSubject(Ljava/lang/Object;)Z
     .registers 7
 
-    .line 619
+    .line 468
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
-    .line 620
+    .line 469
     return v0
 
-    .line 622
+    .line 471
     :cond_4
     const/4 v1, 0x0
 
     invoke-static {v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->ensureLoadedFromObject(Ljava/lang/Object;)V
 
-    .line 624
+    .line 472
     instance-of v1, p0, Ljava/lang/String;
 
     if-eqz v1, :cond_13
 
-    .line 625
+    .line 473
     check-cast p0, Ljava/lang/String;
 
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
@@ -2181,7 +3051,7 @@
 
     return p0
 
-    .line 629
+    .line 476
     :cond_13
     const-string v1, "getRestrictKid"
 
@@ -2189,15 +3059,14 @@
 
     move-result v1
 
-    .line 630
     const/4 v2, 0x1
 
     if-lez v1, :cond_1d
 
-    .line 631
+    .line 477
     return v2
 
-    .line 635
+    .line 479
     :cond_1d
     const-string v1, "isAdult"
 
@@ -2205,7 +3074,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_104
+    if-nez v1, :cond_114
 
     const-string v1, "getIsAdult"
 
@@ -2215,9 +3084,9 @@
 
     if-eqz v1, :cond_2f
 
-    goto/16 :goto_104
+    goto/16 :goto_114
 
-    .line 640
+    .line 482
     :cond_2f
     const-string v1, "getContentRating"
 
@@ -2229,9 +3098,9 @@
 
     move-result v1
 
-    if-nez v1, :cond_103
+    if-nez v1, :cond_113
 
-    .line 641
+    .line 483
     const-string v1, "getRestrictLevel"
 
     invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
@@ -2244,9 +3113,9 @@
 
     if-eqz v1, :cond_49
 
-    goto/16 :goto_103
+    goto/16 :goto_113
 
-    .line 646
+    .line 487
     :cond_49
     const-string v1, "getGenre"
 
@@ -2254,30 +3123,32 @@
 
     move-result-object v1
 
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
+    .line 488
+    const-string v3, "getCategory"
 
-    invoke-static {v1, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isBlockedMetadataList(Ljava/lang/String;Ljava/util/Set;)Z
+    invoke-static {p0, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result v1
+    move-result-object v3
 
-    if-nez v1, :cond_102
+    .line 489
+    sget-object v4, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
 
-    .line 647
-    const-string v1, "getCategory"
-
-    invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
-
-    invoke-static {v1, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isBlockedMetadataList(Ljava/lang/String;Ljava/util/Set;)Z
+    invoke-static {v1, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->isBlockedMetadataList(Ljava/lang/String;Ljava/util/Set;)Z
 
     move-result v1
 
-    if-nez v1, :cond_102
+    if-nez v1, :cond_112
 
-    .line 648
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
+
+    .line 490
+    invoke-static {v3, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->isBlockedMetadataList(Ljava/lang/String;Ljava/util/Set;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_112
+
+    .line 491
     const-string v1, "getTag"
 
     invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
@@ -2292,9 +3163,9 @@
 
     if-eqz v1, :cond_75
 
-    goto/16 :goto_102
+    goto/16 :goto_112
 
-    .line 651
+    .line 495
     :cond_75
     const-string v1, "getTags"
 
@@ -2302,15 +3173,15 @@
 
     move-result-object v1
 
-    .line 652
+    .line 496
     instance-of v3, v1, Ljava/util/List;
 
     if-eqz v3, :cond_9e
 
-    .line 653
+    .line 497
     check-cast v1, Ljava/util/List;
 
-    .line 654
+    .line 498
     move v3, v0
 
     :goto_82
@@ -2320,12 +3191,12 @@
 
     if-ge v3, v4, :cond_9e
 
-    .line 655
+    .line 499
     invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
 
-    .line 656
+    .line 500
     if-eqz v4, :cond_9b
 
     invoke-virtual {v4}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -2340,16 +3211,16 @@
 
     if-eqz v4, :cond_9b
 
-    .line 657
+    .line 501
     return v2
 
-    .line 654
+    .line 498
     :cond_9b
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_82
 
-    .line 663
+    .line 506
     :cond_9e
     const-string v1, "getTitle"
 
@@ -2357,41 +3228,42 @@
 
     move-result-object v1
 
+    .line 507
+    const-string v3, "getPostTitle"
+
+    invoke-static {p0, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 508
+    const-string v4, "getTopicType"
+
+    invoke-static {p0, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 509
     invoke-static {v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_101
+    if-nez v1, :cond_111
 
-    .line 664
-    const-string v1, "getPostTitle"
-
-    invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
+    invoke-static {v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_101
+    if-nez v1, :cond_111
 
-    .line 665
-    const-string v1, "getTopicType"
-
-    invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
+    invoke-static {v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
 
     move-result v1
 
     if-eqz v1, :cond_c3
 
-    goto :goto_101
+    goto :goto_111
 
-    .line 668
+    .line 513
     :cond_c3
     const-string v1, "getAka"
 
@@ -2399,60 +3271,58 @@
 
     move-result-object v1
 
-    .line 669
-    if-eqz v1, :cond_e7
+    .line 514
+    if-eqz v1, :cond_e6
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_e7
+    if-nez v3, :cond_e6
 
-    .line 670
+    .line 515
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
 
     invoke-virtual {v3, v1}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
 
     move-result-object v1
 
-    .line 671
-    move v3, v0
+    .line 516
+    array-length v3, v1
 
     :goto_d8
-    array-length v4, v1
+    if-ge v0, v3, :cond_e6
 
-    if-ge v3, v4, :cond_e7
+    aget-object v4, v1, v0
 
-    .line 672
-    aget-object v4, v1, v3
-
+    .line 517
     invoke-static {v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_e4
+    if-eqz v4, :cond_e3
 
-    .line 673
+    .line 518
     return v2
 
-    .line 671
-    :cond_e4
-    add-int/lit8 v3, v3, 0x1
+    .line 516
+    :cond_e3
+    add-int/lit8 v0, v0, 0x1
 
     goto :goto_d8
 
-    .line 680
-    :cond_e7
-    const-string v1, "getDescription"
+    .line 523
+    :cond_e6
+    const-string v0, "getDescription"
 
-    invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object v0
 
-    .line 681
-    if-eqz p0, :cond_100
+    .line 524
+    if-eqz v0, :cond_105
 
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v1
 
@@ -2460,45 +3330,67 @@
 
     move-result v1
 
-    if-nez v1, :cond_100
+    if-nez v1, :cond_105
 
-    .line 682
-    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesStrongAdultDescription(Ljava/lang/String;)Z
+    .line 525
+    invoke-static {v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesStrongAdultDescription(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_104
+
+    invoke-static {v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_105
+
+    .line 526
+    :cond_104
+    return v2
+
+    .line 530
+    :cond_105
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->checkStaffAndTrailerNsfw(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10c
+
+    .line 531
+    return v2
+
+    .line 534
+    :cond_10c
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->isIndiaDramaSoftcoreText(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_100
+    return p0
 
-    .line 683
+    .line 510
+    :cond_111
+    :goto_111
     return v2
 
-    .line 687
-    :cond_100
-    return v0
-
-    .line 666
-    :cond_101
-    :goto_101
+    .line 492
+    :cond_112
+    :goto_112
     return v2
 
-    .line 649
-    :cond_102
-    :goto_102
+    .line 484
+    :cond_113
+    :goto_113
     return v2
 
-    .line 642
-    :cond_103
-    :goto_103
-    return v2
-
-    .line 636
-    :cond_104
-    :goto_104
+    .line 480
+    :cond_114
+    :goto_114
     return v2
 .end method
 
 .method private static isBlockedMetadataList(Ljava/lang/String;Ljava/util/Set;)Z
-    .registers 7
+    .registers 8
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2509,127 +3401,129 @@
         }
     .end annotation
 
-    .line 712
+    .line 801
     const/4 v0, 0x0
 
-    if-nez p0, :cond_4
+    if-eqz p0, :cond_4b
 
-    .line 713
-    return v0
-
-    .line 715
-    :cond_4
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object p0
-
-    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 716
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_15
+    if-eqz v1, :cond_a
 
-    .line 717
-    return v0
+    goto :goto_4b
 
-    .line 719
-    :cond_15
-    invoke-interface {p1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    .line 802
+    :cond_a
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 803
+    invoke-interface {p1, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
     const/4 v2, 0x1
 
-    if-eqz v1, :cond_1d
+    if-eqz v1, :cond_1c
 
-    .line 720
     return v2
 
-    .line 722
-    :cond_1d
+    .line 804
+    :cond_1c
     sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
 
     invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 723
-    move v1, v0
+    .line 805
+    array-length v1, p0
+
+    move v3, v0
 
     :goto_24
-    array-length v3, p0
+    if-ge v3, v1, :cond_4a
 
-    if-ge v1, v3, :cond_45
+    aget-object v4, p0, v3
 
-    .line 724
-    aget-object v3, p0, v1
+    .line 806
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object v3
+    sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    .line 725
-    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v4, v5}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 807
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_39
+
+    goto :goto_46
+
+    .line 808
+    :cond_39
+    invoke-interface {p1, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_49
+
+    invoke-static {v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_34
+    if-eqz v4, :cond_46
 
-    .line 726
-    goto :goto_41
+    goto :goto_49
 
-    .line 728
-    :cond_34
-    invoke-interface {p1, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_44
-
-    invoke-static {v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwText(Ljava/lang/String;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_41
-
-    goto :goto_44
-
-    .line 723
-    :cond_41
-    :goto_41
-    add-int/lit8 v1, v1, 0x1
+    .line 805
+    :cond_46
+    :goto_46
+    add-int/lit8 v3, v3, 0x1
 
     goto :goto_24
 
-    .line 729
-    :cond_44
-    :goto_44
+    .line 809
+    :cond_49
+    :goto_49
     return v2
 
-    .line 732
-    :cond_45
+    .line 812
+    :cond_4a
+    return v0
+
+    .line 801
+    :cond_4b
+    :goto_4b
     return v0
 .end method
 
 .method private static isBlockedRating(Ljava/lang/String;)Z
-    .registers 6
+    .registers 7
 
-    .line 691
+    .line 787
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
-    .line 692
     return v0
 
-    .line 694
+    .line 788
     :cond_4
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -2641,17 +3535,16 @@
 
     move-result-object p0
 
-    .line 695
+    .line 789
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
     if-eqz v1, :cond_15
 
-    .line 696
     return v0
 
-    .line 698
+    .line 790
     :cond_15
     sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
 
@@ -2663,10 +3556,9 @@
 
     if-eqz v1, :cond_1f
 
-    .line 699
     return v2
 
-    .line 701
+    .line 791
     :cond_1f
     sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
 
@@ -2674,52 +3566,45 @@
 
     move-result-object p0
 
-    .line 702
-    move v1, v0
+    .line 792
+    array-length v1, p0
 
-    :goto_26
-    array-length v3, p0
+    move v3, v0
 
-    if-ge v1, v3, :cond_41
+    :goto_27
+    if-ge v3, v1, :cond_3b
 
-    .line 703
-    aget-object v3, p0, v1
+    aget-object v4, p0, v3
 
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+    .line 793
+    sget-object v5, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
 
-    move-result-object v3
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    .line 704
-    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+    move-result-object v4
+
+    invoke-interface {v5, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-nez v4, :cond_3e
+    if-eqz v4, :cond_38
 
-    sget-object v4, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
-
-    invoke-interface {v4, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_3e
-
-    .line 705
+    .line 794
     return v2
 
-    .line 702
-    :cond_3e
-    add-int/lit8 v1, v1, 0x1
+    .line 792
+    :cond_38
+    add-int/lit8 v3, v3, 0x1
 
-    goto :goto_26
+    goto :goto_27
 
-    .line 708
-    :cond_41
+    .line 797
+    :cond_3b
     return v0
 .end method
 
 .method private static isExcludedByIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)Z
-    .registers 6
+    .registers 8
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2733,14 +3618,14 @@
         }
     .end annotation
 
-    .line 511
+    .line 838
     const-string v0, "getSubjectId"
 
     invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 512
+    .line 839
     const/4 v1, 0x1
 
     if-eqz v0, :cond_1e
@@ -2765,10 +3650,10 @@
 
     if-eqz p1, :cond_1e
 
-    .line 513
+    .line 840
     return v1
 
-    .line 515
+    .line 842
     :cond_1e
     const-string p1, "getTitle"
 
@@ -2776,148 +3661,726 @@
 
     move-result-object p1
 
-    invoke-static {p1, p2}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesNormalizedTitle(Ljava/lang/String;Ljava/util/Set;)Z
+    invoke-static {p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->normalizeMovieBaseTitle(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 843
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_35
+
+    invoke-interface {p2, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_2b
+    if-eqz p1, :cond_35
 
-    .line 516
+    .line 844
     return v1
 
-    .line 518
-    :cond_2b
+    .line 846
+    :cond_35
     const-string p1, "getPostTitle"
 
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    invoke-static {p1, p2}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesNormalizedTitle(Ljava/lang/String;Ljava/util/Set;)Z
+    invoke-static {p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->normalizeMovieBaseTitle(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 847
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_4c
+
+    invoke-interface {p2, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_38
+    if-eqz p1, :cond_4c
 
-    .line 519
+    .line 848
     return v1
 
-    .line 521
-    :cond_38
+    .line 850
+    :cond_4c
     const-string p1, "getAka"
 
     invoke-static {p0, p1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 522
+    .line 851
     const/4 p1, 0x0
 
-    if-eqz p0, :cond_5d
+    if-eqz p0, :cond_7b
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_5d
+    if-nez v0, :cond_7b
 
-    .line 523
+    .line 852
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
 
     invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 524
-    move v0, p1
+    array-length v0, p0
 
-    :goto_4e
-    array-length v2, p0
+    move v2, p1
 
-    if-ge v0, v2, :cond_5d
+    :goto_63
+    if-ge v2, v0, :cond_7b
 
-    .line 525
-    aget-object v2, p0, v0
+    aget-object v3, p0, v2
 
-    invoke-static {v2, p2}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesNormalizedTitle(Ljava/lang/String;Ljava/util/Set;)Z
+    .line 853
+    invoke-static {v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->normalizeMovieBaseTitle(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 854
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_78
+
+    invoke-interface {p2, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_78
+
+    .line 855
+    return v1
+
+    .line 852
+    :cond_78
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_63
+
+    .line 859
+    :cond_7b
+    return p1
+.end method
+
+.method private static isExclusiveIndiaDrama(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+    .registers 10
+
+    .line 648
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_ce
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_f
+
+    goto/16 :goto_ce
+
+    .line 651
+    :cond_f
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
+
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 652
+    nop
+
+    .line 653
+    array-length v1, p0
+
+    move v2, v0
+
+    move v3, v2
+
+    :goto_1f
+    const/4 v4, 0x1
+
+    if-ge v2, v1, :cond_45
+
+    aget-object v5, p0, v2
+
+    .line 654
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 655
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_2f
+
+    goto :goto_42
+
+    .line 656
+    :cond_2f
+    const-string v3, "india"
+
+    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_41
+
+    const-string v3, "in"
+
+    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_40
+
+    goto :goto_41
+
+    .line 659
+    :cond_40
+    return v0
+
+    .line 657
+    :cond_41
+    :goto_41
+    move v3, v4
+
+    .line 653
+    :goto_42
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1f
+
+    .line 662
+    :cond_45
+    if-nez v3, :cond_48
+
+    .line 663
+    return v0
+
+    .line 666
+    :cond_48
+    const-string p0, ""
+
+    if-nez p1, :cond_4d
+
+    move-object p1, p0
+
+    :cond_4d
+    if-nez p2, :cond_50
+
+    move-object p2, p0
+
+    :cond_50
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p1, ","
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 667
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p2
+
+    if-nez p2, :cond_cd
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_78
+
+    goto :goto_cd
+
+    .line 670
+    :cond_78
+    sget-object p1, Lapp/patches/ui/PlayerFeedFilterHelper;->DELIM_SPLIT:Ljava/util/regex/Pattern;
+
+    sget-object p2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, p2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Ljava/util/regex/Pattern;->split(Ljava/lang/CharSequence;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 671
+    nop
+
+    .line 672
+    array-length p1, p0
+
+    move p2, v0
+
+    move v1, p2
+
+    :goto_88
+    if-ge p2, p1, :cond_cc
+
+    aget-object v2, p0, p2
+
+    .line 673
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 674
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_97
+
+    goto :goto_c9
+
+    .line 675
+    :cond_97
+    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sSafeSecondaryGenres:Ljava/util/Set;
+
+    invoke-interface {v3, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_a0
+
+    .line 676
+    return v0
+
+    .line 678
+    :cond_a0
+    const-string v3, "drama"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_c8
+
+    const-string v3, "modern drama"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_c8
+
+    const-string v3, "romance"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_c8
+
+    .line 679
+    const-string v3, "romantic"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_c8
+
+    const-string v3, "melodrama"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_5a
+    if-eqz v2, :cond_c9
 
-    .line 526
+    .line 680
+    :cond_c8
+    move v1, v4
+
+    .line 672
+    :cond_c9
+    :goto_c9
+    add-int/lit8 p2, p2, 0x1
+
+    goto :goto_88
+
+    .line 683
+    :cond_cc
     return v1
 
-    .line 524
-    :cond_5a
+    .line 668
+    :cond_cd
+    :goto_cd
+    return v0
+
+    .line 649
+    :cond_ce
+    :goto_ce
+    return v0
+.end method
+
+.method public static isIndiaDramaSoftcoreText(Ljava/lang/Object;)Z
+    .registers 6
+
+    .line 562
+    const-string v0, "getCountryName"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 563
+    const-string v1, "getGenre"
+
+    invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 564
+    const-string v2, "getCategory"
+
+    invoke-static {p0, v2}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 565
+    const-string v3, "india"
+
+    invoke-static {v0, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->containsTokenWord(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v0
+
+    const/4 v3, 0x0
+
+    if-eqz v0, :cond_c9
+
+    .line 566
+    const-string v0, "drama"
+
+    invoke-static {v1, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->containsGenreWord(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_39
+
+    .line 567
+    const-string v4, "romance"
+
+    invoke-static {v1, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->containsGenreWord(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_39
+
+    .line 568
+    invoke-static {v2, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->containsGenreWord(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_39
+
+    .line 569
+    invoke-static {v2, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->containsGenreWord(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_39
+
+    goto/16 :goto_c9
+
+    .line 573
+    :cond_39
+    const-string v0, "getTitle"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-nez v0, :cond_c8
+
+    .line 574
+    const-string v0, "getPostTitle"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-nez v0, :cond_c8
+
+    .line 575
+    const-string v0, "getDescription"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-nez v0, :cond_c8
+
+    .line 576
+    const-string v0, "getAka"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-nez v0, :cond_c8
+
+    .line 577
+    const-string v0, "getTag"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_77
+
+    goto :goto_c8
+
+    .line 581
+    :cond_77
+    const-string v0, "getTags"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 582
+    instance-of v2, v0, Ljava/util/List;
+
+    if-eqz v2, :cond_9e
+
+    .line 583
+    check-cast v0, Ljava/util/List;
+
+    .line 584
+    move v2, v3
+
+    :goto_84
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    if-ge v2, v4, :cond_9e
+
+    .line 585
+    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    .line 586
+    if-eqz v4, :cond_9b
+
+    invoke-virtual {v4}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v4, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_9b
+
+    .line 587
+    return v1
+
+    .line 584
+    :cond_9b
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_84
+
+    .line 592
+    :cond_9e
+    const-string v0, "getStaffList"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeRaw(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    .line 593
+    instance-of v0, p0, Ljava/util/List;
+
+    if-eqz v0, :cond_c7
+
+    .line 594
+    check-cast p0, Ljava/util/List;
+
+    .line 595
+    move v0, v3
+
+    :goto_ab
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v0, v2, :cond_c7
+
+    .line 596
+    invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    .line 597
+    if-eqz v2, :cond_c4
+
+    const-string v4, "getName"
+
+    invoke-static {v2, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_c4
+
+    .line 598
+    return v1
+
+    .line 595
+    :cond_c4
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_4e
+    goto :goto_ab
 
-    .line 530
-    :cond_5d
-    return p1
+    .line 602
+    :cond_c7
+    return v3
+
+    .line 578
+    :cond_c8
+    :goto_c8
+    return v1
+
+    .line 570
+    :cond_c9
+    :goto_c9
+    return v3
 .end method
 
 .method public static isNsfwText(Ljava/lang/String;)Z
     .registers 8
 
-    .line 736
+    .line 726
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
-    .line 737
     return v0
 
-    .line 739
+    .line 727
     :cond_4
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 740
+    .line 728
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
     if-eqz v1, :cond_f
 
-    .line 741
     return v0
 
-    .line 743
+    .line 730
     :cond_f
     const/4 v1, 0x0
 
     invoke-static {v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->ensureLoadedFromObject(Ljava/lang/Object;)V
 
-    .line 745
-    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    .line 732
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    move-result-object v1
+    invoke-virtual {p0, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
-    .line 746
-    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
+    move-result-object v2
 
-    invoke-interface {v2, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-interface {v1, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
     if-eqz v1, :cond_22
 
-    .line 747
+    .line 733
     return v0
 
-    .line 749
+    .line 735
     :cond_22
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->normalizeMovieBaseTitle(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 750
+    .line 736
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
@@ -2932,26 +4395,25 @@
 
     if-eqz v1, :cond_35
 
-    .line 751
+    .line 737
     return v0
 
-    .line 754
+    .line 739
     :cond_35
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->basicNormalize(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 755
+    .line 740
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
     if-eqz v2, :cond_40
 
-    .line 756
     return v0
 
-    .line 758
+    .line 741
     :cond_40
     sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
 
@@ -2961,16 +4423,16 @@
 
     if-eqz v2, :cond_49
 
-    .line 759
+    .line 742
     return v0
 
-    .line 761
+    .line 744
     :cond_49
     invoke-static {v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->applyLeetAndCollapse(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 763
+    .line 746
     move v3, v0
 
     :goto_4e
@@ -2984,7 +4446,7 @@
 
     if-ge v3, v4, :cond_88
 
-    .line 764
+    .line 747
     sget-object v4, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
 
     invoke-interface {v4, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2993,7 +4455,7 @@
 
     check-cast v4, Ljava/util/regex/Pattern;
 
-    .line 765
+    .line 748
     invoke-virtual {v4, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v6
@@ -3004,7 +4466,7 @@
 
     if-nez v6, :cond_87
 
-    .line 766
+    .line 749
     invoke-virtual {v4, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v6
@@ -3015,7 +4477,7 @@
 
     if-nez v6, :cond_87
 
-    .line 767
+    .line 750
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v6
@@ -3034,18 +4496,18 @@
 
     goto :goto_87
 
-    .line 763
+    .line 746
     :cond_84
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_4e
 
-    .line 768
+    .line 751
     :cond_87
     :goto_87
     return v5
 
-    .line 772
+    .line 755
     :cond_88
     move p0, v0
 
@@ -3058,7 +4520,7 @@
 
     if-ge p0, v3, :cond_b0
 
-    .line 773
+    .line 756
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
 
     invoke-interface {v3, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3067,14 +4529,14 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 774
+    .line 757
     invoke-static {v1, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->checkPhraseBoundary(Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result v4
 
     if-nez v4, :cond_af
 
-    .line 775
+    .line 758
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v4
@@ -3089,18 +4551,18 @@
 
     goto :goto_af
 
-    .line 772
+    .line 755
     :cond_ac
     add-int/lit8 p0, p0, 0x1
 
     goto :goto_89
 
-    .line 776
+    .line 759
     :cond_af
     :goto_af
     return v5
 
-    .line 780
+    .line 763
     :cond_b0
     sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
 
@@ -3110,10 +4572,10 @@
 
     if-eqz p0, :cond_b9
 
-    .line 781
+    .line 764
     return v5
 
-    .line 783
+    .line 766
     :cond_b9
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3129,10 +4591,8 @@
 
     if-eqz p0, :cond_c8
 
-    .line 784
-    return v5
+    move v0, v5
 
-    .line 787
     :cond_c8
     return v0
 .end method
@@ -3140,32 +4600,31 @@
 .method public static isSameOrSimilarSubject(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)Z
     .registers 5
 
-    .line 499
+    .line 816
     if-nez p0, :cond_4
 
-    .line 500
     const/4 p0, 0x0
 
     return p0
 
-    .line 502
+    .line 817
     :cond_4
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 503
+    .line 818
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
-    .line 504
+    .line 819
     invoke-static {v0, p2}, Lapp/patches/ui/PlayerFeedFilterHelper;->addIdIfPresent(Ljava/util/Set;Ljava/lang/String;)V
 
-    .line 505
+    .line 820
     invoke-static {p1, v0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->collectSubjectIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)V
 
-    .line 506
+    .line 821
     invoke-static {p0, v0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->isExcludedByIdentity(Ljava/lang/Object;Ljava/util/Set;Ljava/util/Set;)Z
 
     move-result p0
@@ -3173,371 +4632,425 @@
     return p0
 .end method
 
+.method public static isWeirdFeedSuggestion(Ljava/lang/Object;)Z
+    .registers 8
+
+    .line 543
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_4
+
+    .line 544
+    return v0
+
+    .line 546
+    :cond_4
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->isIndiaDramaSoftcoreText(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_c
+
+    .line 547
+    return v2
+
+    .line 549
+    :cond_c
+    const-string v1, "getCountryName"
+
+    invoke-static {p0, v1}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 550
+    const-string v3, "getGenre"
+
+    invoke-static {p0, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 551
+    const-string v4, "getCategory"
+
+    invoke-static {p0, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 552
+    invoke-static {v1, v3, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->isExclusiveIndiaDrama(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2f
+
+    .line 553
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->parseImdbRate(Ljava/lang/Object;)D
+
+    move-result-wide v3
+
+    .line 554
+    const-wide/high16 v5, 0x401a000000000000L    # 6.5
+
+    cmpg-double p0, v3, v5
+
+    if-gez p0, :cond_2f
+
+    .line 555
+    return v2
+
+    .line 558
+    :cond_2f
+    return v0
+.end method
+
+.method private static isWordChar(C)Z
+    .registers 2
+
+    .line 940
+    invoke-static {p0}, Ljava/lang/Character;->isLetterOrDigit(C)Z
+
+    move-result v0
+
+    if-nez v0, :cond_14
+
+    const/16 v0, 0x2b
+
+    if-eq p0, v0, :cond_14
+
+    invoke-static {p0}, Ljava/lang/Character;->getType(C)I
+
+    move-result p0
+
+    const/4 v0, 0x6
+
+    if-ne p0, v0, :cond_12
+
+    goto :goto_14
+
+    :cond_12
+    const/4 p0, 0x0
+
+    goto :goto_15
+
+    :cond_14
+    :goto_14
+    const/4 p0, 0x1
+
+    :goto_15
+    return p0
+.end method
+
 .method public static declared-synchronized loadFromJsonString(Ljava/lang/String;)V
-    .registers 7
+    .registers 8
 
     const-class v0, Lapp/patches/ui/PlayerFeedFilterHelper;
 
     monitor-enter v0
 
-    .line 196
-    if-eqz p0, :cond_118
+    .line 265
+    if-eqz p0, :cond_e1
 
     :try_start_5
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
     :try_end_9
-    .catchall {:try_start_5 .. :try_end_9} :catchall_115
+    .catchall {:try_start_5 .. :try_end_9} :catchall_de
 
     if-eqz v1, :cond_d
 
-    goto/16 :goto_118
+    goto/16 :goto_e1
 
-    .line 200
+    .line 269
     :cond_d
     :try_start_d
     new-instance v1, Lorg/json/JSONObject;
 
     invoke-direct {v1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 202
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
+    .line 270
+    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sLock:Ljava/lang/Object;
 
-    invoke-interface {p0}, Ljava/util/Set;->clear()V
+    monitor-enter p0
+    :try_end_15
+    .catchall {:try_start_d .. :try_end_15} :catchall_db
 
-    .line 203
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
+    .line 271
+    :try_start_15
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
 
-    invoke-interface {p0}, Ljava/util/Set;->clear()V
+    invoke-interface {v2}, Ljava/util/Set;->clear()V
 
-    .line 204
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
+    .line 272
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
 
-    invoke-interface {p0}, Ljava/util/List;->clear()V
+    invoke-interface {v2}, Ljava/util/Set;->clear()V
 
-    .line 205
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
+    .line 273
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
 
-    invoke-interface {p0}, Ljava/util/List;->clear()V
+    invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 206
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
+    .line 274
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
 
-    invoke-interface {p0}, Ljava/util/List;->clear()V
+    invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 207
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
+    .line 275
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
 
-    invoke-interface {p0}, Ljava/util/List;->clear()V
+    invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 208
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
+    .line 276
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
 
-    invoke-interface {p0}, Ljava/util/Set;->clear()V
+    invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 209
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
-
-    invoke-interface {p0}, Ljava/util/Set;->clear()V
-
-    .line 210
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
-
-    invoke-interface {p0}, Ljava/util/Set;->clear()V
-
-    .line 211
-    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
-
-    invoke-interface {p0}, Ljava/util/Set;->clear()V
-
-    .line 213
-    const/4 p0, 0x0
-
-    move v2, p0
-
-    :goto_46
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->BUILTIN_EXPLICIT_REGEXES:[Ljava/lang/String;
-
-    array-length v3, v3
-
-    if-ge v2, v3, :cond_62
-
-    .line 214
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->BUILTIN_EXPLICIT_REGEXES:[Ljava/lang/String;
-
-    aget-object v3, v3, v2
-
-    .line 215
-    const/16 v4, 0x42
-
-    invoke-static {v3, v4}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
-
-    move-result-object v3
-
-    .line 218
-    sget-object v4, Lapp/patches/ui/PlayerFeedFilterHelper;->sRegexRules:Ljava/util/List;
-
-    invoke-interface {v4, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 219
-    sget-object v4, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
-
-    invoke-interface {v4, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 213
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_46
-
-    .line 222
-    :cond_62
-    const-string v2, "module_a"
-
-    const-string v3, "strong_english"
-
-    const/4 v4, 0x1
-
-    invoke-static {v1, v2, v3, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 223
-    const-string v2, "module_a"
-
-    const-string v3, "strong_hinglish"
-
-    invoke-static {v1, v2, v3, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 224
-    const-string v2, "module_a"
-
-    const-string v3, "strong_hindi_devanagari"
-
-    invoke-static {v1, v2, v3, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 225
-    const-string v2, "module_a"
-
-    const-string v3, "strong_other_indian_scripts_romanized"
-
-    invoke-static {v1, v2, v3, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 227
-    const-string v2, "module_b"
-
-    const-string v3, "strong_words_english"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 228
-    const-string v2, "module_b"
-
-    const-string v3, "hinglish_romanized"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 229
-    const-string v2, "module_b"
-
-    const-string v3, "hindi_devanagari"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 231
-    const-string v2, "module_c"
-
-    const-string v3, "strong_words"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 232
-    const-string v2, "module_c"
-
-    const-string v3, "leaked_and_viral_phrases"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 233
-    const-string v2, "module_c"
-
-    const-string v3, "hinglish_romanized"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 234
-    const-string v2, "module_c"
-
-    const-string v3, "hindi_devanagari"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 236
-    const-string v2, "module_a"
-
-    const-string v3, "genre_and_category_blocklist"
-
-    sget-object v5, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
-
-    invoke-static {v1, v2, v3, v5}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
-
-    .line 237
-    const-string v2, "module_a"
-
-    const-string v3, "tag_blocklist"
-
-    sget-object v5, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
-
-    invoke-static {v1, v2, v3, v5}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
-
-    .line 238
-    const-string v2, "module_a"
-
-    const-string v3, "rating_values_always_block"
-
-    sget-object v5, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
-
-    invoke-static {v1, v2, v3, v5}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
-
-    .line 240
+    .line 277
     sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
 
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
+    invoke-interface {v2}, Ljava/util/Set;->clear()V
 
-    invoke-interface {v2, v3}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
-
-    .line 241
+    .line 278
     sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
 
-    sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
+    invoke-interface {v2}, Ljava/util/Set;->clear()V
 
-    invoke-interface {v2, v3}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+    .line 279
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
 
-    .line 243
+    invoke-interface {v2}, Ljava/util/Set;->clear()V
+
+    .line 280
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
+
+    invoke-interface {v2}, Ljava/util/Set;->clear()V
+
+    .line 282
     const-string v2, "allowlist_exact_titles"
 
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
 
     invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadTopLevelSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/util/Set;)V
 
-    .line 244
+    .line 283
     const-string v2, "allowlist_exceptions"
 
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
 
     invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadTopLevelSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/util/Set;)V
 
-    .line 246
-    const-string v2, "module_a"
-
-    const-string v3, "title_regex_patterns"
-
-    invoke-static {v1, v2, v3, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 247
-    const-string v2, "module_b"
-
-    const-string v3, "leet_and_masked_regex"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 248
-    const-string v2, "module_b"
-
-    const-string v3, "phrase_patterns_regex"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 249
-    const-string v2, "module_c"
-
-    const-string v3, "phrase_patterns_regex"
-
-    invoke-static {v1, v2, v3, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 250
+    .line 284
     const-string v2, "query_block_regex"
 
-    invoke-static {v1, v2, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadTopLevelRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+    const/4 v3, 0x0
 
-    .line 252
+    invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadTopLevelRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 286
+    const-string v2, "module_a"
+
+    invoke-virtual {v1, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    .line 287
+    const/4 v4, 0x1
+
+    if-eqz v2, :cond_92
+
+    .line 288
+    const-string v5, "genre_and_category_blocklist"
+
+    sget-object v6, Lapp/patches/ui/PlayerFeedFilterHelper;->sGenreBlocklist:Ljava/util/Set;
+
+    invoke-static {v2, v5, v6}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/util/Set;)V
+
+    .line 289
+    const-string v5, "tag_blocklist"
+
+    sget-object v6, Lapp/patches/ui/PlayerFeedFilterHelper;->sTagBlocklist:Ljava/util/Set;
+
+    invoke-static {v2, v5, v6}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/util/Set;)V
+
+    .line 290
+    const-string v5, "rating_values_always_block"
+
+    sget-object v6, Lapp/patches/ui/PlayerFeedFilterHelper;->sRatingAlwaysBlock:Ljava/util/Set;
+
+    invoke-static {v2, v5, v6}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/util/Set;)V
+
+    .line 291
+    const-string v5, "strong_english"
+
+    invoke-static {v2, v5, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 292
+    const-string v5, "strong_hinglish"
+
+    invoke-static {v2, v5, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 293
+    const-string v5, "strong_hindi_devanagari"
+
+    invoke-static {v2, v5, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 294
+    const-string v5, "strong_other_indian_scripts_romanized"
+
+    invoke-static {v2, v5, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 295
+    const-string v5, "title_regex_patterns"
+
+    invoke-static {v2, v5, v4}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 298
+    :cond_92
+    const-string v2, "module_b"
+
+    invoke-virtual {v1, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    .line 299
+    if-eqz v2, :cond_b3
+
+    .line 300
+    const-string v5, "strong_words_english"
+
+    invoke-static {v2, v5, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 301
+    const-string v5, "hinglish_romanized"
+
+    invoke-static {v2, v5, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 302
+    const-string v5, "hindi_devanagari"
+
+    invoke-static {v2, v5, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 303
+    const-string v5, "leet_and_masked_regex"
+
+    invoke-static {v2, v5, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 304
+    const-string v5, "phrase_patterns_regex"
+
+    invoke-static {v2, v5, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 307
+    :cond_b3
+    const-string v2, "module_c"
+
+    invoke-virtual {v1, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v1
+
+    .line 308
+    if-eqz v1, :cond_d4
+
+    .line 309
+    const-string v2, "strong_words"
+
+    invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 310
+    const-string v2, "leaked_and_viral_phrases"
+
+    invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 311
+    const-string v2, "hinglish_romanized"
+
+    invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 312
+    const-string v2, "hindi_devanagari"
+
+    invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 313
+    const-string v2, "phrase_patterns_regex"
+
+    invoke-static {v1, v2, v3}, Lapp/patches/ui/PlayerFeedFilterHelper;->loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+
+    .line 316
+    :cond_d4
     sput-boolean v4, Lapp/patches/ui/PlayerFeedFilterHelper;->sLoaded:Z
-    :try_end_10a
-    .catchall {:try_start_d .. :try_end_10a} :catchall_10b
 
-    .line 255
-    goto :goto_113
+    .line 317
+    monitor-exit p0
 
-    .line 253
-    :catchall_10b
+    .line 319
+    goto :goto_dc
+
+    .line 317
+    :catchall_d8
+    move-exception v1
+
+    monitor-exit p0
+    :try_end_da
+    .catchall {:try_start_15 .. :try_end_da} :catchall_d8
+
+    :try_start_da
+    throw v1
+    :try_end_db
+    .catchall {:try_start_da .. :try_end_db} :catchall_db
+
+    .line 318
+    :catchall_db
     move-exception p0
 
-    .line 254
-    :try_start_10c
-    const-string v1, "MikuPlayerFeedFilter"
-
-    const-string v2, "Failed parsing filter JSON"
-
-    invoke-static {v1, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_113
-    .catchall {:try_start_10c .. :try_end_113} :catchall_115
-
-    .line 256
-    :goto_113
+    .line 320
+    :goto_dc
     monitor-exit v0
 
     return-void
 
-    .line 195
-    :catchall_115
+    .line 264
+    :catchall_de
     move-exception p0
 
-    :try_start_116
+    :try_start_df
     monitor-exit v0
-    :try_end_117
-    .catchall {:try_start_116 .. :try_end_117} :catchall_115
+    :try_end_e0
+    .catchall {:try_start_df .. :try_end_e0} :catchall_de
 
     throw p0
 
-    .line 197
-    :cond_118
-    :goto_118
+    .line 266
+    :cond_e1
+    :goto_e1
     monitor-exit v0
 
     return-void
 .end method
 
-.method private static loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
-    .registers 4
+.method private static loadRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
+    .registers 3
 
-    .line 338
-    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
-
-    move-result-object p0
-
-    .line 339
-    if-nez p0, :cond_7
-
-    .line 340
-    return-void
-
-    .line 342
-    :cond_7
-    invoke-virtual {p0, p2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    .line 349
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p0
 
-    invoke-static {p0, p3}, Lapp/patches/ui/PlayerFeedFilterHelper;->compilePatterns(Lorg/json/JSONArray;Z)V
+    invoke-static {p0, p2}, Lapp/patches/ui/PlayerFeedFilterHelper;->compilePatterns(Lorg/json/JSONArray;Z)V
 
-    .line 343
+    .line 350
     return-void
 .end method
 
-.method private static loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)V
+.method private static loadSetFromSection(Lorg/json/JSONObject;Ljava/lang/String;Ljava/util/Set;)V
     .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Lorg/json/JSONObject;",
-            "Ljava/lang/String;",
             "Ljava/lang/String;",
             "Ljava/util/Set<",
             "Ljava/lang/String;",
@@ -3545,93 +5058,76 @@
         }
     .end annotation
 
-    .line 297
-    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+    .line 334
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p0
 
-    .line 298
+    .line 335
     if-nez p0, :cond_7
 
-    .line 299
     return-void
 
-    .line 301
+    .line 336
     :cond_7
-    invoke-virtual {p0, p2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object p0
-
-    .line 302
-    if-nez p0, :cond_e
-
-    .line 303
-    return-void
-
-    .line 305
-    :cond_e
     const/4 p1, 0x0
 
-    :goto_f
+    :goto_8
     invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
-
-    move-result p2
-
-    if-ge p1, p2, :cond_32
-
-    .line 306
-    const/4 p2, 0x0
-
-    invoke-virtual {p0, p1, p2}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
-
-    move-result-object p2
-
-    .line 307
-    if-eqz p2, :cond_2f
-
-    .line 308
-    invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object p2
-
-    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {p2, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object p2
-
-    .line 309
-    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_2f
+    if-ge p1, v0, :cond_2a
 
-    .line 310
-    invoke-interface {p3, p2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    .line 337
+    const-string v0, ""
 
-    .line 305
-    :cond_2f
+    invoke-virtual {p0, p1, v0}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 338
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_27
+
+    .line 339
+    invoke-interface {p2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 336
+    :cond_27
     add-int/lit8 p1, p1, 0x1
 
-    goto :goto_f
+    goto :goto_8
 
-    .line 314
-    :cond_32
+    .line 342
+    :cond_2a
     return-void
 .end method
 
 .method private static loadTopLevelRegexArray(Lorg/json/JSONObject;Ljava/lang/String;Z)V
     .registers 3
 
-    .line 346
+    .line 345
     invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p0
 
     invoke-static {p0, p2}, Lapp/patches/ui/PlayerFeedFilterHelper;->compilePatterns(Lorg/json/JSONArray;Z)V
 
-    .line 347
+    .line 346
     return-void
 .end method
 
@@ -3648,18 +5144,17 @@
         }
     .end annotation
 
-    .line 317
+    .line 323
     invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p0
 
-    .line 318
+    .line 324
     if-nez p0, :cond_7
 
-    .line 319
     return-void
 
-    .line 321
+    .line 325
     :cond_7
     const/4 p1, 0x0
 
@@ -3668,19 +5163,15 @@
 
     move-result v0
 
-    if-ge p1, v0, :cond_38
+    if-ge p1, v0, :cond_2a
 
-    .line 322
-    const/4 v0, 0x0
+    .line 326
+    const-string v0, ""
 
     invoke-virtual {p0, p1, v0}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 323
-    if-eqz v0, :cond_35
-
-    .line 324
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v0
@@ -3691,238 +5182,265 @@
 
     move-result-object v0
 
-    .line 325
+    .line 327
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_35
-
-    .line 326
-    invoke-interface {p2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    .line 327
-    invoke-static {v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->basicNormalize(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
+    if-nez v1, :cond_27
 
     .line 328
-    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_35
-
-    .line 329
     invoke-interface {p2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 321
-    :cond_35
+    .line 325
+    :cond_27
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_8
 
-    .line 334
-    :cond_38
+    .line 331
+    :cond_2a
     return-void
 .end method
 
-.method private static loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Z)V
+.method private static loadWordArrayIntoSet(Lorg/json/JSONObject;Ljava/lang/String;Z)V
     .registers 5
 
-    .line 260
-    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+    .line 369
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p0
 
-    .line 261
+    .line 370
     if-nez p0, :cond_7
 
-    .line 262
     return-void
 
-    .line 264
+    .line 371
     :cond_7
-    invoke-virtual {p0, p2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object p0
-
-    .line 265
-    if-nez p0, :cond_e
-
-    .line 266
-    return-void
-
-    .line 268
-    :cond_e
     const/4 p1, 0x0
 
-    :goto_f
+    :goto_8
     invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
 
-    move-result p2
-
-    if-ge p1, p2, :cond_64
-
-    .line 269
-    const/4 p2, 0x0
-
-    invoke-virtual {p0, p1, p2}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
-
-    move-result-object p2
-
-    .line 270
-    if-nez p2, :cond_1d
-
-    .line 271
-    goto :goto_61
-
-    .line 273
-    :cond_1d
-    invoke-static {p2}, Lapp/patches/ui/PlayerFeedFilterHelper;->basicNormalize(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p2
-
-    .line 274
-    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
-
     move-result v0
 
-    if-eqz v0, :cond_28
+    if-ge p1, v0, :cond_4b
 
-    .line 275
-    goto :goto_61
+    .line 372
+    const-string v0, ""
 
-    .line 277
-    :cond_28
-    const/16 v0, 0x20
+    invoke-virtual {p0, p1, v0}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {p2, v0}, Ljava/lang/String;->indexOf(I)I
+    move-result-object v0
 
-    move-result v0
+    .line 373
+    invoke-static {v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->basicNormalize(Ljava/lang/String;)Ljava/lang/String;
 
-    if-ltz v0, :cond_4d
+    move-result-object v0
 
-    .line 278
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
+    .line 374
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
-    invoke-interface {v0, p2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    move-result v1
 
-    move-result v0
+    if-eqz v1, :cond_1f
 
-    if-nez v0, :cond_3d
+    goto :goto_48
 
-    .line 279
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
+    .line 375
+    :cond_1f
+    const-string v1, " "
 
-    invoke-interface {v0, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    .line 281
-    :cond_3d
-    if-eqz p3, :cond_61
+    move-result v1
 
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
+    if-eqz v1, :cond_34
 
-    invoke-interface {v0, p2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    .line 376
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sPhraseRules:Ljava/util/List;
 
-    move-result v0
+    invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    if-nez v0, :cond_61
+    .line 377
+    if-eqz p2, :cond_48
 
-    .line 282
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
+    .line 378
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
 
-    invoke-interface {v0, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_61
+    goto :goto_48
 
-    .line 285
-    :cond_4d
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sNeverBlockSingleWords:Ljava/util/Set;
+    .line 380
+    :cond_34
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sNeverBlockSingleWords:Ljava/util/Set;
 
-    invoke-interface {v0, p2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result v1
 
-    if-nez v0, :cond_61
+    if-nez v1, :cond_48
 
-    .line 286
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
+    .line 381
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sWordRules:Ljava/util/Set;
 
-    invoke-interface {v0, p2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    invoke-interface {v1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 287
-    if-eqz p3, :cond_61
+    .line 382
+    if-eqz p2, :cond_48
 
-    .line 288
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
+    .line 383
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
 
-    invoke-interface {v0, p2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    invoke-interface {v1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 268
-    :cond_61
-    :goto_61
+    .line 371
+    :cond_48
+    :goto_48
     add-int/lit8 p1, p1, 0x1
 
-    goto :goto_f
+    goto :goto_8
 
-    .line 293
-    :cond_64
+    .line 387
+    :cond_4b
     return-void
 .end method
 
-.method private static matchesNormalizedTitle(Ljava/lang/String;Ljava/util/Set;)Z
-    .registers 4
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/lang/String;",
-            "Ljava/util/Set<",
-            "Ljava/lang/String;",
-            ">;)Z"
-        }
-    .end annotation
+.method private static matchesIndiaSoftcore(Ljava/lang/String;Z)Z
+    .registers 6
 
-    .line 560
+    .line 630
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_4
+
+    return v0
+
+    .line 631
+    :cond_4
+    invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->basicNormalize(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 632
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_f
+
+    return v0
+
+    .line 633
+    :cond_f
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
+
+    invoke-interface {v2, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_55
+
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sAllowlistExact:Ljava/util/Set;
+
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->normalizeMovieBaseTitle(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 561
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    const/4 v1, 0x2
-
-    if-lt v0, v1, :cond_13
-
-    invoke-interface {p1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-interface {v2, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_13
+    if-eqz p0, :cond_24
 
-    const/4 p0, 0x1
+    goto :goto_55
 
-    goto :goto_14
+    .line 636
+    :cond_24
+    move p0, v0
 
-    :cond_13
-    const/4 p0, 0x0
+    :goto_25
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sIndiaDramaSoftcorePhrases:Ljava/util/List;
 
-    :goto_14
-    return p0
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    if-ge p0, v2, :cond_40
+
+    .line 637
+    sget-object v2, Lapp/patches/ui/PlayerFeedFilterHelper;->sIndiaDramaSoftcorePhrases:Ljava/util/List;
+
+    invoke-interface {v2, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-static {v1, v2}, Lapp/patches/ui/PlayerFeedFilterHelper;->checkPhraseBoundary(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3d
+
+    .line 638
+    return v3
+
+    .line 636
+    :cond_3d
+    add-int/lit8 p0, p0, 0x1
+
+    goto :goto_25
+
+    .line 641
+    :cond_40
+    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sIndiaDramaSoftcoreWords:Ljava/util/Set;
+
+    invoke-static {v1, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->containsBlockedWordToken(Ljava/lang/String;Ljava/util/Set;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_49
+
+    .line 642
+    return v3
+
+    .line 644
+    :cond_49
+    if-eqz p1, :cond_54
+
+    sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sIndiaDramaSoftcoreTitleOnlyWords:Ljava/util/Set;
+
+    invoke-static {v1, p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->containsBlockedWordToken(Ljava/lang/String;Ljava/util/Set;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_54
+
+    move v0, v3
+
+    :cond_54
+    return v0
+
+    .line 634
+    :cond_55
+    :goto_55
+    return v0
 .end method
 
 .method private static matchesStrongAdultDescription(Ljava/lang/String;)Z
     .registers 7
 
-    .line 791
+    .line 770
     invoke-static {p0}, Lapp/patches/ui/PlayerFeedFilterHelper;->basicNormalize(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 792
+    .line 771
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
@@ -3931,10 +5449,9 @@
 
     if-eqz v1, :cond_c
 
-    .line 793
     return v2
 
-    .line 795
+    .line 772
     :cond_c
     move v1, v2
 
@@ -3949,7 +5466,7 @@
 
     if-ge v1, v3, :cond_37
 
-    .line 796
+    .line 773
     sget-object v3, Lapp/patches/ui/PlayerFeedFilterHelper;->sDescStrongRegexRules:Ljava/util/List;
 
     invoke-interface {v3, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3958,7 +5475,7 @@
 
     check-cast v3, Ljava/util/regex/Pattern;
 
-    .line 797
+    .line 774
     invoke-virtual {v3, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v5
@@ -3981,18 +5498,18 @@
 
     goto :goto_36
 
-    .line 795
+    .line 772
     :cond_33
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_d
 
-    .line 798
+    .line 775
     :cond_36
     :goto_36
     return v4
 
-    .line 801
+    .line 778
     :cond_37
     nop
 
@@ -4005,7 +5522,7 @@
 
     if-ge v2, p0, :cond_52
 
-    .line 802
+    .line 779
     sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongPhrases:Ljava/util/List;
 
     invoke-interface {p0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4020,16 +5537,16 @@
 
     if-eqz p0, :cond_4f
 
-    .line 803
+    .line 780
     return v4
 
-    .line 801
+    .line 778
     :cond_4f
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_38
 
-    .line 806
+    .line 783
     :cond_52
     sget-object p0, Lapp/patches/ui/PlayerFeedFilterHelper;->sModuleAStrongWords:Ljava/util/Set;
 
@@ -4041,17 +5558,16 @@
 .end method
 
 .method public static normalizeMovieBaseTitle(Ljava/lang/String;)Ljava/lang/String;
-    .registers 12
+    .registers 3
 
-    .line 576
+    .line 879
     const-string v0, ""
 
     if-nez p0, :cond_5
 
-    .line 577
     return-object v0
 
-    .line 579
+    .line 880
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -4063,17 +5579,16 @@
 
     move-result-object p0
 
-    .line 580
+    .line 881
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
     if-eqz v1, :cond_16
 
-    .line 581
     return-object v0
 
-    .line 583
+    .line 882
     :cond_16
     sget-object v1, Ljava/text/Normalizer$Form;->NFKD:Ljava/text/Normalizer$Form;
 
@@ -4081,7 +5596,7 @@
 
     move-result-object p0
 
-    .line 584
+    .line 883
     sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->COMBINING_MARKS:Ljava/util/regex/Pattern;
 
     invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -4092,45 +5607,79 @@
 
     move-result-object p0
 
-    .line 585
-    const/16 v1, 0x2019
+    .line 884
+    const/16 v0, 0x2019
 
-    const/16 v2, 0x27
+    const/16 v1, 0x27
 
-    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
-
-    move-result-object p0
-
-    const/16 v1, 0x2018
-
-    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
     move-result-object p0
 
-    const/16 v1, 0x2013
+    const/16 v0, 0x2018
 
-    const/16 v2, 0x2d
-
-    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
     move-result-object p0
 
-    const/16 v1, 0x2014
+    .line 885
+    const/16 v0, 0x2013
 
-    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+    const/16 v1, 0x2d
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 586
+    const/16 v0, 0x2014
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 886
+    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->EDITION_NOISE:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    const-string v0, " "
+
+    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 887
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->DUB_SUFFIX:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 888
+    sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->NON_ALNUM_KEEP_DEV:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 889
     sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->MULTI_SPACE:Ljava/util/regex/Pattern;
 
     invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object p0
 
-    const-string v1, " "
-
-    invoke-virtual {p0, v1}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -4138,282 +5687,109 @@
 
     move-result-object p0
 
-    .line 588
-    nop
-
-    .line 589
-    const/4 v2, 0x0
-
-    const/4 v3, 0x1
-
-    move v5, v2
-
-    move v4, v3
-
-    .line 590
-    :goto_57
-    if-eqz v4, :cond_fd
-
-    const/16 v4, 0x8
-
-    if-ge v5, v4, :cond_fd
-
-    .line 591
-    add-int/lit8 v5, v5, 0x1
-
-    .line 592
-    nop
-
-    .line 593
-    sget-object v4, Lapp/patches/ui/PlayerFeedFilterHelper;->LEADING_TRAILER_PREFIX:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v4, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v0}, Ljava/util/regex/Matcher;->replaceFirst(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 594
-    sget-object v6, Lapp/patches/ui/PlayerFeedFilterHelper;->TRAILING_TRAILER_SUFFIX:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v6, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v0}, Ljava/util/regex/Matcher;->replaceFirst(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 595
-    sget-object v6, Lapp/patches/ui/PlayerFeedFilterHelper;->TRAILING_SEP_METADATA:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v6, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v0}, Ljava/util/regex/Matcher;->replaceFirst(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 596
-    sget-object v6, Lapp/patches/ui/PlayerFeedFilterHelper;->TRAILING_PAREN_DUB_PHRASE:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v6, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v0}, Ljava/util/regex/Matcher;->replaceFirst(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 598
-    sget-object v6, Lapp/patches/ui/PlayerFeedFilterHelper;->END_BRACKET_GROUP:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v6, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v6
-
-    .line 599
-    invoke-virtual {v6}, Ljava/util/regex/Matcher;->find()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_f3
-
-    .line 600
-    invoke-virtual {v6, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v7
-
-    if-eqz v7, :cond_ac
-
-    move v7, v3
-
-    goto :goto_ad
-
-    :cond_ac
-    move v7, v2
-
-    .line 601
-    :goto_ad
-    if-eqz v7, :cond_b4
-
-    invoke-virtual {v6, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v8
-
-    goto :goto_b9
-
-    :cond_b4
-    const/4 v8, 0x2
-
-    invoke-virtual {v6, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v8
-
-    .line 602
-    :goto_b9
-    if-nez v8, :cond_bd
-
-    move-object v8, v0
-
-    goto :goto_c1
-
-    :cond_bd
-    invoke-virtual {v8}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v8
-
-    .line 603
-    :goto_c1
-    sget-object v9, Lapp/patches/ui/PlayerFeedFilterHelper;->PRESERVE_SEQUEL_MARKER:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v9, v8}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v9
-
-    invoke-virtual {v9}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v9
-
-    if-nez v9, :cond_f3
-
-    if-nez v7, :cond_e7
-
-    sget-object v7, Lapp/patches/ui/PlayerFeedFilterHelper;->YEAR_ONLY:Ljava/util/regex/Pattern;
-
-    .line 605
-    invoke-virtual {v7, v8}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v7
-
-    if-nez v7, :cond_e7
-
-    sget-object v7, Lapp/patches/ui/PlayerFeedFilterHelper;->METADATA_INSIDE_BRACKET:Ljava/util/regex/Pattern;
-
-    .line 606
-    invoke-virtual {v7, v8}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_f3
-
-    .line 607
-    :cond_e7
-    invoke-virtual {v6}, Ljava/util/regex/Matcher;->start()I
-
-    move-result v6
-
-    invoke-virtual {v4, v2, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 610
-    :cond_f3
-    invoke-virtual {v4, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    .line 611
-    xor-int/2addr p0, v3
-
-    move-object v10, v4
-
-    move v4, p0
-
-    move-object p0, v10
-
-    goto/16 :goto_57
-
-    .line 613
-    :cond_fd
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->NON_ALNUM_SPACE:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v1}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 614
-    sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->MULTI_SPACE:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v1}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 615
     return-object p0
+.end method
+
+.method private static parseImdbRate(Ljava/lang/Object;)D
+    .registers 4
+
+    .line 687
+    const-string v0, "getImdbRate"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 688
+    if-eqz v0, :cond_12
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_18
+
+    .line 689
+    :cond_12
+    const-string v0, "getImdbRatingValue"
+
+    invoke-static {p0, v0}, Lapp/patches/ui/PlayerFeedFilterHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 691
+    :cond_18
+    const-wide/16 v1, 0x0
+
+    if-nez v0, :cond_1d
+
+    return-wide v1
+
+    .line 692
+    :cond_1d
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 693
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_28
+
+    return-wide v1
+
+    .line 695
+    :cond_28
+    :try_start_28
+    invoke-static {p0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
+
+    move-result-wide v0
+    :try_end_2c
+    .catchall {:try_start_28 .. :try_end_2c} :catchall_2d
+
+    return-wide v0
+
+    .line 696
+    :catchall_2d
+    move-exception p0
+
+    .line 697
+    return-wide v1
 .end method
 
 .method public static resetAutoLoadMoreState(Ljava/lang/Object;)V
     .registers 3
 
-    .line 489
+    .line 461
     if-nez p0, :cond_3
 
-    .line 490
     return-void
 
-    .line 492
+    .line 462
     :cond_3
     sget-object v0, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
 
     monitor-enter v0
 
-    .line 493
+    .line 463
     :try_start_6
     sget-object v1, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 494
+    .line 464
     monitor-exit v0
 
-    .line 495
+    .line 465
     return-void
 
-    .line 494
+    .line 464
     :catchall_d
     move-exception p0
 
@@ -4437,7 +5813,7 @@
         }
     .end annotation
 
-    .line 465
+    .line 441
     const/4 v0, 0x0
 
     if-eqz p2, :cond_19
@@ -4448,21 +5824,21 @@
 
     if-nez p2, :cond_19
 
-    .line 466
+    .line 442
     if-eqz p0, :cond_18
 
-    .line 467
+    .line 443
     sget-object p1, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
 
     monitor-enter p1
 
-    .line 468
+    .line 444
     :try_start_e
     sget-object p2, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
 
     invoke-virtual {p2, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 469
+    .line 445
     monitor-exit p1
 
     goto :goto_18
@@ -4476,18 +5852,17 @@
 
     throw p0
 
-    .line 471
+    .line 447
     :cond_18
     :goto_18
     return v0
 
-    .line 473
+    .line 449
     :cond_19
     if-eqz p0, :cond_4d
 
     if-eqz p1, :cond_4d
 
-    .line 475
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
     move-result p1
@@ -4498,13 +5873,13 @@
 
     goto :goto_4d
 
-    .line 480
+    .line 452
     :cond_26
     sget-object p1, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
 
     monitor-enter p1
 
-    .line 481
+    .line 453
     :try_start_29
     sget-object p2, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
 
@@ -4514,7 +5889,7 @@
 
     check-cast p2, Ljava/lang/Integer;
 
-    .line 482
+    .line 454
     if-nez p2, :cond_35
 
     move p2, v0
@@ -4531,7 +5906,7 @@
 
     add-int/2addr p2, p3
 
-    .line 483
+    .line 455
     sget-object p4, Lapp/patches/ui/PlayerFeedFilterHelper;->sEmptyPageStreaks:Ljava/util/WeakHashMap;
 
     invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -4540,20 +5915,19 @@
 
     invoke-virtual {p4, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 484
-    monitor-exit p1
-
-    .line 485
+    .line 456
     const/4 p0, 0x3
 
-    if-gt p2, p0, :cond_49
+    if-gt p2, p0, :cond_48
 
     move v0, p3
 
-    :cond_49
+    :cond_48
+    monitor-exit p1
+
     return v0
 
-    .line 484
+    .line 457
     :catchall_4a
     move-exception p0
 
@@ -4563,7 +5937,7 @@
 
     throw p0
 
-    .line 477
+    .line 450
     :cond_4d
     :goto_4d
     return v0

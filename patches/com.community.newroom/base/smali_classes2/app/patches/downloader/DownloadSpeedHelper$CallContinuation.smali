@@ -50,13 +50,13 @@
         }
     .end annotation
 
-    .line 77
+    .line 86
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 78
+    .line 87
     iput-object p1, p0, Lapp/patches/downloader/DownloadSpeedHelper$CallContinuation;->future:Ljava/util/concurrent/CompletableFuture;
 
-    .line 79
+    .line 88
     return-void
 .end method
 
@@ -65,7 +65,7 @@
 .method public getContext()Lkotlin/coroutines/CoroutineContext;
     .locals 1
 
-    .line 83
+    .line 92
     sget-object v0, Lkotlin/coroutines/EmptyCoroutineContext;->INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
 
     return-object v0
@@ -74,11 +74,11 @@
 .method public resumeWith(Ljava/lang/Object;)V
     .locals 1
 
-    .line 88
+    .line 97
     iget-object v0, p0, Lapp/patches/downloader/DownloadSpeedHelper$CallContinuation;->future:Ljava/util/concurrent/CompletableFuture;
 
     invoke-virtual {v0, p1}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
 
-    .line 89
+    .line 98
     return-void
 .end method

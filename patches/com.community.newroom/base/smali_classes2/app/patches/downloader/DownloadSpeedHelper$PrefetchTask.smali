@@ -26,24 +26,13 @@
 
 .field final epTo:I
 
-.field final epoch:J
+.field final handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
 .field final key:Ljava/lang/String;
 
 .field final looseKey:Ljava/lang/String;
 
 .field final pagerMode:I
-
-.field final promise:Ljava/util/concurrent/CompletableFuture;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/concurrent/CompletableFuture<",
-            "Lcom/tn/lib/net/bean/BaseDto<",
-            "Lcom/transsnet/downloader/bean/DownloadListBean;",
-            ">;>;"
-        }
-    .end annotation
-.end field
 
 .field final res:I
 
@@ -59,104 +48,55 @@
 
 
 # direct methods
-.method constructor <init>(JLjava/lang/String;Ljava/lang/String;IIIIIIIIILjava/lang/String;Ljava/lang/String;Ljava/util/concurrent/CompletableFuture;)V
-    .locals 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(J",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            "IIIIIIIII",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            "Ljava/util/concurrent/CompletableFuture<",
-            "Lcom/tn/lib/net/bean/BaseDto<",
-            "Lcom/transsnet/downloader/bean/DownloadListBean;",
-            ">;>;)V"
-        }
-    .end annotation
+.method constructor <init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIILjava/lang/String;Ljava/lang/String;Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;)V
+    .locals 0
 
-    .line 971
-    move-object v0, p0
-
+    .line 965
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 972
-    move-wide v1, p1
+    .line 966
+    iput-object p1, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->subjectId:Ljava/lang/String;
 
-    iput-wide v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epoch:J
+    .line 967
+    iput-object p2, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPage:Ljava/lang/String;
+
+    .line 968
+    iput p3, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPerPage:I
+
+    .line 969
+    iput p4, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->all:I
+
+    .line 970
+    iput p5, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->startPos:I
+
+    .line 971
+    iput p6, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->endPos:I
+
+    .line 972
+    iput p7, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->pagerMode:I
 
     .line 973
-    move-object v1, p3
-
-    iput-object v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->subjectId:Ljava/lang/String;
+    iput p8, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->res:I
 
     .line 974
-    move-object v1, p4
-
-    iput-object v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPage:Ljava/lang/String;
+    iput p9, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->se:I
 
     .line 975
-    move v1, p5
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPerPage:I
+    iput p10, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epFrom:I
 
     .line 976
-    move v1, p6
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->all:I
+    iput p11, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epTo:I
 
     .line 977
-    move v1, p7
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->startPos:I
+    iput-object p12, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
 
     .line 978
-    move v1, p8
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->endPos:I
+    iput-object p13, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
 
     .line 979
-    move v1, p9
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->pagerMode:I
+    iput-object p14, p0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
     .line 980
-    move v1, p10
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->res:I
-
-    .line 981
-    move v1, p11
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->se:I
-
-    .line 982
-    move v1, p12
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epFrom:I
-
-    .line 983
-    move/from16 v1, p13
-
-    iput v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epTo:I
-
-    .line 984
-    move-object/from16 v1, p14
-
-    iput-object v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
-
-    .line 985
-    move-object/from16 v1, p15
-
-    iput-object v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
-
-    .line 986
-    move-object/from16 v1, p16
-
-    iput-object v1, v0, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
-
-    .line 987
     return-void
 .end method
 
@@ -165,67 +105,126 @@
 .method public run()V
     .locals 29
 
-    .line 992
+    .line 985
     move-object/from16 v1, p0
 
     const/4 v2, 0x0
 
     :try_start_0
-    iget-wide v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epoch:J
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$100()Ljava/util/concurrent/atomic/AtomicLong;
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
 
-    move-result-object v0
+    invoke-virtual {v0}, Ljava/util/concurrent/CompletableFuture;->isDone()Z
 
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v5
-
-    cmp-long v0, v3, v5
-
-    if-eqz v0, :cond_1
-
-    .line 993
-    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
-
-    invoke-virtual {v0, v2}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+    move-result v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1021
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
+    if-eqz v0, :cond_1
+
+    .line 1020
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v0
 
     iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
 
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
     invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    .line 1022
+    .line 1021
     iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
 
     if-eqz v0, :cond_0
 
-    .line 1023
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
+    .line 1022
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v0
 
     iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
 
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
     invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    .line 994
+    .line 986
     :cond_0
     return-void
 
-    .line 996
+    .line 988
     :cond_1
     :try_start_1
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
+
+    invoke-static {v0}, Lapp/patches/downloader/DownloadSpeedHelper;->access$200(Ljava/lang/String;)Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;
+
+    move-result-object v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    .line 989
+    nop
+
+    .line 993
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    .line 989
+    if-eqz v0, :cond_3
+
+    .line 990
+    :try_start_2
+    iget-object v3, v3, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
+
+    invoke-virtual {v3, v0}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    .line 1020
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
+
+    move-result-object v0
+
+    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
+
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 1021
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
+
+    if-eqz v0, :cond_2
+
+    .line 1022
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
+
+    move-result-object v0
+
+    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
+
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 991
+    :cond_2
+    return-void
+
+    .line 993
+    :cond_3
+    :try_start_3
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->started:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+
+    .line 994
     sget-object v0, Lzg/c;->e:Lzg/c$a;
 
     invoke-virtual {v0}, Lzg/c$a;->a()Lzg/c;
@@ -242,7 +241,7 @@
 
     check-cast v3, Lqy/a;
 
-    .line 997
+    .line 995
     iget-object v4, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->subjectId:Ljava/lang/String;
 
     iget-object v5, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPage:Ljava/lang/String;
@@ -267,258 +266,271 @@
 
     const/4 v15, 0x0
 
-    invoke-static/range {v3 .. v15}, Lapp/patches/downloader/DownloadSpeedHelper;->access$200(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIIIZ)Lcom/tn/lib/net/bean/BaseDto;
+    invoke-static/range {v3 .. v15}, Lapp/patches/downloader/DownloadSpeedHelper;->access$300(Lqy/a;Ljava/lang/String;Ljava/lang/String;IIIIIIIIIZ)Lcom/tn/lib/net/bean/BaseDto;
+
+    move-result-object v16
+
+    .line 1009
+    if-eqz v16, :cond_5
+
+    const-string v0, "0"
+
+    invoke-virtual/range {v16 .. v16}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    invoke-virtual/range {v16 .. v16}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
     move-result-object v0
 
+    if-eqz v0, :cond_5
+
+    .line 1010
+    invoke-static/range {v16 .. v16}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400(Lcom/tn/lib/net/bean/BaseDto;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
     .line 1011
-    if-eqz v0, :cond_3
+    invoke-virtual/range {v16 .. v16}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
-    const-string v3, "0"
+    move-result-object v0
 
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getCode()Ljava/lang/String;
+    check-cast v0, Lcom/transsnet/downloader/bean/DownloadListBean;
 
-    move-result-object v4
+    invoke-virtual {v0}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result-object v0
 
-    move-result v3
+    if-eqz v0, :cond_5
 
-    if-eqz v3, :cond_3
+    invoke-virtual/range {v16 .. v16}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+    move-result-object v0
 
-    move-result-object v3
+    check-cast v0, Lcom/transsnet/downloader/bean/DownloadListBean;
 
-    if-eqz v3, :cond_3
+    invoke-virtual {v0}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
 
     .line 1012
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
+    invoke-virtual/range {v16 .. v16}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v0
 
-    check-cast v3, Lcom/transsnet/downloader/bean/DownloadListBean;
-
-    invoke-virtual {v3}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_3
-
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Lcom/transsnet/downloader/bean/DownloadListBean;
-
-    invoke-virtual {v3}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
-
-    move-result-object v3
-
-    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
-
-    move-result v3
-
-    if-nez v3, :cond_3
-
-    .line 1013
-    invoke-virtual {v0}, Lcom/tn/lib/net/bean/BaseDto;->getData()Ljava/lang/Object;
-
-    move-result-object v3
-
-    move-object/from16 v17, v3
+    move-object/from16 v17, v0
 
     check-cast v17, Lcom/transsnet/downloader/bean/DownloadListBean;
 
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->subjectId:Ljava/lang/String;
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->subjectId:Ljava/lang/String;
 
-    iget-object v4, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPage:Ljava/lang/String;
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPage:Ljava/lang/String;
 
-    iget v5, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPerPage:I
+    iget v4, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->resolvedPerPage:I
 
-    iget v6, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->all:I
+    iget v5, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->all:I
 
-    iget v7, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->startPos:I
+    iget v6, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->startPos:I
 
-    iget v8, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->endPos:I
+    iget v7, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->endPos:I
 
-    iget v9, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->pagerMode:I
+    iget v8, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->pagerMode:I
 
-    iget v10, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->res:I
+    iget v9, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->res:I
 
-    iget v11, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->se:I
+    iget v10, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->se:I
 
-    iget v12, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epFrom:I
+    iget v11, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epFrom:I
 
-    iget v13, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epTo:I
+    iget v12, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->epTo:I
 
-    move-object/from16 v16, v0
+    move-object/from16 v18, v0
 
-    move-object/from16 v18, v3
+    move-object/from16 v19, v3
 
-    move-object/from16 v19, v4
+    move/from16 v20, v4
 
-    move/from16 v20, v5
+    move/from16 v21, v5
 
-    move/from16 v21, v6
+    move/from16 v22, v6
 
-    move/from16 v22, v7
+    move/from16 v23, v7
 
-    move/from16 v23, v8
+    move/from16 v24, v8
 
-    move/from16 v24, v9
+    move/from16 v25, v9
 
-    move/from16 v25, v10
+    move/from16 v26, v10
 
-    move/from16 v26, v11
+    move/from16 v27, v11
 
-    move/from16 v27, v12
+    move/from16 v28, v12
 
-    move/from16 v28, v13
+    invoke-static/range {v16 .. v28}, Lapp/patches/downloader/DownloadSpeedHelper;->access$500(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
 
-    invoke-static/range {v16 .. v28}, Lapp/patches/downloader/DownloadSpeedHelper;->access$300(Lcom/tn/lib/net/bean/BaseDto;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Ljava/lang/String;IIIIIIIII)V
+    move-object/from16 v0, v16
 
-    .line 1014
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
+    .line 1013
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    iget-object v3, v3, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
 
     invoke-virtual {v3, v0}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    .line 1021
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
-
-    move-result-object v0
-
-    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
-
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
-
-    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    .line 1022
-    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
-
-    if-eqz v0, :cond_2
-
-    .line 1023
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
-
-    move-result-object v0
-
-    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
-
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
-
-    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    .line 1015
-    :cond_2
-    return-void
-
-    .line 1017
-    :cond_3
-    :try_start_2
-    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
-
-    invoke-virtual {v0, v2}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
-
-    .line 1021
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
-
-    move-result-object v0
-
-    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
-
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
-
-    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    .line 1022
-    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
-
-    if-eqz v0, :cond_4
-
-    .line 1023
-    goto :goto_0
-
-    .line 1018
-    :catchall_0
-    move-exception v0
-
-    .line 1019
-    :try_start_3
-    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
-
-    invoke-virtual {v0, v2}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
     :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 1021
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
+    .line 1020
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v0
 
     iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
 
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
     invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    .line 1022
+    .line 1021
     iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
 
     if-eqz v0, :cond_4
 
-    .line 1023
-    :goto_0
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
+    .line 1022
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v0
 
     iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
 
-    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
     invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    .line 1026
+    .line 1014
     :cond_4
     return-void
 
+    .line 1016
+    :cond_5
+    :try_start_4
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-virtual {v0, v2}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    .line 1020
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
+
+    move-result-object v0
+
+    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
+
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
     .line 1021
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
+
+    if-eqz v0, :cond_6
+
+    .line 1022
+    goto :goto_0
+
+    .line 1017
+    :catchall_0
+    move-exception v0
+
+    .line 1018
+    :try_start_5
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;->promise:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-virtual {v0, v2}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
+
+    .line 1020
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
+
+    move-result-object v0
+
+    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
+
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 1021
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
+
+    if-eqz v0, :cond_6
+
+    .line 1022
+    :goto_0
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
+
+    move-result-object v0
+
+    iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
+
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
+
+    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 1025
+    :cond_6
+    return-void
+
+    .line 1020
     :catchall_1
     move-exception v0
 
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v2
 
     iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->key:Ljava/lang/String;
 
-    iget-object v4, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
+    iget-object v4, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
     invoke-virtual {v2, v3, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    .line 1022
+    .line 1021
     iget-object v2, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
 
-    if-eqz v2, :cond_5
+    if-eqz v2, :cond_7
 
-    .line 1023
-    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$400()Ljava/util/concurrent/ConcurrentHashMap;
+    .line 1022
+    invoke-static {}, Lapp/patches/downloader/DownloadSpeedHelper;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v2
 
     iget-object v3, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->looseKey:Ljava/lang/String;
 
-    iget-object v4, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->promise:Ljava/util/concurrent/CompletableFuture;
+    iget-object v4, v1, Lapp/patches/downloader/DownloadSpeedHelper$PrefetchTask;->handle:Lapp/patches/downloader/DownloadSpeedHelper$InFlightHandle;
 
     invoke-virtual {v2, v3, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    .line 1025
-    :cond_5
+    .line 1024
+    :cond_7
     throw v0
 .end method

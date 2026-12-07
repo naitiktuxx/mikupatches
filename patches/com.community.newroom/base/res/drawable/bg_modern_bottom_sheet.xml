@@ -2,7 +2,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#33FFFFFF" />
+            <solid android:color="#1AFFFFFF" />
             <corners
                 android:topLeftRadius="20.0dp"
                 android:topRightRadius="20.0dp" />
@@ -10,7 +10,7 @@
     </item>
     <item android:top="1.0dp">
         <shape android:shape="rectangle">
-            <solid android:color="#14141C" />
+            <solid android:color="@color/bg_01" />
             <corners
                 android:topLeftRadius="20.0dp"
                 android:topRightRadius="20.0dp" />

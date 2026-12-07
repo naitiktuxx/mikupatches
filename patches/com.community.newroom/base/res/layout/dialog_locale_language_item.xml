@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="46.0dp"
-    android:layout_marginBottom="2.0dp"
+    android:layout_height="48.0dp"
+    android:layout_marginBottom="8.0dp"
     android:background="@drawable/bg_modern_sheet_option_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingLeft="14.0dp"
-    android:paddingRight="14.0dp">
+    android:paddingLeft="18.0dp"
+    android:paddingRight="18.0dp">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@id/tv_language"

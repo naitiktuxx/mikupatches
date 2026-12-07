@@ -33,7 +33,7 @@
         android:layout_height="0.75dp"
         android:layout_marginStart="20.0dp"
         android:layout_marginEnd="20.0dp"
-        android:background="#10ffffff" />
+        android:background="#12ffffff" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@id/recycler_view"
@@ -41,15 +41,15 @@
         android:layout_height="wrap_content"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        android:paddingLeft="10.0dp"
-        android:paddingTop="6.0dp"
-        android:paddingRight="10.0dp"
-        android:paddingBottom="6.0dp" />
+        android:paddingLeft="16.0dp"
+        android:paddingTop="12.0dp"
+        android:paddingRight="16.0dp"
+        android:paddingBottom="4.0dp" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@id/tv_cancel"
         android:layout_width="match_parent"
-        android:layout_height="46.0dp"
+        android:layout_height="48.0dp"
         android:layout_marginLeft="16.0dp"
         android:layout_marginTop="4.0dp"
         android:layout_marginRight="16.0dp"

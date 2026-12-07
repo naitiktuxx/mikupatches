@@ -207,7 +207,7 @@ SUBJECT_HEADER_XML = """<?xml version="1.0" encoding="utf-8"?>
         <androidx.appcompat.widget.AppCompatTextView android:tag="tv_subject_description" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
     </LinearLayout>
     <androidx.appcompat.widget.AppCompatTextView android:id="@id/tv_seasons_2" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <View android:id="@id/v_detail_hot_zone" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/ll_score" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/tvMovieTitle" />
+    <View android:id="@id/v_detail_hot_zone" android:background="@null" android:clickable="true" android:focusable="true" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/ll_score" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/tvMovieTitle" />
     <FrameLayout android:id="@id/extension_container" android:background="@color/bg_01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ll_score" />
 </androidx.constraintlayout.widget.ConstraintLayout>
 """
@@ -2097,12 +2097,38 @@ def _patch_for_you_feed(root: Path, verbose: bool) -> int:
 def _patch_download_ui_redesign(root: Path, verbose: bool = False) -> int:
     count = 0
 
-    # 1. Fix episode selection tick disappearing bug (68-byte empty p_v2_ic_download_group_selected -> ic_download_group_selected)
+    # 1. Fix episode selection tick disappearing bug + dim/mark already-downloaded unable rows
     def _transform_dl_adapter_g(s: str) -> str:
-        return s.replace(
+        s = s.replace(
             "sget p2, Lcom/transsnet/downloader/R$mipmap;->p_v2_ic_download_group_selected:I",
             "sget p2, Lcom/transsnet/downloader/R$drawable;->ic_download_group_selected:I",
         )
+        if "0x3ee66666" not in s:
+            s = _sub_regex(
+                s,
+                r"(?P<prefix>invoke-virtual \{p2\}, Lcom/transsion/baselib/db/download/DownloadBean;->isUnable\(\)Z\s+"
+                r"move-result v2\s+const/4 v3, 0x0\s+if-eqz v2, (?P<cond>:cond_[A-Za-z0-9_]+)\s+"
+                r"sget v2, Lcom/transsnet/downloader/R\$drawable;->selector_download_group_check:I\s+"
+                r"invoke-virtual \{v0, v2\}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource\(I\)V\s+"
+                r"iget-object v2, p1, Landroidx/recyclerview/widget/RecyclerView\$b0;->itemView:Landroid/view/View;\s+)"
+                r"invoke-virtual \{v2, v3\}, Landroid/view/View;->setClickable\(Z\)V\s+"
+                r"(?P<mid>invoke-virtual \{v0, v3\}, Landroid/view/View;->setSelected\(Z\)V\s+"
+                r"invoke-virtual \{v0, v3\}, Landroid/view/View;->setEnabled\(Z\)V\s+"
+                r"goto :goto_[A-Za-z0-9_]+\s+"
+                r"(?P=cond))\s+invoke-virtual \{v0, v1\}, Landroid/view/View;->setEnabled\(Z\)V",
+                r"\g<prefix>const/4 v4, 0x0\n\n    "
+                r"invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n\n    "
+                r"invoke-virtual {v2, v3}, Landroid/view/View;->setClickable(Z)V\n\n    "
+                r"const v4, 0x3ee66666    # 0.45f\n\n    "
+                r"invoke-virtual {v2, v4}, Landroid/view/View;->setAlpha(F)V\n\n    "
+                r"\g<mid>\n\n    "
+                r"iget-object v2, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;\n\n    "
+                r"const/high16 v4, 0x3f800000    # 1.0f\n\n    "
+                r"invoke-virtual {v2, v4}, Landroid/view/View;->setAlpha(F)V\n\n    "
+                r"invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V",
+                label="DownloadGroupAdapter dim & disable already-downloaded items",
+            )
+        return s
 
     if _patch_file(
         root,
@@ -2351,10 +2377,9 @@ def _patch_download_ui_redesign(root: Path, verbose: bool = False) -> int:
             "    invoke-virtual {v6}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getEpNum()I\n\n"
             "    move-result v4\n\n"
             "    :cond_check_maxep\n"
+            "    if-gtz v4, :cond_ep_ready\n\n"
             "    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getMaxEp()I\n\n"
-            "    move-result v5\n\n"
-            "    if-ge v4, v5, :cond_ep_ready\n\n"
-            "    move v4, v5\n\n"
+            "    move-result v4\n\n"
             "    :cond_ep_ready\n"
             "    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getSe()I\n\n"
             "    move-result v3\n\n"
@@ -2765,7 +2790,7 @@ def _patch_download_ui_redesign(root: Path, verbose: bool = False) -> int:
             r":cond_d1_set_lp\n    "
             r"invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V\n\n    "
             r":cond_d1_lp_done\n    "
-            r"const/16 v1, 0x8\n\n    "
+            r"const/16 v1, 0x4\n\n    "
             r"invoke-static {v1}, Ldk/a;->b(I)I\n\n    "
             r"move-result v1\n\n    "
             r"const/4 v2, 0x0\n\n    "
@@ -2780,7 +2805,8 @@ def _patch_download_ui_redesign(root: Path, verbose: bool = False) -> int:
             r"check-cast v0, Landroid/widget/TextView;\n\n    "
             r"const v1, -0x2f2b24\n\n    "
             r"invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V\n\n    "
-            r":cond_d1_tv_color\n    ",
+            r":cond_d1_tv_color\n    "
+            r"const/16 v1, 0x8\n\n    ",
             label="DownloadGridTabAdapter readable text color",
         )
         return s

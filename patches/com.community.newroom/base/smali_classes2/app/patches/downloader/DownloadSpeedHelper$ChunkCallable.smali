@@ -20,8 +20,9 @@
     value = {
         "Ljava/lang/Object;",
         "Ljava/util/concurrent/Callable<",
-        "Ljava/lang/Object;",
-        ">;"
+        "Ljava/util/List<",
+        "Lcom/transsion/moviedetailapi/DownloadItem;",
+        ">;>;"
     }
 .end annotation
 
@@ -34,6 +35,8 @@
 .field final chunkFrom:I
 
 .field final chunkTo:I
+
+.field final errorHolder:[Z
 
 .field final holder:[Lcom/tn/lib/net/bean/BaseDto;
     .annotation system Ldalvik/annotation/Signature;
@@ -56,7 +59,7 @@
 
 
 # direct methods
-.method constructor <init>(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;)V
+.method constructor <init>(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[Z)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -66,50 +69,77 @@
             "IIIIII[",
             "Lcom/tn/lib/net/bean/BaseDto<",
             "Lcom/transsnet/downloader/bean/DownloadListBean;",
-            ">;)V"
+            ">;[Z)V"
         }
     .end annotation
 
-    .line 764
+    .line 757
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 765
+    .line 758
     iput-object p1, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->api:Lqy/a;
 
-    .line 766
+    .line 759
     iput-object p2, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->subjectId:Ljava/lang/String;
 
-    .line 767
+    .line 760
     iput p3, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->all:I
 
-    .line 768
+    .line 761
     iput p4, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->pagerMode:I
 
-    .line 769
+    .line 762
     iput p5, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->resolution:I
 
-    .line 770
+    .line 763
     iput p6, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->se:I
 
-    .line 771
+    .line 764
     iput p7, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->chunkFrom:I
 
-    .line 772
+    .line 765
     iput p8, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->chunkTo:I
 
-    .line 773
+    .line 766
     iput-object p9, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->holder:[Lcom/tn/lib/net/bean/BaseDto;
 
-    .line 774
+    .line 767
+    iput-object p10, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->errorHolder:[Z
+
+    .line 768
     return-void
 .end method
 
 
 # virtual methods
-.method public call()Ljava/lang/Object;
-    .locals 9
+.method public bridge synthetic call()Ljava/lang/Object;
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
 
-    .line 778
+    .line 735
+    invoke-virtual {p0}, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->call()Ljava/util/List;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public call()Ljava/util/List;
+    .locals 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lcom/transsion/moviedetailapi/DownloadItem;",
+            ">;"
+        }
+    .end annotation
+
+    .line 772
     iget-object v0, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->api:Lqy/a;
 
     iget-object v1, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->subjectId:Ljava/lang/String;
@@ -128,7 +158,9 @@
 
     iget-object v8, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->holder:[Lcom/tn/lib/net/bean/BaseDto;
 
-    invoke-static/range {v0 .. v8}, Lapp/patches/downloader/DownloadSpeedHelper;->access$000(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;)Ljava/util/List;
+    iget-object v9, p0, Lapp/patches/downloader/DownloadSpeedHelper$ChunkCallable;->errorHolder:[Z
+
+    invoke-static/range {v0 .. v9}, Lapp/patches/downloader/DownloadSpeedHelper;->access$000(Lqy/a;Ljava/lang/String;IIIIII[Lcom/tn/lib/net/bean/BaseDto;[Z)Ljava/util/List;
 
     move-result-object v0
 

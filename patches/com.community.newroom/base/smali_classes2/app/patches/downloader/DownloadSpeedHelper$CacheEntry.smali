@@ -40,16 +40,16 @@
         }
     .end annotation
 
-    .line 110
+    .line 114
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 111
+    .line 115
     iput-object p1, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
 
-    .line 112
+    .line 116
     iput-wide p2, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->timestampMs:J
 
-    .line 113
+    .line 117
     return-void
 .end method
 
@@ -58,7 +58,7 @@
 .method isExpired(J)Z
     .locals 2
 
-    .line 116
+    .line 120
     iget-wide v0, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->timestampMs:J
 
     sub-long/2addr p1, v0

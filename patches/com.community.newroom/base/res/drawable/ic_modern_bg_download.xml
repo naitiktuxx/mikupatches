@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64.0dp"
+    android:height="64.0dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Squircle Miku Crimson-tinted glass container -->
+    <path
+        android:fillColor="#24E50914"
+        android:pathData="M20,4 L44,4 C53,4 60,11 60,20 L60,44 C60,53 53,60 44,60 L20,60 C11,60 4,53 4,44 L4,20 C4,11 11,4 20,4 Z" />
+    <!-- Subtle inner hairline ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="1.2"
+        android:strokeColor="#48E50914"
+        android:pathData="M20,5.2 L44,5.2 C52.2,5.2 58.8,11.8 58.8,20 L58.8,44 C58.8,52.2 52.2,58.8 44,58.8 L20,58.8 C11.8,58.8 5.2,52.2 5.2,44 L5.2,20 C5.2,11.8 11.8,5.2 20,5.2 Z" />
+    <!-- Download arrow shaft and head in bright crimson-white contrast -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFE50914"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,19 L32,37 M24.5,30.5 L32,38 L39.5,30.5" />
+    <!-- Tray base -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFF5F5F7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20,39 L20,42 C20,44.2 21.8,46 24,46 L40,46 C42.2,46 44,44.2 44,42 L44,39" />
+</vector>

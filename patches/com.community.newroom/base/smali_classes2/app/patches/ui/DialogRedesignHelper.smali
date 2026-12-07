@@ -90,7 +90,13 @@
     invoke-virtual {p0, v0}, Landroid/view/Window;->setStatusBarColor(I)V
 
     .line 181
-    const v1, -0xf5f5f4
+    invoke-virtual {p0}, Landroid/view/Window;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->resolveSheetBgColor(Landroid/content/Context;)I
+
+    move-result v1
 
     invoke-virtual {p0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
 
@@ -144,6 +150,8 @@
     move-result-object p0
 
     invoke-static {p0}, Lapp/patches/ui/DialogRedesignHelper;->configureBottomSheetContainer(Landroid/view/View;)V
+
+    invoke-static {p0}, Lapp/patches/ui/DialogRedesignHelper;->applySheetSurface(Landroid/view/View;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -932,5 +940,103 @@
 
     .line 169
     :cond_0
+    return-void
+.end method
+
+.method private static resolveSheetBgColor(Landroid/content/Context;)I
+    .locals 4
+
+    if-eqz p0, :cond_fallback
+
+    :try_start_0
+    const-string v0, "app.patches.ui.OledModeHelper"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v1, "resolveBgColor"
+
+    const-class v2, Landroid/content/Context;
+
+    filled-new-array {v2}, [Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    filled-new-array {p0}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    instance-of v1, v0, Ljava/lang/Integer;
+
+    if-eqz v1, :cond_fallback
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p0
+
+    :catchall_0
+    move-exception v0
+
+    :cond_fallback
+    const p0, -0xf4f4f1
+
+    return p0
+.end method
+
+.method public static applySheetSurface(Landroid/view/View;)V
+    .locals 4
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    :try_start_0
+    const-string v0, "app.patches.ui.OledModeHelper"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v1, "applySurface"
+
+    const-class v2, Landroid/view/View;
+
+    filled-new-array {v2}, [Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    filled-new-array {p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
     return-void
 .end method

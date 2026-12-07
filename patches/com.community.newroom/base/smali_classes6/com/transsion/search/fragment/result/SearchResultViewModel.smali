@@ -13,6 +13,8 @@
 
 .field private f:I
 
+.field public g:Ljava/lang/String;
+
 
 # direct methods
 .method public constructor <init>(Landroid/app/Application;)V
@@ -172,7 +174,9 @@
 
     check-cast v6, Lcom/transsion/moviedetailapi/bean/Subject;
 
-    invoke-static {v6}, Lcom/miku/filter/SearchMovieFilter;->isMovieOrSeries(Lcom/transsion/moviedetailapi/bean/Subject;)Z
+    iget-object v4, p0, Lcom/transsion/search/fragment/result/SearchResultViewModel;->g:Ljava/lang/String;
+
+    invoke-static {v1, v6, v4}, Lcom/miku/filter/SearchMovieFilter;->shouldKeepSearchSubject(Lcom/transsion/search/bean/SearchList;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;)Z
 
     move-result v3
 
@@ -389,6 +393,8 @@
     const-string v0, "keyword"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/transsion/search/fragment/result/SearchResultViewModel;->g:Ljava/lang/String;
 
     invoke-static {p0}, Landroidx/lifecycle/u0;->a(Landroidx/lifecycle/t0;)Lkotlinx/coroutines/n0;
 

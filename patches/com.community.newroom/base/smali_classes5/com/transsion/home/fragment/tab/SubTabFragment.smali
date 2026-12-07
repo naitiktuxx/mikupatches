@@ -1210,6 +1210,10 @@
 
     invoke-static {p1, v2, v0}, Lcom/transsion/home/fragment/tab/HomePreferencesUiHelperKt;->f(Ljava/lang/String;Lcom/transsion/home/viewmodel/HomePreferencesViewModel;Ljava/util/List;)V
 
+    invoke-static {v0}, Lcom/miku/filter/HomeAndFilterGuard;->filterOperateItems(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v0
+
     iget-object p1, p0, Lcom/transsion/home/fragment/tab/SubTabFragment;->h:Lcom/transsion/home/adapter/suboperate/SubTabAdapter;
 
     if-eqz p1, :cond_5
@@ -1493,6 +1497,10 @@
     move-result-object p1
 
     if-eqz p1, :cond_1
+
+    invoke-static {p1}, Lcom/miku/filter/HomeAndFilterGuard;->filterOperateItems(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object p1
 
     check-cast p1, Ljava/util/Collection;
 

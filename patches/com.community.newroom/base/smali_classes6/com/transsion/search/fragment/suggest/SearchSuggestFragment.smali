@@ -519,6 +519,14 @@
 
     move-result-object p1
 
+    invoke-static {p1}, Lcom/miku/filter/SearchMovieFilter;->filterSuggestEntities(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lcom/miku/filter/NsfwFilter;->filterSuggestEntities(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object p1
+
     check-cast p1, Ljava/util/Collection;
 
     invoke-virtual {v0, p1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V
@@ -874,6 +882,28 @@
 
     iput-object p1, p0, Lcom/transsion/search/fragment/suggest/SearchSuggestFragment;->d:Ljava/lang/String;
 
+    invoke-static {p1}, Lcom/miku/filter/NsfwFilter;->isNsfwText(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_miku_safe
+
+    iget-object v0, p0, Lcom/transsion/search/fragment/suggest/SearchSuggestFragment;->c:Lcom/transsion/search/fragment/suggest/d;
+
+    if-eqz v0, :cond_miku_clear_done
+
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Collection;
+
+    invoke-virtual {v0, v1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V
+
+    :cond_miku_clear_done
+    return-void
+
+    :cond_miku_safe
     invoke-direct {p0}, Lcom/transsion/search/fragment/suggest/SearchSuggestFragment;->i0()Lcom/transsion/search/viewmodel/SearchViewModel;
 
     move-result-object v0

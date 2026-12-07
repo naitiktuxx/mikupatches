@@ -723,8 +723,17 @@
     if-eqz v0, :cond_117
 
     .line 393
-    move-object v0, p0
+    invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
 
+    move-result-object v0
+
+    instance-of v2, v0, Landroid/graphics/drawable/LayerDrawable;
+
+    if-nez v2, :cond_layer_mutated
+
+    return-object p0
+
+    :cond_layer_mutated
     check-cast v0, Landroid/graphics/drawable/LayerDrawable;
 
     .line 394
@@ -761,7 +770,9 @@
 
     .line 398
     :cond_116
-    return-object p0
+    invoke-virtual {v0}, Landroid/graphics/drawable/LayerDrawable;->invalidateSelf()V
+
+    return-object v0
 
     .line 401
     :cond_117

@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="2.0dp"
+    android:layout_marginBottom="8.0dp"
     android:background="@drawable/bg_modern_sheet_option_card"
     android:gravity="center_vertical"
-    android:minHeight="52.0dp"
+    android:minHeight="54.0dp"
     android:orientation="horizontal"
-    android:paddingLeft="14.0dp"
+    android:paddingLeft="18.0dp"
     android:paddingTop="8.0dp"
-    android:paddingRight="14.0dp"
+    android:paddingRight="18.0dp"
     android:paddingBottom="8.0dp">
 
     <LinearLayout
