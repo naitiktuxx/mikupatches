@@ -384,9 +384,9 @@
         if (!Array.isArray(assets) || assets.length === 0) return null;
         const matchesArch = (name) => {
           if (arch === 'armeabi-v7a') {
-            return name.includes('armeabi-v7a') || name.includes('armeabi') || name.includes('armv7');
+            return name.includes('armeabi-v7a') || name.includes('armeabi') || name.includes('armv7') || name.includes('32-bit');
           }
-          return name.includes('arm64-v8a') || name.includes('arm64') || name.includes('aarch64');
+          return name.includes('arm64-v8a') || name.includes('arm64') || name.includes('aarch64') || name.includes('64-bit');
         };
         const findBy = (ext, predicate) =>
           assets.find((a) => {
