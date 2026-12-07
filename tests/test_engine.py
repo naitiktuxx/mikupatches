@@ -2554,11 +2554,13 @@ OFFLINE_DEVICE_99      offline
         self.assertIn("PlayerControlsSyncHelper;->onOnlineLoadingEnded(Ljava/lang/Object;)V", on_loading_end)
         self.assertNotIn("removeCallbacksAndMessages", on_loading_end)
 
-        # Online show/lock/hide wiring in LongVodPlayerView
+        # Online show/lock/hide wiring in LongVodPlayerView & mobile data warning removal
         with open(os.path.join(dir_sync, "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali"), "r", encoding="utf-8") as f:
             lp_smali = f.read()
         self.assertGreaterEqual(lp_smali.count("PlayerControlsSyncHelper;->kickAutoHide(Ljava/lang/Object;)V"), 2)
         self.assertIn("PlayerControlsSyncHelper;->cancelAutoHide(Ljava/lang/Object;)V", lp_smali)
+        self.assertIn("miku_disable_mobile_data_warning", lp_smali)
+        self.assertNotIn("onPrepare2PlayVideo, is mobile , pause video", lp_smali)
 
         # Local player (Portrait/Middle & Landscape) loading end, resume, show/lock, hide wiring in a0
         with open(os.path.join(dir_sync, "smali_classes6/com/transsion/postdetail/layer/local/a0.smali"), "r", encoding="utf-8") as f:
@@ -2643,6 +2645,9 @@ OFFLINE_DEVICE_99      offline
             "smali_classes7/com/transsnet/downloader/dialog/DownloadTaskControlManagerDialog.smali",
             "smali_classes7/com/transsnet/downloader/fragment/DownloadBottomAnalyzeFragment.smali",
             "smali_classes7/com/transsnet/downloader/fragment/DownloadReDetectorAnalysingFragment.smali",
+            "smali_classes7/com/transsnet/downloader/dialog/DownloadReDetectorSaveDialog.smali",
+            "smali_classes7/com/transsnet/downloader/adapter/o.smali",
+            "smali_classes7/com/transsnet/downloader/adapter/q.smali",
             "smali_classes4/com/tn/lib/view/StateView.smali",
             "smali_classes7/ly/g.smali",
         ]
@@ -2752,6 +2757,27 @@ OFFLINE_DEVICE_99      offline
             g_smali = f.read()
             self.assertIn("miku_single_real_speed", g_smali)
             self.assertNotIn('const-string v0, "+"', g_smali)
+        with open(os.path.join(dir_dialogs, "res/layout/layout_download_res_path_setting_content.xml"), "r", encoding="utf-8") as f:
+            save_sheet_xml = f.read()
+            self.assertIn("@drawable/bg_modern_bottom_sheet", save_sheet_xml)
+            self.assertIn("@drawable/bg_modern_sheet_handle", save_sheet_xml)
+            self.assertIn("@drawable/bg_modern_pill_crimson", save_sheet_xml)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/dialog/DownloadReDetectorSaveDialog.smali"), "r", encoding="utf-8") as f:
+            save_smali = f.read()
+            self.assertIn("const/4 v2, -0x2", save_smali)
+            self.assertNotIn("DownloadReDetectorSaveDialog;->x0()I", save_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetWindowChrome(", save_smali)
+            self.assertIn("DialogRedesignHelper;->applySheetSurface(", save_smali)
+            self.assertIn("DialogRedesignHelper;->attachPressBounce(", save_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/adapter/o.smali"), "r", encoding="utf-8") as f:
+            album_adapter_smali = f.read()
+            self.assertIn("miku_save_album_option_style", album_adapter_smali)
+            self.assertIn("v_phone_storage_album_bg", album_adapter_smali)
+            self.assertIn("DialogRedesignHelper;->attachPressBounce(", album_adapter_smali)
+        with open(os.path.join(dir_dialogs, "smali_classes7/com/transsnet/downloader/adapter/q.smali"), "r", encoding="utf-8") as f:
+            sd_adapter_smali = f.read()
+            self.assertIn("miku_save_sdcard_option_style", sd_adapter_smali)
+            self.assertIn("v_sd_bg", sd_adapter_smali)
 
         # Toggle safety: rounded_corners_ui without modern_dialogs_redesign leaves DialogRedesignHelper unapplied
         dir_off = os.path.join(self.temp_dir, "modern_dialogs_off_test")

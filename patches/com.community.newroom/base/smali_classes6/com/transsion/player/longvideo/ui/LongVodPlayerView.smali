@@ -9466,79 +9466,11 @@
 .end method
 
 .method private final n2()Z
-    .locals 5
+    .locals 1
 
-    sget-object v0, Lnh/m;->a:Lnh/m;
+    # miku_disable_mobile_data_warning
+    const/4 v0, 0x0
 
-    invoke-static {}, Lcom/blankj/utilcode/util/Utils;->a()Landroid/app/Application;
-
-    move-result-object v1
-
-    const-string v2, "getApp(...)"
-
-    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {v0, v1}, Lnh/m;->h(Landroid/content/Context;)Z
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x1
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->L:Lgo/c;
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Lgo/c;->j()Z
-
-    move-result v0
-
-    if-ne v0, v2, :cond_0
-
-    iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->h0:Lcom/transsion/player/longvideo/helper/u;
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Lcom/transsion/player/longvideo/helper/u;->v()Z
-
-    move-result v0
-
-    if-ne v0, v2, :cond_0
-
-    move v0, v2
-
-    goto :goto_0
-
-    :cond_0
-    move v0, v1
-
-    :goto_0
-    if-eqz v0, :cond_1
-
-    iget-object v3, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->i:Lcom/transsion/player/longvideo/constants/LongVodContentType;
-
-    sget-object v4, Lcom/transsion/player/longvideo/constants/LongVodContentType;->UGC_VIDEO_ONLINE:Lcom/transsion/player/longvideo/constants/LongVodContentType;
-
-    if-ne v3, v4, :cond_1
-
-    sget-object v0, Lcom/transsion/baselib/report/launch/b;->a:Lcom/transsion/baselib/report/launch/b;
-
-    invoke-virtual {v0}, Lcom/transsion/baselib/report/launch/b;->b()Lcom/tencent/mmkv/MMKV;
-
-    move-result-object v0
-
-    const-string v3, "k_UGC_VIDEO_AUTO_PLAY"
-
-    invoke-virtual {v0, v3, v1}, Lcom/tencent/mmkv/MMKV;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    xor-int/2addr v0, v2
-
-    :cond_1
     return v0
 .end method
 
@@ -10534,50 +10466,9 @@
 .end method
 
 .method private final r0()V
-    .locals 4
+    .locals 0
 
-    sget-object v0, Llg/a;->a:Llg/a$a;
-
-    const-string v1, "LongVodPlayerView"
-
-    const-string v2, "onPrepare2PlayVideo, is mobile , pause video"
-
-    const/4 v3, 0x1
-
-    invoke-virtual {v0, v1, v2, v3}, Llg/a$a;->c(Ljava/lang/String;Ljava/lang/String;Z)V
-
-    iput-boolean v3, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->B:Z
-
-    invoke-direct {p0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->s0()V
-
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    const-string v1, "getContext(...)"
-
-    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v0}, Lcom/transsion/baseui/util/b;->a(Landroid/content/Context;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    invoke-direct {p0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->getScreenHelper()Lcom/transsion/baselib/helper/ScreenRotationHelper;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/transsion/baselib/helper/ScreenRotationHelper;->l()V
-
-    :cond_0
-    iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->h0:Lcom/transsion/player/longvideo/helper/u;
-
-    if-eqz v0, :cond_1
-
-    invoke-virtual {v0}, Lcom/transsion/player/longvideo/helper/u;->q()V
-
-    :cond_1
+    # miku_disable_mobile_data_warning
     return-void
 .end method
 

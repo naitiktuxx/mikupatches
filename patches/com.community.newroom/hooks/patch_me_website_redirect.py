@@ -63,6 +63,25 @@ def apply_hook(decompiled_dir, app_profile, verbose=False):
 
     const-string v7, "{BUTTON_TITLE}"
 
+    invoke-static {{}}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v5
+
+    invoke-virtual {{v5}}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v10, "hi"
+
+    invoke-virtual {{v10, v5}}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_miku_website_en
+
+    const-string v7, "\u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u0935\u0947\u092c\u0938\u093e\u0907\u091f"
+
+    :cond_miku_website_en
     sget v10, Lcom/tn/lib/widget/R$drawable;->ic_me_tv_download_web_link:I
 
     sget v11, Lcom/transsion/baseui/R$drawable;->bg_radius_6_color_white_6p:I

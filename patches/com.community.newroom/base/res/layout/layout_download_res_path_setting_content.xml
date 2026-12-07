@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_modern_bottom_sheet"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingTop="10.0dp"
+    android:paddingBottom="18.0dp">
+
+    <View
+        android:id="@id/v_bottom"
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:layout_width="32.0dp"
+        android:layout_height="3.5dp"
+        android:background="@drawable/bg_modern_sheet_handle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/tv_title"
+        style="@style/style_import_text"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20.0dp"
+        android:layout_marginTop="18.0dp"
+        android:layout_marginEnd="8.0dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/download_save_to"
+        android:textColor="@color/text_01"
+        android:textSize="17.0sp"
+        app:layout_constraintEnd_toStartOf="@id/iv_close"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@id/iv_close"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:layout_marginEnd="14.0dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="6.0dp"
+        android:scaleType="centerInside"
+        android:src="@mipmap/icon_download_light_close"
+        android:tint="#ff8e8e93"
+        app:layout_constraintBottom_toBottomOf="@id/tv_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_title" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@id/recycler_view"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14.0dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="4.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_title" />
+
+    <View
+        android:id="@id/line"
+        android:layout_width="0.0dp"
+        android:layout_height="0.75dp"
+        android:layout_marginStart="20.0dp"
+        android:layout_marginTop="2.0dp"
+        android:layout_marginEnd="20.0dp"
+        android:background="#12ffffff"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/recycler_view" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/tv_btn_confirm"
+        android:layout_width="0.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="14.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:background="@drawable/bg_modern_pill_crimson"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/confirm"
+        android:textColor="#ffffffff"
+        android:textSize="15.0sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/line" />
+
+    <View
+        android:id="@id/v_loading_intercept"
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:clickable="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/tv_btn_confirm"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_title" />
+
+    <com.noober.background.view.BLFrameLayout
+        android:id="@id/fl_loading"
+        android:layout_width="136.0dp"
+        android:layout_height="136.0dp"
+        android:layout_marginTop="12.0dp"
+        android:visibility="gone"
+        app:bl_corners_radius="20.0dp"
+        app:bl_solid_color="#e6111216"
+        app:bl_stroke_color="#1affffff"
+        app:bl_stroke_width="0.75dp"
+        app:layout_constraintBottom_toBottomOf="@id/tv_btn_confirm"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_title">
+
+        <com.tn.lib.view.CircleProgressBar
+            android:id="@id/progress_bar"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="28.0dp"
+            app:progressBgColor="#26ffffff"
+            app:progressMax="100"
+            app:progressRadius="21.0dp"
+            app:progressRingsColor="#ffe50914"
+            app:progressStrokesWidth="3.5dp" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@id/tv_progress"
+            style="@style/style_medium_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="42.0dp"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="12.0sp" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@id/tv_tips"
+            style="@style/style_medium_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center|bottom"
+            android:layout_marginBottom="18.0dp"
+            android:text="@string/download_save_ing"
+            android:textColor="#ffebebef"
+            android:textSize="13.0sp" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@id/iv_save_close"
+            android:layout_width="24.0dp"
+            android:layout_height="24.0dp"
+            android:layout_gravity="end|top"
+            android:layout_marginTop="8.0dp"
+            android:layout_marginEnd="8.0dp"
+            android:padding="4.0dp"
+            android:tint="#ff8e8e93"
+            android:visibility="gone"
+            app:srcCompat="@mipmap/icon_download_light_close" />
+    </com.noober.background.view.BLFrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

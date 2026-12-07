@@ -1226,6 +1226,28 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
                 r"\g<1>invoke-static {p0}, Lapp/patches/ui/PlayerControlsSyncHelper;->cancelAutoHide(Ljava/lang/Object;)V\n\n    \g<2>",
                 label="x0 cancelAutoHide",
             )
+        if "# miku_disable_mobile_data_warning" not in s:
+            if ".method private final n2()Z" in s:
+                s = _replace_method(
+                    s,
+                    ".method private final n2()Z",
+                    ".method private final n2()Z\n"
+                    "    .locals 1\n\n"
+                    "    # miku_disable_mobile_data_warning\n"
+                    "    const/4 v0, 0x0\n\n"
+                    "    return v0\n"
+                    ".end method",
+                )
+            if ".method private final r0()V" in s:
+                s = _replace_method(
+                    s,
+                    ".method private final r0()V",
+                    ".method private final r0()V\n"
+                    "    .locals 0\n\n"
+                    "    # miku_disable_mobile_data_warning\n"
+                    "    return-void\n"
+                    ".end method",
+                )
         return s
 
     if _patch_file(
@@ -2204,13 +2226,31 @@ def _patch_download_ui_redesign(root: Path, verbose: bool = False) -> int:
         "movie_detail_favorite_open_toast": "Added to watchlist",
         "movie_detail_favorite_cancel_toast": "Removed from watchlist",
     }
+    string_replacements_hi = {
+        "str_download_dialog_title": "आपका डाउनलोड प्राप्त किया जा रहा है",
+        "resource_detector": "आपका डाउनलोड प्राप्त किया जा रहा है",
+        "resources_detector": "आपका डाउनलोड प्राप्त किया जा रहा है",
+        "download_analyzing": "सर्वर से आपका अनुरोधित वीडियो प्राप्त किया जा रहा है...",
+        "analysing_from": "स्ट्रीम प्राप्त की जा रही है",
+        "long_vod_analysing_from": "स्ट्रीम प्राप्त की जा रही है",
+        "str_downloading_tips": "बैकग्राउंड में ऑफ़लाइन सहेजे जाने के दौरान तुरंत चलाएं।",
+        "str_downloading_tips_new": "बैकग्राउंड में ऑफ़लाइन सहेजे जाने के दौरान तुरंत चलाएं।",
+        "download_play_guide": "जब यह बैकग्राउंड में डाउनलोड हो रहा हो तब तुरंत देखना शुरू करें",
+        "movie_detail_favorite_open_toast": "वॉचलिस्ट में जोड़ा गया",
+        "movie_detail_favorite_cancel_toast": "वॉचलिस्ट से हटाया गया",
+    }
     res_dir = root / "res"
     if res_dir.exists():
         for spath in res_dir.rglob("strings.xml"):
             if "values" in spath.parent.name:
                 txt = spath.read_text(encoding="utf-8")
                 orig = txt
-                for key, new_val in string_replacements.items():
+                locale_map = (
+                    string_replacements_hi
+                    if spath.parent.name == "values-hi"
+                    else string_replacements
+                )
+                for key, new_val in locale_map.items():
                     txt = re.sub(
                         rf'(<string\s+name="{re.escape(key)}"[^>]*>)(.*?)(</string>)',
                         lambda m, v=new_val: f"{m.group(1)}{v}{m.group(3)}",

@@ -1439,13 +1439,19 @@
 
     move-result v1
 
-    new-instance v2, Lcom/tn/lib/view/layoutmanager/NpaLinearLayoutManager;
+    new-instance v2, Lcom/transsion/postdetail/ui/view/UnscrollableHorizontalLayoutManager;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v3
 
-    invoke-direct {v2, v3, v4, v4}, Lcom/tn/lib/view/layoutmanager/NpaLinearLayoutManager;-><init>(Landroid/content/Context;IZ)V
+    invoke-direct {v2, v3, v4, v4}, Lcom/transsion/postdetail/ui/view/UnscrollableHorizontalLayoutManager;-><init>(Landroid/content/Context;IZ)V
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v0, v3}, Landroid/view/View;->setOverScrollMode(I)V
+
+    invoke-virtual {v0, v4}, Landroidx/recyclerview/widget/RecyclerView;->setNestedScrollingEnabled(Z)V
 
     invoke-virtual {v0, v2}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$m;)V
 

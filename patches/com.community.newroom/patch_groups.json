@@ -205,6 +205,7 @@
       "res/layout/long_vod_layout_top_tool.xml": "Permanently remove Help and Setting buttons in online video player top toolbar",
       "smali_classes6/com/transsion/postdetail/layer/local/LocalVideoMiddleLayer.smali": "Remove For You and Comments tab setup in downloaded video player",
       "smali_classes6/com/transsion/postdetail/ui/view/LocalVideoMiddleHeaderView.smali": "Remove Details/Download More button handling and hide Resources line in downloaded video header",
+      "smali_classes6/com/transsion/postdetail/ui/view/UnscrollableHorizontalLayoutManager.smali": "Disable episode strip scrolling in downloaded video vertical mode",
       "smali_classes7/so/c0.smali": "Hide Resources title, uploader name, info icon in downloaded video header view binding"
     },
     "desc": "Removes TV/Help buttons, Ads skipped for Premium banner, Share button, Resources line (title, uploader, info), For You suggestions, Comments section, + Post button, and neutralizes all post/publishing activities and code"
@@ -806,7 +807,10 @@
     "name": "Keep Only English & Hindi",
     "default": true,
     "files": {
-      "smali/com/transsion/baselib/locale/d.smali": "Restricts selectable UI languages in Settings to English and Hindi"
+      "smali/com/transsion/baselib/locale/d.smali": "Restricts selectable UI languages in Settings to English and Hindi",
+      "smali_classes5/com/transsion/baselib/locale/f.smali": "Fixes live refresh and background Activity recreation when switching between LTR languages such as English and Hindi",
+      "res/values-hi/strings.xml": "Complete Hindi UI string translations for all app screens, dialogs, settings, and media views",
+      "res/values-hi/plurals.xml": "Complete Hindi plural quantity strings across episodes, views, and relative timestamps"
     },
     "hooks": [
       "strip_unused_languages.py"
@@ -1432,8 +1436,16 @@
       "res/drawable/bg_modern_sheet_option_selected.xml": "Borderless Miku crimson-tinted full-capsule pill for selected sheet options",
       "res/drawable/bg_modern_sheet_option_danger.xml": "Borderless Miku crimson-tinted full-capsule danger pill for Delete and Clear actions",
       "res/drawable/bg_modern_sheet_handle.xml": "Minimal translucent drag-handle pill for bottom action sheets",
+      "res/drawable/bg_modern_save_card.xml": "12%-white frosted glass card with subtle hairline border for Save-to storage container",
+      "res/drawable/bg_modern_save_card_selector.xml": "Selectable crimson-highlighted 20dp rounded glass card for SD card storage destination",
+      "res/drawable/bg_modern_save_option_selector.xml": "Selectable crimson-highlighted full-capsule pill for Save-to Album/Gallery destination",
       "res/drawable/ic_modern_sheet_check.xml": "Crisp Miku crimson checkmark vector icon for active sheet selections",
+      "res/drawable/ic_modern_sheet_uncheck.xml": "Subtle hairline circular ring vector icon for unselected Save-to destinations",
       "res/drawable/ic_modern_bg_download.xml": "Miku crimson-tinted glass vector emblem for background download permission sheet",
+      "res/drawable/ic_modern_phone_storage.xml": "Minimal dark-glass smartphone vector badge for Phone storage card header",
+      "res/drawable/ic_modern_gallery_folder.xml": "Monochrome and crimson vector album folder icon replacing blue bitmap folder",
+      "res/drawable/ic_modern_sd_card.xml": "Minimal dark-glass SD card vector badge for expandable storage card",
+      "res/drawable/selector_download_path_check.xml": "Miku crimson checkmark and subtle ring selector for Save-to storage destinations",
       "res/drawable/ic_sheet_phone_save.xml": "Crisp white vector icon for Save to my phone action row",
       "res/drawable/ic_sheet_trash_red.xml": "Crisp crimson trash vector icon for Delete and Clear action rows",
       "res/layout/dialog_locale_language.xml": "Unified OLED/Normal App Language bottom sheet with capsule option pills and Cancel pill",
@@ -1444,6 +1456,10 @@
       "res/layout/download_clear_history_dialog_layout.xml": "Unified OLED/Normal Clear Watch History bottom sheet with danger pill and Cancel pill",
       "res/layout/downloading_tips_dialog_fragment_layout.xml": "Compact minimal OLED Downloading tips bottom sheet with View Downloads and Watch Now pills",
       "res/layout/dialog_request_authorization.xml": "Rethemed Miku OLED background download permission sheet with rewritten non-clone copy and Allow capsule pill",
+      "res/layout/layout_download_res_path_setting_content.xml": "Redesigned compact OLED Save-to bottom sheet with drag handle, wrap-content list, and crimson Confirm pill",
+      "res/layout/item_download_res_path_phone_storage_album_save.xml": "Frosted glass Phone storage card with modern capsule My Album/Gallery option pill",
+      "res/layout/item_download_res_path_sdcard.xml": "Selectable frosted glass SD card destination card for Save-to bottom sheet",
+      "res/layout/dialog_download_res_path_save_allow_access.xml": "Redesigned OLED storage permission prompt inside Save-to sheet with crimson CTA pill",
       "smali_classes2/app/patches/ui/DialogRedesignHelper.smali": "Shared runtime helper styling active language selection checkmarks, action icons, edge-to-edge OLED sheet chrome, and spring press-bounce",
       "smali_classes2/app/patches/ui/DialogRedesignHelper$1.smali": "Touch listener applying scale-down and spring overshoot press-bounce to dialog pills and sheet rows"
     },

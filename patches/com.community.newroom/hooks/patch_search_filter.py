@@ -20,12 +20,27 @@ def apply_hook(decompiled_dir, app_profile, verbose=False):
                 with open(strings_path, "r", encoding="utf-8") as f:
                     content = f.read()
 
-                # Replace search_hint_input content with "Search"
-                modified = re.sub(
-                    r'(<string\s+name="search_hint_input"[^>]*>)(.*?)(</string>)',
-                    r'\g<1>Search\g<3>',
-                    content
-                )
+                is_hi = os.path.basename(root) == "values-hi"
+                replacements = {
+                    "search_hint_input": "खोजें" if is_hi else "Search",
+                    "tips_movie": (
+                        "कृपया खोज बार में वह फिल्म, सीरीज़ या एनीमे दर्ज करें जिसे आप ढूंढना चाहते हैं"
+                        if is_hi
+                        else "Please enter the movie, series, or anime you want to find in the search bar"
+                    ),
+                    "search_all": (
+                        "फिल्में / सीरीज़ / एनीमे खोजें"
+                        if is_hi
+                        else "Search Movies / Series / Anime"
+                    ),
+                }
+                modified = content
+                for key, val in replacements.items():
+                    modified = re.sub(
+                        rf'(<string\s+name="{key}"[^>]*>)(.*?)(</string>)',
+                        rf'\g<1>{val}\g<3>',
+                        modified,
+                    )
 
                 if modified != content:
                     with open(strings_path, "w", encoding="utf-8") as f:

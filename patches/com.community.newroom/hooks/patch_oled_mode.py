@@ -225,6 +225,17 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    move-result-object v6\n\n"
             "    const/4 v7, 0x3\n\n"
             '    const-string v8, "OLED Mode"\n\n'
+            "    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;\n\n"
+            "    move-result-object v9\n\n"
+            "    invoke-virtual {v9}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;\n\n"
+            "    move-result-object v9\n\n"
+            '    const-string v10, "hi"\n\n'
+            "    invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n"
+            "    move-result v9\n\n"
+            "    if-eqz v9, :cond_miku_oled_en\n\n"
+            '    const-string v8, "OLED \\u092e\\u094b\\u0921"\n\n'
+            '    const-string v5, "\\u0936\\u0941\\u0926\\u094d\\u0927 \\u0915\\u093e\\u0932\\u093e \\u092c\\u0948\\u0915\\u0917\\u094d\\u0930\\u093e\\u0909\\u0902\\u0921"\n\n'
+            "    :cond_miku_oled_en\n"
             "    const/4 v9, 0x0\n\n"
             "    invoke-static {v0}, Lapp/patches/ui/OledModeHelper;->isEnabled(Landroid/content/Context;)Z\n\n"
             "    move-result v10\n\n"

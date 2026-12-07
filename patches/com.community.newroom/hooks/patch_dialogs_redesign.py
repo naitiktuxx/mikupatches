@@ -913,6 +913,124 @@ def _transform_state_view(text: str) -> Optional[str]:
     )
 
 
+def _transform_download_save_dialog(text: str) -> Optional[str]:
+    updated = text
+
+    height_old = (
+        "    invoke-direct {p0}, Lcom/transsnet/downloader/dialog/DownloadReDetectorSaveDialog;->x0()I\n\n"
+        "    move-result v2\n\n"
+        "    iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I"
+    )
+    height_new = (
+        "    const/4 v2, -0x2\n\n"
+        "    iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I"
+    )
+    if height_old in updated:
+        updated = updated.replace(height_old, height_new, 1)
+
+    dim_old = "const/high16 v1, 0x3f000000    # 0.5f"
+    dim_new = "const v1, 0x3e8f5c29    # 0.28f"
+    if dim_old in updated:
+        updated = updated.replace(dim_old, dim_new, 1)
+
+    chrome_marker = "Lapp/patches/ui/DialogRedesignHelper;->applySheetWindowChrome("
+    if chrome_marker not in updated:
+        win_re = re.compile(
+            r"(\.method public onCreateDialog\(Landroid/os/Bundle;\)Landroid/app/Dialog;[\s\S]*?"
+            r"invoke-virtual \{p1, v1\}, Landroid/view/Window;->setAttributes\(Landroid/view/WindowManager\$LayoutParams;\)V)"
+        )
+        updated, n = win_re.subn(
+            r"\g<1>\n\n    invoke-static {p1}, Lapp/patches/ui/DialogRedesignHelper;->applySheetWindowChrome(Landroid/view/Window;)V",
+            updated,
+            count=1,
+        )
+        if n == 0:
+            raise RuntimeError("Could not locate onCreateDialog Window anchor in DownloadReDetectorSaveDialog.smali")
+
+    bounce_marker = "Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce("
+    if bounce_marker not in updated:
+        listener_re = re.compile(
+            r"(\.method public final initListener\(\)V[\s\S]*?)(    return-void\r?\n\.end method)"
+        )
+        inject = (
+            "    iget-object v0, p0, Lcom/transsnet/downloader/dialog/DownloadReDetectorSaveDialog;->c:Lpy/c0;\n\n"
+            "    if-eqz v0, :cond_miku_save_bounce\n\n"
+            "    iget-object v0, v0, Lpy/c0;->b:Lpy/z0;\n\n"
+            "    if-eqz v0, :cond_miku_save_bounce\n\n"
+            "    iget-object v1, v0, Lpy/z0;->h:Landroidx/appcompat/widget/AppCompatTextView;\n\n"
+            "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
+            "    iget-object v1, v0, Lpy/z0;->c:Landroid/widget/ImageView;\n\n"
+            "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
+            "    iget-object v0, v0, Lpy/z0;->d:Landroidx/appcompat/widget/AppCompatImageView;\n\n"
+            "    invoke-static {v0}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
+            "    :cond_miku_save_bounce\n"
+        )
+        updated, n = listener_re.subn(r"\g<1>" + inject + r"\g<2>", updated, count=1)
+        if n == 0:
+            raise RuntimeError("Could not locate initListener() end in DownloadReDetectorSaveDialog.smali")
+
+    updated = _inject_on_view_created_chrome(updated, "DownloadReDetectorSaveDialog.smali")
+    return updated if updated != text else None
+
+
+def _transform_save_album_adapter(text: str) -> Optional[str]:
+    marker = "# miku_save_album_option_style"
+    if marker in text:
+        return None
+    method_re = re.compile(
+        r"\.method private final A\(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z\)V[\s\S]*?\.end method"
+    )
+    if not method_re.search(text):
+        raise RuntimeError("Could not locate A(BaseViewHolder, Z) in adapter/o.smali")
+    replacement = (
+        ".method private final A(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z)V\n"
+        "    .locals 1\n\n"
+        f"    {marker}\n"
+        "    sget v0, Lcom/transsnet/downloader/R$id;->iv_album_check:I\n\n"
+        "    invoke-virtual {p1, v0}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getView(I)Landroid/view/View;\n\n"
+        "    move-result-object v0\n\n"
+        "    check-cast v0, Landroid/widget/ImageView;\n\n"
+        "    invoke-virtual {v0, p2}, Landroid/widget/ImageView;->setSelected(Z)V\n\n"
+        "    sget v0, Lcom/transsnet/downloader/R$id;->v_phone_storage_album_bg:I\n\n"
+        "    invoke-virtual {p1, v0}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getView(I)Landroid/view/View;\n\n"
+        "    move-result-object p1\n\n"
+        "    invoke-virtual {p1, p2}, Landroid/view/View;->setSelected(Z)V\n\n"
+        "    invoke-static {p1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
+        "    return-void\n"
+        ".end method"
+    )
+    return method_re.sub(replacement, text, count=1)
+
+
+def _transform_save_sdcard_adapter(text: str) -> Optional[str]:
+    marker = "# miku_save_sdcard_option_style"
+    if marker in text:
+        return None
+    method_re = re.compile(
+        r"\.method private final A\(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z\)V[\s\S]*?\.end method"
+    )
+    if not method_re.search(text):
+        raise RuntimeError("Could not locate A(BaseViewHolder, Z) in adapter/q.smali")
+    replacement = (
+        ".method private final A(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z)V\n"
+        "    .locals 1\n\n"
+        f"    {marker}\n"
+        "    sget v0, Lcom/transsnet/downloader/R$id;->iv_sdcard_check:I\n\n"
+        "    invoke-virtual {p1, v0}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getView(I)Landroid/view/View;\n\n"
+        "    move-result-object v0\n\n"
+        "    check-cast v0, Landroid/widget/ImageView;\n\n"
+        "    invoke-virtual {v0, p2}, Landroid/widget/ImageView;->setSelected(Z)V\n\n"
+        "    sget v0, Lcom/transsnet/downloader/R$id;->v_sd_bg:I\n\n"
+        "    invoke-virtual {p1, v0}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getView(I)Landroid/view/View;\n\n"
+        "    move-result-object p1\n\n"
+        "    invoke-virtual {p1, p2}, Landroid/view/View;->setSelected(Z)V\n\n"
+        "    invoke-static {p1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
+        "    return-void\n"
+        ".end method"
+    )
+    return method_re.sub(replacement, text, count=1)
+
+
 def _transform_downloading_adapter_g(text: str) -> Optional[str]:
     marker = "# miku_single_real_speed"
     if marker in text:
@@ -948,7 +1066,8 @@ def _transform_downloading_adapter_g(text: str) -> Optional[str]:
 def _patch_strings_xml(res_dir: Path, *, verbose: bool) -> int:
     if not res_dir.is_dir():
         return 0
-    new_tip = "Allow background activity so your downloads finish smoothly even when switching apps or locking your screen."
+    new_tip_en = "Allow background activity so your downloads finish smoothly even when switching apps or locking your screen."
+    new_tip_hi = "बैकग्राउंड गतिविधि की अनुमति दें ताकि ऐप्स बदलते या स्क्रीन लॉक करते समय भी आपके डाउनलोड सुचारू रूप से पूरे हों।"
     pattern = re.compile(
         r'(<string name="request_authorization_tips">)[^<]*(</string>)'
     )
@@ -956,8 +1075,9 @@ def _patch_strings_xml(res_dir: Path, *, verbose: bool) -> int:
     for spath in res_dir.rglob("strings.xml"):
         if "values" not in spath.parent.name:
             continue
+        tip = new_tip_hi if spath.parent.name == "values-hi" else new_tip_en
         orig = spath.read_text(encoding="utf-8", errors="ignore")
-        new = pattern.sub(rf"\g<1>{new_tip}\g<2>", orig)
+        new = pattern.sub(rf"\g<1>{tip}\g<2>", orig)
         if new != orig:
             spath.write_text(new, encoding="utf-8")
             updated_files += 1
@@ -1055,6 +1175,9 @@ def apply_hook(decompiled_dir: str | Path, app_profile=None, verbose: bool = Fal
         ("com/transsnet/downloader/dialog/DownloadTaskControlManagerDialog.smali", _transform_download_task_control_manager_dialog, "Unify DownloadTaskControlManagerDialog sheet & capsule bounce"),
         ("com/transsnet/downloader/fragment/DownloadBottomAnalyzeFragment.smali", _transform_download_bottom_analyze_dialog, "Sync OLED sheet surface & chrome on DownloadBottomAnalyzeFragment"),
         ("com/transsnet/downloader/fragment/DownloadReDetectorAnalysingFragment.smali", _transform_download_analysing_fragment, "Sync OLED sheet surface on DownloadReDetectorAnalysingFragment"),
+        ("com/transsnet/downloader/dialog/DownloadReDetectorSaveDialog.smali", _transform_download_save_dialog, "Redesign Save-to bottom sheet wrap height, OLED chrome & bounce"),
+        ("com/transsnet/downloader/adapter/o.smali", _transform_save_album_adapter, "Highlight selected My Album/Gallery capsule pill & attach bounce"),
+        ("com/transsnet/downloader/adapter/q.smali", _transform_save_sdcard_adapter, "Highlight selected SD card card & attach bounce"),
         ("com/tn/lib/view/StateView.smali", _transform_state_view, "Attach press bounce & contrast to StateView retry/empty pill"),
         ("ly/g.smali", _transform_downloading_adapter_g, "Hide synthetic VIP boost speed so only single real speed displays"),
     ]

@@ -1539,6 +1539,20 @@
 
     invoke-virtual {v0, v1}, Luh/b$a;->d(I)V
 
+    sget-object v0, Lcom/tn/lib/widget/toast/core/h;->a:Lcom/tn/lib/widget/toast/core/h;
+
+    const/16 v1, 0x51
+
+    const/4 v2, 0x0
+
+    const/16 v3, 0x38
+
+    invoke-static {v3}, Ldk/a;->b(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v1, v2, v3}, Lcom/tn/lib/widget/toast/core/h;->f(III)V
+
     sget-object v1, Lcom/transsion/baselib/helper/a;->a:Lcom/transsion/baselib/helper/a;
 
     iget-object v2, p0, Lcom/transsion/moviedetail/view/HeaderExtensionFragment;->e:Ljava/lang/String;
@@ -1573,6 +1587,20 @@
     sget v1, Lcom/transsion/moviedetail/R$string;->movie_detail_favorite_open_toast:I
 
     invoke-virtual {v0, v1}, Luh/b$a;->d(I)V
+
+    sget-object v0, Lcom/tn/lib/widget/toast/core/h;->a:Lcom/tn/lib/widget/toast/core/h;
+
+    const/16 v1, 0x51
+
+    const/4 v2, 0x0
+
+    const/16 v3, 0x38
+
+    invoke-static {v3}, Ldk/a;->b(I)I
+
+    move-result v3
+
+    invoke-virtual {v0, v1, v2, v3}, Lcom/tn/lib/widget/toast/core/h;->f(III)V
 
     sget-object v1, Lcom/transsion/baselib/helper/a;->a:Lcom/transsion/baselib/helper/a;
 
