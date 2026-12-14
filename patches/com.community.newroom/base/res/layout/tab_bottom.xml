@@ -12,6 +12,15 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
+        <View
+            android:id="@+id/miku_dock_perm_dot"
+            android:layout_width="8.5dp"
+            android:layout_height="8.5dp"
+            android:layout_marginTop="-2.0dp"
+            android:layout_marginEnd="-3.0dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/image_tab_icon"
+            app:layout_constraintTop_toTopOf="@id/image_tab_icon" />
         <com.tn.lib.widget.TnTextView
             android:textSize="@dimen/text_size_10"
             android:textColor="@color/selector_dock_item"

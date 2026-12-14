@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/bg_miku_media_card"
+    android:padding="10.0dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16.0dp"
+    android:layout_marginEnd="16.0dp"
+    android:layout_marginBottom="10.0dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@id/coverIv"
+        android:background="@color/cl37"
+        android:layout_width="68.0dp"
+        android:layout_height="96.0dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/roundStyle_8" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/maskTv"
+        style="@style/robot_bold"
+        android:textSize="10.0sp"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:background="@drawable/bg_miku_poster_badge"
+        android:paddingLeft="6.0dp"
+        android:paddingRight="6.0dp"
+        android:paddingHorizontal="6.0dp"
+        android:layout_width="wrap_content"
+        android:layout_height="18.0dp"
+        android:layout_margin="4.0dp"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/coverIv"
+        app:layout_constraintTop_toTopOf="@id/coverIv" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/nameTv"
+        android:textSize="15.0sp"
+        android:textColor="#fff5f5f7"
+        android:fontFamily="sans-serif-medium"
+        android:ellipsize="end"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12.0dp"
+        android:layout_marginTop="2.0dp"
+        android:layout_marginEnd="4.0dp"
+        android:maxLines="2"
+        android:includeFontPadding="false"
+        android:textAlignment="viewStart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/coverIv"
+        app:layout_constraintTop_toTopOf="@id/coverIv" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/tagTv"
+        style="@style/style_regular_text"
+        android:textSize="12.0sp"
+        android:textColor="#ff9898a2"
+        android:ellipsize="end"
+        android:gravity="start|center_vertical"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5.0dp"
+        android:layout_marginEnd="10.0dp"
+        android:tint="#ff9898a2"
+        android:maxLines="2"
+        android:drawablePadding="5.0dp"
+        android:lineSpacingExtra="1.5dp"
+        app:layout_constraintEnd_toStartOf="@id/miku_watchlist_action_slot"
+        app:layout_constraintStart_toStartOf="@id/nameTv"
+        app:layout_constraintTop_toBottomOf="@id/nameTv" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/desTv"
+        style="@style/style_regular_text"
+        android:textSize="12.0sp"
+        android:textColor="#ff7a7a85"
+        android:ellipsize="end"
+        android:visibility="gone"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4.0dp"
+        android:layout_marginEnd="10.0dp"
+        android:maxLines="1"
+        android:textAlignment="viewStart"
+        app:layout_constraintEnd_toStartOf="@id/miku_watchlist_action_slot"
+        app:layout_constraintStart_toStartOf="@id/nameTv"
+        app:layout_constraintTop_toBottomOf="@id/tagTv" />
+
+    <FrameLayout
+        android:id="@+id/miku_watchlist_action_slot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="@id/coverIv"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/miku_watchlist_play_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="32.0dp"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/bg_miku_play_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="14.0dp"
+            android:paddingEnd="14.0dp"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="12.0dp"
+                android:layout_height="12.0dp"
+                android:layout_marginEnd="6.0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/ic_miku_play_triangle" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/miku_watchlist_play_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/play"
+                android:textColor="#ffffffff"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@id/jumpTv"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="2.0dp"
+            android:background="@drawable/bg_miku_icon_circle"
+            android:padding="8.0dp"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/ic_header_chevron_right" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

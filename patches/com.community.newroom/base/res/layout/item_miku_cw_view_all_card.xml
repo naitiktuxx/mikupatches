@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/miku_cw_all_card_root"
+    android:layout_width="320.0dp"
+    android:layout_height="324.0dp"
+    android:clickable="false"
+    android:focusable="false">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/miku_cw_all_card_core"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardBackgroundColor="#ff0b0b0f"
+        app:cardCornerRadius="18.0dp"
+        app:cardElevation="0.0dp"
+        app:cardPreventCornerOverlap="false"
+        app:cardUseCompatPadding="false">
+
+        <View
+            android:id="@+id/miku_cw_all_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/miku_cw_all_brand_logo"
+            android:layout_width="112.0dp"
+            android:layout_height="112.0dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="30.0dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@mipmap/ic_home_mb_logo" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14.0dp">
+
+            <TextView
+                android:id="@+id/miku_cw_all_badge_left"
+                android:layout_width="wrap_content"
+                android:layout_height="22.0dp"
+                android:background="@drawable/bg_miku_poster_badge"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingStart="8.0dp"
+                android:paddingEnd="8.0dp"
+                android:text="History"
+                android:textColor="#fff5f5f7"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingStart="14.0dp"
+            android:paddingEnd="14.0dp"
+            android:paddingBottom="14.0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/miku_cw_all_card_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="start"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="1.05"
+                    android:maxLines="1"
+                    android:text="Watch History"
+                    android:textAlignment="viewStart"
+                    android:textColor="#ffffffff"
+                    android:textSize="19.0sp"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:id="@+id/miku_cw_all_orb"
+                    android:layout_width="22.0dp"
+                    android:layout_height="22.0dp"
+                    android:layout_marginStart="8.0dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="19.0dp"
+                        android:layout_height="19.0dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_miku_empty_history"
+                        app:tint="#ffd0d0d8" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/miku_cw_all_card_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4.0dp"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="See everything you have watched"
+                android:textAlignment="viewStart"
+                android:textColor="#ffd0d0d8"
+                android:textSize="12.0sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2.0dp"
+                android:layout_marginTop="10.0dp"
+                android:background="#1fffffff" />
+
+            <LinearLayout
+                android:id="@+id/miku_cw_all_cta"
+                android:layout_width="match_parent"
+                android:layout_height="40.0dp"
+                android:layout_marginTop="11.0dp"
+                android:background="@drawable/bg_collection_play_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="16.0dp"
+                android:paddingEnd="16.0dp">
+
+                <TextView
+                    android:id="@+id/miku_cw_all_cta_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="Show All List"
+                    android:textColor="#ffffffff"
+                    android:textSize="14.0sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="15.0dp"
+                    android:layout_height="15.0dp"
+                    android:layout_marginStart="5.0dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_header_chevron_right"
+                    app:tint="#ffffffff" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/miku_cw_all_border"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_miku_continue_card_border"
+            android:clickable="false"
+            android:focusable="false" />
+    </androidx.cardview.widget.CardView>
+</FrameLayout>

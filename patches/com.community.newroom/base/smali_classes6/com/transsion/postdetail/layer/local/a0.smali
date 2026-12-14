@@ -4943,6 +4943,12 @@
 
     if-nez v1, :cond_1
 
+    invoke-virtual {p0}, Lcom/transsion/postdetail/layer/BaseLayer;->J()Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
     invoke-virtual {p0}, Lcom/transsion/postdetail/layer/BaseLayer;->H()Lcom/transsion/player/orplayer/g;
 
     move-result-object v1
@@ -7642,6 +7648,15 @@
 .method public u2(Z)V
     .locals 2
 
+    invoke-static {}, Lapp/patches/ui/JioPipHelper;->isActiveActivityInPip()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_pip_u2_ok
+
+    return-void
+
+    :cond_pip_u2_ok
     invoke-virtual {p0, p1}, Lcom/transsion/postdetail/layer/local/a0;->W1(Z)V
 
     invoke-virtual {p0}, Lcom/transsion/postdetail/layer/local/a0;->f2()Landroid/widget/ImageView;

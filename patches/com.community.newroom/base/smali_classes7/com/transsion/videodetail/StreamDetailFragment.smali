@@ -9197,15 +9197,6 @@
     invoke-interface {v0, p1}, Lfo/a;->onPipModeChanged(Z)V
 
     :cond_3
-    if-nez p1, :cond_4
-
-    iget-object p1, p0, Lcom/transsion/videodetail/StreamDetailFragment;->a:Lfo/a;
-
-    if-eqz p1, :cond_4
-
-    invoke-interface {p1}, Lfo/a;->exitFullScreen()V
-
-    :cond_4
     return-void
 .end method
 

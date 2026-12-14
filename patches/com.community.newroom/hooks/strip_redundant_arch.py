@@ -297,21 +297,48 @@ def _stub_unused_res_files(decompiled_dir, protected_rel_paths, verbose=False):
     return stubbed_count, saved_bytes
 
 
+# Dead native libraries belonging to disabled Ad (Pangle/ByteDance) and Crashlytics/APM SDKs.
+# Every loader for these libraries wraps System.loadLibrary in try/catch.
+_DEAD_NATIVE_LIBS = (
+    "El-a Mo-ds.so",
+    "libpglarmor.so",
+    "libbuffer_pgl.so",
+    "libtobEmbedPagEncrypt.so",
+    "libnms.so",
+    "libapminsighta.so",
+    "libapminsightb.so",
+    "libcrashlytics.so",
+    "libcrashlytics-common.so",
+    "libcrashlytics-handler.so",
+    "libcrashlytics-trampoline.so",
+)
+
+
 def apply_hook(decompiled_dir, app_profile, verbose=False):
     """
-    Strips modder watermarks, unused MovieBox assets, dead preloads, unused metadata,
-    and stubs dead MovieBox logos, placeholders, and disabled UI resources in-place.
+    Strips modder watermarks, dead ad-armor/APM native libraries, unused MovieBox assets,
+    dead preloads, unused metadata, and stubs dead MovieBox logos, placeholders, and
+    disabled UI resources in-place.
     Architecture-specific native library isolation (arm64-v8a vs armeabi-v7a) is handled
     automatically during APKM packaging.
     """
     total_removed = 0
     total_bytes_freed = 0
 
-    # 1. Strip modder watermark dummy library
-    for arch in ("arm64-v8a", "armeabi-v7a"):
-        cnt, freed = _remove_path(os.path.join(decompiled_dir, "lib", arch, "El-a Mo-ds.so"))
-        total_removed += cnt
-        total_bytes_freed += freed
+    # 1. Strip modder watermark dummy library and dead ad/telemetry native libs
+    lib_root = os.path.join(decompiled_dir, "lib")
+    if os.path.isdir(lib_root):
+        for arch in sorted(os.listdir(lib_root)):
+            arch_dir = os.path.join(lib_root, arch)
+            if not os.path.isdir(arch_dir):
+                continue
+            for lib_name in _DEAD_NATIVE_LIBS:
+                cnt, freed = _remove_path(os.path.join(arch_dir, lib_name))
+                if cnt > 0:
+                    total_removed += cnt
+                    total_bytes_freed += freed
+                    if verbose:
+                        print(f"    Removed {os.path.join('lib', arch, lib_name)} ({freed / 1024:.1f} KB)")
 
     # 2. Strip dead assets/ bundles and unknown/ metadata
     for rel_path in _DEAD_ASSET_PATHS + _DEAD_UNKNOWN_PATHS:

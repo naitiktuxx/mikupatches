@@ -82,9 +82,21 @@ class TestAppProfiles(unittest.TestCase):
         self.assertIsNotNone(profile)
         group = profile.get_patch_group("disable_media_player_status")
         self.assertIsNotNone(group)
-        self.assertTrue(group.default)
+        self.assertFalse(group.default)
         self.assertEqual(group.files, {})
         self.assertEqual(group.hooks, ["disable_media_player_status.py"])
+
+    def test_moviebox_jiohotstar_pip_mode_profile(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = profile.get_patch_group("jiohotstar_pip_mode")
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertEqual(group.hooks, ["patch_pip_and_media_controls.py"])
+        self.assertIn("smali_classes2/app/patches/ui/JioPipHelper.smali", group.files)
+        self.assertIn("smali_classes2/app/patches/ui/JioPipUiPatchHelper.smali", group.files)
+        self.assertIn("res/drawable/ic_pip_rewind_10.xml", group.files)
+        self.assertEqual(len(group.files), 20)
 
     def test_moviebox_gpu_acceleration_predictive_back_profile(self):
         profile = AppManager.find_app_profile("com.community.newroom")
@@ -2790,7 +2802,7 @@ OFFLINE_DEVICE_99      offline
             app_profile=profile,
             active_status={"rounded_corners_ui": True, "modern_dialogs_redesign": False},
         )
-        self.assertFalse(os.path.exists(os.path.join(dir_off, "smali_classes2/app/patches/ui/DialogRedesignHelper.smali")))
+        self.assertFalse(os.path.exists(os.path.join(dir_off, "smali_classes8/app/patches/ui/DialogRedesignHelper.smali")))
         with open(os.path.join(dir_off, "smali_classes7/com/transsnet/downloader/dialog/DownloadConfirmDialog.smali"), "r", encoding="utf-8") as f:
             self.assertNotIn("DialogRedesignHelper", f.read())
 
@@ -2960,7 +2972,7 @@ OFFLINE_DEVICE_99      offline
             app_profile=profile,
             active_status={"modern_home_top_header": True, "modern_ranking_blur_header": False},
         )
-        self.assertFalse(os.path.exists(os.path.join(dir_off, "smali_classes2/app/patches/ui/RankingBlurHelper.smali")))
+        self.assertFalse(os.path.exists(os.path.join(dir_off, "smali_classes8/app/patches/ui/RankingBlurHelper.smali")))
         with open(dst, "r", encoding="utf-8") as f:
             self.assertNotIn("RankingBlurHelper", f.read())
 
@@ -3652,6 +3664,1242 @@ OFFLINE_DEVICE_99      offline
         self.assertLess(init_b.index("SettingActivity;->p:Lvw/b;"), init_b.index("SettingActivity;->oledModeItem:Lvw/b;"))
         self.assertLess(init_b.index("SettingActivity;->oledModeItem:Lvw/b;"), init_b.index("SettingActivity;->nsfwContentItem:Lvw/b;"))
         self.assertLess(init_b.index("SettingActivity;->nsfwContentItem:Lvw/b;"), init_b.index("SettingActivity;->clearCacheItem:Lvw/b;"))
+
+    def test_permissions_manager_patch_group_and_hook_idempotent(self):
+        import importlib.util
+        from pathlib import Path
+
+        repo_root = Path(WORKSPACE)
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        perm_group = next((g for g in profile.patch_groups if g.id == "permissions_manager"), None)
+        self.assertIsNotNone(perm_group)
+        self.assertTrue(perm_group.default)
+
+        base_dir = repo_root / "patches" / "com.community.newroom" / "base"
+        for rel_file in perm_group.files:
+            self.assertTrue((base_dir / rel_file).is_file(), f"Missing {rel_file}")
+
+        hooks_dir = repo_root / "patches" / "com.community.newroom" / "hooks"
+
+        def load_hook(name):
+            spec = importlib.util.spec_from_file_location(name, hooks_dir / f"{name}.py")
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+
+        cache_mod = load_hook("patch_cache_management")
+        oled_mod = load_hook("patch_oled_mode")
+        nsfw_mod = load_hook("patch_nsfw_toggle")
+        pip_mod = load_hook("patch_pip_and_media_controls")
+        perm_mod = load_hook("patch_permissions_manager")
+
+        work = Path(self.temp_dir) / "perm_work"
+        work.mkdir(parents=True, exist_ok=True)
+
+        # Copy SettingActivity.smali, AndroidManifest.xml, and mediasession/h.smali from base
+        for rel in (
+            "AndroidManifest.xml",
+            "smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali",
+            "smali_classes6/com/transsion/player/mediasession/h.smali",
+        ):
+            dst = work / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(base_dir / rel, dst)
+
+        # Minimal fixtures for adapter & downloader/push files not copied in base/
+        fixtures = {
+            "smali_classes7/com/transsion/usercenter/setting/adapter/e.smali": (
+                ".class public final Lcom/transsion/usercenter/setting/adapter/e;\n"
+                ".method public y(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lvw/b;)V\n"
+                "    invoke-virtual {p2}, Lvw/b;->i()I\n\n"
+                "    move-result v1\n\n"
+                "    invoke-virtual {v0, v1}, Lcom/tn/lib/widget/TnTextView;->setTextById(I)V\n\n"
+                "    sget v0, Lcom/transsion/usercenter/R$id;->tv_tips:I\n\n"
+                "    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V\n\n"
+                "    invoke-virtual {p2}, Lvw/b;->g()Ljava/lang/String;\n\n"
+                "    :cond_5\n"
+                "    const/16 v1, 0x8\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsion/usercenter/setting/adapter/g.smali": (
+                ".class public final Lcom/transsion/usercenter/setting/adapter/g;\n"
+                ".method public A(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lvw/b;Ljava/util/List;)V\n"
+                "    check-cast p1, Lcom/tn/lib/view/SwitchButton;\n\n"
+                "    if-eqz p1, :cond_0\n\n"
+                "    invoke-virtual {p2}, Lvw/b;->f()Z\n\n"
+                "    move-result p2\n\n"
+                "    invoke-virtual {p1, p2}, Lcom/tn/lib/view/SwitchButton;->setChecked(Z)V\n"
+                "    :cond_0\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method public z(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lvw/b;)V\n"
+                "    .locals 4\n\n"
+                "    check-cast v0, Lcom/tn/lib/view/SwitchButton;\n\n"
+                "    new-instance v1, Lcom/transsion/usercenter/setting/adapter/f;\n\n"
+                "    invoke-direct {v1, p1}, Lcom/transsion/usercenter/setting/adapter/f;-><init>(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;)V\n\n"
+                "    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n\n"
+                "    invoke-virtual {p2}, Lvw/b;->f()Z\n\n"
+                "    move-result v1\n\n"
+                "    invoke-virtual {v0, v1}, Lcom/tn/lib/view/SwitchButton;->setChecked(Z)V\n\n"
+                "    sget v0, Lcom/transsion/usercenter/R$id;->bgView:I\n\n"
+                "    invoke-virtual {p1, v0}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getViewOrNull(I)Landroid/view/View;\n\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali/com/transsnet/downloader/notification/DownloadNotificationUtils.smali": (
+                ".class public final Lcom/transsnet/downloader/notification/DownloadNotificationUtils;\n"
+                ".method public final G()V\n"
+                "    .locals 2\n\n"
+                "    invoke-direct {p0}, Lcom/transsnet/downloader/notification/DownloadNotificationUtils;->m()Z\n\n"
+                "    return-void\n"
+                ".end method\n"
+                ".method public final I(Lcom/transsion/baselib/db/download/DownloadBean;)V\n"
+                "    .locals 12\n\n"
+                "    invoke-virtual {v4, v0}, Landroidx/core/app/NotificationCompat$m;->r(Landroid/widget/RemoteViews;)Landroidx/core/app/NotificationCompat$m;\n\n"
+                '    const-string v0, "download_notify"\n\n'
+                "    invoke-static {}, Lcom/blankj/utilcode/util/Utils;->a()Landroid/app/Application;\n\n"
+                "    move-result-object p1\n\n"
+                "    invoke-static {p1}, Landroidx/core/app/t;->d(Landroid/content/Context;)Landroidx/core/app/t;\n\n"
+                "    move-result-object p1\n\n"
+                "    invoke-virtual {v8}, Landroidx/core/app/NotificationCompat$m;->c()Landroid/app/Notification;\n\n"
+                "    move-result-object v0\n\n"
+                "    invoke-virtual {p1, v1, v0}, Landroidx/core/app/t;->f(ILandroid/app/Notification;)V\n\n"
+                "    :goto_0\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/notification/DownloadNotificationUtils$a.smali": (
+                ".class public final Lcom/transsnet/downloader/notification/DownloadNotificationUtils$a;\n"
+                ".method public onResourceReady(Landroid/graphics/Bitmap;Lcom/bumptech/glide/request/transition/Transition;)V\n"
+                "    .locals 21\n\n"
+                "    invoke-static {}, Lcom/blankj/utilcode/util/Utils;->a()Landroid/app/Application;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-static {v1}, Landroidx/core/app/t;->d(Landroid/content/Context;)Landroidx/core/app/t;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-virtual {v0}, Landroidx/core/app/NotificationCompat$m;->c()Landroid/app/Notification;\n\n"
+                "    move-result-object v0\n\n"
+                "    invoke-virtual {v1, v14, v0}, Landroidx/core/app/t;->f(ILandroid/app/Notification;)V\n\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/guard/DownloadGuard$progress$1.smali": (
+                ".class final Lcom/transsnet/downloader/guard/DownloadGuard$progress$1;\n"
+                ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;\n"
+                "    .locals 6\n\n"
+                "    iget v0, p0, Lcom/transsnet/downloader/guard/DownloadGuard$progress$1;->$nofId:I\n\n"
+                "    invoke-static {}, Lcom/blankj/utilcode/util/Utils;->a()Landroid/app/Application;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-static {v1}, Landroidx/core/app/t;->d(Landroid/content/Context;)Landroidx/core/app/t;\n\n"
+                "    move-result-object v1\n\n"
+                "    invoke-virtual {v1, v0, p1}, Landroidx/core/app/t;->f(ILandroid/app/Notification;)V\n\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/guard/DownloadGuard$otherStatus$1.smali": (
+                ".class final Lcom/transsnet/downloader/guard/DownloadGuard$otherStatus$1;\n"
+                ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;\n"
+                "    .locals 6\n\n"
+                "    invoke-static {}, Lcom/blankj/utilcode/util/Utils;->a()Landroid/app/Application;\n\n"
+                "    move-result-object v0\n\n"
+                "    invoke-static {v0}, Landroidx/core/app/t;->d(Landroid/content/Context;)Landroidx/core/app/t;\n\n"
+                "    move-result-object v0\n\n"
+                "    const/16 v1, 0x2766\n\n"
+                "    invoke-virtual {v0, v1, p1}, Landroidx/core/app/t;->f(ILandroid/app/Notification;)V\n\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/guard/DownloadGuardService.smali": (
+                ".class public final Lcom/transsnet/downloader/guard/DownloadGuardService;\n"
+                ".method public onStartCommand(Landroid/content/Intent;II)I\n"
+                "    .locals 0\n\n"
+                "    invoke-static {}, Lcom/blankj/utilcode/util/Utils;->a()Landroid/app/Application;\n\n"
+                "    move-result-object p1\n\n"
+                "    invoke-static {p1}, Landroidx/core/app/t;->d(Landroid/content/Context;)Landroidx/core/app/t;\n\n"
+                "    move-result-object p1\n\n"
+                "    invoke-direct {p0}, Lcom/transsnet/downloader/guard/DownloadGuardService;->a()Landroid/app/Notification;\n\n"
+                "    move-result-object p3\n\n"
+                "    invoke-virtual {p1, p2, p3}, Landroidx/core/app/t;->f(ILandroid/app/Notification;)V\n\n"
+                "    return p2\n"
+                ".end method\n"
+            ),
+            "smali_classes6/com/transsion/push/feature/toolbar/ToolbarNotificationUtils$checkNotice$1$1$1.smali": (
+                ".class final Lcom/transsion/push/feature/toolbar/ToolbarNotificationUtils$checkNotice$1$1$1;\n"
+                ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;\n"
+                "    .locals 1\n\n"
+                "    invoke-static {p1}, Lkotlin/ResultKt;->b(Ljava/lang/Object;)V\n\n"
+                "    const/4 p1, 0x1\n\n"
+                "    return-object p1\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/viewmodel/a0.smali": (
+                ".class public final Lcom/transsnet/downloader/viewmodel/a0;\n"
+                ".method public final x()V\n"
+                "    .locals 4\n\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+            "smali_classes7/com/transsnet/downloader/util/d.smali": (
+                ".class public final Lcom/transsnet/downloader/util/d;\n"
+                ".method public final k(Landroid/content/Context;)V\n"
+                "    .locals 2\n\n"
+                "    :catchall_0\n"
+                "    move-exception p1\n\n"
+                "    invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V\n\n"
+                "    return-void\n"
+                ".end method\n"
+            ),
+        }
+        for rel, content in fixtures.items():
+            p = work / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(content, encoding="utf-8")
+
+        # Run earlier SettingActivity hooks then permissions_manager
+        cache_mod._patch_setting_activity(work, verbose=False)
+        oled_mod._patch_setting_activity(work, verbose=False)
+        nsfw_mod._patch_setting_activity(work, verbose=False)
+        pip_mod._patch_setting_activity(work, verbose=False)
+
+        self.assertTrue(perm_mod.apply_hook(str(work), profile, verbose=False))
+        # Second pass must be idempotent
+        self.assertFalse(perm_mod.apply_hook(str(work), profile, verbose=False))
+
+        manifest_txt = (work / "AndroidManifest.xml").read_text(encoding="utf-8")
+        self.assertIn('android:name="app.patches.ui.PermissionsActivity"', manifest_txt)
+
+        setting_txt = (work / "smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali").read_text(encoding="utf-8")
+        self.assertIn(".field private permissionsItem:Lvw/b;", setting_txt)
+        init_body = setting_txt.split(".method private final initData()V")[1].split(".end method")[0]
+        self.assertIn("PermissionsHelper;->getSummaryLabel", init_body)
+        self.assertNotIn("UserSettingType;->NOTIFICATION", init_body)
+        self.assertNotIn("invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n\n    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n    iget-object v2, v0, Lcom/transsion/usercenter/setting/SettingActivity;->p:Lvw/b;", init_body)
+        self.assertLess(init_body.index("SettingActivity;->permissionsItem:Lvw/b;"), init_body.index("SettingActivity;->oledModeItem:Lvw/b;"))
+        self.assertLess(init_body.index("SettingActivity;->oledModeItem:Lvw/b;"), init_body.index("SettingActivity;->pipModeItem:Lvw/b;"))
+        self.assertLess(init_body.index("SettingActivity;->pipModeItem:Lvw/b;"), init_body.index("SettingActivity;->mediaControlsItem:Lvw/b;"))
+        self.assertLess(init_body.index("SettingActivity;->mediaControlsItem:Lvw/b;"), init_body.index("SettingActivity;->clearCacheItem:Lvw/b;"))
+        self.assertIn(".field private mediaControlsItem:Lvw/b;", setting_txt)
+        self.assertIn("PermissionsHelper;->toggleMediaControlsEnabled", setting_txt)
+        self.assertIn("PermissionsHelper;->allowMediaControls", setting_txt)
+
+        e_txt = (work / "smali_classes7/com/transsion/usercenter/setting/adapter/e.smali").read_text(encoding="utf-8")
+        self.assertIn("cond_miku_arrow_title", e_txt)
+        self.assertIn("RecyclerView$b0;->itemView", e_txt)
+        self.assertIn("styleSettingsArrowRow", e_txt)
+        self.assertIn("if-eqz v0, :cond_5", e_txt)
+
+        g_txt = (work / "smali_classes7/com/transsion/usercenter/setting/adapter/g.smali").read_text(encoding="utf-8")
+        self.assertIn("RecyclerView$b0;->itemView", g_txt)
+        self.assertIn("MikuSwitchView;->setCheckedAnimated", g_txt)
+        self.assertIn("MikuSwitchView;->setCheckedInstant", g_txt)
+        self.assertIn("styleSettingsSwitchRow", g_txt)
+        self.assertIn("applySettingsChrome", setting_txt)
+
+        perm_act_txt = (base_dir / "smali_classes8/app/patches/ui/PermissionsActivity.smali").read_text(encoding="utf-8")
+        self.assertNotIn("DialogRedesignHelper", perm_act_txt)
+        self.assertIn("attachBackPressEffect", perm_act_txt)
+        self.assertNotIn("Auto Picture-in-Picture", perm_act_txt)
+        self.assertNotIn("Media player controls", perm_act_txt)
+        self.assertIn("ProgressiveBlurHeaderView", perm_act_txt)
+        self.assertIn("miku_blur_target", perm_act_txt)
+        self.assertIn("OledModeHelper", perm_act_txt)
+        self.assertIn("applySurface", perm_act_txt)
+        self.assertIn("miku_oled_prefs", perm_act_txt)
+
+        perm_helper_txt = (base_dir / "smali_classes8/app/patches/ui/PermissionsHelper.smali").read_text(encoding="utf-8")
+        self.assertNotIn("#000000", perm_helper_txt)
+        self.assertIn("ProgressiveBlurHeaderView", perm_helper_txt)
+        self.assertIn("miku_settings_overlay_host", perm_helper_txt)
+        self.assertIn("miku_blur_target", perm_helper_txt)
+        self.assertIn("OledModeHelper", perm_helper_txt)
+        self.assertIn("applySurface", perm_helper_txt)
+
+        self.assertIn("allowDownloadCustomViewStatus", (work / "smali/com/transsnet/downloader/notification/DownloadNotificationUtils.smali").read_text(encoding="utf-8"))
+        self.assertIn("allowSuggestions", (work / "smali/com/transsnet/downloader/notification/DownloadNotificationUtils.smali").read_text(encoding="utf-8"))
+        self.assertIn("allowDownloadStatusPost", (work / "smali_classes7/com/transsnet/downloader/notification/DownloadNotificationUtils$a.smali").read_text(encoding="utf-8"))
+        self.assertIn("allowDownloadProgress", (work / "smali_classes7/com/transsnet/downloader/guard/DownloadGuard$progress$1.smali").read_text(encoding="utf-8"))
+        self.assertIn("allowDownloadProgress", (work / "smali_classes7/com/transsnet/downloader/guard/DownloadGuard$otherStatus$1.smali").read_text(encoding="utf-8"))
+        self.assertIn("allowDownloadProgress", (work / "smali_classes7/com/transsnet/downloader/guard/DownloadGuardService.smali").read_text(encoding="utf-8"))
+        self.assertIn("allowNotificationWidget", (work / "smali_classes6/com/transsion/push/feature/toolbar/ToolbarNotificationUtils$checkNotice$1$1$1.smali").read_text(encoding="utf-8"))
+        self.assertIn("allowMediaControls", (work / "smali_classes6/com/transsion/player/mediasession/h.smali").read_text(encoding="utf-8"))
+        self.assertIn("openStorageRecoverySettings", (work / "smali_classes7/com/transsnet/downloader/viewmodel/a0.smali").read_text(encoding="utf-8"))
+        self.assertIn("openBatteryOptimizationSettings", (work / "smali_classes7/com/transsnet/downloader/util/d.smali").read_text(encoding="utf-8"))
+
+    def test_modern_mylist_history_redesign_patch(self):
+        import importlib.util
+        import tempfile
+        from pathlib import Path
+
+        repo_root = Path(WORKSPACE)
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = next((g for g in profile.patch_groups if g.id == "modern_mylist_history_redesign"), None)
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertIn("patch_mylist_history_redesign.py", group.hooks)
+
+        base_dir = repo_root / "patches" / "com.community.newroom" / "base"
+        for rel_file in group.files:
+            self.assertTrue((base_dir / rel_file).is_file(), f"Missing {rel_file}")
+
+        helper_smali = (base_dir / "smali_classes8/app/patches/ui/MyListHistoryUiHelper.smali").read_text(encoding="utf-8")
+        self.assertNotIn("#000000", helper_smali)
+        self.assertIn('"app.patches.ui.OledModeHelper"', helper_smali)
+        self.assertIn('"resolveBgColor"', helper_smali)
+        self.assertIn('"applySurface"', helper_smali)
+        self.assertIn("syncOledState", helper_smali)
+        self.assertIn('"Watchlist"', helper_smali)
+        self.assertNotIn('"Your list is empty"', helper_smali)
+        for card_method in ("styleMyListSubjectCard", "styleMyListStaffCard", "styleWatchHistoryItem"):
+            body = helper_smali.split(f".method public static {card_method}(")[1].split(".end method")[0]
+            self.assertNotIn("invoke-static {p0}, Lapp/patches/ui/MyListHistoryUiHelper;->attachPressBounce(", body)
+            self.assertIn("forwardClickToParentAndBounce(", body)
+        hist_item_body = helper_smali.split(".method public static styleWatchHistoryItem(")[1].split(".end method")[0]
+        self.assertIn("invoke-static {v2}, Lapp/patches/ui/MyListHistoryUiHelper;->attachPressBounce(Landroid/view/View;)V", hist_item_body)
+
+        media_card_bg = (base_dir / "res/drawable/bg_miku_media_card.xml").read_text(encoding="utf-8")
+        self.assertIn("#12ffffff", media_card_bg)
+        self.assertIn("#26ffffff", media_card_bg)
+        watchlist_layout = (base_dir / "res/layout/profile_item_see_content.xml").read_text(encoding="utf-8")
+        self.assertIn("miku_watchlist_play_pill", watchlist_layout)
+        self.assertIn("bg_miku_play_pill", watchlist_layout)
+
+        blur_api31 = (base_dir / "smali_classes2/app/patches/ui/ProgressiveBlurHeaderView$Api31Helper.smali").read_text(encoding="utf-8")
+        self.assertIn("getScrollX()I", blur_api31)
+        self.assertIn("getScrollY()I", blur_api31)
+        blur_base = (base_dir / "smali_classes2/app/patches/ui/ProgressiveBlurHeaderView.smali").read_text(encoding="utf-8")
+        self.assertIn("getScrollX()I", blur_base)
+        self.assertIn("getScrollY()I", blur_base)
+
+        body_layout = (base_dir / "res/layout/item_historical_section_body_layout.xml").read_text(encoding="utf-8")
+        self.assertIn('android:tag="miku_history_play_btn"', body_layout)
+        hist_frag_layout = (base_dir / "res/layout/fragment_all_historical_play_record.xml").read_text(encoding="utf-8")
+        self.assertIn('android:tag="52"', hist_frag_layout)
+        self.assertIn('android:layout_height="134.0dp"', hist_frag_layout)
+
+        hooks_dir = repo_root / "patches" / "com.community.newroom" / "hooks"
+        spec = importlib.util.spec_from_file_location("patch_mylist_history_redesign", hooks_dir / "patch_mylist_history_redesign.py")
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        with tempfile.TemporaryDirectory(prefix="mylist_history_test_") as tmp_dir:
+            work = Path(tmp_dir)
+            smali7 = work / "smali_classes7"
+            (smali7 / "com/transsion/usercenter/profile/see/adapter").mkdir(parents=True)
+            (smali7 / "com/transsion/usercenter/me").mkdir(parents=True)
+            (smali7 / "com/transsnet/downloader/activity").mkdir(parents=True)
+            (smali7 / "com/transsnet/downloader/fragment").mkdir(parents=True)
+            (smali7 / "com/transsnet/downloader/adapter").mkdir(parents=True)
+            (work / "res/values").mkdir(parents=True)
+            (work / "res/values-hi").mkdir(parents=True)
+
+            (work / "res/values/strings.xml").write_text(
+                '<resources><string name="profile_your_list">My List</string>'
+                '<string name="profile_list">List</string></resources>',
+                encoding="utf-8",
+            )
+            (work / "res/values-hi/strings.xml").write_text(
+                '<resources><string name="profile_your_list">मेरी सूची</string>'
+                '<string name="profile_list">सूची</string></resources>',
+                encoding="utf-8",
+            )
+
+            see_act = smali7 / "com/transsion/usercenter/profile/see/ProfileSeeActivity.smali"
+            see_act.write_text(
+                ".class public final Lcom/transsion/usercenter/profile/see/ProfileSeeActivity;\n"
+                ".super Lcom/transsion/baseui/activity/BaseNewActivity;\n\n"
+                ".method private final H0()Ljava/lang/String;\n"
+                "    .locals 1\n\n"
+                "    const-string v0, \"My List\"\n\n"
+                "    :goto_2\n"
+                "    return-object v0\n"
+                ".end method\n\n"
+                ".method public isChangeStatusBar()Z\n"
+                "    .locals 1\n\n"
+                "    const/4 v0, 0x1\n\n"
+                "    return v0\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            me_vm = smali7 / "com/transsion/usercenter/me/MeViewmodel.smali"
+            me_vm.write_text(
+                ".class public final Lcom/transsion/usercenter/me/MeViewmodel;\n"
+                ".super Ljava/lang/Object;\n\n"
+                ".method public f()V\n"
+                "    .locals 25\n\n"
+                "    sget v7, Lcom/transsion/usercenter/R$string;->profile_your_list:I\n\n"
+                "    invoke-virtual {v4, v7}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;\n\n"
+                "    move-result-object v21\n\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            see_frag = smali7 / "com/transsion/usercenter/profile/see/ProfileSeeListFragment.smali"
+            see_frag.write_text(
+                ".class public final Lcom/transsion/usercenter/profile/see/ProfileSeeListFragment;\n"
+                ".super Lcom/transsion/baseui/fragment/BaseListFragment;\n\n"
+                ".method public initViewData()V\n"
+                "    .locals 1\n\n"
+                "    invoke-super {p0}, Lcom/transsion/baseui/fragment/BaseListFragment;->initViewData()V\n\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            card_stub = (
+                ".class public final Lcom/transsion/usercenter/profile/see/adapter/a$b;\n"
+                ".super Ljava/lang/Object;\n\n"
+                ".method public z(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Ln6/a;)V\n"
+                "    .locals 0\n\n"
+                "    return-void\n"
+                ".end method\n"
+            )
+            see_subject = smali7 / "com/transsion/usercenter/profile/see/adapter/a$b.smali"
+            see_subject.write_text(card_stub, encoding="utf-8")
+            see_staff = smali7 / "com/transsion/usercenter/profile/see/adapter/a$c.smali"
+            see_staff.write_text(card_stub.replace("a$b", "a$c"), encoding="utf-8")
+
+            hist_act = smali7 / "com/transsnet/downloader/activity/AllHistoricalPlayRecordActivity.smali"
+            hist_act.write_text(
+                ".class public final Lcom/transsnet/downloader/activity/AllHistoricalPlayRecordActivity;\n"
+                ".super Lcom/transsion/baseui/activity/BaseNewActivity;\n\n"
+                ".method public q0()Z\n"
+                "    .locals 1\n\n"
+                "    const/4 v0, 0x0\n\n"
+                "    return v0\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            hist_frag = smali7 / "com/transsnet/downloader/fragment/AllHistoricalPlayRecordFragment.smali"
+            hist_frag.write_text(
+                ".class public Lcom/transsnet/downloader/fragment/AllHistoricalPlayRecordFragment;\n"
+                ".super Lcom/transsion/baseui/fragment/PageStatusFragment;\n\n"
+                ".method public initListener()V\n"
+                "    .locals 2\n\n"
+                "    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n\n"
+                "    :cond_0\n"
+                "    return-void\n"
+                ".end method\n\n"
+                ".method public final e1(Z)V\n"
+                "    .locals 1\n\n"
+                "    iget-object v0, v0, Lpy/s;->d:Lcom/tn/lib/view/TitleLayout;\n\n"
+                "    if-eqz v0, :cond_1\n\n"
+                "    invoke-virtual {v0}, Lcom/tn/lib/view/TitleLayout;->getRightImageView()Landroid/widget/ImageView;\n\n"
+                "    :cond_1\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            hist_adapter = smali7 / "com/transsnet/downloader/adapter/a.smali"
+            hist_adapter.write_text(
+                ".class public final Lcom/transsnet/downloader/adapter/a;\n"
+                ".super Lcom/chad/library/adapter/base/BaseQuickAdapter;\n\n"
+                ".method public F1(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lcom/transsnet/downloader/bean/HistoricalPlayRecordMultipleEntity;)V\n"
+                "    .locals 3\n\n"
+                "    :cond_2\n"
+                "    invoke-direct {p0, p1, p2}, Lcom/transsnet/downloader/adapter/a;->G1(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lcom/transsnet/downloader/bean/HistoricalPlayRecordMultipleEntity;)V\n\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            self.assertTrue(hook_mod.apply_hook(work, app_profile=profile, verbose=False))
+            self.assertFalse(hook_mod.apply_hook(work, app_profile=profile, verbose=False))
+
+            see_act_out = see_act.read_text(encoding="utf-8")
+            self.assertIn(".method public r0()Z", see_act_out)
+            self.assertNotIn("const/4 v0, 0x1", see_act_out)
+            self.assertIn("MyListHistoryUiHelper;->getWatchlistTitle()", see_act_out)
+
+            self.assertIn("MyListHistoryUiHelper;->getWatchlistTitle()", me_vm.read_text(encoding="utf-8"))
+            self.assertIn(">Watchlist<", (work / "res/values/strings.xml").read_text(encoding="utf-8"))
+            self.assertIn(">वॉचलिस्ट<", (work / "res/values-hi/strings.xml").read_text(encoding="utf-8"))
+
+            see_frag_out = see_frag.read_text(encoding="utf-8")
+            self.assertIn("MyListHistoryUiHelper;->setupMyListFragment(", see_frag_out)
+            self.assertIn("MyListHistoryUiHelper;->syncOledState(", see_frag_out)
+            self.assertIn(".method public q0()Landroid/view/View;", see_frag_out)
+            self.assertIn(".method public r0()Landroid/view/View;", see_frag_out)
+
+            self.assertIn("MyListHistoryUiHelper;->styleMyListSubjectCard(", see_subject.read_text(encoding="utf-8"))
+            self.assertIn("MyListHistoryUiHelper;->styleMyListStaffCard(", see_staff.read_text(encoding="utf-8"))
+
+            hist_act_out = hist_act.read_text(encoding="utf-8")
+            self.assertIn(".method public r0()Z", hist_act_out)
+
+            hist_frag_out = hist_frag.read_text(encoding="utf-8")
+            self.assertIn("MyListHistoryUiHelper;->setupWatchHistoryFragment(", hist_frag_out)
+            self.assertIn("MyListHistoryUiHelper;->syncOledState(", hist_frag_out)
+            self.assertIn("MyListHistoryUiHelper;->setClearButtonVisible(", hist_frag_out)
+            self.assertIn("TitleLayout;->goneRightViewLayout()V", hist_frag_out)
+            self.assertIn(".method public getEmptyView(Z)Landroid/view/View;", hist_frag_out)
+            self.assertIn("instance-of v0, p0, Lcom/transsnet/downloader/fragment/LocalFileBaseFragment;", hist_frag_out)
+
+            self.assertIn("MyListHistoryUiHelper;->styleWatchHistoryItem(", hist_adapter.read_text(encoding="utf-8"))
+
+    def test_remove_libfuck_and_npmod_cleanup(self):
+        """Verify remove_libfuck.py removes libfuck.so and SignSpoof while preserving Dex2C libdexloader.so."""
+        import importlib.util
+        import tempfile
+        from pathlib import Path
+
+        hook_path = Path(WORKSPACE) / "patches" / "com.community.newroom" / "hooks" / "remove_libfuck.py"
+        spec = importlib.util.spec_from_file_location("remove_libfuck", str(hook_path))
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            work = Path(tmpdir)
+            for arch in ("arm64-v8a", "armeabi-v7a"):
+                arch_dir = work / "lib" / arch
+                arch_dir.mkdir(parents=True, exist_ok=True)
+                (arch_dir / "libfuck.so").write_bytes(b"fake_apk")
+                (arch_dir / "libdexloader.so").write_bytes(b"dex2c_runtime")
+                (arch_dir / "libsaasCorePlayer.so").write_bytes(b"keep_player")
+
+            myapp = work / "smali_classes7/com/mymovie/MyApp.smali"
+            myapp.parent.mkdir(parents=True, exist_ok=True)
+            myapp.write_text(
+                ".class public Lcom/mymovie/MyApp;\n"
+                ".method public constructor <init>(Landroid/app/Application;)V\n"
+                "    invoke-static {}, Lcom/mymovie/SignSpoof;->install()V\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+            signspoof = work / "smali_classes7/com/mymovie/SignSpoof.smali"
+            signspoof.write_text(".class public Lcom/mymovie/SignSpoof;\n", encoding="utf-8")
+
+            subroom_app = work / "smali/com/transsion/subroom/app/SubRoomApp.smali"
+            subroom_app.parent.mkdir(parents=True, exist_ok=True)
+            subroom_app.write_text(
+                ".class public Lcom/transsion/subroom/app/SubRoomApp;\n"
+                ".method static final constructor <clinit>()V\n"
+                "    .locals 1\n\n"
+                "    new-instance v0, LAbdullah/loader;\n\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+            abdullah_loader = work / "smali/Abdullah/loader.smali"
+            abdullah_loader.parent.mkdir(parents=True, exist_ok=True)
+            abdullah_loader.write_text(".class public LAbdullah/loader;\n", encoding="utf-8")
+
+            hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            # Second run should remain idempotent
+            hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+
+            for arch in ("arm64-v8a", "armeabi-v7a"):
+                self.assertFalse((work / "lib" / arch / "libfuck.so").exists())
+                self.assertTrue((work / "lib" / arch / "libdexloader.so").exists())
+                self.assertTrue((work / "lib" / arch / "libsaasCorePlayer.so").exists())
+            self.assertFalse(signspoof.exists())
+            self.assertTrue(abdullah_loader.exists())
+            self.assertNotIn("SignSpoof;->install", myapp.read_text(encoding="utf-8"))
+            self.assertIn("Abdullah/loader", subroom_app.read_text(encoding="utf-8"))
+
+    def test_security_hygiene_hook_and_idempotency(self):
+        """Verify patch_security_hygiene.py cleans manifest stubs, Tinker, Paynicorn, Telephony, and Baidu."""
+        import importlib.util
+        import tempfile
+        from pathlib import Path
+
+        hook_path = Path(WORKSPACE) / "patches" / "com.community.newroom" / "hooks" / "patch_security_hygiene.py"
+        spec = importlib.util.spec_from_file_location("patch_security_hygiene", str(hook_path))
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            work = Path(tmpdir)
+            manifest = work / "AndroidManifest.xml"
+            manifest.write_text(
+                '<manifest>\n'
+                '    <application android:name="com.transsion.subroom.app.SubRoomApp">\n'
+                '        <activity android:name="com.transsion.subroom.activity.MainActivity" />\n'
+                '        <service android:exported="false" android:name="com.tencent.tinker.lib.service.TinkerPatchService$InnerService" android:process=":patch" />\n'
+                '        <activity android:launchMode="singleTop" android:name="com.tencent.tinker.loader.hotplug.ActivityStubs$SGTStub_00_T" android:theme="@android:style/Theme.Translucent" />\n'
+                '        <activity android:exported="false" android:name="com.tn.tranpay.activity.PayActivity" />\n'
+                '        <activity android:name="com.mbridge.msdk.newreward.player.MBRewardVideoActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" />\n'
+                '        <activity android:name="com.journeyapps.barcodescanner.CaptureActivity" />\n'
+                '    </application>\n'
+                '</manifest>\n',
+                encoding="utf-8",
+            )
+
+            app_like = work / "smali_classes6/com/transsion/subroom/app/SubRoomAppLike.smali"
+            app_like.parent.mkdir(parents=True, exist_ok=True)
+            app_like.write_text(
+                ".method private final applyHotfixConfig()V\n"
+                "    .locals 2\n"
+                "    invoke-direct {p0}, Lcom/transsion/subroom/app/SubRoomAppLike;->applyHotfixConfigInternal()V\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            hotfix_helper = work / "smali_classes7/nu/h.smali"
+            hotfix_helper.parent.mkdir(parents=True, exist_ok=True)
+            hotfix_helper.write_text(
+                ".method public static k(Landroid/content/Context;J)V\n"
+                "    .locals 1\n"
+                "    invoke-static {}, Lnu/h;->o()V\n"
+                "    return-void\n"
+                ".end method\n\n"
+                ".method public static t(Landroid/content/Context;Lou/c;)V\n"
+                "    .locals 1\n"
+                "    invoke-static {}, Lnu/h;->o()V\n"
+                "    return-void\n"
+                ".end method\n\n"
+                ".method public static u(Lcom/tencent/tinker/entry/ApplicationLike;)V\n"
+                "    .locals 1\n"
+                "    invoke-static {}, Lnu/h;->o()V\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            pay_mgr = work / "smali_classes6/com/transsion/payment/lib/f.smali"
+            pay_mgr.parent.mkdir(parents=True, exist_ok=True)
+            pay_mgr.write_text(
+                ".method public final g()V\n"
+                "    .locals 2\n"
+                "    invoke-interface {v1, v0}, Lcom/transsion/payment/lib/strategy/g;->init(Landroid/app/Application;)V\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            dev_utils = work / "smali/com/transsion/api/gateway/utils/DeviceUtils.smali"
+            dev_utils.parent.mkdir(parents=True, exist_ok=True)
+            dev_utils.write_text(
+                ".method public static getIMEI(I)Ljava/lang/String;\n"
+                "    .locals 2\n"
+                '    const-string v4, "getImei"\n'
+                "    return-object v3\n"
+                ".end method\n\n"
+                ".method public static getIMSI()Ljava/lang/String;\n"
+                "    .locals 2\n"
+                "    invoke-virtual {v2}, Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;\n"
+                "    return-object v0\n"
+                ".end method\n\n"
+                ".method public static getIMSI(I)Ljava/lang/String;\n"
+                "    .locals 2\n"
+                '    const-string v4, "getSubscriberId"\n'
+                "    return-object p0\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            i7a = work / "smali/i7/a.smali"
+            i7a.parent.mkdir(parents=True, exist_ok=True)
+            i7a.write_text(
+                "    invoke-virtual {v1}, Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;\n\n"
+                "    move-result-object v0\n",
+                encoding="utf-8",
+            )
+
+            dev_util = work / "smali/com/cloud/sdk/commonutil/util/DeviceUtil.smali"
+            dev_util.parent.mkdir(parents=True, exist_ok=True)
+            dev_util.write_text(
+                "    invoke-virtual {v1}, Landroid/telephony/TelephonyManager;->getCellLocation()Landroid/telephony/CellLocation;\n\n"
+                "    move-result-object v2\n",
+                encoding="utf-8",
+            )
+
+            net_utils = work / "smali_classes2/com/blankj/utilcode/util/NetworkUtils.smali"
+            net_utils.parent.mkdir(parents=True, exist_ok=True)
+            net_utils.write_text('    const-string p0, "www.baidu.com"\n', encoding="utf-8")
+
+            # Mock libdexloader.so + Abdullah/loader + SubRoomApp
+            arm64_dir = work / "lib/arm64-v8a"
+            arm64_dir.mkdir(parents=True, exist_ok=True)
+            fake_so = bytearray(b"\x00" * 0x50000)
+            fake_so[0x46078:0x46080] = bytes.fromhex("fd7bbaa9fc6f01a9")
+            fake_so[0x4a904:0x4a90c] = bytes.fromhex("ff0302d1fd7b04a9")
+            fake_so[0x4ab14:0x4ab1c] = bytes.fromhex("ffc304d1fd7b0da9")
+            fake_so[0x4b828:0x4b830] = bytes.fromhex("ffc302d1fd7b06a9")
+            fake_so[0x1000:0x1000 + 15] = b"libdexloader.so"
+            bad_url = b"https://raw.githubusercontent.net/abpremiumapps/MovieBox-v2/refs/heads/main/MovieBox"
+            fake_so[0x2000:0x2000 + len(bad_url)] = bad_url
+            (arm64_dir / "libdexloader.so").write_bytes(bytes(fake_so))
+
+            abd_loader = work / "smali/Abdullah/loader.smali"
+            abd_loader.parent.mkdir(parents=True, exist_ok=True)
+            abd_loader.write_text(
+                ".class public LAbdullah/loader;\n"
+                ".super Landroid/app/Application;\n"
+                '    const-string v0, "dexloader"\n'
+                "    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V\n",
+                encoding="utf-8",
+            )
+            sub_app = work / "smali/com/transsion/subroom/app/SubRoomApp.smali"
+            sub_app.parent.mkdir(parents=True, exist_ok=True)
+            sub_app.write_text("    new-instance v0, LAbdullah/loader;\n", encoding="utf-8")
+
+            hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+
+            manifest_out = manifest.read_text(encoding="utf-8")
+            self.assertIn("MainActivity", manifest_out)
+            self.assertNotIn("TinkerPatchService", manifest_out)
+            self.assertNotIn("ActivityStubs", manifest_out)
+            self.assertNotIn("tranpay", manifest_out)
+            self.assertNotIn("MBRewardVideoActivity", manifest_out)
+            self.assertNotIn("CaptureActivity", manifest_out)
+
+            self.assertNotIn("applyHotfixConfigInternal", app_like.read_text(encoding="utf-8"))
+            self.assertNotIn("Lnu/h;->o", hotfix_helper.read_text(encoding="utf-8"))
+            self.assertNotIn("strategy/g;->init", pay_mgr.read_text(encoding="utf-8"))
+            self.assertNotIn("getSubscriberId", dev_utils.read_text(encoding="utf-8"))
+            self.assertNotIn("getImei", dev_utils.read_text(encoding="utf-8"))
+            self.assertNotIn("getSubscriberId", i7a.read_text(encoding="utf-8"))
+            self.assertNotIn("getCellLocation", dev_util.read_text(encoding="utf-8"))
+            self.assertEqual(net_utils.read_text(encoding="utf-8"), '    const-string p0, "dns.google"\n')
+
+            self.assertFalse((arm64_dir / "libdexloader.so").exists())
+            mikucore_bytes = (arm64_dir / "libmikucore.so").read_bytes()
+            self.assertEqual(mikucore_bytes[0x4a904:0x4a908], bytes.fromhex("c0035fd6"))
+            self.assertEqual(mikucore_bytes[0x4ab14:0x4ab1c], bytes.fromhex("e0031faac0035fd6"))
+            self.assertNotIn(b"abpremiumapps", mikucore_bytes)
+            self.assertNotIn(b"libdexloader.so", mikucore_bytes)
+            self.assertIn(b"libmikucore.so\x00", mikucore_bytes)
+            self.assertFalse(abd_loader.exists())
+            new_loader = work / "smali/app/miku/mikucoreloader.smali"
+            self.assertTrue(new_loader.exists())
+            self.assertIn("Lapp/miku/mikucoreloader;", new_loader.read_text(encoding="utf-8"))
+            self.assertIn('"mikucore"', new_loader.read_text(encoding="utf-8"))
+            self.assertIn("Lapp/miku/mikucoreloader;", sub_app.read_text(encoding="utf-8"))
+
+    def test_modern_home_hindi_tag_hook_and_group(self):
+        import importlib.util
+        import json
+        import tempfile
+        from pathlib import Path
+
+        groups_path = Path("patches/com.community.newroom/patch_groups.json")
+        groups = json.loads(groups_path.read_text(encoding="utf-8"))
+        by_id = {g["id"]: g for g in groups}
+        self.assertIn("modern_home_hindi_tag", by_id)
+        group = by_id["modern_home_hindi_tag"]
+        self.assertTrue(group["default"])
+        self.assertEqual(group["hooks"], ["patch_home_hindi_tag.py"])
+
+        base_dir = Path("patches/com.community.newroom/base")
+        for rel in group["files"]:
+            self.assertTrue((base_dir / rel).is_file(), f"Missing file in base/: {rel}")
+
+        spec = importlib.util.spec_from_file_location(
+            "patch_home_hindi_tag",
+            Path("patches/com.community.newroom/hooks/patch_home_hindi_tag.py"),
+        )
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            home_corner = work / "smali_classes4/com/tn/lib/view/CornerTextView.smali"
+            short_corner = work / "smali_classes6/com/transsion/shorttv/base/widget/CornerTextView.smali"
+            pugc_corner = work / "smali_classes6/com/transsion/shorttv_pugc/base/widget/CornerTextView.smali"
+            for p in (home_corner, short_corner, pugc_corner):
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(
+                    ".class public final Lcom/tn/lib/view/CornerTextView;\n"
+                    ".method private final b(Landroid/util/AttributeSet;)V\n"
+                    "    .locals 1\n"
+                    "    return-void\n"
+                    ".end method\n",
+                    encoding="utf-8",
+                )
+
+            first = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertTrue(first)
+            second = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertFalse(second)
+
+            home_out = home_corner.read_text(encoding="utf-8")
+            self.assertIn("bg_corner_tips_rectangle_2:I", home_out)
+            self.assertIn("0x41900000    # 18.0f", home_out)
+            self.assertIn("Ljg/a;->a(Landroid/content/Context;)", home_out)
+
+            short_out = short_corner.read_text(encoding="utf-8")
+            self.assertIn("short_tv_bg_corner_tips_rectangle_2:I", short_out)
+            self.assertIn("Typeface;->DEFAULT_BOLD", short_out)
+
+    def test_modern_me_redesign_hook_and_group(self):
+        import importlib.util
+        import json
+        import tempfile
+        from pathlib import Path
+
+        groups_path = Path("patches/com.community.newroom/patch_groups.json")
+        groups = json.loads(groups_path.read_text(encoding="utf-8"))
+        by_id = {g["id"]: g for g in groups}
+        self.assertIn("modern_me_redesign", by_id)
+        group = by_id["modern_me_redesign"]
+        self.assertTrue(group["default"])
+        self.assertEqual(group["hooks"], ["patch_me_redesign.py"])
+
+        base_dir = Path("patches/com.community.newroom/base")
+        for rel in group["files"]:
+            self.assertTrue((base_dir / rel).is_file(), f"Missing file in base/: {rel}")
+
+        spec = importlib.util.spec_from_file_location(
+            "patch_me_redesign",
+            Path("patches/com.community.newroom/hooks/patch_me_redesign.py"),
+        )
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            main_act = work / "smali/com/transsion/subroom/activity/MainActivity.smali"
+            me_vm = work / "smali_classes7/com/transsion/usercenter/me/MeViewmodel.smali"
+            me_frag = work / "smali_classes7/com/transsion/usercenter/me/MeFragment.smali"
+            hist_prov = work / "smali_classes7/com/transsion/usercenter/me/adapter/HistoryMineItemProvider.smali"
+            hist_card = work / "smali_classes7/com/transsion/usercenter/me/adapter/p.smali"
+            icon_prov = work / "smali_classes7/com/transsion/usercenter/me/adapter/k.smali"
+            for p in (main_act, me_vm, me_frag, hist_prov, hist_card, icon_prov):
+                p.parent.mkdir(parents=True, exist_ok=True)
+
+            main_act.write_text(
+                "    :cond_1\n"
+                "    sget v0, Lcom/transsion/home/R$id;->tv_tab:I\n\n"
+                ".method public onResume()V\n"
+                "    .locals 1\n\n"
+                "    invoke-super {p0}, Lcom/transsion/baseui/activity/BaseActivity;->onResume()V\n\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            me_vm.write_text(
+                '    const-string v15, "setting"\n\n'
+                "    invoke-direct {v3, v6, v5}, Lcom/transsion/usercenter/profile/bean/MeItemInfo;-><init>(ILjava/lang/Object;)V\n\n"
+                "    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n\n"
+                '    const-string v15, "website_redirect"\n\n'
+                "    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n",
+                encoding="utf-8",
+            )
+
+            me_frag.write_text(
+                ".method private final U0()V\n"
+                "    .locals 15\n\n"
+                "    iget-object v1, v0, Lfw/k0;->b:Landroidx/recyclerview/widget/RecyclerView;\n\n"
+                "    iget-object v2, p0, Lcom/transsion/usercenter/me/MeFragment;->n:Lcom/transsion/usercenter/me/MeFragment$b;\n\n"
+                "    invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->addOnScrollListener(Landroidx/recyclerview/widget/RecyclerView$r;)V\n\n"
+                "    return-void\n"
+                ".end method\n\n"
+                ".method public onHiddenChanged(Z)V\n"
+                "    .locals 7\n\n"
+                "    invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onHiddenChanged(Z)V\n\n"
+                "    return-void\n"
+                ".end method\n\n"
+                ".method public onResume()V\n"
+                "    .locals 3\n\n"
+                "    invoke-super {p0}, Lcom/transsion/baseui/fragment/BaseFragment;->onResume()V\n\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+            hist_prov.write_text(
+                ".method public B(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lcom/transsion/usercenter/profile/bean/MeItemInfo;)V\n"
+                "    .locals 9\n\n"
+                "    :cond_1\n"
+                "    iget-object v3, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;\n\n"
+                "    invoke-virtual {v1, v3}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V\n\n"
+                "    :cond_6\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+            hist_card.write_text(
+                ".method protected F(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Ljava/lang/Object;)V\n"
+                "    .locals 1\n\n"
+                "    :cond_1\n"
+                "    :goto_0\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+            icon_prov.write_text(
+                ".method public E(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lcom/transsion/usercenter/profile/bean/MeItemInfo;)V\n"
+                "    .locals 9\n\n"
+                "    :cond_1\n"
+                "    iget-object v3, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;\n\n"
+                "    :goto_6\n"
+                "    return-void\n"
+                ".end method\n",
+                encoding="utf-8",
+            )
+
+            first = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertTrue(first)
+            second = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertFalse(second)
+
+            me_out = me_frag.read_text(encoding="utf-8")
+            self.assertIn("Lapp/patches/ui/MeUiHelper;->setupMeFragment", me_out)
+            self.assertEqual(me_out.count("Lapp/patches/ui/MeUiHelper;->syncOledState"), 2)
+
+            prov_out = hist_prov.read_text(encoding="utf-8")
+            self.assertIn(".locals 11", prov_out)
+            self.assertIn("move-object v10, p1", prov_out)
+            self.assertIn("move-object v9, v3", prov_out)
+            self.assertIn("Lapp/patches/ui/MeUiHelper;->styleHistorySection", prov_out)
+
+            card_out = hist_card.read_text(encoding="utf-8")
+            self.assertIn(".locals 4", card_out)
+            self.assertIn("Lapp/patches/ui/MeUiHelper;->bindContinueWatchingCard", card_out)
+
+            icon_out = icon_prov.read_text(encoding="utf-8")
+            self.assertIn(".locals 11", icon_out)
+            self.assertIn("move-object v9, v0", icon_out)
+            self.assertIn("move-object v10, p1", icon_out)
+            self.assertIn("Lapp/patches/ui/MeUiHelper;->styleMeIconItem", icon_out)
+
+            vm_out = me_vm.read_text(encoding="utf-8")
+            self.assertIn("# Bottom Setting item moved to top-right Me header by modern_me_redesign", vm_out)
+            self.assertEqual(vm_out.count("Ljava/util/List;->add(Ljava/lang/Object;)Z"), 1)
+
+            main_out = main_act.read_text(encoding="utf-8")
+            self.assertIn("Lapp/patches/ui/MeUiHelper;->tagAndSyncMeDockTab", main_out)
+            self.assertIn("Lapp/patches/ui/MeUiHelper;->syncMainActivityDockDot", main_out)
+
+    def test_modern_downloads_redesign_patch(self):
+        import importlib.util
+        import shutil
+        import tempfile
+        from pathlib import Path
+
+        repo_root = Path(WORKSPACE)
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = next((g for g in profile.patch_groups if g.id == "modern_downloads_redesign"), None)
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertIn("patch_downloads_redesign.py", group.hooks)
+
+        base_dir = repo_root / "patches" / "com.community.newroom" / "base"
+        for rel_file in group.files:
+            self.assertTrue((base_dir / rel_file).is_file(), f"Missing {rel_file}")
+
+        helper_smali = (base_dir / "smali_classes8/app/patches/ui/DownloadsUiHelper.smali").read_text(encoding="utf-8")
+        self.assertNotIn("#000000", helper_smali)
+        self.assertIn('"app.patches.ui.OledModeHelper"', helper_smali)
+        self.assertIn('"resolveBgColor"', helper_smali)
+        self.assertIn('"applySurface"', helper_smali)
+        self.assertIn('"miku_blur_target"', helper_smali)
+        self.assertIn('"miku_dl_panel_back"', helper_smali)
+        self.assertIn('"miku_dl_empty_view"', helper_smali)
+        self.assertIn("computeEffectiveStatusBarPx", helper_smali)
+        self.assertNotIn('"Saved Library"', helper_smali)
+        self.assertNotIn('"miku_dl_storage_pill"', helper_smali)
+        self.assertIn("bg_miku_dl_circle_glass", helper_smali)
+        self.assertNotIn("bg_miku_clear_pill", helper_smali)
+        self.assertNotIn("bg_miku_play_circle", helper_smali)
+        self.assertNotIn("forwardClickToParentAndBounce", helper_smali)
+
+        hooks_dir = repo_root / "patches" / "com.community.newroom" / "hooks"
+        spec = importlib.util.spec_from_file_location(
+            "patch_downloads_redesign", hooks_dir / "patch_downloads_redesign.py"
+        )
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        # Verify every ViewBinding and BaseViewHolder ID contract across all 8 layouts.
+        self.assertEqual(len(hook_mod.LAYOUT_FILES), 8)
+        self.assertIn('android:id="@id/clRootView"', hook_mod.LAYOUT_FILES["fragment_download_main.xml"])
+        self.assertIn('android:background="@color/bg_01"', hook_mod.LAYOUT_FILES["fragment_download_main.xml"])
+        self.assertIn('android:id="@id/fl_container"', hook_mod.LAYOUT_FILES["fragment_download_main.xml"])
+        self.assertIn('android:tag="miku_blur_target"', hook_mod.LAYOUT_FILES["fragment_download_main.xml"])
+        for req_id in ("cl_root", "flDownloadingContainer", "tv_available_size", "magic_indicator", "view_pager"):
+            self.assertIn(f'@id/{req_id}', hook_mod.LAYOUT_FILES["fragment_file_manager.xml"])
+        self.assertNotIn('tv_available_size" style="@style/style_medium_small_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textColor="#ff9898a2" android:visibility="gone"', hook_mod.LAYOUT_FILES["fragment_file_manager.xml"])
+        for req_id in ("tv_title", "tv_transfer", "premiumProTip", "premiumProBg", "premiumProTitle", "premiumProUnlock"):
+            self.assertIn(f'@id/{req_id}', hook_mod.LAYOUT_FILES["layout_downloading_title.xml"])
+        for req_id in ("card_cover", "tv_name", "tv_ep", "pb_download", "tv_state_progress", "speedLimitContainer", "tvSpeedLimitSpeed", "tv_time_or_status", "iv_state_bg", "iv_more"):
+            self.assertIn(f'@id/{req_id}', hook_mod.LAYOUT_FILES["adapter_downloading_item.xml"])
+        for req_id in ("cl_item_root", "card_cover", "tv_name", "tv_ep", "tv_series_count", "tv_series_line", "tv_file_size", "tv_save_file_name", "tv_read_progress", "tv_save_to", "tv_btn", "iv_more"):
+            self.assertIn(f'@id/{req_id}', hook_mod.LAYOUT_FILES["adapter_downloaded_item.xml"])
+        for req_id in ("title_layout", "container"):
+            self.assertIn(f'@id/{req_id}', hook_mod.LAYOUT_FILES["activity_download_series_list.xml"])
+
+        apk_full = repo_root / "scratch" / "apk_full"
+        with tempfile.TemporaryDirectory(prefix="downloads_redesign_test_") as tmp_dir:
+            work = Path(tmp_dir)
+            (work / "res/layout").mkdir(parents=True)
+            targets = [
+                ("smali_classes7/com/transsnet/downloader/fragment/DownloadMainFragment.smali", base_dir),
+                ("smali/com/transsnet/downloader/fragment/FileManagerFragment.smali", base_dir),
+                ("smali_classes7/com/transsnet/downloader/fragment/DownloadingListFragment.smali", base_dir),
+                ("smali_classes7/com/transsnet/downloader/fragment/DownloadedBaseFragment.smali", base_dir),
+                ("smali_classes7/com/transsnet/downloader/fragment/DownloadedListFragment.smali", apk_full),
+                ("smali_classes7/ly/g.smali", apk_full),
+                ("smali_classes7/ly/f.smali", base_dir),
+                ("smali_classes7/ly/a.smali", apk_full),
+                ("smali_classes7/com/transsnet/downloader/activity/DownloadSeriesListActivity.smali", apk_full),
+            ]
+            for rel, src_root in targets:
+                src = src_root / rel
+                self.assertTrue(src.is_file(), f"Missing fixture {src}")
+                dst = work / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+
+            first = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertTrue(first)
+            second = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertFalse(second)
+
+            main_out = (work / "smali_classes7/com/transsnet/downloader/fragment/DownloadMainFragment.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->setupDownloadMain", main_out)
+            self.assertEqual(main_out.count("DownloadsUiHelper;->syncMainOled"), 2)
+
+            fm_out = (work / "smali/com/transsnet/downloader/fragment/FileManagerFragment.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->setupFileManager", fm_out)
+            self.assertIn("DownloadsUiHelper;->updateStoragePill", fm_out)
+            self.assertIn("DownloadsUiHelper;->showDownloadingContainerAnimated", fm_out)
+            self.assertIn("DownloadsUiHelper;->hideDownloadingContainerAnimated", fm_out)
+
+            dl_out = (work / "smali_classes7/com/transsnet/downloader/fragment/DownloadingListFragment.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->styleDownloadingHeader", dl_out)
+
+            db_out = (work / "smali_classes7/com/transsnet/downloader/fragment/DownloadedBaseFragment.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->styleDownloadedRecycler", db_out)
+
+            empty_out = (work / "smali_classes7/com/transsnet/downloader/fragment/DownloadedListFragment.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->createDownloadsEmptyView", empty_out)
+            self.assertIn("DownloadsUiHelper;->onDownloadedListSubmit", empty_out)
+            self.assertNotIn("Lcom/tn/lib/view/StateView;-><init>", empty_out)
+
+            g_out = (work / "smali_classes7/ly/g.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->styleDownloadingItem", g_out)
+
+            f_out = (work / "smali_classes7/ly/f.smali").read_text(encoding="utf-8")
+            self.assertEqual(f_out.count("DownloadsUiHelper;->styleDownloadedItem"), 2)
+
+            a_out = (work / "smali_classes7/ly/a.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->styleAllEpisodesItem", a_out)
+
+            ser_out = (work / "smali_classes7/com/transsnet/downloader/activity/DownloadSeriesListActivity.smali").read_text(encoding="utf-8")
+            self.assertIn("DownloadsUiHelper;->setupSeriesListActivity", ser_out)
+
+    def test_battery_saver_and_haptics_hook_and_group(self):
+        import importlib.util
+        import json
+        import shutil
+        import tempfile
+        from pathlib import Path
+
+        repo_root = Path(WORKSPACE)
+        groups_path = repo_root / "patches/com.community.newroom/patch_groups.json"
+        groups = json.loads(groups_path.read_text(encoding="utf-8"))
+        by_id = {g["id"]: g for g in groups}
+        self.assertIn("battery_saver_and_haptics", by_id)
+        group = by_id["battery_saver_and_haptics"]
+        self.assertTrue(group["default"])
+        self.assertEqual(group["hooks"], ["patch_battery_saver_and_haptics.py"])
+
+        base_dir = repo_root / "patches/com.community.newroom/base"
+        for rel in group["files"]:
+            self.assertTrue((base_dir / rel).is_file(), f"Missing file in base/: {rel}")
+
+        fx_smali = (base_dir / "smali_classes8/app/patches/ui/MikuFxHelper.smali").read_text(encoding="utf-8")
+        for sym in (
+            "isBatterySaverEnabled",
+            "toggleBatterySaver",
+            "isHapticsEffectiveEnabled",
+            "toggleHaptics",
+            "performTak",
+            "drawBatterySaverFlatHeader",
+            "drawBatterySaverFlatPill",
+        ):
+            self.assertIn(sym, fx_smali)
+
+        me_smali = (base_dir / "smali_classes8/app/patches/ui/MeUiHelper.smali").read_text(encoding="utf-8")
+        me_wl_smali = (base_dir / "smali_classes8/app/patches/ui/MeUiHelper$WatchlistAdapter.smali").read_text(encoding="utf-8")
+        self.assertIn('"item_miku_wl_view_all_card"', me_wl_smali)
+        self.assertIn("queryTopContinueWatchingSync", me_smali)
+        self.assertIn("MikuFxHelper;->isBatterySaverEnabled", me_smali)
+
+        # Ensure zero haptic integration inside video player helpers
+        for player_helper in (
+            "JioPlayerSettingsHelper.smali",
+            "JioPlayerUiV2Helper.smali",
+            "PlayerV2FixesHelper.smali",
+            "PortraitSettingsSheetHelper.smali",
+        ):
+            txt = (base_dir / f"smali_classes2/app/patches/ui/{player_helper}").read_text(encoding="utf-8")
+            self.assertNotIn("MikuFxHelper", txt)
+
+        spec = importlib.util.spec_from_file_location(
+            "patch_battery_saver_and_haptics",
+            repo_root / "patches/com.community.newroom/hooks/patch_battery_saver_and_haptics.py",
+        )
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        # Run full Settings chain + GPU/Blur + Bounce stubs to verify exact row ordering & idempotency
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            apk_full = repo_root / "scratch/apk_full"
+            # Seed key smali fixtures
+            copy_pairs = [
+                ("smali_classes7/com/mymovie/MyApp.smali", base_dir),
+                ("smali_classes2/app/patches/ui/ProgressiveBlurHeaderView.smali", base_dir),
+                ("smali_classes2/app/patches/ui/GpuUiCompat$Api31DockDrawable.smali", base_dir),
+                ("smali_classes2/app/patches/ui/GpuUiCompat$Api31RealtimeBlur.smali", base_dir),
+                ("smali_classes2/app/patches/ui/DockStylePatch.smali", base_dir),
+                ("smali_classes2/app/patches/ui/ComposeBounceIndication$Node.smali", base_dir),
+                ("smali_classes6/com/miku/animation/BounceAnimationHelper.smali", base_dir),
+                ("smali_classes6/com/miku/animation/BounceAnimationHelper$2.smali", base_dir),
+                ("smali_classes6/com/miku/animation/BounceAnimationHelper$3.smali", base_dir),
+                ("smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali", base_dir),
+                ("smali_classes7/com/transsion/usercenter/setting/adapter/g.smali", apk_full),
+                ("smali_classes5/com/transsion/home/adapter/trending/provider/i0.smali", apk_full),
+            ]
+            for rel, src_root in copy_pairs:
+                src = src_root / rel
+                self.assertTrue(src.is_file(), f"Missing fixture {src}")
+                dst = work / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+
+            # Pre-seed full toggle chain before Battery Saver & Haptics to assert exact ordering
+            sa_path = work / "smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali"
+            for mod_name, fn_name in (
+                ("patch_oled_mode", "_patch_setting_activity"),
+                ("patch_nsfw_toggle", "_patch_setting_activity"),
+                ("patch_pip_and_media_controls", "_patch_setting_activity"),
+            ):
+                sp_mod = importlib.util.spec_from_file_location(
+                    mod_name, repo_root / f"patches/com.community.newroom/hooks/{mod_name}.py"
+                )
+                loaded_mod = importlib.util.module_from_spec(sp_mod)
+                sp_mod.loader.exec_module(loaded_mod)
+                getattr(loaded_mod, fn_name)(work, False)
+            pm_spec = importlib.util.spec_from_file_location(
+                "patch_permissions_manager",
+                repo_root / "patches/com.community.newroom/hooks/patch_permissions_manager.py",
+            )
+            pm_mod = importlib.util.module_from_spec(pm_spec)
+            pm_spec.loader.exec_module(pm_mod)
+            pm_mod.apply_hook(str(work), app_profile=None, verbose=False)
+
+            first = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertTrue(first)
+            second = hook_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            self.assertFalse(second)
+
+            sa_out = sa_path.read_text(encoding="utf-8")
+            self.assertIn("batterySaverItem:Lvw/b;", sa_out)
+            self.assertIn("hapticsItem:Lvw/b;", sa_out)
+            self.assertIn("cond_miku_bs_no_prev", sa_out)
+            self.assertIn("MikuFxHelper;->toggleBatterySaver", sa_out)
+            self.assertIn("MikuFxHelper;->toggleHaptics", sa_out)
+            self.assertIn("MikuFxHelper;->performTakGlobal", sa_out)
+            # Independent toggles -> PiP/Media Controls -> Battery Saver/Haptics exact sequence
+            self.assertLess(sa_out.index('"OLED Mode"'), sa_out.index('"NSFW Filter"'))
+            self.assertLess(sa_out.index('"NSFW Filter"'), sa_out.index('"Picture-in-Picture"'))
+            self.assertLess(sa_out.index('"Picture-in-Picture"'), sa_out.index('"Media Player Controls"'))
+            self.assertLess(sa_out.index('"Media Player Controls"'), sa_out.index('"Battery Saver"'))
+            self.assertLess(sa_out.index('"Battery Saver"'), sa_out.index('"Haptics"'))
+
+            pb_out = (work / "smali_classes2/app/patches/ui/ProgressiveBlurHeaderView.smali").read_text(encoding="utf-8")
+            self.assertIn("MikuFxHelper;->drawBatterySaverFlatHeader", pb_out)
+            dock_out = (work / "smali_classes2/app/patches/ui/GpuUiCompat$Api31DockDrawable.smali").read_text(encoding="utf-8")
+            self.assertIn("MikuFxHelper;->drawBatterySaverFlatPill", dock_out)
+            bounce_out = (work / "smali_classes6/com/miku/animation/BounceAnimationHelper$2.smali").read_text(encoding="utf-8")
+            self.assertIn("MikuFxHelper;->performTak", bounce_out)
+
+    def test_me_website_redirect_and_watchlist_plain_mode(self):
+        import importlib.util
+        import shutil
+        import tempfile
+        from pathlib import Path
+
+        repo_root = Path(WORKSPACE)
+        base_dir = repo_root / "patches/com.community.newroom/base"
+        apk_full = repo_root / "scratch/apk_full"
+
+        me_frag_xml = (base_dir / "res/layout/fragment_me.xml").read_text(encoding="utf-8")
+        self.assertIn("@+id/miku_me_website_btn", me_frag_xml)
+        self.assertIn("@mipmap/ic_home_mb_logo", me_frag_xml)
+        self.assertIn("@drawable/bg_miku_header_logo_btn", me_frag_xml)
+        self.assertTrue((base_dir / "res/drawable/bg_miku_header_logo_btn.xml").is_file())
+
+        me_helper_java = (repo_root / "scratch/MeUiHelper.java").read_text(encoding="utf-8")
+        self.assertNotIn('desCount + " • " + allLabel', me_helper_java)
+        self.assertNotIn("attachStartSnapCarousel(wlRv", me_helper_java)
+        self.assertNotIn("applyCarouselVisuals(wlRv", me_helper_java)
+        self.assertNotIn("attachInwardPress(holder.root", me_helper_java)
+        self.assertIn("public static void openOfficialWebsite", me_helper_java)
+        self.assertIn("clearWatchlistVisuals((RecyclerView) wlRv)", me_helper_java)
+        cw_tail_xml = (base_dir / "res/layout/item_miku_cw_view_all_card.xml").read_text(encoding="utf-8")
+        wl_tail_xml = (base_dir / "res/layout/item_miku_wl_view_all_card.xml").read_text(encoding="utf-8")
+        self.assertIn("@+id/miku_cw_all_brand_logo", cw_tail_xml)
+        self.assertIn("@+id/miku_wl_all_brand_logo", wl_tail_xml)
+        perm_java = (repo_root / "scratch/PermissionsHelper.java").read_text(encoding="utf-8")
+        self.assertIn("SettingsBottomBlurView", perm_java)
+        upd_java = (repo_root / "scratch/MikuUpdateHelper.java").read_text(encoding="utf-8")
+        self.assertIn("https://api.github.com/repos/naitiktuxx/miku-release/releases/latest", upd_java)
+        self.assertIn("Update Available", upd_java)
+
+        spec = importlib.util.spec_from_file_location(
+            "patch_me_website_redirect",
+            repo_root / "patches/com.community.newroom/hooks/patch_me_website_redirect.py",
+        )
+        hook_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hook_mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            for rel, src_root in (
+                ("smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali", base_dir),
+                ("smali_classes7/com/transsion/usercenter/setting/adapter/h.smali", apk_full),
+                ("smali_classes7/com/transsion/usercenter/setting/adapter/e.smali", apk_full),
+                ("smali_classes7/com/transsion/usercenter/setting/adapter/g.smali", apk_full),
+            ):
+                src = src_root / rel
+                self.assertTrue(src.is_file(), f"Missing fixture {src}")
+                dst = work / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+
+            self.assertTrue(hook_mod.apply_hook(str(work), app_profile=None, verbose=False))
+            self.assertFalse(hook_mod.apply_hook(str(work), app_profile=None, verbose=False))
+
+            sa_out = (work / "smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali").read_text(encoding="utf-8")
+            self.assertIn("officialWebsiteItem:Lvw/b;", sa_out)
+            self.assertIn('"Update and Official Website"', sa_out)
+            self.assertIn('"Official Website"', sa_out)
+            self.assertIn("MikuUpdateHelper;->getSettingRightText", sa_out)
+            self.assertIn("MikuUpdateHelper;->syncOnSettingResume", sa_out)
+            self.assertIn(".method public final onMikuUpdateStateChanged()V", sa_out)
+            self.assertIn("R$string;->user_setting:I", sa_out)
+            self.assertNotIn("user_setting_title_app", sa_out)
+            self.assertLess(sa_out.index('"Update and Official Website"'), sa_out.index('"Official Website"'))
+            self.assertLess(sa_out.index('"Official Website"'), sa_out.index("R$string;->user_setting:I"))
+
+            h_out = (work / "smali_classes7/com/transsion/usercenter/setting/adapter/h.smali").read_text(encoding="utf-8")
+            self.assertIn("cond_miku_title_str", h_out)
+            e_out = (work / "smali_classes7/com/transsion/usercenter/setting/adapter/e.smali").read_text(encoding="utf-8")
+            self.assertIn("cond_miku_arrow_title", e_out)
+
+            perm_spec = importlib.util.spec_from_file_location(
+                "patch_permissions_manager",
+                repo_root / "patches/com.community.newroom/hooks/patch_permissions_manager.py",
+            )
+            perm_mod = importlib.util.module_from_spec(perm_spec)
+            perm_spec.loader.exec_module(perm_mod)
+            perm_mod.apply_hook(str(work), app_profile=None, verbose=False)
+            g_out = (work / "smali_classes7/com/transsion/usercenter/setting/adapter/g.smali").read_text(encoding="utf-8")
+            self.assertIn("MikuSwitchView", g_out)
 
 
 if __name__ == "__main__":

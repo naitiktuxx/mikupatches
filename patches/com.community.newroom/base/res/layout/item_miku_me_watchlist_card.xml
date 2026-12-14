@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="132.0dp"
+    android:layout_height="198.0dp"
+    android:layout_marginEnd="10.0dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/miku_wl_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardBackgroundColor="#ff121218"
+        app:cardCornerRadius="14.0dp"
+        app:cardElevation="0.0dp"
+        app:cardPreventCornerOverlap="false"
+        app:cardUseCompatPadding="false">
+
+        <ImageView
+            android:id="@+id/miku_wl_poster"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:layout_gravity="top"
+            android:background="@drawable/bg_miku_continue_top_scrim" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="104.0dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_miku_continue_scrim" />
+
+        <TextView
+            android:id="@+id/miku_wl_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="18.0dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="8.0dp"
+            android:background="@drawable/bg_miku_poster_badge"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingStart="6.0dp"
+            android:paddingEnd="6.0dp"
+            android:textColor="#ffffffff"
+            android:textSize="10.0sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/miku_wl_rating"
+            android:layout_width="wrap_content"
+            android:layout_height="18.0dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="8.0dp"
+            android:background="@drawable/bg_miku_poster_badge"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingStart="6.0dp"
+            android:paddingEnd="6.0dp"
+            android:textColor="#ffffd166"
+            android:textSize="10.0sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/miku_wl_item_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="1.05"
+            android:maxLines="2"
+            android:paddingStart="10.0dp"
+            android:paddingEnd="10.0dp"
+            android:paddingBottom="10.0dp"
+            android:shadowColor="#80000000"
+            android:shadowDx="0.0"
+            android:shadowDy="1.0"
+            android:shadowRadius="3.0"
+            android:textAlignment="viewStart"
+            android:textColor="#ffffffff"
+            android:textSize="13.0sp"
+            android:textStyle="bold" />
+
+        <View
+            android:id="@+id/miku_wl_border"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </androidx.cardview.widget.CardView>
+</FrameLayout>

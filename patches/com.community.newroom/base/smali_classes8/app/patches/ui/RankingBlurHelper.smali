@@ -14,22 +14,6 @@
 
 
 # direct methods
-.method static bridge synthetic -$$Nest$sfgetPRESS_DOWN_INTERP()Landroid/view/animation/DecelerateInterpolator;
-    .locals 1
-
-    sget-object v0, Lapp/patches/ui/RankingBlurHelper;->PRESS_DOWN_INTERP:Landroid/view/animation/DecelerateInterpolator;
-
-    return-object v0
-.end method
-
-.method static bridge synthetic -$$Nest$sfgetPRESS_UP_INTERP()Landroid/view/animation/OvershootInterpolator;
-    .locals 1
-
-    sget-object v0, Lapp/patches/ui/RankingBlurHelper;->PRESS_UP_INTERP:Landroid/view/animation/OvershootInterpolator;
-
-    return-object v0
-.end method
-
 .method static constructor <clinit>()V
     .locals 2
 
@@ -61,6 +45,24 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
+.end method
+
+.method static synthetic access$000()Landroid/view/animation/DecelerateInterpolator;
+    .locals 1
+
+    .line 19
+    sget-object v0, Lapp/patches/ui/RankingBlurHelper;->PRESS_DOWN_INTERP:Landroid/view/animation/DecelerateInterpolator;
+
+    return-object v0
+.end method
+
+.method static synthetic access$100()Landroid/view/animation/OvershootInterpolator;
+    .locals 1
+
+    .line 19
+    sget-object v0, Lapp/patches/ui/RankingBlurHelper;->PRESS_UP_INTERP:Landroid/view/animation/OvershootInterpolator;
+
+    return-object v0
 .end method
 
 .method public static applyListTopPadding(Landroid/view/View;)V
@@ -223,22 +225,22 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 279
+    .line 285
     return-void
 .end method
 
 .method private static dp(Landroid/content/Context;I)I
     .locals 0
 
-    .line 294
+    .line 300
     if-nez p0, :cond_0
 
-    .line 295
+    .line 301
     mul-int/lit8 p1, p1, 0x3
 
     return p1
 
-    .line 297
+    .line 303
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -250,7 +252,7 @@
 
     iget p0, p0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 298
+    .line 304
     int-to-float p1, p1
 
     mul-float/2addr p1, p0
@@ -388,21 +390,21 @@
 .method private static getStatusBarHeightPx(Landroid/content/Context;)I
     .locals 4
 
-    .line 282
+    .line 288
     if-nez p0, :cond_0
 
-    .line 283
+    .line 289
     const/4 p0, 0x0
 
     return p0
 
-    .line 285
+    .line 291
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 286
+    .line 292
     const-string v1, "dimen"
 
     const-string v2, "android"
@@ -413,17 +415,17 @@
 
     move-result v1
 
-    .line 287
+    .line 293
     if-lez v1, :cond_1
 
-    .line 288
+    .line 294
     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
     move-result p0
 
     return p0
 
-    .line 290
+    .line 296
     :cond_1
     const/16 v0, 0x18
 

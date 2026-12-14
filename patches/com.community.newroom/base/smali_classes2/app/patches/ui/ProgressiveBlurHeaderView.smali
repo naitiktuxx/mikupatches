@@ -252,6 +252,12 @@
 
     sub-int/2addr v6, v7
 
+    invoke-virtual {v4}, Landroid/view/View;->getScrollX()I
+
+    move-result v7
+
+    add-int/2addr v6, v7
+
     invoke-virtual {p0}, Landroid/view/View;->getTop()I
 
     move-result v7
@@ -261,6 +267,12 @@
     move-result v8
 
     sub-int/2addr v7, v8
+
+    invoke-virtual {v4}, Landroid/view/View;->getScrollY()I
+
+    move-result v8
+
+    add-int/2addr v7, v8
 
     iget-object v8, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->blurCanvas:Landroid/graphics/Canvas;
 

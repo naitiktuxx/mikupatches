@@ -199,6 +199,12 @@
 
     sub-int/2addr v6, v7
 
+    invoke-virtual {p3}, Landroid/view/View;->getScrollX()I
+
+    move-result v7
+
+    add-int/2addr v6, v7
+
     neg-int v6, v6
 
     int-to-float v6, v6
@@ -212,6 +218,12 @@
     move-result v8
 
     sub-int/2addr v7, v8
+
+    invoke-virtual {p3}, Landroid/view/View;->getScrollY()I
+
+    move-result v8
+
+    add-int/2addr v7, v8
 
     neg-int v7, v7
 

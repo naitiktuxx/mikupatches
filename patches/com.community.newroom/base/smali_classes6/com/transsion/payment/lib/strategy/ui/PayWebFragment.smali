@@ -170,7 +170,7 @@
 
     sput-object v0, Lcom/transsion/payment/lib/strategy/ui/PayWebFragment;->l:Lcom/transsion/payment/lib/strategy/ui/PayWebFragment$a;
 
-    const-string v0, "https://api.paynicorn.com/sp-gateway/redirect/mock"
+    const-string v0, ""
 
     sput-object v0, Lcom/transsion/payment/lib/strategy/ui/PayWebFragment;->m:Ljava/lang/String;
 
@@ -523,7 +523,7 @@
     goto :goto_0
 
     :cond_1
-    const-string v0, "https://cashier-serverweb.paynicorn.com/api/cancelPay"
+    const-string v0, "https://localhost/cancelPay"
 
     invoke-static {p1, v0, v2, v3, v4}, Lkotlin/text/StringsKt;->c0(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
 

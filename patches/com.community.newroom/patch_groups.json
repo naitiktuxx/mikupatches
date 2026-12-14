@@ -501,7 +501,7 @@
     "hooks": [
       "strip_redundant_arch.py"
     ],
-    "desc": "Strips duplicate legacy 32-bit (armeabi-v7a) native libraries, offline H5 ad bundles, push banners, modder watermarks/icons, unused Trending/Community/Room preload assets, unused Lottie/font assets, build metadata, and dead MovieBox VIP/ad/transfer/ShortTV/community/kids/widget UI resources and placeholders while keeping all video codecs, Miku assets, and resource IDs intact"
+    "desc": "Strips duplicate legacy 32-bit (armeabi-v7a) native libraries, dead ad-armor/APM/Crashlytics native binaries, offline H5 ad bundles, push banners, modder watermarks/icons, unused Trending/Community/Room preload assets, unused Lottie/font assets, build metadata, and dead MovieBox VIP/ad/transfer/ShortTV/community/kids/widget UI resources and placeholders while keeping all video codecs, Miku assets, and resource IDs intact"
   },
   {
     "id": "hide_vip_badges",
@@ -891,7 +891,7 @@
   {
     "id": "disable_media_player_status",
     "name": "Disable Media Player Playing Status",
-    "default": true,
+    "default": false,
     "files": {},
     "hooks": [
       "disable_media_player_status.py"
@@ -942,12 +942,17 @@
   },
   {
     "id": "me_website_redirect",
-    "name": "Me Section Website Redirect",
+    "name": "Official Website & GitHub Release Update Checker",
     "default": true,
+    "files": {
+      "smali_classes8/app/patches/ui/MikuUpdateHelper.smali": "Checks GitHub releases on naitiktuxx/miku-release against installed APK versionName/versionCode with ETag caching",
+      "smali_classes8/app/patches/ui/MikuUpdateHelper$1.smali": "Background GitHub release API fetch & ETag conditional check runnable",
+      "smali_classes8/app/patches/ui/MikuUpdateHelper$1$1.smali": "Main-thread UI callback refreshing Me red dots and Settings update pill"
+    },
     "hooks": [
       "patch_me_website_redirect.py"
     ],
-    "desc": "Adds an Official Website button at the bottom of the Me (Profile) screen styled consistently with other section buttons, redirecting directly to the custom website in an external browser"
+    "desc": "Adds an 'Update and Official Website' section at the top of Settings with live GitHub release checks (naitiktuxx/miku-release), an Update Available crimson alert badge + Official Website redirect, renames 'Your App and Preferences' to 'Settings', and syncs the Me & Settings red notification dots."
   },
   {
     "id": "bypass_download_stream_ads",
@@ -1182,7 +1187,7 @@
       "res/drawable/selector_action_watchlist.xml": "Selector switching Watchlist plus/check icons",
       "res/drawable/ic_action_download.xml": "Clean downward tray arrow icon for Download action column",
       "res/drawable/ic_downloaded_completed.xml": "Clean download-completed checkmark tray vector icon for downloaded video action bar",
-      "res/drawable/ic_action_episodes.xml": "Grid episodes icon for All action column",
+      "res/drawable/ic_action_episodes.xml": "Episodes list with play glyph icon for All action column",
       "res/drawable/ic_action_language.xml": "Google Translate-style 文A icon for Language action column",
       "res/drawable/bg_episode_pill_selector.xml": "Episode selector with dark #1C1C24 pills and active crimson #33E50914 pill",
       "res/drawable/bg_episode_all_pill.xml": "Rounded #1C1C24 background for episode dialog pills",
@@ -1342,7 +1347,7 @@
     "hooks": [
       "remove_libfuck.py"
     ],
-    "desc": "Removes the ~23.8 MB per-ABI dummy official-cert APK (libfuck.so), disables SignSpoof sourceDir redirection in MyApp, and computes the official X-Client-Build tag directly in BuildInfo without breaking API requests"
+    "desc": "Removes the ~23.8 MB per-ABI dummy official-cert APK (libfuck.so), disables SignSpoof sourceDir redirection in MyApp, removes unused SignSpoof.smali, and computes the official X-Client-Build tag directly in BuildInfo without breaking API requests"
   },
   {
     "id": "gpu_acceleration_predictive_back",
@@ -1463,8 +1468,8 @@
       "res/layout/item_download_res_path_phone_storage_album_save.xml": "Frosted glass Phone storage card with modern capsule My Album/Gallery option pill",
       "res/layout/item_download_res_path_sdcard.xml": "Selectable frosted glass SD card destination card for Save-to bottom sheet",
       "res/layout/dialog_download_res_path_save_allow_access.xml": "Redesigned OLED storage permission prompt inside Save-to sheet with crimson CTA pill",
-      "smali_classes2/app/patches/ui/DialogRedesignHelper.smali": "Shared runtime helper styling active language selection checkmarks, action icons, edge-to-edge OLED sheet chrome, and spring press-bounce",
-      "smali_classes2/app/patches/ui/DialogRedesignHelper$1.smali": "Touch listener applying scale-down and spring overshoot press-bounce to dialog pills and sheet rows"
+      "smali_classes8/app/patches/ui/DialogRedesignHelper.smali": "Shared runtime helper styling active language selection checkmarks, action icons, edge-to-edge OLED sheet chrome, and spring press-bounce",
+      "smali_classes8/app/patches/ui/DialogRedesignHelper$1.smali": "Touch listener applying scale-down and spring overshoot press-bounce to dialog pills and sheet rows"
     },
     "hooks": [
       "patch_dialogs_redesign.py"
@@ -1493,9 +1498,9 @@
       "res/layout/short_tv_fragment_category.xml": "Overlay Toolbar above ShortTV Category CoordinatorLayout blur target and ProgressiveBlurHeaderView for frosted scroll blur",
       "res/layout/short_tv_fragment_play_list.xml": "Overlay Toolbar above ShortTV PlayList CoordinatorLayout blur target and ProgressiveBlurHeaderView for frosted scroll blur",
       "res/layout/activity_operate_page.xml": "Place ProgressiveBlurHeaderView between Operate container and transparent TitleLayout",
-      "smali_classes2/app/patches/ui/RankingBlurHelper.smali": "Coordinates Ranking and Collection ProgressiveBlurHeaderView sizing, scroll blur alpha fade, clearances, circular avatars, and back bounce",
-      "smali_classes2/app/patches/ui/RankingBlurHelper$1.smali": "Fallback press-down and spring overshoot touch listener for Ranking/Collection back button",
-      "smali_classes2/app/patches/ui/RankingBlurHelper$2.smali": "Circular ViewOutlineProvider for collapsed Actor/Staff toolbar portrait"
+      "smali_classes8/app/patches/ui/RankingBlurHelper.smali": "Coordinates Ranking and Collection ProgressiveBlurHeaderView sizing, scroll blur alpha fade, clearances, circular avatars, and back bounce",
+      "smali_classes8/app/patches/ui/RankingBlurHelper$1.smali": "Fallback press-down and spring overshoot touch listener for Ranking/Collection back button",
+      "smali_classes8/app/patches/ui/RankingBlurHelper$2.smali": "Circular ViewOutlineProvider for collapsed Actor/Staff toolbar portrait"
     },
     "hooks": [
       "patch_ranking_blur_header.py"
@@ -1546,5 +1551,248 @@
       "patch_nsfw_toggle.py"
     ],
     "desc": "Adds an 'NSFW Filter' toggle switch to Settings (ON by default) that dynamically controls all NSFW search suggestion, result, feed, Home/Filter, and blocked video stream filters without requiring an app restart."
+  },
+  {
+    "id": "jiohotstar_pip_mode",
+    "name": "JioHotstar PiP & Control Center Playback",
+    "default": true,
+    "files": {
+      "res/drawable/ic_pip_rewind_10.xml": "Crisp white double-chevron rewind 10s PiP action icon",
+      "res/drawable/ic_pip_forward_10.xml": "Crisp white double-chevron forward 10s PiP action icon",
+      "res/drawable/ic_pip_play.xml": "Crisp white play PiP action icon",
+      "res/drawable/ic_pip_pause.xml": "Crisp white pause PiP action icon",
+      "smali_classes2/app/patches/ui/JioPipHelper.smali": "In-place PiP manager, RemoteAction controller, screen-lock auto-pause, and artwork-free MediaSession metadata sync",
+      "smali_classes2/app/patches/ui/JioPipHelper$1.smali": "Receiver for custom PiP Rewind/Play-Pause/Forward/Settings actions",
+      "smali_classes2/app/patches/ui/JioPipHelper$2.smali": "Receiver for ACTION_SCREEN_OFF auto-pause without unlock auto-resume",
+      "smali_classes2/app/patches/ui/JioPipHelper$PipUiState.smali": "Saved portrait UI visibility, layout constraints, and subtitle positions restored on PiP exit",
+      "smali_classes2/app/patches/ui/JioPipHelper$SavedConstraint.smali": "Saved ConstraintLayout.LayoutParams state for full-bleed PiP video container",
+      "smali_classes2/app/patches/ui/JioPipHelper$SavedSubtitle.smali": "Saved subtitle view translation/scale state during PiP",
+      "smali_classes2/app/patches/ui/JioPipHelper$SavedVisibility.smali": "Saved non-video sibling visibility state during PiP",
+      "smali_classes2/app/patches/ui/JioPipHelper-IA.smali": "Synthetic accessor helper for JioPipHelper inner classes",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper.smali": "Idempotent PiP UI enforcer hiding subtitles, app controls, and top space while expanding video framing",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper$1.smali": "Live sourceRectHint and aspectRatio debounced sync runnable",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper$2.smali": "Global layout watcher keeping PictureInPictureParams synced across portrait and landscape",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper$3.smali": "Post-layout PiP UI enforcement runnable",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper$PipState.smali": "Saved PiP layout, padding, and visibility state",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper$SavedLayout.smali": "Saved ConstraintLayout and MarginLayoutParams state for PiP framing",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper$SavedPad.smali": "Saved container padding state during PiP",
+      "smali_classes2/app/patches/ui/JioPipUiPatchHelper$SavedVis.smali": "Saved view visibility and alpha state during PiP"
+    },
+    "hooks": [
+      "patch_pip_and_media_controls.py"
+    ],
+    "desc": "Implements JioHotstar-style auto Picture-in-Picture (enters PiP automatically on Home/app switch only while video is playing, hides controls for smooth in-place full-bleed PiP with Rewind/Play-Pause/Forward + Expand/Close/Settings actions, returns cleanly to portrait/vertical screen on Expand, disables PiP on Back, pauses on screen lock, keeps Control Center player controls active without video thumbnails, and adds a Picture-in-Picture toggle switch in Settings)."
+  },
+  {
+    "id": "permissions_manager",
+    "name": "Permissions Hub & Notification Controls",
+    "default": true,
+    "files": {
+      "res/layout/user_activity_setting.xml": "Settings screen container matching Permissions hub spacing and dark canvas",
+      "res/layout/user_item_title_setting.xml": "Settings section header matching Permissions hub typography",
+      "res/layout/user_item_setting.xml": "Redesigned Settings arrow card row with subtitle, status pill badge, and 16dp card alignment",
+      "res/layout/user_item_switch_setting.xml": "Redesigned Settings switch card row with subtitle and Miku crimson pill switches",
+      "smali_classes8/app/patches/ui/MikuSwitchView.smali": "Shared animated crimson pill switch view used on both Settings and Permissions screens",
+      "smali_classes8/app/patches/ui/MikuSwitchView$1.smali": "Switch thumb and track animation listener",
+      "smali_classes8/app/patches/ui/PermissionsHelper.smali": "Runtime permission state checks, OEM-safe Settings deep-links, notification routing, and Settings card styling helpers",
+      "smali_classes8/app/patches/ui/PermissionsHelper$1.smali": "Settings top-bar back chevron click listener",
+      "smali_classes8/app/patches/ui/PermissionsHelper$2.smali": "Inward press animation listener for back buttons",
+      "smali_classes8/app/patches/ui/PermissionsHelper$CardSegmentDrawable.smali": "Seamless card border and fill drawable for Settings rows",
+      "smali_classes8/app/patches/ui/PermissionsHelper$SettingsBackChevronView.smali": "Crisp left-aligned Settings back chevron matching Permissions screen",
+      "smali_classes8/app/patches/ui/PermissionsHelper$BottomApi31BlurHelper.smali": "API 31+ RenderNode GPU progressive bottom-edge blur helper for Settings",
+      "smali_classes8/app/patches/ui/PermissionsHelper$SettingsBottomBlurView.smali": "Compact Settings bottom-edge progressive blur overlay matching top bar",
+      "smali_classes8/app/patches/ui/PermissionsHelper-IA.smali": "Synthetic inner constructor accessor for PermissionsHelper",
+      "smali_classes8/app/patches/ui/PermissionsActivity.smali": "Independent Permissions settings screen consolidating background battery, storage/gallery, Picture-in-Picture permission, system notifications, and granular notification switches",
+      "smali_classes8/app/patches/ui/PermissionsActivity$1.smali": "PermissionsActivity click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$2.smali": "PermissionsActivity click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$3.smali": "PermissionsActivity click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$4.smali": "PermissionsActivity click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$5.smali": "PermissionsActivity click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$6.smali": "PermissionsActivity switch change listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$7.smali": "PermissionsActivity switch change listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$8.smali": "PermissionsActivity switch change listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$9.smali": "PermissionsActivity switch change listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$10.smali": "PermissionsActivity switch change listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$11.smali": "PermissionsActivity switch change listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$12.smali": "PermissionsActivity click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$13.smali": "PermissionsActivity click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$14.smali": "PermissionsActivity app info button click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$15.smali": "PermissionsActivity row tactile click listener",
+      "smali_classes8/app/patches/ui/PermissionsActivity$BackChevronView.smali": "Custom top-bar back chevron icon view",
+      "smali_classes8/app/patches/ui/PermissionsActivity$ChevronRightView.smali": "Custom row chevron icon view",
+      "smali_classes8/app/patches/ui/PermissionsActivity$StatusRow.smali": "PermissionsActivity permission status card row view holder",
+      "smali_classes8/app/patches/ui/PermissionsActivity$SwitchRow.smali": "PermissionsActivity switch card row view holder"
+    },
+    "hooks": [
+      "patch_permissions_manager.py"
+    ],
+    "desc": "Replaces Settings -> Notifications with a dedicated Permissions hub consolidating Background running, Storage & gallery (with permanently-denied OEM recovery), Picture-in-Picture permission, and System notification permission, moves Download in background under Permissions, adds Master and granular notification switches, and redesigns the Settings screen to match the Permissions card layout and header styling."
+  },
+  {
+    "id": "modern_mylist_history_redesign",
+    "name": "Modern OLED Watchlist & Watch History Redesign",
+    "default": true,
+    "files": {
+      "res/drawable/bg_miku_media_card.xml": "14dp rounded dark elevated media card (#12FFFFFF + visible hairline border) matching Settings & Continue Watching cards",
+      "res/drawable/bg_miku_poster_badge.xml": "6dp frosted corner tag pill for Watchlist poster badges",
+      "res/drawable/bg_miku_play_circle.xml": "Circular Miku Crimson (#E50914) play action button with touch ripple",
+      "res/drawable/bg_miku_play_pill.xml": "Miku Crimson (#E22D1E) capsule Play CTA pill matching Continue Watching",
+      "res/drawable/bg_miku_icon_circle.xml": "Circular translucent frosted icon button for secondary card actions",
+      "res/drawable/bg_miku_clear_pill.xml": "Crimson-tinted capsule Clear pill button for Watch History header",
+      "res/drawable/bg_miku_history_progress.xml": "Miku Crimson (#E50914) progress bar drawable for Watch History thumbnails",
+      "res/drawable/bg_miku_time_pill.xml": "Frosted dark duration pill for Watch History video thumbnails",
+      "res/drawable/ic_miku_play_triangle.xml": "Crisp white play triangle icon matching Continue Watching CTA pill",
+      "res/drawable/ic_miku_empty_list.xml": "Crisp vector bookmark icon for empty Watchlist state",
+      "res/drawable/ic_miku_empty_history.xml": "Crisp vector history clock icon for empty Watch History state",
+      "res/layout/profile_activity_see.xml": "Edge-to-edge OLED canvas for Watchlist activity",
+      "res/layout/profile_item_see_time.xml": "Settings-style section date header typography for Watchlist",
+      "res/layout/profile_item_see_content.xml": "14dp rounded dark media card with 68x96dp poster, frosted tag badge, and crimson play circle",
+      "res/layout/activity_all_historical_play_record.xml": "OLED canvas for Watch History activity",
+      "res/layout/fragment_all_historical_play_record.xml": "Full-bleed Watch History list behind ProgressiveBlurHeaderView and transparent TitleLayout",
+      "res/layout/item_historical_section_header_layout.xml": "Settings-style section date header typography for Watch History",
+      "res/layout/item_historical_section_body_layout.xml": "14dp rounded dark media card with 124x70dp 16:9 thumbnail, crimson progress bar, remove circle, and play pill",
+      "smali_classes8/app/patches/ui/MyListHistoryUiHelper.smali": "Coordinates Watchlist & Watch History frosted blur headers, OLED styling, empty/loading states, and button press-bounce",
+      "smali_classes8/app/patches/ui/MyListHistoryUiHelper$1.smali": "Header back button click listener",
+      "smali_classes8/app/patches/ui/MyListHistoryUiHelper$2.smali": "Action button tactile spring press-bounce touch listener",
+      "smali_classes8/app/patches/ui/MyListHistoryUiHelper$3.smali": "Header back button press feedback listener",
+      "smali_classes8/app/patches/ui/MyListHistoryUiHelper$4.smali": "Card action button click forwarder",
+      "smali_classes8/app/patches/ui/MyListHistoryUiHelper$BackChevronView.smali": "Crisp custom vector back chevron matching Settings & Permissions headers"
+    },
+    "hooks": [
+      "patch_mylist_history_redesign.py"
+    ],
+    "desc": "Redesigns the Watchlist (renamed from My List) and Watch History screens in Miku's modern OLED + frosted blur UI matching Home and Settings, with edge-to-edge ProgressiveBlurHeaderView headers blurring smoothly into the status bar, 14dp bordered dark media cards, Miku Crimson play and progress accents, clean empty states, and spring press-bounce on Clear, Cross, and Play action buttons."
+  },
+  {
+    "id": "modern_home_hindi_tag",
+    "name": "Watchlist-Style Home Hindi & Corner Tag",
+    "default": true,
+    "files": {
+      "res/drawable/bg_corner_tips_4.xml": "6dp frosted dark poster badge background matching Watchlist corner tag",
+      "res/drawable/bg_corner_tips_rectangle_2.xml": "6dp frosted dark poster badge background matching Watchlist corner tag",
+      "res/drawable/short_tv_bg_corner_tips_4.xml": "6dp frosted dark poster badge background for ShortTV corner tags",
+      "res/drawable/short_tv_bg_corner_tips_rectangle_2.xml": "6dp frosted dark poster badge background for ShortTV corner tags",
+      "res/layout/view_resource_corner.xml": "Unified 18dp frosted corner tag view matching Watchlist maskTv styling",
+      "res/layout/item_grid_feeds_subject.xml": "Grid subject card with updated Watchlist-style frosted Hindi corner tag"
+    },
+    "hooks": [
+      "patch_home_hindi_tag.py"
+    ],
+    "desc": "Redesigns Hindi and corner dub badges across the Home screen and ShortTV poster cards to match Watchlist's frosted dark poster pill (18dp height, 6dp radius, #B80B0B0F fill, 0.5dp #28FFFFFF border, 10sp crisp white bold text)."
+  },
+  {
+    "id": "modern_me_redesign",
+    "name": "Modern OLED Me Section & Continue Watching",
+    "default": true,
+    "files": {
+      "res/drawable/bg_miku_continue_card_border.xml": "18dp hairline border overlay for Continue Watching hero cards",
+      "res/drawable/bg_miku_continue_scrim.xml": "Deep bottom gradient scrim for legible hero card title, progress bar, and CTA buttons",
+      "res/drawable/bg_miku_continue_top_scrim.xml": "Subtle top gradient vignette for Continue Watching episode and duration pills",
+      "res/drawable/bg_miku_continue_btn_glass.xml": "Circular frosted glass button for secondary action on Continue Watching card",
+      "res/drawable/bg_miku_cw_all_pill.xml": "Frosted glass All > pill button for Continue Watching & Watchlist headers",
+      "res/drawable/bg_miku_header_logo_btn.xml": "Borderless soft radial crimson glow container for top-right Miku Official Website logo button",
+      "res/drawable/ic_miku_info.xml": "Crisp vector info icon",
+      "res/drawable/ic_miku_close_x.xml": "Crisp vector remove (X) icon for Continue Watching card",
+      "res/drawable/ic_miku_external_arrow.xml": "Crisp vector diagonal arrow icon for Official Website Open pill",
+      "res/layout/tab_bottom.xml": "Bottom dock tab layout with miku_dock_perm_dot permission alert badge on Me icon",
+      "res/layout/fragment_me.xml": "Edge-to-edge OLED canvas for Me tab with ProgressiveBlurHeaderView, top-right Miku website icon beside pressable Settings gear, and denied-permission red dot",
+      "res/layout/mine_item_history_layout.xml": "Renamed Continue Watching carousel section header with All > pill and styled empty card",
+      "res/layout/adapter_mine_historical_record_layout.xml": "Left-aligned Continue Watching hero card with crimson Continue CTA and permanent Remove (X) button",
+      "res/layout/item_miku_cw_view_all_card.xml": "Final Continue Watching tail action card to open the full Watch History list",
+      "res/layout/item_miku_me_watchlist_card.xml": "2:3 portrait poster card with rating pill and Hindi badge for inline Watchlist deck",
+      "res/layout/item_miku_wl_view_all_card.xml": "Elevated tail action card for inline Watchlist deck to open the full Watchlist screen",
+      "res/layout/mine_item_icon_layout.xml": "Hosts inline Watchlist horizontal poster deck and eye-catching Official Website OLED showcase card",
+      "smali_classes8/app/patches/ui/MeUiHelper.smali": "Coordinates Me tab frosted blur header, Miku Official Website logo button, Settings gear + dock permission dots, start-snap Continue Watching carousel, View All cards, auto-refilling Room DB removal, and plain Watchlist poster deck",
+      "smali_classes8/app/patches/ui/MeUiHelper$1.smali": "Unscrollable LinearLayoutManager override when Me content fits above dock",
+      "smali_classes8/app/patches/ui/MeUiHelper$2.smali": "Top-right Miku logo Official Website click listener",
+      "smali_classes8/app/patches/ui/MeUiHelper$3.smali": "Top-right Settings gear click listener",
+      "smali_classes8/app/patches/ui/MeUiHelper$4.smali": "Continue Watching All > header pill click forwarder",
+      "smali_classes8/app/patches/ui/MeUiHelper$5.smali": "Continue Watching empty-state card click forwarder",
+      "smali_classes8/app/patches/ui/MeUiHelper$6.smali": "Initial Continue Watching carousel blur & scale pass",
+      "smali_classes8/app/patches/ui/MeUiHelper$7.smali": "Continue Watching View All Show All CTA button click forwarder",
+      "smali_classes8/app/patches/ui/MeUiHelper$8.smali": "Continue Watching primary Continue/Watch Again CTA click forwarder",
+      "smali_classes8/app/patches/ui/MeUiHelper$9.smali": "Continue Watching permanent Remove (X) click handler",
+      "smali_classes8/app/patches/ui/MeUiHelper$10$1.smali": "Post-removal carousel blur/focus refresh runnable",
+      "smali_classes8/app/patches/ui/MeUiHelper$10.smali": "Continue Watching adapter refresh runnable after item removal",
+      "smali_classes8/app/patches/ui/MeUiHelper$11$1$1.smali": "Post-backfill carousel visual refresh runnable",
+      "smali_classes8/app/patches/ui/MeUiHelper$11$1.smali": "Main-thread Continue Watching 10th-slot auto-refill runnable",
+      "smali_classes8/app/patches/ui/MeUiHelper$11.smali": "Background Room DB deletion & top-10 backfill runnable",
+      "smali_classes8/app/patches/ui/MeUiHelper$12.smali": "Play bean timestamp descending comparator",
+      "smali_classes8/app/patches/ui/MeUiHelper$13.smali": "Kotlin Continuation dynamic proxy with CountDownLatch synchronization",
+      "smali_classes8/app/patches/ui/MeUiHelper$14.smali": "Official Website card haptic-only touch listener",
+      "smali_classes8/app/patches/ui/MeUiHelper$15.smali": "Watchlist All > header pill click forwarder",
+      "smali_classes8/app/patches/ui/MeUiHelper$16.smali": "Watchlist empty card click forwarder",
+      "smali_classes8/app/patches/ui/MeUiHelper$17$1.smali": "Watchlist async main-thread adapter update runnable",
+      "smali_classes8/app/patches/ui/MeUiHelper$17.smali": "Watchlist background ProfileSee API loader",
+      "smali_classes8/app/patches/ui/MeUiHelper$18.smali": "Watchlist View All CTA button click forwarder",
+      "smali_classes8/app/patches/ui/MeUiHelper$19.smali": "Tactile snap OnFlingListener for Continue Watching carousel",
+      "smali_classes8/app/patches/ui/MeUiHelper$20.smali": "Edge-snap OnScrollListener with Battery-Saver-aware side-card blur, scale, and tak haptics",
+      "smali_classes8/app/patches/ui/MeUiHelper$21.smali": "Centered inward spring press listener for Me header icon buttons and cards",
+      "smali_classes8/app/patches/ui/MeUiHelper$WatchlistAdapter$1.smali": "Inline Watchlist poster card click handler opening movie detail",
+      "smali_classes8/app/patches/ui/MeUiHelper$WatchlistAdapter.smali": "RecyclerView adapter rendering inline Watchlist poster cards and View All tail card",
+      "smali_classes8/app/patches/ui/MeUiHelper$WatchlistViewHolder.smali": "ViewHolder for inline Watchlist cards"
+    },
+    "hooks": [
+      "patch_me_redesign.py"
+    ],
+    "desc": "Redesigns the Me tab in Miku's modern OLED + frosted blur UI: top-right pressable Settings gear with denied-permission red dot synced to the bottom Me dock tab, left-aligned tactile Continue Watching hero cards (Start-Snap, API 31+ side-card blur, permanent Remove (X) action, and a final 'Full Watch History / Show All List' tail card), inline Watchlist 2:3 poster deck, and an inset-bordered OLED Official Website showcase card."
+  },
+  {
+    "id": "modern_downloads_redesign",
+    "name": "Modern OLED Downloads & Queue Redesign",
+    "default": true,
+    "files": {
+      "res/drawable/bg_miku_dl_play_pill.xml": "Miku Crimson capsule CTA pill for downloaded item Play/Save buttons and empty-state CTA",
+      "res/drawable/bg_miku_dl_save_pill.xml": "Frosted glass capsule pill for downloaded Save-to / secondary buttons",
+      "res/drawable/bg_miku_dl_circle_glass.xml": "Circular frosted glass button background for download pause/resume icon matching Continue Watching",
+      "res/drawable/bg_miku_dl_progress_active.xml": "4dp rounded crimson gradient progress track for active downloading items",
+      "res/drawable/bg_miku_dl_progress_paused.xml": "4dp rounded soft white-grey progress track for paused download items",
+      "res/drawable/bg_miku_dl_progress_failed.xml": "4dp rounded crimson alert progress track for failed/offline download items",
+      "res/drawable/bg_miku_dl_progress_waiting.xml": "4dp rounded neutral silver progress track for queued/waiting download items",
+      "res/drawable/ic_miku_empty_downloads.xml": "Crisp dual-tone vector download tray icon for empty Downloads state",
+      "res/drawable/ic_miku_dl_pause.xml": "Crisp vector pause icon for active downloading items",
+      "res/drawable/ic_miku_dl_resume.xml": "Crisp vector download/resume arrow icon for paused/failed/waiting download items",
+      "res/drawable/ic_miku_dl_more_dots.xml": "Crisp 3-dot overflow menu icon",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper.smali": "Coordinates Downloads tab, DownloadPanelActivity, series detail, active/paused/failed queue cards, downloaded library cards, completion transitions, OLED mode sync, and progressive blur header",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$1.smali": "Panel back button click bridge",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$2.smali": "Dynamic layout inset listener eliminating double status-bar top gap",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$3.smali": "Dynamic AppBarLayout top clearance listener for DownloadPanelActivity and MainActivity",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$4.smali": "Global layout watcher hiding empty view while downloads are queued or active",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$5.smali": "Smooth fade-out end-action runnable for empty view",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$6.smali": "Pre-draw animation listener for newly completed download card entrance",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$7.smali": "Empty view attach listener syncing visibility with downloading state",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$8.smali": "Empty-state CTA click bridge invoking /home/movieFilter",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$9.smali": "Series detail back button click listener",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$10.smali": "Scroll-changed blur invalidator for Downloads blur header",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$11.smali": "Standalone button spring press-bounce touch listener",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$12.smali": "Header back button press feedback listener",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$BackChevronView.smali": "Crisp custom vector back chevron matching Settings and Watchlist headers"
+    },
+    "hooks": [
+      "patch_downloads_redesign.py"
+    ],
+    "desc": "Redesigns the entire Downloads experience (bottom-dock Downloads tab, standalone DownloadPanelActivity, active/paused/waiting/failed download queue items, downloaded single/series cards, Series Episodes detail view, and empty state) in Miku's modern OLED + ProgressiveBlurHeaderView UI matching Settings, Watchlist, and Me."
+  },
+  {
+    "id": "battery_saver_and_haptics",
+    "name": "Battery Saver Mode & Global Tactile Haptics",
+    "default": true,
+    "files": {
+      "smali_classes8/app/patches/ui/MikuFxHelper.smali": "Centralized Battery Saver gate (disables GPU/CPU blur, heavy spring animations, and forces Haptics OFF) plus crisp CLOCK_TICK tak-tak haptic engine for non-player UI"
+    },
+    "hooks": [
+      "patch_battery_saver_and_haptics.py"
+    ],
+    "desc": "Adds ordered Battery Saver and Haptics toggles in Settings directly under OLED Mode. Battery Saver disables all header/dock/card blur and heavy UI effects while automatically graying out Haptics; Haptics delivers crisp mechanical tak-tak feedback across the Dock, Home tabs/search/All buttons, Watchlist, History, Downloads, Me, and Settings while strictly excluding video player controls."
+  },
+  {
+    "id": "harden_security_hygiene",
+    "name": "Security Hygiene & AV Heuristic Cleanup",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "patch_security_hygiene.py"
+    ],
+    "desc": "Neutralizes the hidden remote updater inside the Dex2C runtime and rebrands libdexloader.so / Abdullah.loader to libmikucore.so / app.miku.mikucoreloader, removes unused Tinker hotfix manifest stubs and runtime patch triggers, disables cold-boot Paynicorn payment SDK initialization, neutralizes TelephonyManager IMEI/IMSI/cell-location reflection and harvesting, and replaces Baidu connectivity probes with dns.google without affecting video streaming or UI features."
   }
 ]
