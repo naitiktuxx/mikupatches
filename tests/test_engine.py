@@ -2842,16 +2842,16 @@ OFFLINE_DEVICE_99      offline
             active_status={"set_local_app_version": True},
         )
         pkg, ver_name, ver_code = ApktoolRunner.parse_package_and_version(dir_on)
-        self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "1.0", "90020129"))
+        self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "2.0", "90020130"))
         with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
             yml = f.read()
         self.assertEqual(yml.count("versionInfo:"), 1)
-        self.assertIn("  versionCode: 90020129\n", yml)
-        self.assertIn("  versionName: 1.0\n", yml)
+        self.assertIn("  versionCode: 90020130\n", yml)
+        self.assertIn("  versionName: 2.0\n", yml)
         with open(os.path.join(dir_on, "AndroidManifest.xml"), "r", encoding="utf-8") as f:
             xml = f.read()
-        self.assertIn('android:versionCode="90020129"', xml)
-        self.assertIn('android:versionName="1.0"', xml)
+        self.assertIn('android:versionCode="90020130"', xml)
+        self.assertIn('android:versionName="2.0"', xml)
         self.assertFalse(os.path.exists(os.path.join(dir_on, "smali_classes5/com/transsion/core/utils/a.smali")))
 
         # Idempotent re-apply keeps single versionInfo block
@@ -2895,7 +2895,7 @@ OFFLINE_DEVICE_99      offline
             },
         )
         _, comb_name, comb_code = ApktoolRunner.parse_package_and_version(dir_comb)
-        self.assertEqual((comb_name, comb_code), ("1.0", "90020129"))
+        self.assertEqual((comb_name, comb_code), ("2.0", "90020130"))
         with open(os.path.join(dir_comb, "AndroidManifest.xml"), "rb") as f:
             self.assertEqual(f.read(), b"\x03\x00\x08\x00binary")
         with open(os.path.join(dir_comb, "smali_classes2/com/blankj/utilcode/util/c.smali"), "r", encoding="utf-8") as f:

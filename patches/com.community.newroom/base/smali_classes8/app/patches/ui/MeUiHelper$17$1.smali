@@ -61,17 +61,17 @@
     .line 1517
     const/4 v0, 0x0
 
-    invoke-static {v0}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfputsWatchlistFetching(Z)V
+    invoke-static {v0}, Lapp/patches/ui/MeUiHelper;->access$1402(Z)Z
 
     .line 1518
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
-    invoke-static {v1, v2}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfputsWatchlistLastFetchMs(J)V
+    invoke-static {v1, v2}, Lapp/patches/ui/MeUiHelper;->access$1502(J)J
 
     .line 1519
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfgetsWatchlistCache()Ljava/util/List;
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->access$1600()Ljava/util/List;
 
     move-result-object v1
 
@@ -88,14 +88,14 @@
     if-nez v2, :cond_0
 
     .line 1521
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfgetsWatchlistCache()Ljava/util/List;
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->access$1600()Ljava/util/List;
 
     move-result-object v2
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
     .line 1522
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfgetsWatchlistCache()Ljava/util/List;
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->access$1600()Ljava/util/List;
 
     move-result-object v2
 
@@ -154,7 +154,7 @@
 
     .line 1531
     :cond_1
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfgetsWatchlistCache()Ljava/util/List;
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->access$1600()Ljava/util/List;
 
     move-result-object v1
 

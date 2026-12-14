@@ -74,7 +74,7 @@
     :goto_0
     iget-object v1, p0, Lapp/patches/ui/MeUiHelper$11;->val$item:Ljava/lang/Object;
 
-    invoke-static {v0, v1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smdeletePlayBeanFromDbSync(Landroid/content/Context;Ljava/lang/Object;)V
+    invoke-static {v0, v1}, Lapp/patches/ui/MeUiHelper;->access$400(Landroid/content/Context;Ljava/lang/Object;)V
 
     .line 1012
     iget-object v0, p0, Lapp/patches/ui/MeUiHelper$11;->val$appCtx:Landroid/content/Context;
@@ -91,7 +91,7 @@
     :goto_1
     const/16 v1, 0xa
 
-    invoke-static {v0, v1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smqueryTopContinueWatchingSync(Landroid/content/Context;I)Ljava/util/List;
+    invoke-static {v0, v1}, Lapp/patches/ui/MeUiHelper;->access$500(Landroid/content/Context;I)Ljava/util/List;
 
     move-result-object v0
 
@@ -114,7 +114,7 @@
 
     .line 1016
     :cond_2
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfgetMAIN_HANDLER()Landroid/os/Handler;
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->access$900()Landroid/os/Handler;
 
     move-result-object v1
 

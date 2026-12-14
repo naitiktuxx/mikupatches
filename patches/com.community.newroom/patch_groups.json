@@ -1478,13 +1478,13 @@
   },
   {
     "id": "set_local_app_version",
-    "name": "Set Local APK Version to 1.0",
+    "name": "Set Local APK Version to 2.0",
     "default": true,
     "files": {},
     "hooks": [
       "patch_local_app_version.py"
     ],
-    "desc": "Changes only the local APK and Android PackageManager app metadata (apktool.yml / AndroidManifest.xml attributes if present) to versionName 1.0 and versionCode 90020129 without modifying the app versions reported to MovieBox servers"
+    "desc": "Changes only the local APK and Android PackageManager app metadata (apktool.yml / AndroidManifest.xml attributes if present) to versionName 2.0 and versionCode 90020130 without modifying the app versions reported to MovieBox servers"
   },
   {
     "id": "modern_ranking_blur_header",
@@ -1694,6 +1694,7 @@
       "res/drawable/ic_miku_info.xml": "Crisp vector info icon",
       "res/drawable/ic_miku_close_x.xml": "Crisp vector remove (X) icon for Continue Watching card",
       "res/drawable/ic_miku_external_arrow.xml": "Crisp vector diagonal arrow icon for Official Website Open pill",
+      "res/drawable/ic_miku_me_settings_gear.xml": "Bold slightly larger Settings gear icon for Me header",
       "res/layout/tab_bottom.xml": "Bottom dock tab layout with miku_dock_perm_dot permission alert badge on Me icon",
       "res/layout/fragment_me.xml": "Edge-to-edge OLED canvas for Me tab with ProgressiveBlurHeaderView, top-right Miku website icon beside pressable Settings gear, and denied-permission red dot",
       "res/layout/mine_item_history_layout.xml": "Renamed Continue Watching carousel section header with All > pill and styled empty card",

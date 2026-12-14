@@ -48,7 +48,7 @@
     .line 1558
     const-string p3, "miku_wl_card"
 
-    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p3
 
@@ -57,7 +57,7 @@
     .line 1559
     const-string p3, "miku_wl_poster"
 
-    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p3
 
@@ -81,7 +81,7 @@
     .line 1561
     const-string p3, "miku_wl_badge"
 
-    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p3
 
@@ -103,7 +103,7 @@
     .line 1563
     const-string p3, "miku_wl_rating"
 
-    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p3
 
@@ -125,7 +125,7 @@
     .line 1565
     const-string p3, "miku_wl_item_title"
 
-    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p3
 
@@ -144,7 +144,7 @@
     .line 1567
     const-string p3, "miku_wl_border"
 
-    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p1
 

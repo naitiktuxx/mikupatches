@@ -135,7 +135,7 @@
     move-result-object v5
 
     .line 1031
-    invoke-static {v5}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smplayBeanKey(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v5}, Lapp/patches/ui/MeUiHelper;->access$600(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v5
 
@@ -192,7 +192,7 @@
 
     .line 1042
     :cond_4
-    invoke-static {v6}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smplayBeanKey(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v6}, Lapp/patches/ui/MeUiHelper;->access$600(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v7
 
@@ -273,7 +273,7 @@
 
     const-string v3, "miku_cw_all_pill"
 
-    invoke-static {v0, v1, v3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {v0, v1, v3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v1
 
@@ -291,7 +291,7 @@
 
     const-string v3, "miku_cw_empty_card"
 
-    invoke-static {v0, v1, v3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {v0, v1, v3}, Lapp/patches/ui/MeUiHelper;->access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v1
 
@@ -315,7 +315,7 @@
 
     const/4 v4, 0x1
 
-    invoke-static {v0, v1, v3, v4}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smsyncContinueWatchingFooter(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroid/content/Context;Z)V
+    invoke-static {v0, v1, v3, v4}, Lapp/patches/ui/MeUiHelper;->access$800(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroid/content/Context;Z)V
 
     .line 1063
     :cond_a
@@ -365,10 +365,6 @@
     move-exception v0
 
     .line 1072
-    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v0
-
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -379,7 +375,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 

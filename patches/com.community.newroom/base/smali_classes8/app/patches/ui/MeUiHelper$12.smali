@@ -46,12 +46,12 @@
 
     const-wide/16 v1, 0x0
 
-    invoke-static {p2, v0, v1, v2}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeLong(Ljava/lang/Object;Ljava/lang/String;J)J
+    invoke-static {p2, v0, v1, v2}, Lapp/patches/ui/MeUiHelper;->access$1000(Ljava/lang/Object;Ljava/lang/String;J)J
 
     move-result-wide v3
 
     .line 1167
-    invoke-static {p1, v0, v1, v2}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeLong(Ljava/lang/Object;Ljava/lang/String;J)J
+    invoke-static {p1, v0, v1, v2}, Lapp/patches/ui/MeUiHelper;->access$1000(Ljava/lang/Object;Ljava/lang/String;J)J
 
     move-result-wide p1
 

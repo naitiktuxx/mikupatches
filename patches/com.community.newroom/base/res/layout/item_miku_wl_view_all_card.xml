@@ -67,10 +67,26 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
+                <FrameLayout
+                    android:id="@+id/miku_wl_all_orb"
+                    android:layout_width="16.0dp"
+                    android:layout_height="16.0dp"
+                    android:layout_marginEnd="5.0dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="14.0dp"
+                        android:layout_height="14.0dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_action_watchlist_added"
+                        app:tint="#ffd0d0d8" />
+                </FrameLayout>
+
                 <TextView
                     android:id="@+id/miku_wl_all_title"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0.0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1.0"
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="start"
@@ -81,21 +97,6 @@
                     android:textColor="#ffffffff"
                     android:textSize="13.5sp"
                     android:textStyle="bold" />
-
-                <FrameLayout
-                    android:id="@+id/miku_wl_all_orb"
-                    android:layout_width="16.0dp"
-                    android:layout_height="16.0dp"
-                    android:layout_marginStart="5.0dp">
-
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:layout_width="14.0dp"
-                        android:layout_height="14.0dp"
-                        android:layout_gravity="center"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_action_watchlist_added"
-                        app:tint="#ffd0d0d8" />
-                </FrameLayout>
             </LinearLayout>
 
             <TextView

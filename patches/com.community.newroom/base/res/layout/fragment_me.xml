@@ -102,10 +102,10 @@
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/miku_me_settings_icon"
-                android:layout_width="22.0dp"
-                android:layout_height="22.0dp"
+                android:layout_width="23.0dp"
+                android:layout_height="23.0dp"
                 android:layout_gravity="center"
-                android:src="@drawable/ic_player_settings_gear"
+                android:src="@drawable/ic_miku_me_settings_gear"
                 app:tint="#fff5f5f7" />
 
             <View
@@ -113,8 +113,8 @@
                 android:layout_width="9.0dp"
                 android:layout_height="9.0dp"
                 android:layout_gravity="top|end"
-                android:layout_marginTop="5.5dp"
-                android:layout_marginEnd="5.5dp"
+                android:layout_marginTop="5.0dp"
+                android:layout_marginEnd="5.0dp"
                 android:visibility="gone" />
         </FrameLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

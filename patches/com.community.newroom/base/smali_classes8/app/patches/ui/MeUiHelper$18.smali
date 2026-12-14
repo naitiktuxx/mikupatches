@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 1811
+    .line 1812
     iput-object p1, p0, Lapp/patches/ui/MeUiHelper$18;->val$sectionRoot:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1814
+    .line 1815
     iget-object p1, p0, Lapp/patches/ui/MeUiHelper$18;->val$sectionRoot:Landroid/view/View;
 
     invoke-virtual {p1}, Landroid/view/View;->performClick()Z
 
-    .line 1815
+    .line 1816
     return-void
 .end method

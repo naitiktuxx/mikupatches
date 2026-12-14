@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2215
+    .line 2216
     iput-boolean p1, p0, Lapp/patches/ui/MeUiHelper$21;->val$hapticOnDown:Z
 
     iput p2, p0, Lapp/patches/ui/MeUiHelper$21;->val$downScale:F
@@ -47,7 +47,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 3
 
-    .line 2218
+    .line 2219
     const/4 v0, 0x0
 
     if-eqz p1, :cond_8
@@ -62,24 +62,24 @@
 
     goto/16 :goto_1
 
-    .line 2221
+    .line 2222
     :cond_0
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p2
 
-    .line 2222
+    .line 2223
     if-nez p2, :cond_4
 
-    .line 2223
+    .line 2224
     iget-boolean p2, p0, Lapp/patches/ui/MeUiHelper$21;->val$hapticOnDown:Z
 
     if-eqz p2, :cond_1
 
-    .line 2224
+    .line 2225
     invoke-static {p1}, Lapp/patches/ui/MikuFxHelper;->performTak(Landroid/view/View;)V
 
-    .line 2226
+    .line 2227
     :cond_1
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -91,10 +91,10 @@
 
     if-eqz p2, :cond_2
 
-    .line 2227
+    .line 2228
     return v0
 
-    .line 2229
+    .line 2230
     :cond_2
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
@@ -108,7 +108,7 @@
 
     if-lez p2, :cond_3
 
-    .line 2230
+    .line 2231
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
     move-result p2
@@ -121,7 +121,7 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setPivotX(F)V
 
-    .line 2231
+    .line 2232
     invoke-virtual {p1}, Landroid/view/View;->getHeight()I
 
     move-result p2
@@ -132,7 +132,7 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setPivotY(F)V
 
-    .line 2233
+    .line 2234
     :cond_3
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -140,40 +140,40 @@
 
     iget p2, p0, Lapp/patches/ui/MeUiHelper$21;->val$downScale:F
 
-    .line 2234
+    .line 2235
     invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     iget p2, p0, Lapp/patches/ui/MeUiHelper$21;->val$downScale:F
 
-    .line 2235
+    .line 2236
     invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 2236
+    .line 2237
     const-wide/16 v1, 0x4b
 
     invoke-virtual {p1, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfgetPRESS_DOWN_INTERP()Landroid/view/animation/DecelerateInterpolator;
+    .line 2238
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->access$2800()Landroid/view/animation/DecelerateInterpolator;
 
     move-result-object p2
 
-    .line 2237
     invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 2238
+    .line 2239
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
     goto :goto_0
 
-    .line 2239
+    .line 2240
     :cond_4
     const/4 v1, 0x1
 
@@ -183,7 +183,7 @@
 
     if-ne p2, v1, :cond_7
 
-    .line 2240
+    .line 2241
     :cond_5
     invoke-virtual {p1}, Landroid/view/View;->getScaleX()F
 
@@ -203,47 +203,47 @@
 
     if-eqz p2, :cond_7
 
-    .line 2241
+    .line 2242
     :cond_6
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 2242
+    .line 2243
     invoke-virtual {p1, v1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 2243
+    .line 2244
     invoke-virtual {p1, v1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 2244
+    .line 2245
     const-wide/16 v1, 0xbe
 
     invoke-virtual {p1, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sfgetPRESS_UP_INTERP()Landroid/view/animation/OvershootInterpolator;
+    .line 2246
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->access$2900()Landroid/view/animation/OvershootInterpolator;
 
     move-result-object p2
 
-    .line 2245
     invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 2246
+    .line 2247
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2249
+    .line 2250
     :cond_7
     :goto_0
     return v0
 
-    .line 2219
+    .line 2220
     :cond_8
     :goto_1
     return v0

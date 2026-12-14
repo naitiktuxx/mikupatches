@@ -384,7 +384,7 @@
     .line 117
     :cond_2
     :goto_0
-    const-wide/32 v0, 0x55d9921
+    const-wide/32 v0, 0x55d9922
 
     return-wide v0
 .end method
@@ -462,7 +462,7 @@
     .line 101
     :cond_2
     :goto_0
-    const-string p0, "1.0"
+    const-string p0, "2.0"
 
     return-object p0
 .end method

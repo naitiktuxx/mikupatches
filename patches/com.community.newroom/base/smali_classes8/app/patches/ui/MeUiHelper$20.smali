@@ -24,12 +24,12 @@
 .method constructor <init>(Z)V
     .locals 0
 
-    .line 1876
+    .line 1877
     iput-boolean p1, p0, Lapp/patches/ui/MeUiHelper$20;->val$blurSideCards:Z
 
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$r;-><init>()V
 
-    .line 1877
+    .line 1878
     const/4 p1, -0x1
 
     iput p1, p0, Lapp/patches/ui/MeUiHelper$20;->lastLeadPos:I
@@ -42,18 +42,18 @@
 .method public onScrollStateChanged(Landroidx/recyclerview/widget/RecyclerView;I)V
     .locals 0
 
-    .line 1881
+    .line 1882
     if-nez p2, :cond_0
 
-    .line 1882
-    invoke-static {p1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smsnapNearestAnchorOnIdle(Landroidx/recyclerview/widget/RecyclerView;)V
-
     .line 1883
+    invoke-static {p1}, Lapp/patches/ui/MeUiHelper;->access$2700(Landroidx/recyclerview/widget/RecyclerView;)V
+
+    .line 1884
     iget-boolean p2, p0, Lapp/patches/ui/MeUiHelper$20;->val$blurSideCards:Z
 
-    invoke-static {p1, p2}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smapplyCarouselVisuals(Landroidx/recyclerview/widget/RecyclerView;Z)I
+    invoke-static {p1, p2}, Lapp/patches/ui/MeUiHelper;->access$200(Landroidx/recyclerview/widget/RecyclerView;Z)I
 
-    .line 1885
+    .line 1886
     :cond_0
     return-void
 .end method
@@ -61,35 +61,35 @@
 .method public onScrolled(Landroidx/recyclerview/widget/RecyclerView;II)V
     .locals 1
 
-    .line 1889
+    .line 1890
     iget-boolean p3, p0, Lapp/patches/ui/MeUiHelper$20;->val$blurSideCards:Z
 
-    invoke-static {p1, p3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smapplyCarouselVisuals(Landroidx/recyclerview/widget/RecyclerView;Z)I
+    invoke-static {p1, p3}, Lapp/patches/ui/MeUiHelper;->access$200(Landroidx/recyclerview/widget/RecyclerView;Z)I
 
     move-result p3
 
-    .line 1890
+    .line 1891
     if-ltz p3, :cond_1
 
     iget v0, p0, Lapp/patches/ui/MeUiHelper$20;->lastLeadPos:I
 
     if-eq p3, v0, :cond_1
 
-    .line 1891
+    .line 1892
     iget v0, p0, Lapp/patches/ui/MeUiHelper$20;->lastLeadPos:I
 
     if-ltz v0, :cond_0
 
     if-eqz p2, :cond_0
 
-    .line 1892
+    .line 1893
     invoke-static {p1}, Lapp/patches/ui/MikuFxHelper;->performTak(Landroid/view/View;)V
 
-    .line 1894
+    .line 1895
     :cond_0
     iput p3, p0, Lapp/patches/ui/MeUiHelper$20;->lastLeadPos:I
 
-    .line 1896
+    .line 1897
     :cond_1
     return-void
 .end method

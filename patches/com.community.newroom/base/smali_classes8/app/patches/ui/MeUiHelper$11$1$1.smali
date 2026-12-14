@@ -55,7 +55,7 @@
 
     const/4 v1, 0x1
 
-    invoke-static {v0, v1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smapplyCarouselVisuals(Landroidx/recyclerview/widget/RecyclerView;Z)I
+    invoke-static {v0, v1}, Lapp/patches/ui/MeUiHelper;->access$200(Landroidx/recyclerview/widget/RecyclerView;Z)I
 
     .line 1068
     return-void

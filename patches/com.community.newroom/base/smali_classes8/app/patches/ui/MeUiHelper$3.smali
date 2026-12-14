@@ -46,7 +46,7 @@
     .line 306
     iget-object p1, p0, Lapp/patches/ui/MeUiHelper$3;->val$ctx:Landroid/content/Context;
 
-    invoke-static {p1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smopenSettingsScreen(Landroid/content/Context;)V
+    invoke-static {p1}, Lapp/patches/ui/MeUiHelper;->access$100(Landroid/content/Context;)V
 
     .line 307
     return-void

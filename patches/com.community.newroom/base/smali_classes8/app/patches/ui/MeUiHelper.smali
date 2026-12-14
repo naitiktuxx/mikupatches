@@ -91,276 +91,6 @@
 
 
 # direct methods
-.method static bridge synthetic -$$Nest$sfgetMAIN_HANDLER()Landroid/os/Handler;
-    .locals 1
-
-    sget-object v0, Lapp/patches/ui/MeUiHelper;->MAIN_HANDLER:Landroid/os/Handler;
-
-    return-object v0
-.end method
-
-.method static bridge synthetic -$$Nest$sfgetPRESS_DOWN_INTERP()Landroid/view/animation/DecelerateInterpolator;
-    .locals 1
-
-    sget-object v0, Lapp/patches/ui/MeUiHelper;->PRESS_DOWN_INTERP:Landroid/view/animation/DecelerateInterpolator;
-
-    return-object v0
-.end method
-
-.method static bridge synthetic -$$Nest$sfgetPRESS_UP_INTERP()Landroid/view/animation/OvershootInterpolator;
-    .locals 1
-
-    sget-object v0, Lapp/patches/ui/MeUiHelper;->PRESS_UP_INTERP:Landroid/view/animation/OvershootInterpolator;
-
-    return-object v0
-.end method
-
-.method static bridge synthetic -$$Nest$sfgetsWatchlistCache()Ljava/util/List;
-    .locals 1
-
-    sget-object v0, Lapp/patches/ui/MeUiHelper;->sWatchlistCache:Ljava/util/List;
-
-    return-object v0
-.end method
-
-.method static bridge synthetic -$$Nest$sfputsWatchlistFetching(Z)V
-    .locals 0
-
-    sput-boolean p0, Lapp/patches/ui/MeUiHelper;->sWatchlistFetching:Z
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$sfputsWatchlistLastFetchMs(J)V
-    .locals 0
-
-    sput-wide p0, Lapp/patches/ui/MeUiHelper;->sWatchlistLastFetchMs:J
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smapplyCarouselVisuals(Landroidx/recyclerview/widget/RecyclerView;Z)I
-    .locals 0
-
-    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->applyCarouselVisuals(Landroidx/recyclerview/widget/RecyclerView;Z)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static bridge synthetic -$$Nest$smclearViewBlur(Landroid/view/View;)V
-    .locals 0
-
-    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->clearViewBlur(Landroid/view/View;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smdeletePlayBeanFromDbSync(Landroid/content/Context;Ljava/lang/Object;)V
-    .locals 0
-
-    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->deletePlayBeanFromDbSync(Landroid/content/Context;Ljava/lang/Object;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smdp(Landroid/content/Context;I)I
-    .locals 0
-
-    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static bridge synthetic -$$Nest$smfindNearestAnchorChild(Landroidx/recyclerview/widget/RecyclerView;I)Landroid/view/View;
-    .locals 0
-
-    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->findNearestAnchorChild(Landroidx/recyclerview/widget/RecyclerView;I)Landroid/view/View;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$smfindViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
-    .locals 0
-
-    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->findViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$smgetChildSignedAnchorDx(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
-    .locals 0
-
-    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->getChildSignedAnchorDx(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static bridge synthetic -$$Nest$sminvokeInteger(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Integer;
-    .locals 0
-
-    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->invokeInteger(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Integer;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$sminvokeLong(Ljava/lang/Object;Ljava/lang/String;J)J
-    .locals 0
-
-    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->invokeLong(Ljava/lang/Object;Ljava/lang/String;J)J
-
-    move-result-wide p0
-
-    return-wide p0
-.end method
-
-.method static bridge synthetic -$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
-
-    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$smisOledEnabled(Landroid/content/Context;)Z
-    .locals 0
-
-    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->isOledEnabled(Landroid/content/Context;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static bridge synthetic -$$Nest$smloadHighResPoster(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;II)V
-    .locals 0
-
-    invoke-static/range {p0 .. p5}, Lapp/patches/ui/MeUiHelper;->loadHighResPoster(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;II)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smmakeInsetBorderOverlay(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
-    .locals 0
-
-    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->makeInsetBorderOverlay(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$smopenMovieDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
-    .locals 0
-
-    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->openMovieDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smopenSettingsScreen(Landroid/content/Context;)V
-    .locals 0
-
-    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->openSettingsScreen(Landroid/content/Context;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smplayBeanKey(Ljava/lang/Object;)Ljava/lang/String;
-    .locals 0
-
-    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->playBeanKey(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$smqueryTopContinueWatchingSync(Landroid/content/Context;I)Ljava/util/List;
-    .locals 0
-
-    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->queryTopContinueWatchingSync(Landroid/content/Context;I)Ljava/util/List;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$smremoveContinueWatchingCard(Landroid/view/View;Ljava/lang/Object;Landroid/content/Context;)V
-    .locals 0
-
-    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->removeContinueWatchingCard(Landroid/view/View;Ljava/lang/Object;Landroid/content/Context;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smresId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
-    .locals 0
-
-    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static bridge synthetic -$$Nest$smresolveHost()Ljava/lang/String;
-    .locals 1
-
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->resolveHost()Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method static bridge synthetic -$$Nest$smresolveUserId()Ljava/lang/String;
-    .locals 1
-
-    invoke-static {}, Lapp/patches/ui/MeUiHelper;->resolveUserId()Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method static bridge synthetic -$$Nest$smsnapNearestAnchorOnIdle(Landroidx/recyclerview/widget/RecyclerView;)V
-    .locals 0
-
-    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->snapNearestAnchorOnIdle(Landroidx/recyclerview/widget/RecyclerView;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smstyleWlViewAllCard(Landroid/view/View;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
-    .locals 0
-
-    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->styleWlViewAllCard(Landroid/view/View;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smsyncContinueWatchingFooter(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroid/content/Context;Z)V
-    .locals 0
-
-    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->syncContinueWatchingFooter(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroid/content/Context;Z)V
-
-    return-void
-.end method
-
 .method static constructor <clinit>()V
     .locals 2
 
@@ -433,29 +163,329 @@
     return-void
 .end method
 
+.method static synthetic access$000(Landroid/content/Context;I)I
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$100(Landroid/content/Context;)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->openSettingsScreen(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1000(Ljava/lang/Object;Ljava/lang/String;J)J
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->invokeLong(Ljava/lang/Object;Ljava/lang/String;J)J
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
+
+.method static synthetic access$1100()Ljava/lang/String;
+    .locals 1
+
+    .line 66
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->resolveUserId()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$1200()Ljava/lang/String;
+    .locals 1
+
+    .line 66
+    invoke-static {}, Lapp/patches/ui/MeUiHelper;->resolveHost()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$1402(Z)Z
+    .locals 0
+
+    .line 66
+    sput-boolean p0, Lapp/patches/ui/MeUiHelper;->sWatchlistFetching:Z
+
+    return p0
+.end method
+
+.method static synthetic access$1502(J)J
+    .locals 0
+
+    .line 66
+    sput-wide p0, Lapp/patches/ui/MeUiHelper;->sWatchlistLastFetchMs:J
+
+    return-wide p0
+.end method
+
+.method static synthetic access$1600()Ljava/util/List;
+    .locals 1
+
+    .line 66
+    sget-object v0, Lapp/patches/ui/MeUiHelper;->sWatchlistCache:Ljava/util/List;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1700(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$1800(Landroid/view/View;)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->clearViewBlur(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1900(Landroid/view/View;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->styleWlViewAllCard(Landroid/view/View;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$200(Landroidx/recyclerview/widget/RecyclerView;Z)I
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->applyCarouselVisuals(Landroidx/recyclerview/widget/RecyclerView;Z)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$2000(Landroid/content/Context;)Z
+    .locals 0
+
+    .line 66
+    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->isOledEnabled(Landroid/content/Context;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$2100(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->makeInsetBorderOverlay(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$2200(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Integer;
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->invokeInteger(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$2300(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;II)V
+    .locals 0
+
+    .line 66
+    invoke-static/range {p0 .. p5}, Lapp/patches/ui/MeUiHelper;->loadHighResPoster(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;II)V
+
+    return-void
+.end method
+
+.method static synthetic access$2400(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->openMovieDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$2500(Landroidx/recyclerview/widget/RecyclerView;I)Landroid/view/View;
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->findNearestAnchorChild(Landroidx/recyclerview/widget/RecyclerView;I)Landroid/view/View;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$2600(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->getChildSignedAnchorDx(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$2700(Landroidx/recyclerview/widget/RecyclerView;)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->snapNearestAnchorOnIdle(Landroidx/recyclerview/widget/RecyclerView;)V
+
+    return-void
+.end method
+
+.method static synthetic access$2800()Landroid/view/animation/DecelerateInterpolator;
+    .locals 1
+
+    .line 66
+    sget-object v0, Lapp/patches/ui/MeUiHelper;->PRESS_DOWN_INTERP:Landroid/view/animation/DecelerateInterpolator;
+
+    return-object v0
+.end method
+
+.method static synthetic access$2900()Landroid/view/animation/OvershootInterpolator;
+    .locals 1
+
+    .line 66
+    sget-object v0, Lapp/patches/ui/MeUiHelper;->PRESS_UP_INTERP:Landroid/view/animation/OvershootInterpolator;
+
+    return-object v0
+.end method
+
+.method static synthetic access$300(Landroid/view/View;Ljava/lang/Object;Landroid/content/Context;)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->removeContinueWatchingCard(Landroid/view/View;Ljava/lang/Object;Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method static synthetic access$400(Landroid/content/Context;Ljava/lang/Object;)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->deletePlayBeanFromDbSync(Landroid/content/Context;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method static synthetic access$500(Landroid/content/Context;I)Ljava/util/List;
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->queryTopContinueWatchingSync(Landroid/content/Context;I)Ljava/util/List;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$600(Ljava/lang/Object;)Ljava/lang/String;
+    .locals 0
+
+    .line 66
+    invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->playBeanKey(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$700(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->findViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$800(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroid/content/Context;Z)V
+    .locals 0
+
+    .line 66
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/ui/MeUiHelper;->syncContinueWatchingFooter(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroid/content/Context;Z)V
+
+    return-void
+.end method
+
+.method static synthetic access$900()Landroid/os/Handler;
+    .locals 1
+
+    .line 66
+    sget-object v0, Lapp/patches/ui/MeUiHelper;->MAIN_HANDLER:Landroid/os/Handler;
+
+    return-object v0
+.end method
+
 .method private static applyCarouselVisuals(Landroidx/recyclerview/widget/RecyclerView;Z)I
     .locals 14
 
-    .line 1952
+    .line 1953
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getChildCount()I
 
     move-result v0
 
-    .line 1953
+    .line 1954
     const/4 v1, -0x1
 
     if-nez v0, :cond_0
 
-    .line 1954
+    .line 1955
     return v1
 
-    .line 1956
+    .line 1957
     :cond_0
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     move-result-object v2
 
-    .line 1957
+    .line 1958
     const/4 v3, 0x0
 
     if-eqz v2, :cond_1
@@ -469,14 +499,14 @@
     :cond_1
     move v2, v3
 
-    .line 1958
+    .line 1959
     :goto_0
     nop
 
-    .line 1959
+    .line 1960
     nop
 
-    .line 1960
+    .line 1961
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getContext()Landroid/content/Context;
 
     move-result-object v4
@@ -485,7 +515,7 @@
 
     move-result v4
 
-    .line 1962
+    .line 1963
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getResources()Landroid/content/res/Resources;
 
     move-result-object v5
@@ -507,7 +537,7 @@
     :cond_2
     const/high16 v5, 0x40400000    # 3.0f
 
-    .line 1963
+    .line 1964
     :goto_1
     const/high16 v6, 0x41580000    # 13.5f
 
@@ -525,18 +555,18 @@
 
     move-result v5
 
-    .line 1965
+    .line 1966
     const v6, 0x7fffffff
 
     :goto_2
     if-ge v3, v0, :cond_a
 
-    .line 1966
+    .line 1967
     invoke-virtual {p0, v3}, Landroidx/recyclerview/widget/RecyclerView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v7
 
-    .line 1967
+    .line 1968
     if-eqz v7, :cond_9
 
     invoke-virtual {v7}, Landroid/view/View;->getWidth()I
@@ -545,16 +575,16 @@
 
     if-gtz v8, :cond_3
 
-    .line 1968
+    .line 1969
     goto/16 :goto_5
 
-    .line 1970
+    .line 1971
     :cond_3
     invoke-virtual {p0, v7}, Landroidx/recyclerview/widget/RecyclerView;->getChildAdapterPosition(Landroid/view/View;)I
 
     move-result v8
 
-    .line 1971
+    .line 1972
     invoke-static {p0, v7, v8, v2}, Lapp/patches/ui/MeUiHelper;->getChildSignedAnchorDx(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
 
     move-result v9
@@ -563,39 +593,39 @@
 
     move-result v9
 
-    .line 1972
+    .line 1973
     if-ge v9, v6, :cond_4
 
-    .line 1973
+    .line 1974
     nop
 
-    .line 1974
+    .line 1975
     move v1, v8
 
     move v6, v9
 
-    .line 1976
+    .line 1977
     :cond_4
     const/high16 v8, 0x3f800000    # 1.0f
 
     if-eqz v4, :cond_5
 
-    .line 1977
+    .line 1978
     invoke-virtual {v7, v8}, Landroid/view/View;->setScaleX(F)V
 
-    .line 1978
+    .line 1979
     invoke-virtual {v7, v8}, Landroid/view/View;->setScaleY(F)V
 
-    .line 1979
+    .line 1980
     invoke-virtual {v7, v8}, Landroid/view/View;->setAlpha(F)V
 
-    .line 1980
+    .line 1981
     invoke-static {v7}, Lapp/patches/ui/MeUiHelper;->clearViewBlur(Landroid/view/View;)V
 
-    .line 1981
+    .line 1982
     goto :goto_5
 
-    .line 1983
+    .line 1984
     :cond_5
     invoke-virtual {v7}, Landroid/view/View;->getWidth()I
 
@@ -607,7 +637,7 @@
 
     mul-float/2addr v10, v11
 
-    .line 1984
+    .line 1985
     const/4 v11, 0x0
 
     cmpl-float v12, v10, v11
@@ -627,7 +657,7 @@
     :cond_6
     move v9, v11
 
-    .line 1985
+    .line 1986
     :goto_3
     const v10, 0x3d3851ec    # 0.045f
 
@@ -635,14 +665,14 @@
 
     sub-float v10, v8, v10
 
-    .line 1986
+    .line 1987
     const v12, 0x3e6147ae    # 0.22f
 
     mul-float/2addr v12, v9
 
     sub-float/2addr v8, v12
 
-    .line 1988
+    .line 1989
     invoke-virtual {v7}, Landroid/view/View;->getWidth()I
 
     move-result v12
@@ -655,7 +685,7 @@
 
     invoke-virtual {v7, v12}, Landroid/view/View;->setPivotX(F)V
 
-    .line 1989
+    .line 1990
     invoke-virtual {v7}, Landroid/view/View;->getHeight()I
 
     move-result v12
@@ -666,19 +696,19 @@
 
     invoke-virtual {v7, v12}, Landroid/view/View;->setPivotY(F)V
 
-    .line 1990
+    .line 1991
     invoke-virtual {v7, v10}, Landroid/view/View;->setScaleX(F)V
 
-    .line 1991
+    .line 1992
     invoke-virtual {v7, v10}, Landroid/view/View;->setScaleY(F)V
 
-    .line 1992
+    .line 1993
     invoke-virtual {v7, v8}, Landroid/view/View;->setAlpha(F)V
 
-    .line 1994
+    .line 1995
     if-eqz p1, :cond_9
 
-    .line 1995
+    .line 1996
     const v8, 0x3df5c28f    # 0.12f
 
     cmpg-float v10, v9, v8
@@ -702,30 +732,30 @@
 
     move-result v8
 
-    .line 1996
+    .line 1997
     :goto_4
     invoke-static {v7}, Lapp/patches/ui/MeUiHelper;->resolveBlurTarget(Landroid/view/View;)Landroid/view/View;
 
     move-result-object v9
 
-    .line 1997
+    .line 1998
     if-eq v9, v7, :cond_8
 
-    .line 1998
+    .line 1999
     invoke-static {v7, v11}, Lapp/patches/ui/MeUiHelper;->applySingleViewBlur(Landroid/view/View;F)V
 
-    .line 2000
+    .line 2001
     :cond_8
     invoke-static {v9, v8}, Lapp/patches/ui/MeUiHelper;->applySingleViewBlur(Landroid/view/View;F)V
 
-    .line 1965
+    .line 1966
     :cond_9
     :goto_5
     add-int/lit8 v3, v3, 0x1
 
     goto/16 :goto_2
 
-    .line 2003
+    .line 2004
     :cond_a
     return v1
 .end method
@@ -733,41 +763,41 @@
 .method private static applyGrayscaleLogo(Landroid/widget/ImageView;F)V
     .locals 2
 
-    .line 2097
+    .line 2098
     if-nez p0, :cond_0
 
-    .line 2098
+    .line 2099
     return-void
 
-    .line 2100
+    .line 2101
     :cond_0
     new-instance v0, Landroid/graphics/ColorMatrix;
 
     invoke-direct {v0}, Landroid/graphics/ColorMatrix;-><init>()V
 
-    .line 2101
+    .line 2102
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/ColorMatrix;->setSaturation(F)V
 
-    .line 2102
+    .line 2103
     new-instance v1, Landroid/graphics/ColorMatrixColorFilter;
 
     invoke-direct {v1, v0}, Landroid/graphics/ColorMatrixColorFilter;-><init>(Landroid/graphics/ColorMatrix;)V
 
     invoke-virtual {p0, v1}, Landroid/widget/ImageView;->setColorFilter(Landroid/graphics/ColorFilter;)V
 
-    .line 2103
+    .line 2104
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setAlpha(F)V
 
-    .line 2104
+    .line 2105
     return-void
 .end method
 
 .method private static applyOledSurface(Landroid/content/Context;Landroid/view/View;Landroid/app/Activity;)V
     .locals 7
 
-    .line 2450
+    .line 2451
     invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->isOledEnabled(Landroid/content/Context;)Z
 
     move-result v0
@@ -781,11 +811,11 @@
     :cond_0
     const v0, -0xf4f4f1
 
-    .line 2451
+    .line 2452
     :goto_0
     nop
 
-    .line 2453
+    .line 2454
     const/4 v1, 0x0
 
     :try_start_0
@@ -795,7 +825,7 @@
 
     move-result-object v2
 
-    .line 2454
+    .line 2455
     const-string v3, "resolveBgColor"
 
     const/4 v4, 0x1
@@ -820,19 +850,19 @@
 
     move-result-object p0
 
-    .line 2455
+    .line 2456
     instance-of v3, p0, Ljava/lang/Integer;
 
     if-eqz v3, :cond_1
 
-    .line 2456
+    .line 2457
     check-cast p0, Ljava/lang/Integer;
 
     invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
 
     move-result v0
 
-    .line 2458
+    .line 2459
     :cond_1
     const-string p0, "applySurface"
 
@@ -846,20 +876,20 @@
 
     move-result-object p0
 
-    .line 2459
+    .line 2460
     if-eqz p1, :cond_2
 
-    .line 2460
+    .line 2461
     filled-new-array {p1}, [Ljava/lang/Object;
 
     move-result-object v2
 
     invoke-virtual {p0, v5, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2461
+    .line 2462
     move v1, v4
 
-    .line 2463
+    .line 2464
     :cond_2
     if-eqz p2, :cond_4
 
@@ -869,7 +899,7 @@
 
     if-eqz v2, :cond_4
 
-    .line 2464
+    .line 2465
     invoke-virtual {p2}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v2
@@ -878,17 +908,17 @@
 
     move-result-object v2
 
-    .line 2465
+    .line 2466
     if-eqz v2, :cond_3
 
-    .line 2466
+    .line 2467
     filled-new-array {v2}, [Ljava/lang/Object;
 
     move-result-object v2
 
     invoke-virtual {p0, v5, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2468
+    .line 2469
     :cond_3
     invoke-virtual {p2}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
@@ -898,24 +928,24 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2471
+    .line 2472
     :cond_4
     goto :goto_1
 
-    .line 2470
+    .line 2471
     :catchall_0
     move-exception p0
 
-    .line 2472
+    .line 2473
     :goto_1
     if-nez v1, :cond_5
 
     if-eqz p1, :cond_5
 
-    .line 2473
+    .line 2474
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 2475
+    .line 2476
     :cond_5
     return-void
 .end method
@@ -923,7 +953,7 @@
 .method private static applySingleViewBlur(Landroid/view/View;F)V
     .locals 4
 
-    .line 2057
+    .line 2058
     if-eqz p0, :cond_6
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -934,11 +964,11 @@
 
     goto/16 :goto_4
 
-    .line 2060
+    .line 2061
     :cond_0
     invoke-static {}, Lapp/patches/ui/MeUiHelper;->ensureBlurMethods()V
 
-    .line 2061
+    .line 2062
     sget-object v0, Lapp/patches/ui/MeUiHelper;->sCreateBlurEffectMethod:Ljava/lang/reflect/Method;
 
     if-eqz v0, :cond_5
@@ -949,7 +979,7 @@
 
     goto :goto_3
 
-    .line 2064
+    .line 2065
     :cond_1
     const/high16 v0, 0x3f800000    # 1.0f
 
@@ -970,7 +1000,7 @@
 
     int-to-float p1, p1
 
-    .line 2065
+    .line 2066
     :goto_0
     const v0, 0x5f4d4b35
 
@@ -978,7 +1008,7 @@
 
     move-result-object v2
 
-    .line 2066
+    .line 2067
     instance-of v3, v2, Ljava/lang/Float;
 
     if-eqz v3, :cond_3
@@ -1001,10 +1031,10 @@
 
     if-gez v2, :cond_3
 
-    .line 2067
+    .line 2068
     return-void
 
-    .line 2069
+    .line 2070
     :cond_3
     invoke-static {p1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
@@ -1012,14 +1042,14 @@
 
     invoke-virtual {p0, v0, v2}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 2071
+    .line 2072
     cmpg-float v0, p1, v1
 
     const/4 v1, 0x0
 
     if-gtz v0, :cond_4
 
-    .line 2072
+    .line 2073
     :try_start_0
     sget-object p1, Lapp/patches/ui/MeUiHelper;->sSetRenderEffectMethod:Ljava/lang/reflect/Method;
 
@@ -1031,7 +1061,7 @@
 
     goto :goto_1
 
-    .line 2074
+    .line 2075
     :cond_4
     sget-object v0, Lapp/patches/ui/MeUiHelper;->sCreateBlurEffectMethod:Ljava/lang/reflect/Method;
 
@@ -1053,7 +1083,7 @@
 
     move-result-object p1
 
-    .line 2075
+    .line 2076
     sget-object v0, Lapp/patches/ui/MeUiHelper;->sSetRenderEffectMethod:Ljava/lang/reflect/Method;
 
     filled-new-array {p1}, [Ljava/lang/Object;
@@ -1064,24 +1094,24 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2078
+    .line 2079
     :goto_1
     goto :goto_2
 
-    .line 2077
+    .line 2078
     :catchall_0
     move-exception p0
 
-    .line 2079
+    .line 2080
     :goto_2
     return-void
 
-    .line 2062
+    .line 2063
     :cond_5
     :goto_3
     return-void
 
-    .line 2058
+    .line 2059
     :cond_6
     :goto_4
     return-void
@@ -1090,13 +1120,13 @@
 .method public static attachInwardPress(Landroid/view/View;FZ)V
     .locals 3
 
-    .line 2208
+    .line 2209
     if-nez p0, :cond_0
 
-    .line 2209
+    .line 2210
     return-void
 
-    .line 2211
+    .line 2212
     :cond_0
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -1112,30 +1142,30 @@
 
     if-eqz v0, :cond_1
 
-    .line 2212
+    .line 2213
     return-void
 
-    .line 2214
+    .line 2215
     :cond_1
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {p0, v1, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 2215
+    .line 2216
     new-instance v0, Lapp/patches/ui/MeUiHelper$21;
 
     invoke-direct {v0, p2, p1}, Lapp/patches/ui/MeUiHelper$21;-><init>(ZF)V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 2252
+    .line 2253
     return-void
 .end method
 
 .method private static attachStartSnapCarousel(Landroidx/recyclerview/widget/RecyclerView;Z)V
     .locals 3
 
-    .line 1826
+    .line 1827
     if-eqz p0, :cond_1
 
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
@@ -1154,30 +1184,30 @@
 
     goto :goto_0
 
-    .line 1829
+    .line 1830
     :cond_0
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {p0, v1, v0}, Landroidx/recyclerview/widget/RecyclerView;->setTag(ILjava/lang/Object;)V
 
-    .line 1832
+    .line 1833
     new-instance v0, Lapp/patches/ui/MeUiHelper$19;
 
     invoke-direct {v0, p0}, Lapp/patches/ui/MeUiHelper$19;-><init>(Landroidx/recyclerview/widget/RecyclerView;)V
 
     invoke-virtual {p0, v0}, Landroidx/recyclerview/widget/RecyclerView;->setOnFlingListener(Landroidx/recyclerview/widget/RecyclerView$p;)V
 
-    .line 1876
+    .line 1877
     new-instance v0, Lapp/patches/ui/MeUiHelper$20;
 
     invoke-direct {v0, p1}, Lapp/patches/ui/MeUiHelper$20;-><init>(Z)V
 
     invoke-virtual {p0, v0}, Landroidx/recyclerview/widget/RecyclerView;->addOnScrollListener(Landroidx/recyclerview/widget/RecyclerView$r;)V
 
-    .line 1898
+    .line 1899
     return-void
 
-    .line 1827
+    .line 1828
     :cond_1
     :goto_0
     return-void
@@ -2601,7 +2631,7 @@
 .method private static clamp(III)I
     .locals 0
 
-    .line 2604
+    .line 2605
     invoke-static {p2, p0}, Ljava/lang/Math;->min(II)I
 
     move-result p0
@@ -2616,32 +2646,32 @@
 .method private static clearViewBlur(Landroid/view/View;)V
     .locals 2
 
-    .line 2082
+    .line 2083
     if-nez p0, :cond_0
 
-    .line 2083
+    .line 2084
     return-void
 
-    .line 2085
+    .line 2086
     :cond_0
     const/4 v0, 0x0
 
     invoke-static {p0, v0}, Lapp/patches/ui/MeUiHelper;->applySingleViewBlur(Landroid/view/View;F)V
 
-    .line 2086
+    .line 2087
     invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->resolveBlurTarget(Landroid/view/View;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 2087
+    .line 2088
     if-eqz v1, :cond_1
 
     if-eq v1, p0, :cond_1
 
-    .line 2088
+    .line 2089
     invoke-static {v1, v0}, Lapp/patches/ui/MeUiHelper;->applySingleViewBlur(Landroid/view/View;F)V
 
-    .line 2090
+    .line 2091
     :cond_1
     return-void
 .end method
@@ -2649,57 +2679,57 @@
 .method private static clearWatchlistVisuals(Landroidx/recyclerview/widget/RecyclerView;)V
     .locals 4
 
-    .line 2007
+    .line 2008
     if-nez p0, :cond_0
 
-    .line 2008
+    .line 2009
     return-void
 
-    .line 2010
+    .line 2011
     :cond_0
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getChildCount()I
 
     move-result v0
 
-    .line 2011
+    .line 2012
     const/4 v1, 0x0
 
     :goto_0
     if-ge v1, v0, :cond_2
 
-    .line 2012
+    .line 2013
     invoke-virtual {p0, v1}, Landroidx/recyclerview/widget/RecyclerView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 2013
+    .line 2014
     if-nez v2, :cond_1
 
-    .line 2014
+    .line 2015
     goto :goto_1
 
-    .line 2016
+    .line 2017
     :cond_1
     const/high16 v3, 0x3f800000    # 1.0f
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setScaleX(F)V
 
-    .line 2017
+    .line 2018
     invoke-virtual {v2, v3}, Landroid/view/View;->setScaleY(F)V
 
-    .line 2018
+    .line 2019
     invoke-virtual {v2, v3}, Landroid/view/View;->setAlpha(F)V
 
-    .line 2019
+    .line 2020
     invoke-static {v2}, Lapp/patches/ui/MeUiHelper;->clearViewBlur(Landroid/view/View;)V
 
-    .line 2011
+    .line 2012
     :goto_1
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 2021
+    .line 2022
     :cond_2
     return-void
 .end method
@@ -2947,10 +2977,6 @@
     move-exception p0
 
     .line 1126
-    invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2961,7 +2987,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -2984,15 +3010,15 @@
 .method private static dp(Landroid/content/Context;I)I
     .locals 0
 
-    .line 2596
+    .line 2597
     if-nez p0, :cond_0
 
-    .line 2597
+    .line 2598
     mul-int/lit8 p1, p1, 0x3
 
     return p1
 
-    .line 2599
+    .line 2600
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -3004,7 +3030,7 @@
 
     iget p0, p0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 2600
+    .line 2601
     int-to-float p1, p1
 
     mul-float/2addr p1, p0
@@ -3025,31 +3051,31 @@
 .method private static ensureBlurMethods()V
     .locals 7
 
-    .line 2036
+    .line 2037
     sget-boolean v0, Lapp/patches/ui/MeUiHelper;->sBlurReflectionDone:Z
 
     if-eqz v0, :cond_0
 
-    .line 2037
+    .line 2038
     return-void
 
-    .line 2039
+    .line 2040
     :cond_0
     const/4 v0, 0x1
 
     sput-boolean v0, Lapp/patches/ui/MeUiHelper;->sBlurReflectionDone:Z
 
-    .line 2040
+    .line 2041
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v2, 0x1f
 
     if-ge v1, v2, :cond_1
 
-    .line 2041
+    .line 2042
     return-void
 
-    .line 2044
+    .line 2045
     :cond_1
     :try_start_0
     const-string v1, "android.graphics.RenderEffect"
@@ -3058,7 +3084,7 @@
 
     move-result-object v1
 
-    .line 2045
+    .line 2046
     const-string v2, "createBlurEffect"
 
     const/4 v3, 0x3
@@ -3087,7 +3113,7 @@
 
     sput-object v2, Lapp/patches/ui/MeUiHelper;->sCreateBlurEffectMethod:Ljava/lang/reflect/Method;
 
-    .line 2047
+    .line 2048
     const-class v2, Landroid/view/View;
 
     const-string v3, "setRenderEffect"
@@ -3104,14 +3130,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2049
+    .line 2050
     goto :goto_0
 
-    .line 2048
+    .line 2049
     :catchall_0
     move-exception v0
 
-    .line 2050
+    .line 2051
     :goto_0
     return-void
 .end method
@@ -3140,13 +3166,13 @@
 .method private static findNearestAnchorChild(Landroidx/recyclerview/widget/RecyclerView;I)Landroid/view/View;
     .locals 5
 
-    .line 1909
-    nop
-
     .line 1910
     nop
 
     .line 1911
+    nop
+
+    .line 1912
     const/4 v0, 0x0
 
     const v1, 0x7fffffff
@@ -3160,24 +3186,24 @@
 
     if-ge v2, v3, :cond_2
 
-    .line 1912
+    .line 1913
     invoke-virtual {p0, v2}, Landroidx/recyclerview/widget/RecyclerView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
-    .line 1913
+    .line 1914
     if-nez v3, :cond_0
 
-    .line 1914
+    .line 1915
     goto :goto_1
 
-    .line 1916
+    .line 1917
     :cond_0
     invoke-virtual {p0, v3}, Landroidx/recyclerview/widget/RecyclerView;->getChildAdapterPosition(Landroid/view/View;)I
 
     move-result v4
 
-    .line 1917
+    .line 1918
     invoke-static {p0, v3, v4, p1}, Lapp/patches/ui/MeUiHelper;->getChildSignedAnchorDx(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
 
     move-result v4
@@ -3186,25 +3212,25 @@
 
     move-result v4
 
-    .line 1918
+    .line 1919
     if-ge v4, v1, :cond_1
 
-    .line 1919
+    .line 1920
     nop
 
-    .line 1920
+    .line 1921
     move-object v0, v3
 
     move v1, v4
 
-    .line 1911
+    .line 1912
     :cond_1
     :goto_1
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 1923
+    .line 1924
     :cond_2
     return-object v0
 .end method
@@ -3212,7 +3238,7 @@
 .method private static findViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
     .locals 2
 
-    .line 2499
+    .line 2500
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2
@@ -3221,7 +3247,7 @@
 
     goto :goto_0
 
-    .line 2502
+    .line 2503
     :cond_0
     const-string v1, "id"
 
@@ -3229,7 +3255,7 @@
 
     move-result p1
 
-    .line 2503
+    .line 2504
     if-eqz p1, :cond_1
 
     invoke-virtual {p0, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -3239,7 +3265,7 @@
     :cond_1
     return-object v0
 
-    .line 2500
+    .line 2501
     :cond_2
     :goto_0
     return-object v0
@@ -3248,7 +3274,7 @@
 .method private static formatEpisodeLabel(IILjava/lang/Integer;)Ljava/lang/String;
     .locals 6
 
-    .line 2378
+    .line 2379
     :try_start_0
     const-string v0, "ak.i"
 
@@ -3256,7 +3282,7 @@
 
     move-result-object v0
 
-    .line 2379
+    .line 2380
     const-string v1, "a"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -3269,7 +3295,7 @@
 
     move-result-object v0
 
-    .line 2380
+    .line 2381
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -3302,7 +3328,7 @@
 
     move-result-object v1
 
-    .line 2381
+    .line 2382
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -3319,7 +3345,7 @@
 
     move-result-object p2
 
-    .line 2382
+    .line 2383
     instance-of v0, p2, Ljava/lang/String;
 
     if-eqz v0, :cond_0
@@ -3334,28 +3360,28 @@
 
     if-nez v0, :cond_0
 
-    .line 2383
+    .line 2384
     check-cast p2, Ljava/lang/String;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p2
 
-    .line 2386
+    .line 2387
     :cond_0
     goto :goto_0
 
-    .line 2385
+    .line 2386
     :catchall_0
     move-exception p2
 
-    .line 2387
+    .line 2388
     :goto_0
     if-lez p1, :cond_1
 
     if-lez p0, :cond_1
 
-    .line 2388
+    .line 2389
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3386,11 +3412,11 @@
 
     return-object p0
 
-    .line 2390
+    .line 2391
     :cond_1
     if-lez p0, :cond_2
 
-    .line 2391
+    .line 2392
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3411,7 +3437,7 @@
 
     return-object p0
 
-    .line 2393
+    .line 2394
     :cond_2
     const-string p0, ""
 
@@ -3421,30 +3447,30 @@
 .method private static formatMetaLine(IILjava/lang/Integer;JJIZ)Ljava/lang/String;
     .locals 1
 
-    .line 2427
+    .line 2428
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 2428
+    .line 2429
     if-lez p0, :cond_0
 
-    .line 2429
+    .line 2430
     invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->formatEpisodeLabel(IILjava/lang/Integer;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 2430
+    .line 2431
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result p1
 
     if-nez p1, :cond_0
 
-    .line 2431
+    .line 2432
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 2434
+    .line 2435
     :cond_0
     const-wide/16 p0, 0x0
 
@@ -3456,19 +3482,19 @@
 
     if-lez p0, :cond_3
 
-    .line 2435
+    .line 2436
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result p0
 
     if-lez p0, :cond_1
 
-    .line 2436
+    .line 2437
     const-string p0, "  \u2022  "
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 2438
+    .line 2439
     :cond_1
     invoke-virtual {v0, p7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -3488,7 +3514,7 @@
 
     goto :goto_2
 
-    .line 2439
+    .line 2440
     :cond_3
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
@@ -3498,7 +3524,7 @@
 
     if-lez p7, :cond_5
 
-    .line 2440
+    .line 2441
     if-eqz p8, :cond_4
 
     const-string p0, "\u091c\u093e\u0930\u0940 \u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930"
@@ -3511,7 +3537,7 @@
     :goto_1
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 2442
+    .line 2443
     :cond_5
     :goto_2
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -3524,7 +3550,7 @@
 .method private static formatRemainingBadge(JJIZ)Ljava/lang/String;
     .locals 6
 
-    .line 2397
+    .line 2398
     const-wide/16 v0, 0x0
 
     cmp-long v2, p2, v0
@@ -3535,14 +3561,14 @@
 
     if-ltz v2, :cond_7
 
-    .line 2398
+    .line 2399
     sub-long/2addr p2, p0
 
     invoke-static {v0, v1, p2, p3}, Ljava/lang/Math;->max(JJ)J
 
     move-result-wide p0
 
-    .line 2399
+    .line 2400
     const-wide/32 p2, 0xea60
 
     cmp-long p2, p0, p2
@@ -3553,7 +3579,7 @@
 
     if-lt p4, p2, :cond_1
 
-    .line 2400
+    .line 2401
     if-eqz p5, :cond_0
 
     const-string p0, "\u092a\u0942\u0930\u093e \u0926\u0947\u0916\u093e"
@@ -3566,7 +3592,7 @@
     :goto_0
     return-object p0
 
-    .line 2402
+    .line 2403
     :cond_1
     long-to-double p0, p0
 
@@ -3584,7 +3610,7 @@
 
     move-result-wide p0
 
-    .line 2403
+    .line 2404
     const-wide/16 p2, 0x3c
 
     cmp-long p4, p0, p2
@@ -3595,16 +3621,16 @@
 
     if-ltz p4, :cond_5
 
-    .line 2404
+    .line 2405
     div-long v4, p0, p2
 
-    .line 2405
+    .line 2406
     rem-long/2addr p0, p2
 
-    .line 2406
+    .line 2407
     if-eqz p5, :cond_3
 
-    .line 2407
+    .line 2408
     cmp-long p2, p0, v0
 
     if-lez p2, :cond_2
@@ -3655,7 +3681,7 @@
 
     return-object p0
 
-    .line 2409
+    .line 2410
     :cond_3
     cmp-long p2, p0, v0
 
@@ -3707,7 +3733,7 @@
 
     return-object p0
 
-    .line 2411
+    .line 2412
     :cond_5
     new-instance p2, Ljava/lang/StringBuilder;
 
@@ -3743,11 +3769,11 @@
 
     return-object p0
 
-    .line 2413
+    .line 2414
     :cond_7
     if-lez p4, :cond_9
 
-    .line 2414
+    .line 2415
     new-instance p0, Ljava/lang/StringBuilder;
 
     if-eqz p5, :cond_8
@@ -3782,7 +3808,7 @@
 
     return-object p0
 
-    .line 2416
+    .line 2417
     :cond_9
     const-string p0, ""
 
@@ -3792,7 +3818,7 @@
 .method private static getChildSignedAnchorDx(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
     .locals 1
 
-    .line 1901
+    .line 1902
     const/4 v0, 0x2
 
     if-lt p3, v0, :cond_0
@@ -3807,7 +3833,7 @@
 
     if-lez p2, :cond_0
 
-    .line 1902
+    .line 1903
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getWidth()I
 
     move-result p2
@@ -3818,7 +3844,7 @@
 
     sub-int/2addr p2, p0
 
-    .line 1903
+    .line 1904
     invoke-virtual {p1}, Landroid/view/View;->getRight()I
 
     move-result p0
@@ -3827,7 +3853,7 @@
 
     return p0
 
-    .line 1905
+    .line 1906
     :cond_0
     invoke-virtual {p1}, Landroid/view/View;->getLeft()I
 
@@ -3845,21 +3871,21 @@
 .method private static getStatusBarHeightPx(Landroid/content/Context;)I
     .locals 4
 
-    .line 2584
+    .line 2585
     if-nez p0, :cond_0
 
-    .line 2585
+    .line 2586
     const/4 p0, 0x0
 
     return p0
 
-    .line 2587
+    .line 2588
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 2588
+    .line 2589
     const-string v1, "dimen"
 
     const-string v2, "android"
@@ -3870,17 +3896,17 @@
 
     move-result v1
 
-    .line 2589
+    .line 2590
     if-lez v1, :cond_1
 
-    .line 2590
+    .line 2591
     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
     move-result p0
 
     return p0
 
-    .line 2592
+    .line 2593
     :cond_1
     const/16 v0, 0x18
 
@@ -4008,20 +4034,20 @@
 .method private static hideViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)V
     .locals 0
 
-    .line 2507
+    .line 2508
     invoke-static {p0, p1, p2}, Lapp/patches/ui/MeUiHelper;->findViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p0
 
-    .line 2508
+    .line 2509
     if-eqz p0, :cond_0
 
-    .line 2509
+    .line 2510
     const/16 p1, 0x8
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2511
+    .line 2512
     :cond_0
     return-void
 .end method
@@ -4029,13 +4055,13 @@
 .method private static invalidateBlurView(Landroid/view/View;)V
     .locals 2
 
-    .line 2478
+    .line 2479
     if-nez p0, :cond_0
 
-    .line 2479
+    .line 2480
     return-void
 
-    .line 2481
+    .line 2482
     :cond_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4053,22 +4079,22 @@
 
     if-eqz v0, :cond_1
 
-    .line 2482
+    .line 2483
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
-    .line 2483
+    .line 2484
     return-void
 
-    .line 2485
+    .line 2486
     :cond_1
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_2
 
-    .line 2486
+    .line 2487
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 2487
+    .line 2488
     const/4 v0, 0x0
 
     :goto_0
@@ -4078,19 +4104,19 @@
 
     if-ge v0, v1, :cond_2
 
-    .line 2488
+    .line 2489
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
     invoke-static {v1}, Lapp/patches/ui/MeUiHelper;->invalidateBlurView(Landroid/view/View;)V
 
-    .line 2487
+    .line 2488
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 2491
+    .line 2492
     :cond_2
     return-void
 .end method
@@ -4098,7 +4124,7 @@
 .method private static invokeInt(Ljava/lang/Object;Ljava/lang/String;I)I
     .locals 3
 
-    .line 2535
+    .line 2536
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4118,12 +4144,12 @@
 
     move-result-object p0
 
-    .line 2536
+    .line 2537
     instance-of p1, p0, Ljava/lang/Number;
 
     if-eqz p1, :cond_0
 
-    .line 2537
+    .line 2538
     check-cast p0, Ljava/lang/Number;
 
     invoke-virtual {p0}, Ljava/lang/Number;->intValue()I
@@ -4134,15 +4160,15 @@
 
     return p0
 
-    .line 2540
+    .line 2541
     :cond_0
     goto :goto_0
 
-    .line 2539
+    .line 2540
     :catchall_0
     move-exception p0
 
-    .line 2541
+    .line 2542
     :goto_0
     return p2
 .end method
@@ -4150,7 +4176,7 @@
 .method private static invokeInteger(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Integer;
     .locals 3
 
-    .line 2546
+    .line 2547
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4170,27 +4196,27 @@
 
     move-result-object p0
 
-    .line 2547
+    .line 2548
     instance-of p1, p0, Ljava/lang/Integer;
 
     if-eqz p1, :cond_0
 
-    .line 2548
+    .line 2549
     check-cast p0, Ljava/lang/Integer;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 2551
+    .line 2552
     :cond_0
     goto :goto_0
 
-    .line 2550
+    .line 2551
     :catchall_0
     move-exception p0
 
-    .line 2552
+    .line 2553
     :goto_0
     const/4 p0, 0x0
 
@@ -4200,7 +4226,7 @@
 .method private static invokeLong(Ljava/lang/Object;Ljava/lang/String;J)J
     .locals 3
 
-    .line 2524
+    .line 2525
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4220,12 +4246,12 @@
 
     move-result-object p0
 
-    .line 2525
+    .line 2526
     instance-of p1, p0, Ljava/lang/Number;
 
     if-eqz p1, :cond_0
 
-    .line 2526
+    .line 2527
     check-cast p0, Ljava/lang/Number;
 
     invoke-virtual {p0}, Ljava/lang/Number;->longValue()J
@@ -4236,15 +4262,15 @@
 
     return-wide p0
 
-    .line 2529
+    .line 2530
     :cond_0
     goto :goto_0
 
-    .line 2528
+    .line 2529
     :catchall_0
     move-exception p0
 
-    .line 2530
+    .line 2531
     :goto_0
     return-wide p2
 .end method
@@ -4257,19 +4283,19 @@
         }
     .end annotation
 
-    .line 2319
+    .line 2320
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 2320
+    .line 2321
     const-string v1, "bg.c"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 2321
+    .line 2322
     const/4 v2, 0x5
 
     new-array v2, v2, [Ljava/lang/Class;
@@ -4306,7 +4332,7 @@
 
     move-result-object v0
 
-    .line 2322
+    .line 2323
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
@@ -4319,14 +4345,14 @@
 
     invoke-virtual {v0, v2, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2323
+    .line 2324
     return-void
 .end method
 
 .method private static invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
     .locals 4
 
-    .line 2515
+    .line 2516
     const/4 v0, 0x0
 
     :try_start_0
@@ -4348,7 +4374,7 @@
 
     move-result-object p0
 
-    .line 2516
+    .line 2517
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -4360,11 +4386,11 @@
     :cond_0
     return-object v0
 
-    .line 2517
+    .line 2518
     :catchall_0
     move-exception p0
 
-    .line 2518
+    .line 2519
     return-object v0
 .end method
 
@@ -4552,7 +4578,7 @@
 .method private static loadHighResPoster(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;II)V
     .locals 8
 
-    .line 2361
+    .line 2362
     const-class v0, Ljava/lang/String;
 
     const-string v1, "m"
@@ -4564,7 +4590,7 @@
 
     move-result-object v2
 
-    .line 2362
+    .line 2363
     const-string v3, "a"
 
     invoke-virtual {v2, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -4577,7 +4603,7 @@
 
     move-result-object v2
 
-    .line 2363
+    .line 2364
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
@@ -4604,12 +4630,12 @@
 
     move-result-object p0
 
-    .line 2364
+    .line 2365
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
 
-    .line 2365
+    .line 2366
     const-string v3, "g"
 
     new-array v5, v4, [Ljava/lang/Class;
@@ -4628,7 +4654,7 @@
 
     move-result-object p0
 
-    .line 2366
+    .line 2367
     new-array p2, v4, [Ljava/lang/Class;
 
     sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -4651,7 +4677,7 @@
 
     move-result-object p0
 
-    .line 2367
+    .line 2368
     const-string p2, "c"
 
     new-array p4, v4, [Ljava/lang/Class;
@@ -4676,7 +4702,7 @@
 
     move-result-object p0
 
-    .line 2368
+    .line 2369
     if-eqz p3, :cond_0
 
     invoke-virtual {p3}, Ljava/lang/String;->isEmpty()Z
@@ -4685,7 +4711,7 @@
 
     if-nez p2, :cond_0
 
-    .line 2369
+    .line 2370
     const-string p2, "l"
 
     new-array p4, v4, [Ljava/lang/Class;
@@ -4704,7 +4730,7 @@
 
     move-result-object p0
 
-    .line 2371
+    .line 2372
     :cond_0
     const-string p2, "d"
 
@@ -4726,14 +4752,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2373
+    .line 2374
     goto :goto_0
 
-    .line 2372
+    .line 2373
     :catchall_0
     move-exception p0
 
-    .line 2374
+    .line 2375
     :goto_0
     return-void
 .end method
@@ -4741,20 +4767,20 @@
 .method private static makeCircleGlassRipple(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
     .locals 2
 
-    .line 2176
+    .line 2177
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2177
+    .line 2178
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2178
+    .line 2179
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2179
+    .line 2180
     invoke-static {p0, v1}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result p0
@@ -4765,20 +4791,20 @@
 
     invoke-virtual {v0, p0, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2180
+    .line 2181
     new-instance p0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2181
+    .line 2182
     invoke-virtual {p0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2182
+    .line 2183
     const/4 p1, -0x1
 
     invoke-virtual {p0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2183
+    .line 2184
     new-instance p1, Landroid/graphics/drawable/RippleDrawable;
 
     const p2, 0x33ffffff
@@ -4795,17 +4821,17 @@
 .method private static makeInsetBorderOverlay(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
     .locals 8
 
-    .line 2153
+    .line 2154
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2154
+    .line 2155
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2155
+    .line 2156
     invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result p1
@@ -4814,10 +4840,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2156
+    .line 2157
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2157
+    .line 2158
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -4835,7 +4861,7 @@
     :cond_0
     const/high16 p1, 0x40400000    # 3.0f
 
-    .line 2158
+    .line 2159
     :goto_0
     const/high16 v2, 0x3fa00000    # 1.25f
 
@@ -4851,10 +4877,10 @@
 
     move-result p1
 
-    .line 2159
+    .line 2160
     invoke-virtual {v0, p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2160
+    .line 2161
     new-instance v2, Landroid/graphics/drawable/LayerDrawable;
 
     const/4 p1, 0x1
@@ -4865,7 +4891,7 @@
 
     invoke-direct {v2, p2}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
-    .line 2161
+    .line 2162
     invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result p0
@@ -4874,7 +4900,7 @@
 
     move-result v4
 
-    .line 2162
+    .line 2163
     const/4 v3, 0x0
 
     move v5, v4
@@ -4885,29 +4911,29 @@
 
     invoke-virtual/range {v2 .. v7}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
 
-    .line 2163
+    .line 2164
     return-object v2
 .end method
 
 .method private static makeInsetRowDrawable(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
     .locals 13
 
-    .line 2134
+    .line 2135
     invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->isOledEnabled(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 2135
+    .line 2136
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2136
+    .line 2137
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2137
+    .line 2138
     const/16 v3, 0xe
 
     invoke-static {p0, v3}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
@@ -4918,7 +4944,7 @@
 
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2138
+    .line 2139
     if-eqz v0, :cond_0
 
     const/high16 v4, -0x1000000
@@ -4931,7 +4957,7 @@
     :goto_0
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2139
+    .line 2140
     const/4 v4, 0x1
 
     invoke-static {p0, v4}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
@@ -4956,7 +4982,7 @@
     :goto_1
     invoke-virtual {v1, v5, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2141
+    .line 2142
     new-instance v7, Landroid/graphics/drawable/LayerDrawable;
 
     new-array v0, v4, [Landroid/graphics/drawable/Drawable;
@@ -4965,7 +4991,7 @@
 
     invoke-direct {v7, v0}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
-    .line 2142
+    .line 2143
     invoke-static {p0, v4}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v0
@@ -4974,7 +5000,7 @@
 
     move-result v9
 
-    .line 2143
+    .line 2144
     const/4 v8, 0x0
 
     move v10, v9
@@ -4985,15 +5011,15 @@
 
     invoke-virtual/range {v7 .. v12}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
 
-    .line 2145
+    .line 2146
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2146
+    .line 2147
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2147
+    .line 2148
     invoke-static {p0, v3}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result p0
@@ -5002,12 +5028,12 @@
 
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2148
+    .line 2149
     const/4 p0, -0x1
 
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2149
+    .line 2150
     new-instance p0, Landroid/graphics/drawable/RippleDrawable;
 
     const v1, 0x20ffffff
@@ -5024,22 +5050,22 @@
 .method private static makeOfficialWebsiteDrawable(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
     .locals 13
 
-    .line 2115
+    .line 2116
     invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->isOledEnabled(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 2116
+    .line 2117
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2117
+    .line 2118
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2118
+    .line 2119
     const/16 v3, 0xe
 
     invoke-static {p0, v3}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
@@ -5050,7 +5076,7 @@
 
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2119
+    .line 2120
     if-eqz v0, :cond_0
 
     const v4, -0xf5f5f3
@@ -5063,7 +5089,7 @@
     :goto_0
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2120
+    .line 2121
     const/4 v4, 0x1
 
     invoke-static {p0, v4}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
@@ -5088,7 +5114,7 @@
     :goto_1
     invoke-virtual {v1, v5, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2122
+    .line 2123
     new-instance v7, Landroid/graphics/drawable/LayerDrawable;
 
     new-array v0, v4, [Landroid/graphics/drawable/Drawable;
@@ -5097,7 +5123,7 @@
 
     invoke-direct {v7, v0}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
-    .line 2123
+    .line 2124
     invoke-static {p0, v4}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v0
@@ -5106,7 +5132,7 @@
 
     move-result v9
 
-    .line 2124
+    .line 2125
     const/4 v8, 0x0
 
     move v10, v9
@@ -5117,15 +5143,15 @@
 
     invoke-virtual/range {v7 .. v12}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
 
-    .line 2126
+    .line 2127
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2127
+    .line 2128
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2128
+    .line 2129
     invoke-static {p0, v3}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result p0
@@ -5134,12 +5160,12 @@
 
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2129
+    .line 2130
     const/4 p0, -0x1
 
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2130
+    .line 2131
     new-instance p0, Landroid/graphics/drawable/RippleDrawable;
 
     const v1, 0x1cffffff
@@ -5156,17 +5182,17 @@
 .method private static makePillDrawable(IIII)Landroid/graphics/drawable/Drawable;
     .locals 2
 
-    .line 2167
+    .line 2168
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2168
+    .line 2169
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2169
+    .line 2170
     const/16 v1, 0x3e7
 
     if-lt p3, v1, :cond_0
@@ -5181,35 +5207,35 @@
     :goto_0
     invoke-virtual {v0, p3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2170
+    .line 2171
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2171
+    .line 2172
     invoke-virtual {v0, p2, p1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2172
+    .line 2173
     return-object v0
 .end method
 
 .method private static makeRedDotDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
     .locals 2
 
-    .line 2107
+    .line 2108
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2108
+    .line 2109
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2109
+    .line 2110
     const v1, -0xd2c6
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2110
+    .line 2111
     const/4 v1, 0x2
 
     invoke-static {p0, v1}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
@@ -5222,7 +5248,7 @@
 
     invoke-virtual {v0, p0, p1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2111
+    .line 2112
     return-object v0
 .end method
 
@@ -5320,7 +5346,7 @@
 .method private static openMovieDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
     .locals 10
 
-    .line 2297
+    .line 2298
     const-string v0, "K"
 
     const-class v1, Ljava/lang/String;
@@ -5335,7 +5361,7 @@
 
     goto/16 :goto_2
 
-    .line 2301
+    .line 2302
     :cond_0
     :try_start_0
     const-string v2, "com.therouter.TheRouter"
@@ -5344,7 +5370,7 @@
 
     move-result-object v2
 
-    .line 2302
+    .line 2303
     const-string v3, "c"
 
     const/4 v4, 0x1
@@ -5371,10 +5397,10 @@
 
     move-result-object v2
 
-    .line 2303
+    .line 2304
     if-eqz v2, :cond_3
 
-    .line 2304
+    .line 2305
     if-eqz p2, :cond_1
 
     invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
@@ -5386,13 +5412,13 @@
     :cond_1
     move p2, v4
 
-    .line 2305
+    .line 2306
     :goto_0
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
 
-    .line 2306
+    .line 2307
     const-string v5, "F"
 
     const/4 v7, 0x2
@@ -5423,7 +5449,7 @@
 
     move-result-object p2
 
-    .line 2307
+    .line 2308
     new-array v2, v7, [Ljava/lang/Class;
 
     aput-object v1, v2, v6
@@ -5444,14 +5470,14 @@
 
     move-result-object p1
 
-    .line 2308
+    .line 2309
     invoke-static {p3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result p2
 
     if-nez p2, :cond_2
 
-    .line 2309
+    .line 2310
     new-array p2, v7, [Ljava/lang/Class;
 
     aput-object v1, p2, v6
@@ -5472,7 +5498,7 @@
 
     move-result-object p1
 
-    .line 2311
+    .line 2312
     :cond_2
     new-array p2, v7, [Ljava/lang/Class;
 
@@ -5496,24 +5522,24 @@
 
     move-result-object p1
 
-    .line 2312
+    .line 2313
     invoke-static {p1, p0}, Lapp/patches/ui/MeUiHelper;->invokeNavigatorX(Ljava/lang/Object;Landroid/content/Context;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2315
+    .line 2316
     :cond_3
     goto :goto_1
 
-    .line 2314
+    .line 2315
     :catchall_0
     move-exception p0
 
-    .line 2316
+    .line 2317
     :goto_1
     return-void
 
-    .line 2298
+    .line 2299
     :cond_4
     :goto_2
     return-void
@@ -5522,13 +5548,13 @@
 .method public static openOfficialWebsite(Landroid/content/Context;)V
     .locals 3
 
-    .line 2255
+    .line 2256
     if-nez p0, :cond_0
 
-    .line 2256
+    .line 2257
     return-void
 
-    .line 2259
+    .line 2260
     :cond_0
     :try_start_0
     new-instance v0, Landroid/content/Intent;
@@ -5543,30 +5569,30 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 2260
+    .line 2261
     instance-of v1, p0, Landroid/app/Activity;
 
     if-nez v1, :cond_1
 
-    .line 2261
+    .line 2262
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 2263
+    .line 2264
     :cond_1
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2265
+    .line 2266
     goto :goto_0
 
-    .line 2264
+    .line 2265
     :catchall_0
     move-exception p0
 
-    .line 2266
+    .line 2267
     :goto_0
     return-void
 .end method
@@ -5574,13 +5600,13 @@
 .method private static openSettingsScreen(Landroid/content/Context;)V
     .locals 5
 
-    .line 2269
+    .line 2270
     if-nez p0, :cond_0
 
-    .line 2270
+    .line 2271
     return-void
 
-    .line 2273
+    .line 2274
     :cond_0
     :try_start_0
     const-string v0, "com.therouter.TheRouter"
@@ -5589,7 +5615,7 @@
 
     move-result-object v0
 
-    .line 2274
+    .line 2275
     const-string v1, "c"
 
     const/4 v2, 0x1
@@ -5618,26 +5644,26 @@
 
     move-result-object v0
 
-    .line 2275
+    .line 2276
     if-eqz v0, :cond_1
 
-    .line 2276
+    .line 2277
     invoke-static {v0, p0}, Lapp/patches/ui/MeUiHelper;->invokeNavigatorX(Ljava/lang/Object;Landroid/content/Context;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2277
+    .line 2278
     return-void
 
-    .line 2280
+    .line 2281
     :cond_1
     goto :goto_0
 
-    .line 2279
+    .line 2280
     :catchall_0
     move-exception v0
 
-    .line 2282
+    .line 2283
     :goto_0
     :try_start_1
     const-string v0, "com.transsion.usercenter.setting.SettingActivity"
@@ -5646,35 +5672,35 @@
 
     move-result-object v0
 
-    .line 2283
+    .line 2284
     new-instance v1, Landroid/content/Intent;
 
     invoke-direct {v1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 2284
+    .line 2285
     instance-of v0, p0, Landroid/app/Activity;
 
     if-nez v0, :cond_2
 
-    .line 2285
+    .line 2286
     const/high16 v0, 0x10000000
 
     invoke-virtual {v1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 2287
+    .line 2288
     :cond_2
     invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 2289
+    .line 2290
     goto :goto_1
 
-    .line 2288
+    .line 2289
     :catchall_1
     move-exception p0
 
-    .line 2290
+    .line 2291
     :goto_1
     return-void
 .end method
@@ -5781,6 +5807,20 @@
 
     .line 1093
     :cond_2
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ":t:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
     const-string v1, "getTimeStamp"
 
     const-wide/16 v2, 0x0
@@ -5789,21 +5829,7 @@
 
     move-result-wide v1
 
-    new-instance p0, Ljava/lang/StringBuilder;
-
-    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    const-string v0, ":t:"
-
-    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -6097,10 +6123,6 @@
     move-exception p0
 
     .line 1176
-    invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -6111,7 +6133,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -6574,10 +6596,6 @@
 
     .line 1000
     :goto_2
-    invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -6588,7 +6606,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -6641,15 +6659,15 @@
 .method private static resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
     .locals 1
 
-    .line 2577
+    .line 2578
     if-nez p0, :cond_0
 
-    .line 2578
+    .line 2579
     const/4 p0, 0x0
 
     return p0
 
-    .line 2580
+    .line 2581
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -6669,38 +6687,38 @@
 .method private static resolveBlurTarget(Landroid/view/View;)Landroid/view/View;
     .locals 2
 
-    .line 2024
+    .line 2025
     if-nez p0, :cond_0
 
-    .line 2025
+    .line 2026
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 2027
+    .line 2028
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 2028
+    .line 2029
     const-string v1, "cardCore"
 
     invoke-static {p0, v0, v1}, Lapp/patches/ui/MeUiHelper;->findViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 2029
+    .line 2030
     if-nez v1, :cond_1
 
-    .line 2030
+    .line 2031
     const-string v1, "miku_cw_all_card_core"
 
     invoke-static {p0, v0, v1}, Lapp/patches/ui/MeUiHelper;->findViewByIdName(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 2032
+    .line 2033
     :cond_1
     if-eqz v1, :cond_2
 
@@ -6713,12 +6731,12 @@
 .method private static resolveContext(Ljava/lang/Object;Landroid/content/Context;)Landroid/content/Context;
     .locals 0
 
-    .line 2494
+    .line 2495
     invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->resolveFragmentActivity(Ljava/lang/Object;Landroid/content/Context;)Landroid/app/Activity;
 
     move-result-object p0
 
-    .line 2495
+    .line 2496
     if-eqz p0, :cond_0
 
     move-object p1, p0
@@ -6730,10 +6748,10 @@
 .method private static resolveFragmentActivity(Ljava/lang/Object;Landroid/content/Context;)Landroid/app/Activity;
     .locals 4
 
-    .line 2556
+    .line 2557
     if-eqz p0, :cond_1
 
-    .line 2558
+    .line 2559
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -6749,55 +6767,55 @@
 
     move-result-object v0
 
-    .line 2559
+    .line 2560
     new-array v1, v2, [Ljava/lang/Object;
 
     invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 2560
+    .line 2561
     instance-of v0, p0, Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
-    .line 2561
+    .line 2562
     check-cast p0, Landroid/app/Activity;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 2564
+    .line 2565
     :cond_0
     goto :goto_0
 
-    .line 2563
+    .line 2564
     :catchall_0
     move-exception p0
 
-    .line 2566
+    .line 2567
     :cond_1
     :goto_0
     nop
 
-    .line 2567
+    .line 2568
     :goto_1
     instance-of p0, p1, Landroid/content/ContextWrapper;
 
     if-eqz p0, :cond_3
 
-    .line 2568
+    .line 2569
     instance-of p0, p1, Landroid/app/Activity;
 
     if-eqz p0, :cond_2
 
-    .line 2569
+    .line 2570
     check-cast p1, Landroid/app/Activity;
 
     return-object p1
 
-    .line 2571
+    .line 2572
     :cond_2
     check-cast p1, Landroid/content/ContextWrapper;
 
@@ -6807,7 +6825,7 @@
 
     goto :goto_1
 
-    .line 2573
+    .line 2574
     :cond_3
     const/4 p0, 0x0
 
@@ -6817,7 +6835,7 @@
 .method private static resolveHost()Ljava/lang/String;
     .locals 5
 
-    .line 2347
+    .line 2348
     const-string v0, "a"
 
     :try_start_0
@@ -6827,7 +6845,7 @@
 
     move-result-object v1
 
-    .line 2348
+    .line 2349
     invoke-virtual {v1, v0}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v1
@@ -6838,7 +6856,7 @@
 
     move-result-object v1
 
-    .line 2349
+    .line 2350
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -6857,10 +6875,10 @@
 
     move-result-object v0
 
-    .line 2350
+    .line 2351
     if-eqz v0, :cond_0
 
-    .line 2351
+    .line 2352
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -6869,15 +6887,15 @@
 
     return-object v0
 
-    .line 2354
+    .line 2355
     :cond_0
     goto :goto_0
 
-    .line 2353
+    .line 2354
     :catchall_0
     move-exception v0
 
-    .line 2355
+    .line 2356
     :goto_0
     const-string v0, ""
 
@@ -6887,7 +6905,7 @@
 .method private static resolveUserId()Ljava/lang/String;
     .locals 7
 
-    .line 2327
+    .line 2328
     :try_start_0
     const-string v0, "com.therouter.TheRouter"
 
@@ -6895,14 +6913,14 @@
 
     move-result-object v0
 
-    .line 2328
+    .line 2329
     const-string v1, "com.transsnet.loginapi.ILoginApi"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 2329
+    .line 2330
     const-string v2, "d"
 
     const/4 v3, 0x2
@@ -6931,17 +6949,17 @@
 
     move-result-object v2
 
-    .line 2330
+    .line 2331
     const/4 v3, 0x0
 
     invoke-virtual {v0, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 2331
+    .line 2332
     if-eqz v0, :cond_0
 
-    .line 2332
+    .line 2333
     const-string v2, "i"
 
     new-array v3, v5, [Ljava/lang/Class;
@@ -6956,17 +6974,17 @@
 
     move-result-object v0
 
-    .line 2333
+    .line 2334
     if-eqz v0, :cond_0
 
-    .line 2334
+    .line 2335
     const-string v1, "getUserId"
 
     invoke-static {v0, v1}, Lapp/patches/ui/MeUiHelper;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 2335
+    .line 2336
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
@@ -6975,18 +6993,18 @@
 
     if-nez v1, :cond_0
 
-    .line 2336
+    .line 2337
     return-object v0
 
-    .line 2341
+    .line 2342
     :cond_0
     goto :goto_0
 
-    .line 2340
+    .line 2341
     :catchall_0
     move-exception v0
 
-    .line 2342
+    .line 2343
     :goto_0
     const-string v0, ""
 
@@ -6996,14 +7014,14 @@
 .method private static setViewBlur(Landroid/view/View;F)V
     .locals 0
 
-    .line 2053
+    .line 2054
     invoke-static {p0}, Lapp/patches/ui/MeUiHelper;->resolveBlurTarget(Landroid/view/View;)Landroid/view/View;
 
     move-result-object p0
 
     invoke-static {p0, p1}, Lapp/patches/ui/MeUiHelper;->applySingleViewBlur(Landroid/view/View;F)V
 
-    .line 2054
+    .line 2055
     return-void
 .end method
 
@@ -7440,7 +7458,7 @@
 .method private static snapNearestAnchorOnIdle(Landroidx/recyclerview/widget/RecyclerView;)V
     .locals 4
 
-    .line 1927
+    .line 1928
     if-eqz p0, :cond_6
 
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getChildCount()I
@@ -7451,13 +7469,13 @@
 
     goto :goto_1
 
-    .line 1930
+    .line 1931
     :cond_0
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     move-result-object v0
 
-    .line 1931
+    .line 1932
     const/4 v1, 0x0
 
     if-eqz v0, :cond_1
@@ -7471,30 +7489,30 @@
     :cond_1
     move v0, v1
 
-    .line 1932
+    .line 1933
     :goto_0
     invoke-static {p0, v0}, Lapp/patches/ui/MeUiHelper;->findNearestAnchorChild(Landroidx/recyclerview/widget/RecyclerView;I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 1933
+    .line 1934
     if-nez v2, :cond_2
 
-    .line 1934
+    .line 1935
     return-void
 
-    .line 1936
+    .line 1937
     :cond_2
     invoke-virtual {p0, v2}, Landroidx/recyclerview/widget/RecyclerView;->getChildAdapterPosition(Landroid/view/View;)I
 
     move-result v3
 
-    .line 1937
+    .line 1938
     invoke-static {p0, v2, v3, v0}, Lapp/patches/ui/MeUiHelper;->getChildSignedAnchorDx(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;II)I
 
     move-result v0
 
-    .line 1938
+    .line 1939
     invoke-static {v0}, Ljava/lang/Math;->abs(I)I
 
     move-result v2
@@ -7503,10 +7521,10 @@
 
     if-gt v2, v3, :cond_3
 
-    .line 1939
+    .line 1940
     return-void
 
-    .line 1942
+    .line 1943
     :cond_3
     if-lez v0, :cond_4
 
@@ -7518,10 +7536,10 @@
 
     if-nez v2, :cond_4
 
-    .line 1943
+    .line 1944
     return-void
 
-    .line 1945
+    .line 1946
     :cond_4
     if-gez v0, :cond_5
 
@@ -7533,17 +7551,17 @@
 
     if-nez v2, :cond_5
 
-    .line 1946
+    .line 1947
     return-void
 
-    .line 1948
+    .line 1949
     :cond_5
     invoke-virtual {p0, v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollBy(II)V
 
-    .line 1949
+    .line 1950
     return-void
 
-    .line 1928
+    .line 1929
     :cond_6
     :goto_1
     return-void
@@ -7941,35 +7959,35 @@
 .method private static styleHeaderPill(Landroid/view/View;Landroid/content/Context;)V
     .locals 5
 
-    .line 2187
+    .line 2188
     if-eqz p0, :cond_3
 
     if-nez p1, :cond_0
 
     goto :goto_2
 
-    .line 2190
+    .line 2191
     :cond_0
     invoke-static {p1}, Lapp/patches/ui/MeUiHelper;->isOledEnabled(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 2191
+    .line 2192
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2192
+    .line 2193
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2193
+    .line 2194
     const v3, 0x4479c000    # 999.0f
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2194
+    .line 2195
     if-eqz v0, :cond_1
 
     const/high16 v4, -0x1000000
@@ -7982,7 +8000,7 @@
     :goto_0
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2195
+    .line 2196
     const/4 v4, 0x1
 
     invoke-static {p1, v4}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
@@ -8005,23 +8023,23 @@
     :goto_1
     invoke-virtual {v1, p1, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2196
+    .line 2197
     new-instance p1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2197
+    .line 2198
     invoke-virtual {p1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2198
+    .line 2199
     invoke-virtual {p1, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2199
+    .line 2200
     const/4 v0, -0x1
 
     invoke-virtual {p1, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2200
+    .line 2201
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
     const v2, 0x28ffffff
@@ -8034,10 +8052,10 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2201
+    .line 2202
     return-void
 
-    .line 2188
+    .line 2189
     :cond_3
     :goto_2
     return-void
@@ -8880,9 +8898,9 @@
     .line 1740
     const/high16 v2, -0x1000000
 
-    const/4 v3, 0x1
+    const/4 v3, 0x0
 
-    const/4 v4, 0x0
+    const/4 v4, 0x1
 
     if-eqz v1, :cond_2
 
@@ -8894,11 +8912,11 @@
 
     const-string v6, "setCardBackgroundColor"
 
-    new-array v7, v3, [Ljava/lang/Class;
+    new-array v7, v4, [Ljava/lang/Class;
 
     sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v8, v7, v4
+    aput-object v8, v7, v3
 
     invoke-virtual {v5, v6, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
@@ -8991,7 +9009,7 @@
     invoke-direct {v6, v7, v2}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
     .line 1757
-    invoke-virtual {v6, v4}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+    invoke-virtual {v6, v3}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
     .line 1758
     invoke-static {p1, v5}, Lapp/patches/ui/MeUiHelper;->dp(Landroid/content/Context;I)I
@@ -9189,10 +9207,10 @@
     invoke-virtual {p0, v2}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 1799
-    invoke-virtual {p0, v4}, Landroid/view/View;->setClickable(Z)V
+    invoke-virtual {p0, v3}, Landroid/view/View;->setClickable(Z)V
 
     .line 1800
-    invoke-virtual {p0, v4}, Landroid/view/View;->setFocusable(Z)V
+    invoke-virtual {p0, v3}, Landroid/view/View;->setFocusable(Z)V
 
     .line 1802
     const-string p3, "miku_wl_all_cta"
@@ -9205,13 +9223,17 @@
     if-eqz p0, :cond_13
 
     .line 1804
-    invoke-virtual {p0, v3}, Landroid/view/View;->setClickable(Z)V
+    invoke-virtual {p0, v4}, Landroid/view/View;->setClickable(Z)V
 
     .line 1805
-    invoke-virtual {p0, v3}, Landroid/view/View;->setFocusable(Z)V
+    invoke-virtual {p0, v4}, Landroid/view/View;->setFocusable(Z)V
 
     .line 1806
-    invoke-virtual {p0, v2}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
     .line 1807
     const/high16 p1, 0x3f800000    # 1.0f
@@ -9227,16 +9249,21 @@
     invoke-virtual {p0, p1}, Landroid/view/View;->setTranslationY(F)V
 
     .line 1810
-    if-eqz p2, :cond_13
+    const p1, 0x3f6b851f    # 0.92f
+
+    invoke-static {p0, p1, v4}, Lapp/patches/ui/MeUiHelper;->attachInwardPress(Landroid/view/View;FZ)V
 
     .line 1811
+    if-eqz p2, :cond_13
+
+    .line 1812
     new-instance p1, Lapp/patches/ui/MeUiHelper$18;
 
     invoke-direct {p1, p2}, Lapp/patches/ui/MeUiHelper$18;-><init>(Landroid/view/View;)V
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1819
+    .line 1820
     :cond_13
     return-void
 

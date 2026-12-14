@@ -58,7 +58,7 @@
 
     iget-object v1, p0, Lapp/patches/ui/MeUiHelper$9;->val$ctx:Landroid/content/Context;
 
-    invoke-static {p1, v0, v1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smremoveContinueWatchingCard(Landroid/view/View;Ljava/lang/Object;Landroid/content/Context;)V
+    invoke-static {p1, v0, v1}, Lapp/patches/ui/MeUiHelper;->access$300(Landroid/view/View;Ljava/lang/Object;Landroid/content/Context;)V
 
     .line 937
     return-void

@@ -67,7 +67,7 @@
 
     const-string v1, "layout"
 
-    invoke-static {p1, v0, v1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smresId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {p1, v0, v1}, Lapp/patches/ui/MeUiHelper;->access$1700(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
@@ -76,7 +76,7 @@
     .line 1583
     const-string v0, "item_miku_wl_view_all_card"
 
-    invoke-static {p1, v0, v1}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smresId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {p1, v0, v1}, Lapp/patches/ui/MeUiHelper;->access$1700(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 
@@ -224,7 +224,7 @@
     .line 1632
     iget-object v3, v2, Lapp/patches/ui/MeUiHelper$WatchlistViewHolder;->root:Landroid/view/View;
 
-    invoke-static {v3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smclearViewBlur(Landroid/view/View;)V
+    invoke-static {v3}, Lapp/patches/ui/MeUiHelper;->access$1800(Landroid/view/View;)V
 
     .line 1634
     iget-object v3, v1, Lapp/patches/ui/MeUiHelper$WatchlistAdapter;->totalBadgeCount:Ljava/lang/String;
@@ -266,7 +266,7 @@
 
     iget-object v4, v1, Lapp/patches/ui/MeUiHelper$WatchlistAdapter;->sectionRoot:Landroid/view/View;
 
-    invoke-static {v2, v0, v4, v3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smstyleWlViewAllCard(Landroid/view/View;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
+    invoke-static {v2, v0, v4, v3}, Lapp/patches/ui/MeUiHelper;->access$1900(Landroid/view/View;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
 
     .line 1638
     return-void
@@ -301,7 +301,7 @@
     move-result-object v8
 
     .line 1645
-    invoke-static {v8}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smisOledEnabled(Landroid/content/Context;)Z
+    invoke-static {v8}, Lapp/patches/ui/MeUiHelper;->access$2000(Landroid/content/Context;)Z
 
     move-result v7
 
@@ -323,7 +323,7 @@
     .line 1650
     iget-object v9, v2, Lapp/patches/ui/MeUiHelper$WatchlistViewHolder;->root:Landroid/view/View;
 
-    invoke-static {v9}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smclearViewBlur(Landroid/view/View;)V
+    invoke-static {v9}, Lapp/patches/ui/MeUiHelper;->access$1800(Landroid/view/View;)V
 
     .line 1652
     iget-object v9, v2, Lapp/patches/ui/MeUiHelper$WatchlistViewHolder;->root:Landroid/view/View;
@@ -359,7 +359,7 @@
     :cond_3
     const/16 v0, 0xa
 
-    invoke-static {v8, v0}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smdp(Landroid/content/Context;I)I
+    invoke-static {v8, v0}, Lapp/patches/ui/MeUiHelper;->access$000(Landroid/content/Context;I)I
 
     move-result v0
 
@@ -451,7 +451,7 @@
     :goto_4
     const/16 v7, 0xe
 
-    invoke-static {v8, v7, v6}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smmakeInsetBorderOverlay(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
+    invoke-static {v8, v7, v6}, Lapp/patches/ui/MeUiHelper;->access$2100(Landroid/content/Context;II)Landroid/graphics/drawable/Drawable;
 
     move-result-object v6
 
@@ -461,42 +461,42 @@
     :cond_8
     const-string v0, "getTitle"
 
-    invoke-static {v3, v0}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v0}, Lapp/patches/ui/MeUiHelper;->access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     .line 1672
     const-string v6, "getCorner"
 
-    invoke-static {v3, v6}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v6}, Lapp/patches/ui/MeUiHelper;->access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
     .line 1673
     const-string v7, "getImdbRatingValue"
 
-    invoke-static {v3, v7}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v7}, Lapp/patches/ui/MeUiHelper;->access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
 
     .line 1674
     const-string v9, "getSubjectId"
 
-    invoke-static {v3, v9}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v9}, Lapp/patches/ui/MeUiHelper;->access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v14
 
     .line 1675
     const-string v9, "getSubjectType"
 
-    invoke-static {v3, v9}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeInteger(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Integer;
+    invoke-static {v3, v9}, Lapp/patches/ui/MeUiHelper;->access$2200(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Integer;
 
     move-result-object v15
 
     .line 1676
     const-string v9, "getOps"
 
-    invoke-static {v3, v9}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v9}, Lapp/patches/ui/MeUiHelper;->access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v16
 
@@ -656,7 +656,7 @@
     .line 1704
     const-string v3, "getUrl"
 
-    invoke-static {v0, v3}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v3}, Lapp/patches/ui/MeUiHelper;->access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
     :try_end_1
@@ -666,7 +666,7 @@
     :try_start_2
     const-string v6, "getThumbnail"
 
-    invoke-static {v0, v6}, Lapp/patches/ui/MeUiHelper;->-$$Nest$sminvokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v6}, Lapp/patches/ui/MeUiHelper;->access$1300(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
     :try_end_2
@@ -718,17 +718,17 @@
 
     const/16 v0, 0x84
 
-    invoke-static {v8, v0}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smdp(Landroid/content/Context;I)I
+    invoke-static {v8, v0}, Lapp/patches/ui/MeUiHelper;->access$000(Landroid/content/Context;I)I
 
     move-result v12
 
     const/16 v0, 0xc6
 
-    invoke-static {v8, v0}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smdp(Landroid/content/Context;I)I
+    invoke-static {v8, v0}, Lapp/patches/ui/MeUiHelper;->access$000(Landroid/content/Context;I)I
 
     move-result v13
 
-    invoke-static/range {v8 .. v13}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smloadHighResPoster(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;II)V
+    invoke-static/range {v8 .. v13}, Lapp/patches/ui/MeUiHelper;->access$2300(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;II)V
 
     .line 1714
     :cond_10

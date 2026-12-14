@@ -85,7 +85,7 @@
 
     iget-object v2, p0, Lapp/patches/ui/MeUiHelper$WatchlistAdapter$1;->val$ops:Ljava/lang/String;
 
-    invoke-static {p1, v0, v1, v2}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smopenMovieDetail(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+    invoke-static {p1, v0, v1, v2}, Lapp/patches/ui/MeUiHelper;->access$2400(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
 
     .line 1723
     return-void

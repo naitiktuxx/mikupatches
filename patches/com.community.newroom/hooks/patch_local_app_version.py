@@ -2,8 +2,8 @@ import os
 import re
 from pathlib import Path
 
-TARGET_VERSION_CODE = "90020129"
-TARGET_VERSION_NAME = "1.0"
+TARGET_VERSION_CODE = "90020130"
+TARGET_VERSION_NAME = "2.0"
 
 
 def _update_apktool_yml(yml_path: Path, verbose: bool = False) -> bool:
@@ -91,7 +91,7 @@ def _update_manifest_xml(manifest_path: Path, verbose: bool = False) -> bool:
 
 
 def apply_hook(decompiled_dir, app_profile=None, verbose: bool = False) -> bool:
-    """Set only the local APK / Android PackageManager version to 1.0 (versionCode=90020129)."""
+    """Set only the local APK / Android PackageManager version to 2.0 (versionCode=90020130)."""
     root = Path(decompiled_dir)
     changed = False
 

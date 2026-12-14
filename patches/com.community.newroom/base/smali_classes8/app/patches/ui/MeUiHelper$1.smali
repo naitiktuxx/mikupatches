@@ -102,7 +102,7 @@
 
     const/16 v5, 0x4a
 
-    invoke-static {v4, v5}, Lapp/patches/ui/MeUiHelper;->-$$Nest$smdp(Landroid/content/Context;I)I
+    invoke-static {v4, v5}, Lapp/patches/ui/MeUiHelper;->access$000(Landroid/content/Context;I)I
 
     move-result v4
 
