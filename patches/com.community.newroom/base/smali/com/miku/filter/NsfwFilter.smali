@@ -1531,6 +1531,24 @@
     return-object p0
 .end method
 
+.method private static isFilterToggleEnabled()Z
+    .registers 2
+
+    const/4 v0, 0x1
+
+    :try_start_0
+    invoke-static {}, Lcom/miku/filter/NsfwFilterToggleHelper;->isEnabled()Z
+
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return v0
+
+    :catch_0
+    return v0
+.end method
+
 .method public static filterList(Ljava/util/List;)Ljava/util/List;
     .registers 4
     .annotation system Ldalvik/annotation/Signature;
@@ -1545,6 +1563,15 @@
         }
     .end annotation
 
+    invoke-static {}, Lcom/miku/filter/NsfwFilter;->isFilterToggleEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_list_on
+
+    return-object p0
+
+    :cond_nsfw_list_on
     .line 343
     if-eqz p0, :cond_2b
 
@@ -2377,6 +2404,15 @@
 .method public static isNsfw(Ljava/lang/Object;)Z
     .registers 9
 
+    invoke-static {}, Lcom/miku/filter/NsfwFilter;->isFilterToggleEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_obj_on
+
+    return v0
+
+    :cond_nsfw_obj_on
     .line 372
     const/4 v0, 0x0
 
@@ -3121,6 +3157,15 @@
 .method public static isNsfwText(Ljava/lang/String;)Z
     .registers 8
 
+    invoke-static {}, Lcom/miku/filter/NsfwFilter;->isFilterToggleEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_text_on
+
+    return v0
+
+    :cond_nsfw_text_on
     .line 615
     const/4 v0, 0x0
 

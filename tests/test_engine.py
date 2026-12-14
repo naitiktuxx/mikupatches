@@ -2160,7 +2160,7 @@ OFFLINE_DEVICE_99      offline
             setting_smali = f.read()
         self.assertIn("oledModeItem:Lvw/b;", setting_smali)
         self.assertIn('"OLED Mode"', setting_smali)
-        self.assertIn('"Pure black background"', setting_smali)
+        self.assertNotIn('"Pure black background"', setting_smali)
         self.assertIn("OledModeHelper;->isEnabled(Landroid/content/Context;)Z", setting_smali)
         self.assertIn("OledModeHelper;->toggle(Landroid/app/Activity;)Z", setting_smali)
 
@@ -3434,6 +3434,224 @@ OFFLINE_DEVICE_99      offline
 
         with open(os.path.join(dir_hf, "smali_classes5/com/transsion/home/fragment/rank/RankListFragment.smali"), "r", encoding="utf-8") as f:
             self.assertEqual(f.read().count("HomeAndFilterGuard;->filterRankAllData(Ljava/lang/Object;)V"), 3)
+
+    def test_nsfw_content_toggle_and_oled_subtitle_hidden(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        group = next((g for g in profile.patch_groups if g.id == "nsfw_content_toggle"), None)
+        self.assertIsNotNone(group)
+        self.assertTrue(group.default)
+        self.assertIn("smali/com/miku/filter/NsfwFilterToggleHelper.smali", group.files)
+        self.assertIn("patch_nsfw_toggle.py", group.hooks)
+
+        base_dir = os.path.join(WORKSPACE, "patches", "com.community.newroom", "base")
+        decompiled_src = os.path.join(WORKSPACE, "scratch", "apk_full")
+
+        # 1. Verify NSFW helper and filter smali files gate NSFW on NsfwFilterToggleHelper while preserving regional checks
+        toggle_helper = os.path.join(base_dir, "smali", "com", "miku", "filter", "NsfwFilterToggleHelper.smali")
+        self.assertTrue(os.path.isfile(toggle_helper))
+        with open(toggle_helper, "r", encoding="utf-8") as f:
+            helper_txt = f.read()
+        self.assertIn('"miku_nsfw_prefs"', helper_txt)
+        self.assertIn('"nsfw_filter_enabled"', helper_txt)
+        self.assertIn("sCachedEnabled:Ljava/lang/Boolean;", helper_txt)
+
+        for rel in (
+            "smali/com/miku/filter/NsfwFilter.smali",
+            "smali/com/miku/filter/HomeAndFilterGuard.smali",
+            "smali_classes2/app/patches/ui/PlayerFeedFilterHelper.smali",
+        ):
+            with open(os.path.join(base_dir, rel), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn("Lcom/miku/filter/NsfwFilterToggleHelper;->isEnabled()Z", txt)
+            self.assertIn("Ljava/lang/Throwable;", txt)
+
+        # Ensure HomeAndFilterGuard still checks regional items before gating NSFW
+        with open(os.path.join(base_dir, "smali/com/miku/filter/HomeAndFilterGuard.smali"), "r", encoding="utf-8") as f:
+            hf_txt = f.read()
+        region_idx = hf_txt.index("HomeAndFilterGuard;->isBlockedRegionItem(Ljava/lang/Object;)Z")
+        nsfw_gate_idx = hf_txt.index("HomeAndFilterGuard;->isNsfwFilterEnabled()Z", region_idx)
+        self.assertLess(region_idx, nsfw_gate_idx)
+
+        # 2. Full-chain apply (OLED subtitle hidden + NSFW toggle with SettingActivity, Subject, UGCVideo)
+        setting_rel = "smali_classes7/com/transsion/usercenter/setting/SettingActivity.smali"
+        adapter_rel = "smali_classes7/com/transsion/usercenter/setting/adapter/g.smali"
+        subject_rel = "smali/com/transsion/moviedetailapi/bean/Subject.smali"
+        ugc_rel = "smali_classes6/com/transsion/ugcvideodetail/api/bean/UGCVideo.smali"
+
+        # Prefer scratch/apk_full for decompiled sources not stored in base/ if needed, normalizing prior edits cleanly
+        dir_full = os.path.join(self.temp_dir, "nsfw_toggle_full")
+        for rel in (setting_rel, adapter_rel, subject_rel, ugc_rel):
+            src = os.path.join(decompiled_src, rel)
+            if not os.path.isfile(src):
+                self.skipTest(f"Missing fixture {rel}")
+            dst = os.path.join(dir_full, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(src, "r", encoding="utf-8") as f:
+                raw = f.read()
+            if rel == setting_rel:
+                # Use base/ SettingActivity when present (or strip prior oled/cache/nsfw markers cleanly)
+                base_setting = os.path.join(base_dir, setting_rel)
+                if os.path.isfile(base_setting):
+                    with open(base_setting, "r", encoding="utf-8") as bf:
+                        raw = bf.read()
+            elif rel == adapter_rel:
+                raw = raw.replace("cond_miku_oled_title", "cond_orig_title")
+            with open(dst, "w", encoding="utf-8") as f:
+                f.write(raw)
+
+        # Normalize g.smali in dir_full back to unpatched invoke so both oled_mode and nsfw_content_toggle are exercised
+        with open(os.path.join(dir_full, adapter_rel), "w", encoding="utf-8") as f:
+            f.write(
+                ".class public final Lcom/transsion/usercenter/setting/adapter/g;\n"
+                ".method public e(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lvw/b;)V\n"
+                "    invoke-virtual {p2}, Lvw/b;->i()I\n\n"
+                "    move-result v1\n\n"
+                "    invoke-virtual {v0, v1}, Lcom/tn/lib/widget/TnTextView;->setTextById(I)V\n"
+                ".end method\n"
+            )
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_full,
+            app_profile=profile,
+            active_status={
+                "permanent_family_mode": True,
+                "manage_cache": True,
+                "oled_mode": True,
+                "nsfw_content_toggle": True,
+            },
+        )
+        # Re-apply to assert idempotency
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_full,
+            app_profile=profile,
+            active_status={
+                "permanent_family_mode": True,
+                "manage_cache": True,
+                "oled_mode": True,
+                "nsfw_content_toggle": True,
+            },
+        )
+
+        with open(os.path.join(dir_full, setting_rel), "r", encoding="utf-8") as f:
+            s_txt = f.read()
+        self.assertNotIn("Pure black background", s_txt)
+        self.assertNotIn("\\u0936\\u0941\\u0926\\u094d\\u0927", s_txt)
+        self.assertEqual(s_txt.count("oledModeItem:Lvw/b;"), 4)
+        self.assertEqual(s_txt.count("nsfwContentItem:Lvw/b;"), 4)
+        self.assertIn('"NSFW Filter"', s_txt)
+        self.assertIn("NsfwFilterToggleHelper;->toggle(Landroid/content/Context;)Z", s_txt)
+        # Ensure NSFW toggle click guard sits cleanly before OLED click guard
+        nsfw_click = s_txt.index("SettingActivity;->nsfwContentItem:Lvw/b;")
+        oled_click = s_txt.index("SettingActivity;->oledModeItem:Lvw/b;")
+        self.assertLess(nsfw_click, oled_click)
+
+        with open(os.path.join(dir_full, subject_rel), "r", encoding="utf-8") as f:
+            subj_txt = f.read()
+        self.assertIn("NsfwFilterToggleHelper;->isEnabled()Z", subj_txt)
+        self.assertNotIn("const/4 v0, 0x1\n\n    if-eqz v0, :cond_0", subj_txt)
+
+        with open(os.path.join(dir_full, ugc_rel), "r", encoding="utf-8") as f:
+            ugc_txt = f.read()
+        self.assertEqual(ugc_txt.count("NsfwFilterToggleHelper;->isEnabled()Z"), 1)
+        self.assertIn("Lak/l;->a()Z", ugc_txt)
+
+        # 3. Standalone apply without oled_mode / manage_cache / permanent_family_mode
+        dir_solo = os.path.join(self.temp_dir, "nsfw_toggle_solo")
+        shutil.copytree(os.path.join(dir_full, "smali_classes7"), os.path.join(dir_solo, "smali_classes7"))
+        os.makedirs(os.path.join(dir_solo, "smali/com/transsion/moviedetailapi/bean"), exist_ok=True)
+        with open(os.path.join(decompiled_src, subject_rel), "r", encoding="utf-8") as f:
+            stock_subject = f.read().replace(
+                "const/4 v0, 0x1\n\n    if-eqz v0, :cond_0",
+                "invoke-static {}, Lak/l;->a()Z\n\n    move-result v0\n\n    if-eqz v0, :cond_0",
+                1,
+            )
+        with open(os.path.join(dir_solo, subject_rel), "w", encoding="utf-8") as f:
+            f.write(stock_subject)
+        os.makedirs(os.path.join(dir_solo, "smali_classes6/com/transsion/ugcvideodetail/api/bean"), exist_ok=True)
+        shutil.copy2(os.path.join(decompiled_src, ugc_rel), os.path.join(dir_solo, ugc_rel))
+        # Reset dir_solo SettingActivity & g.smali to clean pre-oled state
+        base_setting = os.path.join(base_dir, setting_rel)
+        if os.path.isfile(base_setting):
+            shutil.copy2(base_setting, os.path.join(dir_solo, setting_rel))
+        with open(os.path.join(dir_solo, adapter_rel), "w", encoding="utf-8") as f:
+            f.write(
+                ".class public final Lcom/transsion/usercenter/setting/adapter/g;\n"
+                ".method public e(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lvw/b;)V\n"
+                "    invoke-virtual {p2}, Lvw/b;->i()I\n\n"
+                "    move-result v1\n\n"
+                "    invoke-virtual {v0, v1}, Lcom/tn/lib/widget/TnTextView;->setTextById(I)V\n"
+                ".end method\n"
+            )
+
+        PatchEngine.apply_patches(
+            decompiled_dir=dir_solo,
+            app_profile=profile,
+            active_status={"nsfw_content_toggle": True},
+        )
+        with open(os.path.join(dir_solo, adapter_rel), "r", encoding="utf-8") as f:
+            self.assertIn("cond_miku_custom_title", f.read())
+        with open(os.path.join(dir_solo, setting_rel), "r", encoding="utf-8") as f:
+            solo_setting = f.read()
+        self.assertIn("nsfwContentItem:Lvw/b;", solo_setting)
+        self.assertNotIn("oledModeItem:Lvw/b;", solo_setting)
+
+    def test_clear_cache_last_in_settings_list(self):
+        import importlib.util
+        from pathlib import Path
+
+        repo_root = Path(WORKSPACE)
+        hooks_dir = repo_root / "patches" / "com.community.newroom" / "hooks"
+
+        def load_hook(name):
+            spec = importlib.util.spec_from_file_location(name, hooks_dir / f"{name}.py")
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+
+        cache_mod = load_hook("patch_cache_management")
+        oled_mod = load_hook("patch_oled_mode")
+        nsfw_mod = load_hook("patch_nsfw_toggle")
+
+        base_setting = repo_root / "patches" / "com.community.newroom" / "base" / "smali_classes7" / "com" / "transsion" / "usercenter" / "setting" / "SettingActivity.smali"
+
+        # Case A: patch_groups.json execution order (manage_cache -> oled_mode -> nsfw_content_toggle)
+        dir_order_a = Path(self.temp_dir) / "settings_order_a"
+        setting_a = dir_order_a / "smali_classes7" / "com" / "transsion" / "usercenter" / "setting" / "SettingActivity.smali"
+        setting_a.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(base_setting, setting_a)
+
+        cache_mod._patch_setting_activity(dir_order_a, verbose=False)
+        oled_mod._patch_setting_activity(dir_order_a, verbose=False)
+        nsfw_mod._patch_setting_activity(dir_order_a, verbose=False)
+
+        txt_a = setting_a.read_text(encoding="utf-8")
+        init_a = txt_a.split(".method private final initData()V")[1].split(".end method")[0]
+        idx_down = init_a.index("SettingActivity;->p:Lvw/b;")
+        idx_oled = init_a.index("SettingActivity;->oledModeItem:Lvw/b;")
+        idx_nsfw = init_a.index("SettingActivity;->nsfwContentItem:Lvw/b;")
+        idx_cache = init_a.index("SettingActivity;->clearCacheItem:Lvw/b;")
+        self.assertLess(idx_down, idx_oled)
+        self.assertLess(idx_oled, idx_nsfw)
+        self.assertLess(idx_nsfw, idx_cache)
+        self.assertIn("# Miku Clear cache block", init_a)
+        self.assertIn("bg_radius_bottom_6_color_white_6p", init_a[idx_nsfw:])
+
+        # Case B: reverse order (oled_mode -> nsfw_content_toggle -> manage_cache)
+        dir_order_b = Path(self.temp_dir) / "settings_order_b"
+        setting_b = dir_order_b / "smali_classes7" / "com" / "transsion" / "usercenter" / "setting" / "SettingActivity.smali"
+        setting_b.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(base_setting, setting_b)
+
+        oled_mod._patch_setting_activity(dir_order_b, verbose=False)
+        nsfw_mod._patch_setting_activity(dir_order_b, verbose=False)
+        cache_mod._patch_setting_activity(dir_order_b, verbose=False)
+
+        txt_b = setting_b.read_text(encoding="utf-8")
+        init_b = txt_b.split(".method private final initData()V")[1].split(".end method")[0]
+        self.assertLess(init_b.index("SettingActivity;->p:Lvw/b;"), init_b.index("SettingActivity;->oledModeItem:Lvw/b;"))
+        self.assertLess(init_b.index("SettingActivity;->oledModeItem:Lvw/b;"), init_b.index("SettingActivity;->nsfwContentItem:Lvw/b;"))
+        self.assertLess(init_b.index("SettingActivity;->nsfwContentItem:Lvw/b;"), init_b.index("SettingActivity;->clearCacheItem:Lvw/b;"))
 
 
 if __name__ == "__main__":

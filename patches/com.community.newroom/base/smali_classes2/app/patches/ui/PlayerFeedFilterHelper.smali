@@ -3020,9 +3020,36 @@
     return-object p0
 .end method
 
+.method private static isNsfwFilterEnabled()Z
+    .registers 2
+
+    const/4 v0, 0x1
+
+    :try_start_0
+    invoke-static {}, Lcom/miku/filter/NsfwFilterToggleHelper;->isEnabled()Z
+
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return v0
+
+    :catch_0
+    return v0
+.end method
+
 .method public static isAdultSubject(Ljava/lang/Object;)Z
     .registers 7
 
+    invoke-static {}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwFilterEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_adult_on
+
+    return v0
+
+    :cond_nsfw_adult_on
     .line 468
     const/4 v0, 0x0
 
@@ -4066,6 +4093,15 @@
 .method public static isIndiaDramaSoftcoreText(Ljava/lang/Object;)Z
     .registers 6
 
+    invoke-static {}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwFilterEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_india_on
+
+    return v0
+
+    :cond_nsfw_india_on
     .line 562
     const-string v0, "getCountryName"
 
@@ -4328,6 +4364,15 @@
 .method public static isNsfwText(Ljava/lang/String;)Z
     .registers 8
 
+    invoke-static {}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwFilterEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_text_on
+
+    return v0
+
+    :cond_nsfw_text_on
     .line 726
     const/4 v0, 0x0
 
@@ -4635,6 +4680,15 @@
 .method public static isWeirdFeedSuggestion(Ljava/lang/Object;)Z
     .registers 8
 
+    invoke-static {}, Lapp/patches/ui/PlayerFeedFilterHelper;->isNsfwFilterEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_weird_on
+
+    return v0
+
+    :cond_nsfw_weird_on
     .line 543
     const/4 v0, 0x0
 

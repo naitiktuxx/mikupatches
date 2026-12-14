@@ -2630,57 +2630,29 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
+    const v0, 0x7f0a9834
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
     .line 344
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setRotation(F)V
 
+    invoke-virtual {p0, v0}, Landroid/view/View;->setTranslationY(F)V
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setScaleX(F)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setScaleY(F)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
+
     .line 345
     invoke-static {p0, p1}, Lapp/patches/ui/JioPlayerUiV2Helper;->syncLockPill(Landroid/view/View;Z)V
-
-    .line 346
-    const p1, 0x3f6147ae    # 0.88f
-
-    invoke-virtual {p0, p1}, Landroid/view/View;->setScaleX(F)V
-
-    .line 347
-    invoke-virtual {p0, p1}, Landroid/view/View;->setScaleY(F)V
-
-    .line 348
-    invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 349
-    const/high16 p1, 0x3f800000    # 1.0f
-
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 350
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 351
-    const-wide/16 v0, 0xb4
-
-    invoke-virtual {p0, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    new-instance p1, Landroid/view/animation/DecelerateInterpolator;
-
-    invoke-direct {p1}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
-
-    .line 352
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 353
-    invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
 
     .line 354
     return-void
@@ -3119,7 +3091,7 @@
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 303
-    const/high16 p1, 0x41500000    # 13.0f
+    const p1, 0x41380000    # 11.5f
 
     invoke-virtual {p0, v4, p1}, Landroid/widget/TextView;->setTextSize(IF)V
 
@@ -3137,7 +3109,7 @@
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 307
-    const/high16 p1, 0x40c00000    # 6.0f
+    const/high16 p1, 0x40a00000    # 5.0f
 
     invoke-static {v0, p1}, Lapp/patches/ui/JioPlayerUiV2Helper;->dp(Landroid/content/Context;F)I
 
@@ -3170,7 +3142,7 @@
     invoke-virtual {p1, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 314
-    const/high16 v1, 0x41a00000    # 20.0f
+    const/high16 v1, 0x418c0000    # 17.5f
 
     invoke-static {v0, v1}, Lapp/patches/ui/JioPlayerUiV2Helper;->dp(Landroid/content/Context;F)I
 
@@ -3195,13 +3167,13 @@
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 317
-    const/high16 p1, 0x41400000    # 12.0f
+    const/high16 p1, 0x41280000    # 10.5f
 
     invoke-static {v0, p1}, Lapp/patches/ui/JioPlayerUiV2Helper;->dp(Landroid/content/Context;F)I
 
     move-result p1
 
-    const/high16 v1, 0x41600000    # 14.0f
+    const/high16 v1, 0x41480000    # 12.5f
 
     invoke-static {v0, v1}, Lapp/patches/ui/JioPlayerUiV2Helper;->dp(Landroid/content/Context;F)I
 
@@ -3218,7 +3190,7 @@
     iput p1, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
 
     .line 320
-    const/high16 p1, 0x42200000    # 40.0f
+    const/high16 p1, 0x420c0000    # 35.0f
 
     invoke-static {v0, p1}, Lapp/patches/ui/JioPlayerUiV2Helper;->dp(Landroid/content/Context;F)I
 

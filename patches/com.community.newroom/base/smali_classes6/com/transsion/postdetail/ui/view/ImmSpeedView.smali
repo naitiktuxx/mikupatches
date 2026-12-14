@@ -394,7 +394,7 @@
 
     move-result-object v2
 
-    const-string v3, "%sx"
+    const-string v3, "Speed  %sx"
 
     invoke-static {v3, v2}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 

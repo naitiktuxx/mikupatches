@@ -535,156 +535,29 @@
 .end method
 
 .method public static animateLock(Landroid/view/View;Z)V
-    .locals 4
+    .locals 1
 
-    .line 122
     if-nez p0, :cond_0
 
     return-void
 
-    .line 123
     :cond_0
-    invoke-static {p0}, Lcom/transsion/player/longvideo/ui/LandscapeAnimationHelper;->isLandscape(Landroid/view/View;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    return-void
-
-    .line 125
-    :cond_1
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
+    invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 126
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->setRotation(F)V
+    invoke-virtual {p0, p1}, Landroid/view/View;->setRotation(F)V
 
-    .line 128
-    const/4 v1, 0x0
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    if-eqz p1, :cond_2
-
-    .line 130
-    const p1, 0x3f6147ae    # 0.88f
+    const/high16 p1, 0x3f800000    # 1.0f
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setScaleX(F)V
 
-    .line 131
     invoke-virtual {p0, p1}, Landroid/view/View;->setScaleY(F)V
 
-    .line 132
-    invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 133
-    invoke-virtual {p0, v2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 134
-    invoke-virtual {p0, v2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 135
-    invoke-virtual {p0, v0}, Landroid/view/ViewPropertyAnimator;->rotation(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 136
-    const-wide/16 v2, 0xc8
-
-    invoke-virtual {p0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    new-instance p1, Landroid/view/animation/OvershootInterpolator;
-
-    const v0, 0x3fb33333    # 1.4f
-
-    invoke-direct {p1, v0}, Landroid/view/animation/OvershootInterpolator;-><init>(F)V
-
-    .line 137
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 138
-    invoke-virtual {p0, v1}, Landroid/view/ViewPropertyAnimator;->setListener(Landroid/animation/Animator$AnimatorListener;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 139
-    invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    goto :goto_0
-
-    .line 142
-    :cond_2
-    const p1, 0x3f6b851f    # 0.92f
-
-    invoke-virtual {p0, p1}, Landroid/view/View;->setScaleX(F)V
-
-    .line 143
-    invoke-virtual {p0, p1}, Landroid/view/View;->setScaleY(F)V
-
-    .line 144
-    invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 145
-    invoke-virtual {p0, v2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 146
-    invoke-virtual {p0, v2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 147
-    invoke-virtual {p0, v0}, Landroid/view/ViewPropertyAnimator;->rotation(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 148
-    const-wide/16 v2, 0xdc
-
-    invoke-virtual {p0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    new-instance p1, Landroid/view/animation/OvershootInterpolator;
-
-    const v0, 0x3fe66666    # 1.8f
-
-    invoke-direct {p1, v0}, Landroid/view/animation/OvershootInterpolator;-><init>(F)V
-
-    .line 149
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 150
-    invoke-virtual {p0, v1}, Landroid/view/ViewPropertyAnimator;->setListener(Landroid/animation/Animator$AnimatorListener;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    .line 151
-    invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    .line 153
-    :goto_0
     return-void
 .end method
 

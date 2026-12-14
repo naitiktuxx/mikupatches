@@ -38,6 +38,45 @@
     move-result p2
 
     .line 218
+    instance-of v0, p1, Lcom/mymovie/widget/MyTxtVLock;
+
+    if-eqz v0, :cond_not_locked_lock
+
+    invoke-virtual {p1}, Landroid/view/View;->isSelected()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_not_locked_lock
+
+    const/4 v0, 0x1
+
+    if-eq p2, v0, :cond_reset_locked_lock
+
+    const/4 v0, 0x3
+
+    if-ne p2, v0, :cond_skip_locked_lock
+
+    :cond_reset_locked_lock
+    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/high16 p2, 0x3f800000    # 1.0f
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleX(F)V
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleY(F)V
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_skip_locked_lock
+    const/4 p1, 0x0
+
+    return p1
+
+    :cond_not_locked_lock
     if-nez p2, :cond_0
 
     .line 219

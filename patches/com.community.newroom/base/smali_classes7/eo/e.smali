@@ -188,6 +188,8 @@
 .method private static final n(Leo/e;Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 1
 
+    invoke-static {p0, p1, p2}, Lapp/patches/ui/PlayerGestureGuardHelper;->onTouch(Ljava/lang/Object;Landroid/view/View;Landroid/view/MotionEvent;)V
+
     invoke-static {p0, p1, p2}, Lcom/transsion/player/longvideo/ui/DoubleTapHelper;->onInterceptTouchEvent(Ljava/lang/Object;Landroid/view/View;Landroid/view/MotionEvent;)Z
 
     move-result v0

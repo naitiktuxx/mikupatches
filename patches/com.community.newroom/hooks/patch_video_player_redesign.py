@@ -702,13 +702,7 @@ IC_PLAYER_LANGUAGE_XML = """<?xml version="1.0" encoding="utf-8"?>
         android:strokeWidth="2.1"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M4,5.5H20C20.83,5.5 21.5,6.17 21.5,7V17C21.5,17.83 20.83,18.5 20,18.5H13.5L9.5,21.5V18.5H4C3.17,18.5 2.5,17.83 2.5,17V7C2.5,6.17 3.17,5.5 4,5.5Z" />
-    <path
-        android:fillColor="@android:color/transparent"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.1"
-        android:strokeLineCap="round"
-        android:pathData="M7,10.5H17 M7,14H13.5" />
+        android:pathData="M9.0,3.4 V5.8 M3.8,5.8 H14.2 M11.5,5.8 C10.6,10.2 8.3,14.0 4.4,17.0 M6.7,9.4 L11.3,14.3 M11.8,20.6 L16.0,10.4 L20.2,20.6 M13.2,17.2 H18.8" />
 </vector>
 """
 
@@ -1482,16 +1476,71 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
     ):
         count += 1
 
-    # Disable horizontal seek swipe & vertical brightness/volume swipe gestures when vertical screen (portrait) player is active
-    def _transform_vertical_bv_gesture_gate(s: str, cls_name: str) -> str:
-        if "isVerticalGestureHostLandscape" in s:
+    # Ensure gesture hosts record ACTION_DOWN screen coordinates & dead zones in onTouch()
+    def _transform_gesture_host_touch(s: str, cls_name: str) -> str:
+        if "PlayerGestureGuardHelper;->onTouch" in s:
             return s
         return _sub_regex(
             s,
-            r"(:cond_0\s+)(invoke-static \{p3\}, Ljava/lang/Math;->abs\(F\)F)",
-            rf"\g<1>iget-object v0, p0, L{cls_name}$c;->b:L{cls_name};\n\n    invoke-static {{v0}}, Lapp/patches/ui/PlayerV2FixesHelper;->isVerticalGestureHostLandscape(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :goto_2\n\n    \g<2>",
-            label=f"Disable vertical seek and brightness/volume gestures in portrait ({cls_name}$c)",
+            rf"(\.method private static final n\(L{re.escape(cls_name)};Landroid/view/View;Landroid/view/MotionEvent;\)Z\s+\.locals \d+\s+)",
+            r"\g<1>invoke-static {p0, p1, p2}, Lapp/patches/ui/PlayerGestureGuardHelper;->onTouch(Ljava/lang/Object;Landroid/view/View;Landroid/view/MotionEvent;)V\n\n    ",
+            label=f"Hook PlayerGestureGuardHelper.onTouch ({cls_name})",
         )
+
+    for rel, cls_name in (
+        ("smali_classes7/eo/e.smali", "eo/e"),
+        ("smali_classes5/com/transsion/baseui/widget/f.smali", "com/transsion/baseui/widget/f"),
+    ):
+        if _patch_file(
+            root,
+            rel,
+            lambda s, c=cls_name: _transform_gesture_host_touch(s, c),
+            verbose=verbose,
+            tag=f"Gesture dead-zone touch hook ({cls_name})",
+        ):
+            count += 1
+
+    # Gate vertical brightness/volume & horizontal seek gestures with landscape check, system/bar dead zones, and ViewConfiguration touch slop
+    def _transform_vertical_bv_gesture_gate(s: str, cls_name: str) -> str:
+        if "PlayerGestureGuardHelper" not in s:
+            s = _sub_regex(
+                s,
+                rf"(\.method public onLongPress\(Landroid/view/MotionEvent;\)V\s+\.locals \d+\s+const-string v0, \"e\"\s+invoke-static \{{p1, v0\}}, Lkotlin/jvm/internal/Intrinsics;->h\(Ljava/lang/Object;Ljava/lang/String;\)V\s+)",
+                rf"\g<1>iget-object v0, p0, L{cls_name}$c;->b:L{cls_name};\n\n    invoke-static {{v0}}, Lapp/patches/ui/PlayerGestureGuardHelper;->isBlocked(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_allow_lp\n\n    return-void\n\n    :cond_allow_lp\n    ",
+                label=f"Guard onLongPress against dead zones ({cls_name}$c)",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method public onScroll\(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF\)Z\s+\.locals )\d+",
+                r"\g<1>8",
+                label=f"Bump onScroll locals to 8 ({cls_name}$c)",
+            )
+            s = _sub_regex(
+                s,
+                rf"(\.method public onScroll\(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF\)Z[\s\S]*?\n\s*:cond_0\s+)[\s\S]*?(if-eqz p3, :cond_4)",
+                rf"\g<1>iget-object v0, p0, L{cls_name}$c;->b:L{cls_name};\n\n"
+                rf"    move-object v1, p1\n\n"
+                rf"    move-object v2, p2\n\n"
+                rf"    move v3, p3\n\n"
+                rf"    move v4, p4\n\n"
+                rf"    invoke-static {{v0}}, L{cls_name};->f(L{cls_name};)Z\n\n"
+                rf"    move-result v5\n\n"
+                rf"    invoke-static {{v0}}, L{cls_name};->g(L{cls_name};)Z\n\n"
+                rf"    move-result v6\n\n"
+                rf"    invoke-static {{v0}}, L{cls_name};->h(L{cls_name};)Z\n\n"
+                rf"    move-result v7\n\n"
+                rf"    invoke-static/range {{v0 .. v7}}, Lapp/patches/ui/PlayerGestureGuardHelper;->evaluateScroll(Ljava/lang/Object;Landroid/view/MotionEvent;Landroid/view/MotionEvent;FFZZZ)I\n\n"
+                rf"    move-result v0\n\n"
+                rf"    if-eqz v0, :goto_2\n\n"
+                rf"    const/4 p4, 0x1\n\n"
+                rf"    if-ne v0, p4, :cond_4\n\n"
+                rf"    iget-object p3, p0, L{cls_name}$c;->b:L{cls_name};\n\n"
+                rf"    invoke-static {{p3, p4}}, L{cls_name};->i(L{cls_name};Z)V\n\n"
+                rf"    const/4 p3, 0x1\n\n"
+                rf"    \g<2>",
+                label=f"Guard onScroll with dead zones and touch slop ({cls_name}$c)",
+            )
+        return s
 
     for rel, cls_name in (
         ("smali_classes7/eo/e$c.smali", "eo/e"),
@@ -1502,7 +1551,7 @@ def _patch_player_overlay(root: Path, verbose: bool) -> int:
             rel,
             lambda s, c=cls_name: _transform_vertical_bv_gesture_gate(s, c),
             verbose=verbose,
-            tag=f"Portrait B/V gesture guard ({cls_name})",
+            tag=f"Gesture dead-zone & slop guard ({cls_name})",
         ):
             count += 1
 

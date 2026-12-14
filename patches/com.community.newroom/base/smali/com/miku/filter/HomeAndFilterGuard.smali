@@ -3058,6 +3058,24 @@
     return-object p0
 .end method
 
+.method private static isNsfwFilterEnabled()Z
+    .registers 2
+
+    const/4 v0, 0x1
+
+    :try_start_0
+    invoke-static {}, Lcom/miku/filter/NsfwFilterToggleHelper;->isEnabled()Z
+
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return v0
+
+    :catch_0
+    return v0
+.end method
+
 .method public static isBlockedContentForHomeOrFilter(Ljava/lang/Object;)Z
     .registers 9
 
@@ -3106,6 +3124,15 @@
 
     .line 294
     :cond_1e
+    invoke-static {}, Lcom/miku/filter/HomeAndFilterGuard;->isNsfwFilterEnabled()Z
+
+    move-result v1
+
+    if-nez v1, :cond_nsfw_home_on
+
+    return v1
+
+    :cond_nsfw_home_on
     const-string v1, "getRestrictKid"
 
     invoke-static {p0, v1}, Lcom/miku/filter/HomeAndFilterGuard;->invokeInt(Ljava/lang/Object;Ljava/lang/String;)I
@@ -3665,6 +3692,15 @@
 
     .line 455
     :cond_e
+    invoke-static {}, Lcom/miku/filter/HomeAndFilterGuard;->isNsfwFilterEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_chip_on
+
+    return v0
+
+    :cond_nsfw_chip_on
     const/4 v0, 0x0
 
     if-eqz p0, :cond_35
@@ -4414,6 +4450,15 @@
 .method private static isNsfwText(Ljava/lang/String;)Z
     .registers 7
 
+    invoke-static {}, Lcom/miku/filter/HomeAndFilterGuard;->isNsfwFilterEnabled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_nsfw_text_on
+
+    return v0
+
+    :cond_nsfw_text_on
     .line 764
     const/4 v0, 0x0
 

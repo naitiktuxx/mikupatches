@@ -219,7 +219,7 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    new-instance v15, Lvw/b;\n\n"
             "    const/4 v3, 0x0\n\n"
             "    const/4 v4, 0x0\n\n"
-            '    const-string v5, "Pure black background"\n\n'
+            '    const/4 v5, 0x0\n\n'
             "    sget v13, Lcom/transsion/baseui/R$drawable;->bg_radius_bottom_6_color_white_6p:I\n\n"
             "    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
             "    move-result-object v6\n\n"
@@ -234,7 +234,6 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    move-result v9\n\n"
             "    if-eqz v9, :cond_miku_oled_en\n\n"
             '    const-string v8, "OLED \\u092e\\u094b\\u0921"\n\n'
-            '    const-string v5, "\\u0936\\u0941\\u0926\\u094d\\u0927 \\u0915\\u093e\\u0932\\u093e \\u092c\\u0948\\u0915\\u0917\\u094d\\u0930\\u093e\\u0909\\u0902\\u0921"\n\n'
             "    :cond_miku_oled_en\n"
             "    const/4 v9, 0x0\n\n"
             "    invoke-static {v0}, Lapp/patches/ui/OledModeHelper;->isEnabled(Landroid/content/Context;)Z\n\n"
@@ -247,10 +246,7 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z"
         )
 
-        cache_anchor = (
-            "    iput-object v15, v0, Lcom/transsion/usercenter/setting/SettingActivity;->clearCacheItem:Lvw/b;\n\n"
-            "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z"
-        )
+        cache_block_anchor = "\n    # Miku Clear cache block"
         clean_anchor = (
             "    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
             "    iget-object v2, v0, Lcom/transsion/usercenter/setting/SettingActivity;->p:Lvw/b;\n\n"
@@ -264,8 +260,12 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z"
         )
 
-        if cache_anchor in updated:
-            updated = updated.replace(cache_anchor, cache_anchor + "\n" + oled_item_injection, 1)
+        if cache_block_anchor in updated:
+            updated = updated.replace(
+                cache_block_anchor,
+                oled_item_injection + "\n" + cache_block_anchor,
+                1,
+            )
         elif clean_anchor in updated:
             prefix = clean_anchor.replace("\n\n    # Hide login button", "")
             updated = updated.replace(

@@ -1173,7 +1173,7 @@
       "res/drawable/ic_player_lock_closed.xml": "Bold white locked padlock icon for locked screen state",
       "res/drawable/ic_player_prev_ep.xml": "Bold previous-episode icon for landscape episode switching",
       "res/drawable/ic_player_next_ep.xml": "Bold next-episode icon for landscape episode switching",
-      "res/drawable/ic_player_language_v2.xml": "Uniform 24dp language icon for landscape player bottom controls",
+      "res/drawable/ic_player_language_v2.xml": "Uniform 24dp Google Translate-style 文A icon for landscape player bottom controls",
       "res/drawable/ic_player_speed_v2.xml": "Uniform 24dp playback speed icon for landscape player bottom controls",
       "res/drawable/ic_player_fit_v2.xml": "Uniform 24dp aspect-fit icon for landscape player bottom controls",
       "res/drawable/bg_timeline_preview_pill.xml": "Floating rounded dark pill background for touch-and-hold timeline scrub preview",
@@ -1183,7 +1183,7 @@
       "res/drawable/ic_action_download.xml": "Clean downward tray arrow icon for Download action column",
       "res/drawable/ic_downloaded_completed.xml": "Clean download-completed checkmark tray vector icon for downloaded video action bar",
       "res/drawable/ic_action_episodes.xml": "Grid episodes icon for All action column",
-      "res/drawable/ic_action_language.xml": "Globe audio-dubbing icon for Language action column",
+      "res/drawable/ic_action_language.xml": "Google Translate-style 文A icon for Language action column",
       "res/drawable/bg_episode_pill_selector.xml": "Episode selector with dark #1C1C24 pills and active crimson #33E50914 pill",
       "res/drawable/bg_episode_all_pill.xml": "Rounded #1C1C24 background for episode dialog pills",
       "res/drawable/ic_header_chevron_right.xml": "Right chevron indicator next to portrait movie/series header title",
@@ -1291,6 +1291,9 @@
       "smali_classes2/app/patches/ui/PlayerV2FixesHelper$SeasonTabClickListener.smali": "Click listener switching season in Language-style All Episodes tab bar",
       "smali_classes2/app/patches/ui/PlayerControlsSyncHelper.smali": "Unified loading seek-button isolation and 3s auto-hide coordinator across online and local portrait/landscape players",
       "smali_classes2/app/patches/ui/PlayerControlsSyncHelper$AutoHideRunnable.smali": "Auto-hide timer runnable for synchronized player control hiding",
+      "smali_classes2/app/patches/ui/PlayerGestureGuardHelper.smali": "System gesture inset, edge, top/bottom control bar dead-zone exclusion and touch-slop guard for player swipe gestures",
+      "smali_classes2/app/patches/ui/PlayerGestureGuardHelper$GestureState.smali": "Per-host down coordinates and dead-zone state holder for gesture guard",
+      "smali_classes2/app/patches/ui/PlayerGestureGuardHelper$1.smali": "Synthetic constructor marker for PlayerGestureGuardHelper",
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper.smali": "In-memory multi-quality episode cache, request coalescing, parallel 50-ep multi-page fetcher, parallel quality prefetcher, and loading spinner state coordinator",
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper$1.smali": "Synthetic constructor marker for DownloadSpeedHelper inner helper classes",
       "smali_classes2/app/patches/downloader/DownloadSpeedHelper$CacheEntry.smali": "Timed cache entry for prefetched DownloadListBean responses",
@@ -1531,5 +1534,17 @@
       "patch_home_and_filter_guard.py"
     ],
     "desc": "Blocks Nigerian and South African content, adult/erotic items, and unrated India Drama softcore titles across the Home screen, Rankings, Movie Filters, and UGC Filters while keeping Search unrestricted for regional queries."
+  },
+  {
+    "id": "nsfw_content_toggle",
+    "name": "Settings NSFW Filter Toggle",
+    "default": true,
+    "files": {
+      "smali/com/miku/filter/NsfwFilterToggleHelper.smali": "SharedPreferences-backed runtime toggle state for NSFW filters and Family Mode stream guards (ON by default)"
+    },
+    "hooks": [
+      "patch_nsfw_toggle.py"
+    ],
+    "desc": "Adds an 'NSFW Filter' toggle switch to Settings (ON by default) that dynamically controls all NSFW search suggestion, result, feed, Home/Filter, and blocked video stream filters without requiring an app restart."
   }
 ]

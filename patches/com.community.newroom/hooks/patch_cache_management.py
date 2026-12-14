@@ -286,8 +286,15 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             1,
         )
 
-        # B. Insert "Clear cache" item at the end of the App Settings card in initData()
-        #    Handle both clean_settings_menu layout (ends with downItem p) and stock layout (ends with O0() before user_setting_title_more)
+        # B. Insert "Clear cache" item at the very end of the App Settings card in initData()
+        nsfw_anchor = (
+            "    iput-object v15, v0, Lcom/transsion/usercenter/setting/SettingActivity;->nsfwContentItem:Lvw/b;\n\n"
+            "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z"
+        )
+        oled_anchor = (
+            "    iput-object v15, v0, Lcom/transsion/usercenter/setting/SettingActivity;->oledModeItem:Lvw/b;\n\n"
+            "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z"
+        )
         clean_anchor = (
             "    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
             "    iget-object v2, v0, Lcom/transsion/usercenter/setting/SettingActivity;->p:Lvw/b;\n\n"
@@ -302,11 +309,20 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
         )
 
         clear_item_injection = (
-            "\n    # Convert preceding bottom row background to middle row (white_6)\n"
+            "\n    # Miku Clear cache block\n"
+            "    # Convert preceding bottom row background to middle row (white_6)\n"
+            "    invoke-interface {v1}, Ljava/util/List;->size()I\n\n"
+            "    move-result v2\n\n"
+            "    add-int/lit8 v2, v2, -0x1\n\n"
+            "    if-ltz v2, :cond_miku_cache_no_prev\n\n"
+            "    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;\n\n"
+            "    move-result-object v2\n\n"
+            "    check-cast v2, Lvw/b;\n\n"
             "    sget v3, Lcom/tn/lib/widget/R$color;->white_6:I\n\n"
             "    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
             "    move-result-object v3\n\n"
             "    invoke-virtual {v2, v3}, Lvw/b;->l(Ljava/lang/Integer;)V\n\n"
+            "    :cond_miku_cache_no_prev\n"
             "    # Add Clear cache row (rounded bottom card)\n"
             "    new-instance v15, Lvw/b;\n\n"
             f"    sget v3, Lcom/transsion/usercenter/R$string;->profile_setting_clear_cache:I\n\n"
@@ -329,7 +345,11 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z"
         )
 
-        if clean_anchor in updated:
+        if nsfw_anchor in updated:
+            updated = updated.replace(nsfw_anchor, nsfw_anchor + "\n" + clear_item_injection, 1)
+        elif oled_anchor in updated:
+            updated = updated.replace(oled_anchor, oled_anchor + "\n" + clear_item_injection, 1)
+        elif clean_anchor in updated:
             prefix = clean_anchor.replace("\n\n    # Hide login button", "")
             updated = updated.replace(
                 clean_anchor,
@@ -364,34 +384,23 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             1,
         )
 
-        resume_anchor = (
-            ".method public onResume()V\n"
-            "    .locals 0\n\n"
-            "    invoke-super {p0}, Lcom/transsion/baseui/activity/BaseActivity;->onResume()V\n\n"
-            "    invoke-direct {p0}, Lcom/transsion/usercenter/setting/SettingActivity;->A0()V\n\n"
-            "    return-void\n"
-            ".end method"
+        resume_re = re.compile(
+            r"(\.method public onResume\(\)V\n\s+\.locals \d+.*?)(    return-void\n\.end method)",
+            re.DOTALL,
         )
-        if resume_anchor not in updated:
+        m_res = resume_re.search(updated)
+        if not m_res:
             raise RuntimeError("onResume anchor not found in SettingActivity.smali")
-        updated = updated.replace(
-            resume_anchor,
-            ".method public onResume()V\n"
-            "    .locals 0\n\n"
-            "    invoke-super {p0}, Lcom/transsion/baseui/activity/BaseActivity;->onResume()V\n\n"
-            "    invoke-direct {p0}, Lcom/transsion/usercenter/setting/SettingActivity;->A0()V\n\n"
-            "    invoke-static {p0}, Lapp/patches/cache/CacheManagerHelper;->refreshSettingCacheSize(Landroid/app/Activity;)V\n\n"
-            "    return-void\n"
-            ".end method",
-            1,
+        updated = (
+            updated[: m_res.start()]
+            + m_res.group(1)
+            + "    invoke-static {p0}, Lapp/patches/cache/CacheManagerHelper;->refreshSettingCacheSize(Landroid/app/Activity;)V\n\n"
+            + m_res.group(2)
+            + updated[m_res.end() :]
         )
 
         # D. Intercept Clear cache tap in g1() before UserSettingType switch
-        click_anchor = (
-            "    :cond_0\n"
-            "    check-cast p1, Lvw/b;\n\n"
-            "    invoke-virtual {p1}, Lvw/b;->j()Lcom/transsion/usercenter/setting/bean/UserSettingType;"
-        )
+        click_anchor = "    :cond_0\n    check-cast p1, Lvw/b;"
         if click_anchor not in updated:
             raise RuntimeError("Click handler anchor not found in SettingActivity.g1")
 
@@ -412,8 +421,7 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    invoke-static {p0}, Lapp/patches/cache/CacheManagerHelper;->clearSettingCaches(Landroid/app/Activity;)V\n\n"
             "    :cond_miku_cache_busy\n"
             "    return-void\n\n"
-            "    :cond_miku_cache_skip\n"
-            "    invoke-virtual {p1}, Lvw/b;->j()Lcom/transsion/usercenter/setting/bean/UserSettingType;"
+            "    :cond_miku_cache_skip"
         )
         updated = updated.replace(click_anchor, click_injection, 1)
 
