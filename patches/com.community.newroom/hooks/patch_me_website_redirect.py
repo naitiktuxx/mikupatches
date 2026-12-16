@@ -124,17 +124,19 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
 
         updated = text
 
-        # A. Add officialWebsiteItem field
+        # A. Add currentVersionItem and officialWebsiteItem fields
         field_anchor = ".field private final s:Lkotlin/Lazy;"
         if field_anchor not in updated:
             raise RuntimeError("Field anchor not found in SettingActivity.smali")
         updated = updated.replace(
             field_anchor,
-            field_anchor + "\n\n.field private officialWebsiteItem:Lvw/b;",
+            field_anchor + "\n\n.field private currentVersionItem:Lvw/b;\n\n.field private officialWebsiteItem:Lvw/b;",
             1,
         )
 
-        # B. Add top 'Update and Official Website' section + standalone 'Official Website' row,
+        # B. Add top 'App & Updates' section with:
+        #    1. Always-visible Miku current-version card (logo + version pill -> current release page)
+        #    2. Conditional 'Update Available' card (hidden when up to date -> latest release page)
         #    and rename 'Your App and Preferences' (user_setting_title_app) -> 'Settings' (user_setting)
         header_anchor = (
             "    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
@@ -146,14 +148,14 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
 
         top_section_injection = (
             "    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
-            "    # Top section: Update and Official Website\n"
+            "    # Top section: App & Updates\n"
             "    new-instance v15, Lvw/b;\n\n"
             "    const/4 v3, 0x0\n\n"
             "    const/4 v4, 0x0\n\n"
             "    const/4 v5, 0x0\n\n"
             "    const/4 v6, 0x0\n\n"
             "    const/4 v7, 0x2\n\n"
-            '    const-string v8, "Update and Official Website"\n\n'
+            '    const-string v8, "App & Updates"\n\n'
             "    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;\n\n"
             "    move-result-object v2\n\n"
             "    invoke-virtual {v2}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;\n\n"
@@ -162,7 +164,7 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    invoke-virtual {v9, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n"
             "    move-result v2\n\n"
             "    if-eqz v2, :cond_miku_upd_hdr_en\n\n"
-            '    const-string v8, "\\u0905\\u092a\\u0921\\u0947\\u091f \\u0914\\u0930 \\u0906\\u0927\\u093f\\u0915\\u093e\\u0930\\u093f\\u0915 \\u0935\\u0947\\u092c\\u0938\\u093e\\u0907\\u091f"\n\n'
+            '    const-string v8, "\\u0910\\u092a \\u0914\\u0930 \\u0905\\u092a\\u0921\\u0947\\u091f"\n\n'
             "    :cond_miku_upd_hdr_en\n"
             "    const/4 v9, 0x0\n\n"
             "    const/4 v10, 0x0\n\n"
@@ -171,14 +173,41 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    move-object v2, v15\n\n"
             "    invoke-direct/range {v2 .. v12}, Lvw/b;-><init>(ILcom/transsion/usercenter/setting/bean/UserSettingType;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/String;ZZZZ)V\n\n"
             "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n\n"
+            "    # Card 1: Current installed Miku version\n"
             "    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
-            "    # Top card row: Official Website\n"
+            "    new-instance v15, Lvw/b;\n\n"
+            "    const/4 v3, 0x0\n\n"
+            "    const/4 v4, 0x0\n\n"
+            "    invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->getInstalledVersionPillText(Landroid/content/Context;)Ljava/lang/String;\n\n"
+            "    move-result-object v5\n\n"
+            "    invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->isUpdateAvailable(Landroid/content/Context;)Z\n\n"
+            "    move-result v2\n\n"
+            "    if-eqz v2, :cond_miku_curr_single_bg\n\n"
+            "    sget v2, Lcom/transsion/baseui/R$drawable;->bg_radius_top_6_color_white_6p:I\n\n"
+            "    goto :goto_miku_curr_bg\n\n"
+            "    :cond_miku_curr_single_bg\n"
+            "    sget v2, Lcom/transsion/baseui/R$drawable;->bg_radius_6_color_white_6p:I\n\n"
+            "    :goto_miku_curr_bg\n"
+            "    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
+            "    move-result-object v6\n\n"
+            "    const/4 v7, 0x1\n\n"
+            '    const-string v8, "Miku"\n\n'
+            "    const/4 v9, 0x0\n\n"
+            "    const/4 v10, 0x0\n\n"
+            "    const/4 v11, 0x0\n\n"
+            "    const/4 v12, 0x0\n\n"
+            "    move-object v2, v15\n\n"
+            "    invoke-direct/range {v2 .. v12}, Lvw/b;-><init>(ILcom/transsion/usercenter/setting/bean/UserSettingType;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/String;ZZZZ)V\n\n"
+            "    iput-object v15, v0, Lcom/transsion/usercenter/setting/SettingActivity;->currentVersionItem:Lvw/b;\n\n"
+            "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n\n"
+            "    # Card 2: Update Available (shown only when an update exists)\n"
+            "    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
             "    new-instance v15, Lvw/b;\n\n"
             "    const/4 v3, 0x0\n\n"
             "    const/4 v4, 0x0\n\n"
             "    invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->getSettingRightText(Landroid/content/Context;)Ljava/lang/String;\n\n"
             "    move-result-object v5\n\n"
-            "    sget v2, Lcom/transsion/baseui/R$drawable;->bg_radius_6_color_white_6p:I\n\n"
+            "    sget v2, Lcom/transsion/baseui/R$drawable;->bg_radius_bottom_6_color_white_6p:I\n\n"
             "    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
             "    move-result-object v6\n\n"
             "    const/4 v7, 0x1\n\n"
@@ -191,7 +220,11 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    move-object v2, v15\n\n"
             "    invoke-direct/range {v2 .. v12}, Lvw/b;-><init>(ILcom/transsion/usercenter/setting/bean/UserSettingType;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/String;ZZZZ)V\n\n"
             "    iput-object v15, v0, Lcom/transsion/usercenter/setting/SettingActivity;->officialWebsiteItem:Lvw/b;\n\n"
+            "    invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->isUpdateAvailable(Landroid/content/Context;)Z\n\n"
+            "    move-result v2\n\n"
+            "    if-eqz v2, :cond_miku_skip_init_upd\n\n"
             "    invoke-interface {v1, v15}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n\n"
+            "    :cond_miku_skip_init_upd\n"
             "    # Preferences section header renamed to 'Settings'\n"
             "    iget-object v1, v0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
             "    new-instance v15, Lvw/b;\n\n"
@@ -199,7 +232,7 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
         )
         updated = updated.replace(header_anchor, top_section_injection, 1)
 
-        # C. Intercept Official Website clicks cleanly in g1()
+        # C. Intercept Current Version and Update Available clicks cleanly in g1()
         click_anchor = "    :cond_0\n    check-cast p1, Lvw/b;"
         if click_anchor not in updated:
             raise RuntimeError("Click handler anchor not found in SettingActivity.g1")
@@ -207,27 +240,20 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
         click_injection = (
             "    :cond_0\n"
             "    check-cast p1, Lvw/b;\n\n"
+            "    iget-object v0, p0, Lcom/transsion/usercenter/setting/SettingActivity;->currentVersionItem:Lvw/b;\n\n"
+            "    if-ne p1, v0, :cond_miku_curr_skip\n\n"
+            "    invoke-static {p0}, Lapp/patches/ui/MikuUpdateHelper;->openCurrentReleasePage(Landroid/content/Context;)V\n\n"
+            "    return-void\n\n"
+            "    :cond_miku_curr_skip\n"
             "    iget-object v0, p0, Lcom/transsion/usercenter/setting/SettingActivity;->officialWebsiteItem:Lvw/b;\n\n"
             "    if-ne p1, v0, :cond_miku_website_skip\n\n"
-            "    new-instance v0, Landroid/content/Intent;\n\n"
-            '    const-string v1, "android.intent.action.VIEW"\n\n'
-            f'    const-string v2, "{WEBSITE_URL}"\n\n'
-            "    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;\n\n"
-            "    move-result-object v2\n\n"
-            "    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V\n\n"
-            "    const/high16 v1, 0x10000000\n\n"
-            "    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;\n\n"
-            "    :try_start_miku_site\n"
-            "    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V\n"
-            "    :try_end_miku_site\n"
-            "    .catchall {:try_start_miku_site .. :try_end_miku_site} :catch_miku_site\n\n"
-            "    :catch_miku_site\n"
+            "    invoke-static {p0}, Lapp/patches/ui/MikuUpdateHelper;->openLatestReleasePage(Landroid/content/Context;)V\n\n"
             "    return-void\n\n"
             "    :cond_miku_website_skip"
         )
         updated = updated.replace(click_anchor, click_injection, 1)
 
-        # D. Keep officialWebsiteItem badge synced and check GitHub releases on onResume()
+        # D. Keep cards synced and check GitHub releases on onResume()
         resume_re = re.compile(
             r"(\.method public onResume\(\)V\n\s+\.locals )(\d+)(.*?)(    return-void\n\.end method)",
             re.DOTALL,
@@ -250,19 +276,66 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
         if ".method public final onMikuUpdateStateChanged()V" not in updated:
             callback_method = (
                 "\n\n.method public final onMikuUpdateStateChanged()V\n"
-                "    .locals 3\n\n"
-                "    iget-object v0, p0, Lcom/transsion/usercenter/setting/SettingActivity;->officialWebsiteItem:Lvw/b;\n\n"
-                "    if-eqz v0, :cond_done\n\n"
-                "    invoke-static {p0}, Lapp/patches/ui/MikuUpdateHelper;->getSettingRightText(Landroid/content/Context;)Ljava/lang/String;\n\n"
-                "    move-result-object v1\n\n"
-                "    invoke-virtual {v0, v1}, Lvw/b;->m(Ljava/lang/String;)V\n\n"
+                "    .locals 6\n\n"
+                "    invoke-static {p0}, Lapp/patches/ui/MikuUpdateHelper;->isUpdateAvailable(Landroid/content/Context;)Z\n\n"
+                "    move-result v0\n\n"
                 "    iget-object v1, p0, Lcom/transsion/usercenter/setting/SettingActivity;->c:Ljava/util/List;\n\n"
-                "    invoke-interface {v1, v0}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I\n\n"
-                "    move-result v1\n\n"
-                "    if-ltz v1, :cond_done\n\n"
+                "    if-eqz v1, :cond_done\n\n"
                 "    iget-object v2, p0, Lcom/transsion/usercenter/setting/SettingActivity;->a:Lcom/transsion/usercenter/setting/adapter/d;\n\n"
+                "    iget-object v3, p0, Lcom/transsion/usercenter/setting/SettingActivity;->currentVersionItem:Lvw/b;\n\n"
+                "    if-eqz v3, :cond_curr_done\n\n"
+                "    invoke-static {p0}, Lapp/patches/ui/MikuUpdateHelper;->getInstalledVersionPillText(Landroid/content/Context;)Ljava/lang/String;\n\n"
+                "    move-result-object v4\n\n"
+                "    invoke-virtual {v3, v4}, Lvw/b;->m(Ljava/lang/String;)V\n\n"
+                "    if-eqz v0, :cond_curr_single_bg\n\n"
+                "    sget v4, Lcom/transsion/baseui/R$drawable;->bg_radius_top_6_color_white_6p:I\n\n"
+                "    goto :goto_curr_bg\n\n"
+                "    :cond_curr_single_bg\n"
+                "    sget v4, Lcom/transsion/baseui/R$drawable;->bg_radius_6_color_white_6p:I\n\n"
+                "    :goto_curr_bg\n"
+                "    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
+                "    move-result-object v4\n\n"
+                "    invoke-virtual {v3, v4}, Lvw/b;->l(Ljava/lang/Integer;)V\n\n"
+                "    invoke-interface {v1, v3}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I\n\n"
+                "    move-result v4\n\n"
+                "    if-ltz v4, :cond_curr_done\n\n"
+                "    if-eqz v2, :cond_curr_done\n\n"
+                "    invoke-virtual {v2, v4}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemChanged(I)V\n\n"
+                "    :cond_curr_done\n"
+                "    iget-object v4, p0, Lcom/transsion/usercenter/setting/SettingActivity;->officialWebsiteItem:Lvw/b;\n\n"
+                "    if-eqz v4, :cond_done\n\n"
+                "    invoke-interface {v1, v4}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I\n\n"
+                "    move-result v5\n\n"
+                "    if-eqz v0, :cond_hide_upd\n\n"
+                "    invoke-static {p0}, Lapp/patches/ui/MikuUpdateHelper;->getSettingRightText(Landroid/content/Context;)Ljava/lang/String;\n\n"
+                "    move-result-object v0\n\n"
+                "    invoke-virtual {v4, v0}, Lvw/b;->m(Ljava/lang/String;)V\n\n"
+                "    if-ltz v5, :cond_insert_upd\n\n"
                 "    if-eqz v2, :cond_done\n\n"
-                "    invoke-virtual {v2, v1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemChanged(I)V\n\n"
+                "    invoke-virtual {v2, v5}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemChanged(I)V\n\n"
+                "    goto :cond_done\n\n"
+                "    :cond_insert_upd\n"
+                "    const/4 v0, 0x1\n\n"
+                "    if-eqz v3, :cond_insert_idx_ready\n\n"
+                "    invoke-interface {v1, v3}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I\n\n"
+                "    move-result v5\n\n"
+                "    if-ltz v5, :cond_insert_idx_ready\n\n"
+                "    add-int/lit8 v0, v5, 0x1\n\n"
+                "    :cond_insert_idx_ready\n"
+                "    invoke-interface {v1}, Ljava/util/List;->size()I\n\n"
+                "    move-result v5\n\n"
+                "    if-le v0, v5, :cond_insert_clamped\n\n"
+                "    move v0, v5\n\n"
+                "    :cond_insert_clamped\n"
+                "    invoke-interface {v1, v0, v4}, Ljava/util/List;->add(ILjava/lang/Object;)V\n\n"
+                "    if-eqz v2, :cond_done\n\n"
+                "    invoke-virtual {v2, v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemInserted(I)V\n\n"
+                "    goto :cond_done\n\n"
+                "    :cond_hide_upd\n"
+                "    if-ltz v5, :cond_done\n\n"
+                "    invoke-interface {v1, v5}, Ljava/util/List;->remove(I)Ljava/lang/Object;\n\n"
+                "    if-eqz v2, :cond_done\n\n"
+                "    invoke-virtual {v2, v5}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemRemoved(I)V\n\n"
                 "    :cond_done\n"
                 "    return-void\n"
                 ".end method\n"

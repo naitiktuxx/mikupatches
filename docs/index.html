@@ -303,7 +303,7 @@
         <span class="material-symbols-rounded" aria-hidden="true">download</span>
         <span id="download-label">Download APK</span>
       </a>
-      <p id="release-meta" class="release-meta">ARM64 • v4.0.02.0903.02</p>
+      <p id="release-meta" class="release-meta">Checking latest release…</p>
     </div>
   </main>
 
@@ -345,7 +345,7 @@
 
   <script>
     (function initArchDownload() {
-      const DEFAULT_VERSION = '2.0';
+      const DEFAULT_VERSION = '2.1.0';
       const API_URL = 'https://api.github.com/repos/naitiktuxx/miku-release/releases/latest';
       const btn = document.getElementById('download-btn');
       const meta = document.getElementById('release-meta');
@@ -460,14 +460,16 @@
       const readyPromise = (async () => {
         const [arch, releaseData] = await Promise.all([
           detectAndroidArch(navigator),
-          fetch(API_URL)
+          fetch(API_URL, { cache: 'no-store' })
             .then((res) => (res.ok ? res.json() : null))
             .catch(() => null),
         ]);
 
-        const ver = releaseData ? normalizeVersion(releaseData.tag_name || releaseData.name) : DEFAULT_VERSION;
         const assets = releaseData && Array.isArray(releaseData.assets) ? releaseData.assets : [];
         const matched = matchAssetForArch(assets, arch);
+        const ver = releaseData
+          ? normalizeVersion(releaseData.tag_name || releaseData.name || (matched && matched.name))
+          : DEFAULT_VERSION;
         applyDownloadTarget(arch, ver, matched);
         resolved = true;
       })();

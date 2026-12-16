@@ -2635,6 +2635,39 @@
     return v0
 .end method
 
+.method private static isMikuAppTitle(Ljava/lang/CharSequence;)Z
+    .locals 2
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v1, "miku"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
 .method private static isOfficialWebsiteTitle(Ljava/lang/CharSequence;)Z
     .locals 3
 
@@ -4431,6 +4464,24 @@
     move-result v1
 
     .line 1335
+    invoke-static {p1}, Lapp/patches/ui/PermissionsHelper;->isMikuAppTitle(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_miku_not_app_sub
+
+    if-eqz v1, :cond_miku_app_sub_en
+
+    const-string p0, "\u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0935\u0930\u094d\u091c\u093c\u0928 \u2022 \u0930\u093f\u0932\u0940\u091c\u093c \u092a\u0947\u091c \u0926\u0947\u0916\u0947\u0902"
+
+    return-object p0
+
+    :cond_miku_app_sub_en
+    const-string p0, "Installed version \u2022 Tap for release page"
+
+    return-object p0
+
+    :cond_miku_not_app_sub
     invoke-static {p1}, Lapp/patches/ui/PermissionsHelper;->isOfficialWebsiteTitle(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -4451,12 +4502,6 @@
 
     move-result-object v0
 
-    const-string v2, "getLocalVersionName"
-
-    invoke-static {v2, p0}, Lapp/patches/ui/PermissionsHelper;->invokeUpdateStringMethod(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v2
-
     .line 1338
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -4464,82 +4509,6 @@
 
     if-nez p1, :cond_2
 
-    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
-
-    move-result p1
-
-    if-nez p1, :cond_miku_sub_no_local
-
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_miku_sub_no_local
-
-    if-eqz v1, :cond_miku_sub_en_both
-
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string p2, "\u0928\u092f\u093e \u0935\u0930\u094d\u091c\u093c\u0928 v"
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string p2, " \u0924\u0948\u092f\u093e\u0930 \u0939\u0948 \u2022 \u092e\u094c\u091c\u0942\u0926\u093e: v"
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    goto :goto_0
-
-    :cond_miku_sub_en_both
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string p2, "Version v"
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string p2, " is ready \u2022 Current: v"
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    goto :goto_0
-
-    :cond_miku_sub_no_local
     .line 1339
     if-eqz v1, :cond_1
 
@@ -4558,7 +4527,7 @@
 
     move-result-object p0
 
-    const-string p1, " \u0924\u0948\u092f\u093e\u0930 \u0939\u0948 \u2022 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902"
+    const-string p1, " \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4586,7 +4555,7 @@
 
     move-result-object p0
 
-    const-string p1, " is ready \u2022 Tap to download"
+    const-string p1, " is ready to download"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5491,6 +5460,32 @@
 
     .line 1009
     :cond_1
+    const-string v3, "miku_row_logo"
+
+    invoke-virtual {v0, v3}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_miku_logo_done
+
+    move-object/from16 v7, p1
+
+    invoke-static {v7}, Lapp/patches/ui/PermissionsHelper;->isMikuAppTitle(Ljava/lang/CharSequence;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_miku_logo_hide
+
+    invoke-virtual {v3, v6}, Landroid/view/View;->setVisibility(I)V
+
+    goto :cond_miku_logo_done
+
+    :cond_miku_logo_hide
+    const/16 v7, 0x8
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_miku_logo_done
     const-string v3, "miku_sub"
 
     invoke-virtual {v0, v3}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -5723,6 +5718,15 @@
     goto/16 :goto_8
 
     :cond_9
+    invoke-static {v7}, Lapp/patches/ui/PermissionsHelper;->isMikuAppTitle(Ljava/lang/CharSequence;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_miku_check_upd_pill
+
+    goto/16 :cond_e
+
+    :cond_miku_check_upd_pill
     invoke-static {v7}, Lapp/patches/ui/PermissionsHelper;->isOfficialWebsiteTitle(Ljava/lang/CharSequence;)Z
 
     move-result v7
@@ -5805,9 +5809,7 @@
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 1055
-    const/high16 v4, 0x41100000    # 9.0f
-
-    mul-float/2addr v4, v11
+    mul-float v4, v17, v11
 
     .line 1056
     invoke-static {v4}, Ljava/lang/Math;->round(F)I
@@ -5835,53 +5837,6 @@
 
     .line 1055
     invoke-virtual {v3, v4, v5, v7, v9}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 1060
-    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    .line 1061
-    invoke-virtual {v4, v8}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
-
-    .line 1062
-    const v5, -0xd2c6
-
-    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    .line 1063
-    const/high16 v5, 0x40e00000    # 7.0f
-
-    mul-float/2addr v5, v11
-
-    invoke-static {v5}, Ljava/lang/Math;->round(F)I
-
-    move-result v5
-
-    invoke-static {v8, v5}, Ljava/lang/Math;->max(II)I
-
-    move-result v5
-
-    .line 1064
-    invoke-virtual {v4, v6, v6, v5, v5}, Landroid/graphics/drawable/GradientDrawable;->setBounds(IIII)V
-
-    .line 1065
-    invoke-virtual {v3, v4, v10, v10, v10}, Landroid/widget/TextView;->setCompoundDrawablesRelative(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    .line 1066
-    const/high16 v4, 0x40c00000    # 6.0f
-
-    mul-float/2addr v11, v4
-
-    invoke-static {v11}, Ljava/lang/Math;->round(F)I
-
-    move-result v4
-
-    invoke-static {v8, v4}, Ljava/lang/Math;->max(II)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
 
     .line 1067
     invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
