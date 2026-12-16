@@ -7,11 +7,12 @@ from pathlib import Path
 from typing import Optional
 
 TARGET_VERSION_CODE = "90020130"
-TARGET_VERSION_NAME = "2.0"
+TARGET_VERSION_NAME = "2.2.1"
 
 UNIVERSAL_VERSION_CODE_BASE = 900_000_000
 UNIVERSAL_EPOCH_2026_SEC = 1_767_225_600  # 2026-01-01T00:00:00Z
 MAX_ANDROID_VERSION_CODE = 2_147_483_647
+METADATA_URL = "https://raw.githubusercontent.com/naitiktuxx/miku-release/metadata/latest.json"
 RELEASE_API_URL = "https://api.github.com/repos/naitiktuxx/miku-release/releases/latest"
 
 
@@ -28,6 +29,31 @@ def _fetch_latest_release_info(timeout: float = 2.5) -> tuple[Optional[str], Opt
         if os.environ.get(flag, "").strip().lower() in ("1", "true", "yes"):
             return None, None
 
+    # 1. Try rate-limit-free metadata/latest.json first
+    try:
+        req = urllib.request.Request(
+            f"{METADATA_URL}?t={int(time.time())}",
+            headers={"User-Agent": "MikuPatches-Local", "Cache-Control": "no-cache"},
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if isinstance(data, dict):
+            ver_name = None
+            for raw in (data.get("version") or "", data.get("tag_name") or "", data.get("name") or ""):
+                m = re.search(r"(\d+(?:\.\d+)+)", str(raw))
+                if m:
+                    ver_name = m.group(1)
+                    break
+            remote_code = None
+            raw_code = str(data.get("version_code") or "").strip()
+            if raw_code.isdigit() and 0 < int(raw_code) <= MAX_ANDROID_VERSION_CODE:
+                remote_code = int(raw_code)
+            if ver_name or remote_code:
+                return ver_name, remote_code
+    except Exception:
+        pass
+
+    # 2. Fallback to GitHub Releases API
     try:
         req = urllib.request.Request(
             RELEASE_API_URL,
@@ -79,8 +105,8 @@ def resolve_target_version() -> tuple[str, str]:
         return explicit_code, version_name
 
     candidate = _compute_time_version_code(build_offset)
-    if remote_code is not None and remote_code < MAX_ANDROID_VERSION_CODE:
-        candidate = max(candidate, remote_code + 1)
+    if remote_code is not None and remote_code <= MAX_ANDROID_VERSION_CODE:
+        candidate = max(candidate, remote_code)
 
     return str(min(candidate, MAX_ANDROID_VERSION_CODE)), version_name
 

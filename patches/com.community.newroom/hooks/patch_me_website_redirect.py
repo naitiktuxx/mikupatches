@@ -215,7 +215,7 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    move-result-object v8\n\n"
             "    const/4 v9, 0x0\n\n"
             "    const/4 v10, 0x0\n\n"
-            "    const/4 v11, 0x0\n\n"
+            "    const/4 v11, 0x1\n\n"
             "    const/4 v12, 0x0\n\n"
             "    move-object v2, v15\n\n"
             "    invoke-direct/range {v2 .. v12}, Lvw/b;-><init>(ILcom/transsion/usercenter/setting/bean/UserSettingType;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/String;ZZZZ)V\n\n"

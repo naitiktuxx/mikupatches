@@ -272,9 +272,11 @@
 .end method
 
 .method private static applyCardSegmentStyle(Landroid/content/Context;Landroid/view/View;Landroid/view/View;I)V
-    .locals 1
+    .locals 2
 
     .line 1184
+    move-object v1, p2
+
     if-eqz p2, :cond_0
 
     .line 1185
@@ -398,6 +400,24 @@
 
     invoke-virtual {p1, p3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
+    if-eqz v1, :cond_miku_div_done
+
+    const/4 v0, 0x2
+
+    if-lt p2, v0, :cond_miku_div_hide
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    goto :cond_miku_div_done
+
+    :cond_miku_div_hide
+    const/16 v0, 0x8
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_miku_div_done
     .line 1208
     return-void
 

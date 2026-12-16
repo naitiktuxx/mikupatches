@@ -107,7 +107,8 @@ class TestAppProfiles(unittest.TestCase):
         self.assertEqual(group.hooks, ["patch_gpu_and_predictive_back.py"])
         self.assertIn("smali_classes2/app/patches/ui/GpuUiCompat.smali", group.files)
         self.assertIn("smali_classes2/app/patches/ui/PredictiveBackHelper.smali", group.files)
-        self.assertEqual(len(group.files), 13)
+        self.assertIn("smali_classes2/app/patches/ui/PredictiveBackHelper$SearchImeObserver.smali", group.files)
+        self.assertEqual(len(group.files), 14)
 
     def test_sarthak_profile(self):
         profile = AppManager.find_app_profile("com.mpssdi.sarthak")
@@ -1880,6 +1881,107 @@ OFFLINE_DEVICE_99      offline
         self.assertTrue(
             os.path.isfile(os.path.join(self.temp_dir, "smali_classes2/app/patches/ui/PredictiveBackHelper.smali"))
         )
+        self.assertTrue(
+            os.path.isfile(
+                os.path.join(self.temp_dir, "smali_classes2/app/patches/ui/PredictiveBackHelper$SearchImeObserver.smali")
+            )
+        )
+
+    def test_search_predictive_back_ime_and_idempotency(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        active = {g.id: g.default for g in profile.patch_groups}
+
+        for pkg, reg_m, page_f, switch_m, sug_f, ign_f, back_m in [
+            ("search", "s0", "f", "F0", "k", "j", "x0"),
+            ("search_pugc", "x0", "g", "N0", "l", "k", "D0"),
+        ]:
+            cb_dir = os.path.join(self.temp_dir, "smali_classes6", "com", "transsion", pkg, "fragment")
+            os.makedirs(cb_dir, exist_ok=True)
+            with open(os.path.join(cb_dir, "SearchSubjectFragment$b.smali"), "w", encoding="utf-8") as f:
+                f.write(
+                    f".class public final Lcom/transsion/{pkg}/fragment/SearchSubjectFragment$b;\n"
+                    ".super Landroidx/activity/u;\n"
+                    f".field final synthetic b:Lcom/transsion/{pkg}/fragment/SearchSubjectFragment;\n"
+                    ".method constructor <init>(Lkotlin/jvm/functions/Function0;)V\n"
+                    "    .locals 0\n\n"
+                    "    const/4 p1, 0x1\n\n"
+                    "    invoke-direct {p0, p1}, Landroidx/activity/u;-><init>(Z)V\n\n"
+                    "    return-void\n"
+                    ".end method\n\n"
+                    ".method public handleOnBackPressed()V\n"
+                    "    .locals 1\n\n"
+                    "    return-void\n"
+                    ".end method\n"
+                )
+            with open(os.path.join(cb_dir, "SearchSubjectFragment.smali"), "w", encoding="utf-8") as f:
+                f.write(
+                    f".class public final Lcom/transsion/{pkg}/fragment/SearchSubjectFragment;\n"
+                    ".super Landroidx/fragment/app/Fragment;\n\n"
+                    f".method private final {reg_m}(Landroidx/lifecycle/u;Lkotlin/jvm/functions/Function0;)Landroidx/activity/u;\n"
+                    "    .locals 1\n\n"
+                    "    invoke-virtual {p2, p1, v0}, Landroidx/activity/OnBackPressedDispatcher;->i(Landroidx/lifecycle/u;Landroidx/activity/u;)V\n\n"
+                    "    return-object v0\n"
+                    ".end method\n\n"
+                    f".method private final {switch_m}(Landroidx/fragment/app/Fragment;)V\n"
+                    "    .locals 3\n\n"
+                    "    if-eqz p1, :cond_0\n\n"
+                    f"    iput-object p1, p0, Lcom/transsion/{pkg}/fragment/SearchSubjectFragment;->{page_f}:Landroidx/fragment/app/Fragment;\n\n"
+                    "    invoke-virtual {p1}, Landroid/view/View;->clearFocus()V\n\n"
+                    "    invoke-static {p1}, Lcom/blankj/utilcode/util/KeyboardUtils;->e(Landroid/view/View;)V\n\n"
+                    "    :cond_0\n"
+                    "    return-void\n"
+                    ".end method\n\n"
+                    f".method private final {back_m}()V\n"
+                    "    .locals 2\n\n"
+                    f"    iget-boolean v1, p0, Lcom/transsion/{pkg}/fragment/SearchSubjectFragment;->{sug_f}:Z\n\n"
+                    "    const/4 v0, 0x0\n\n"
+                    f"    iput-boolean v0, p0, Lcom/transsion/{pkg}/fragment/SearchSubjectFragment;->{sug_f}:Z\n\n"
+                    "    return-void\n"
+                    ".end method\n"
+                )
+
+        # Apply full default groups once (note clean_search_page / modern_search_panel overlays overwrite SearchSubjectFragment.smali,
+        # so re-run gpu_acceleration_predictive_back directly over decompiled files including SearchSubjectFragment$b.smali)
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status=active,
+        )
+        PatchEngine.apply_patches(
+            decompiled_dir=self.temp_dir,
+            app_profile=profile,
+            active_status={"gpu_acceleration_predictive_back": True},
+        )
+
+        for pkg, _, _, _, sug_f, ign_f, _ in [
+            ("search", "s0", "f", "F0", "k", "j", "x0"),
+            ("search_pugc", "x0", "g", "N0", "l", "k", "D0"),
+        ]:
+            frag_path = os.path.join(
+                self.temp_dir, "smali_classes6", "com", "transsion", pkg, "fragment", "SearchSubjectFragment.smali"
+            )
+            cb_path = os.path.join(
+                self.temp_dir, "smali_classes6", "com", "transsion", pkg, "fragment", "SearchSubjectFragment$b.smali"
+            )
+            with open(frag_path, "r", encoding="utf-8") as f:
+                frag_out = f.read()
+            with open(cb_path, "r", encoding="utf-8") as f:
+                cb_out = f.read()
+
+            self.assertIn("PredictiveBackHelper;->registerSearchCallback", frag_out)
+            self.assertIn("PredictiveBackHelper;->syncSearchState", frag_out)
+            self.assertIn(f"iput-boolean v0, p0, Lcom/transsion/{pkg}/fragment/SearchSubjectFragment;->{ign_f}:Z", frag_out)
+            self.assertIn(
+                "    invoke-static {p1}, Lcom/blankj/utilcode/util/KeyboardUtils;->e(Landroid/view/View;)V\n\n"
+                "    invoke-virtual {p1}, Landroid/view/View;->clearFocus()V\n",
+                frag_out,
+            )
+            self.assertIn("invoke-direct {p0, p1}, Landroidx/activity/u;-><init>(Z)", cb_out)
+            self.assertIn("const/4 p1, 0x0", cb_out)
+            self.assertIn("PredictiveBackHelper;->onSearchBackCommittedAndConsumeIme(Landroidx/fragment/app/Fragment;)Z", cb_out)
+            self.assertEqual(cb_out.count("onSearchBackCommittedAndConsumeIme"), 1)
+            self.assertEqual(frag_out.count(f"iput-boolean v0, p0, Lcom/transsion/{pkg}/fragment/SearchSubjectFragment;->{ign_f}:Z"), 1)
 
     def test_download_save_theme_and_remove_all_episodes(self):
         profile = AppManager.find_app_profile("com.community.newroom")
@@ -2852,16 +2954,16 @@ OFFLINE_DEVICE_99      offline
                 active_status={"set_local_app_version": True},
             )
             pkg, ver_name, ver_code = ApktoolRunner.parse_package_and_version(dir_on)
-            self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "2.0", "90020130"))
+            self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "2.2.1", "90020130"))
             with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
                 yml = f.read()
             self.assertEqual(yml.count("versionInfo:"), 1)
             self.assertIn("  versionCode: 90020130\n", yml)
-            self.assertIn("  versionName: 2.0\n", yml)
+            self.assertIn("  versionName: 2.2.1\n", yml)
             with open(os.path.join(dir_on, "AndroidManifest.xml"), "r", encoding="utf-8") as f:
                 xml = f.read()
             self.assertIn('android:versionCode="90020130"', xml)
-            self.assertIn('android:versionName="2.0"', xml)
+            self.assertIn('android:versionName="2.2.1"', xml)
             self.assertFalse(os.path.exists(os.path.join(dir_on, "smali_classes5/com/transsion/core/utils/a.smali")))
 
             # Idempotent re-apply keeps single versionInfo block
@@ -2905,7 +3007,7 @@ OFFLINE_DEVICE_99      offline
                 },
             )
             _, comb_name, comb_code = ApktoolRunner.parse_package_and_version(dir_comb)
-            self.assertEqual((comb_name, comb_code), ("2.0", "90020130"))
+            self.assertEqual((comb_name, comb_code), ("2.2.1", "90020130"))
             with open(os.path.join(dir_comb, "AndroidManifest.xml"), "rb") as f:
                 self.assertEqual(f.read(), b"\x03\x00\x08\x00binary")
             with open(os.path.join(dir_comb, "smali_classes2/com/blankj/utilcode/util/c.smali"), "r", encoding="utf-8") as f:
@@ -2928,7 +3030,7 @@ OFFLINE_DEVICE_99      offline
                 active_status={"set_local_app_version": True},
             )
             _, ci_name, ci_code = ApktoolRunner.parse_package_and_version(dir_ci)
-            self.assertEqual(ci_name, "2.0")
+            self.assertEqual(ci_name, "2.2.1")
             self.assertGreaterEqual(int(ci_code), 900_000_000)
             self.assertLessEqual(int(ci_code), 2_147_483_647)
 
@@ -2950,7 +3052,7 @@ OFFLINE_DEVICE_99      offline
             ):
                 resolved_code, resolved_name = hook_mod.resolve_target_version()
             self.assertEqual(resolved_name, "2.2.0")
-            self.assertGreaterEqual(int(resolved_code), 950_000_001)
+            self.assertGreaterEqual(int(resolved_code), 950_000_000)
         finally:
             for k, v in (
                 ("MIKU_OFFLINE", prev_offline),

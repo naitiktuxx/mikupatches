@@ -345,8 +345,9 @@
 
   <script>
     (function initArchDownload() {
-      const DEFAULT_VERSION = '2.1.0';
+      const DEFAULT_VERSION = '2.2.1';
       const API_URL = 'https://api.github.com/repos/naitiktuxx/miku-release/releases/latest';
+      const METADATA_URL = 'https://raw.githubusercontent.com/naitiktuxx/miku-release/metadata/latest.json';
       const btn = document.getElementById('download-btn');
       const meta = document.getElementById('release-meta');
 
@@ -421,23 +422,34 @@
         );
       }
 
+      function compareVersions(a, b) {
+        const pa = normalizeVersion(a).split('.').map((n) => parseInt(n, 10) || 0);
+        const pb = normalizeVersion(b).split('.').map((n) => parseInt(n, 10) || 0);
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+          const va = pa[i] || 0;
+          const vb = pb[i] || 0;
+          if (va !== vb) return va - vb;
+        }
+        return 0;
+      }
+
       function applyDownloadTarget(arch, version, asset) {
         const ver = normalizeVersion(version);
         const downloadLabel = document.getElementById('download-label');
+        downloadLabel.textContent = 'Download APK';
         if (asset && asset.browser_download_url) {
           const name = asset.name.toLowerCase();
           const isUniversal = !/(?:arm64-v8a|armeabi(?:-v7a)?|armv\d|x86)/.test(name);
           const label = isUniversal ? 'Universal' : archLabel(arch);
           btn.href = asset.browser_download_url;
           btn.setAttribute('download', asset.name);
-          downloadLabel.textContent = 'Download APK';
           const sizeMb = asset.size ? (asset.size / (1024 * 1024)).toFixed(1) : '';
           meta.textContent = sizeMb ? `${label} • v${ver} • ${sizeMb} MB` : `${label} • v${ver}`;
         } else {
           btn.href = 'https://github.com/naitiktuxx/miku-release/releases/latest';
           btn.removeAttribute('download');
-          downloadLabel.textContent = 'View latest release';
-          meta.textContent = `Universal • v${ver} • APK unavailable`;
+          meta.textContent = `Universal • v${ver}`;
         }
       }
 
@@ -458,19 +470,50 @@
 
       let resolved = false;
       const readyPromise = (async () => {
-        const [arch, releaseData] = await Promise.all([
+        const [arch, apiData, metaData] = await Promise.all([
           detectAndroidArch(navigator),
           fetch(API_URL, { cache: 'no-store' })
             .then((res) => (res.ok ? res.json() : null))
             .catch(() => null),
+          fetch(`${METADATA_URL}?t=${Date.now()}`, { cache: 'no-store' })
+            .then((res) => (res.ok ? res.json() : null))
+            .catch(() => null),
         ]);
 
-        const assets = releaseData && Array.isArray(releaseData.assets) ? releaseData.assets : [];
-        const matched = matchAssetForArch(assets, arch);
-        const ver = releaseData
-          ? normalizeVersion(releaseData.tag_name || releaseData.name || (matched && matched.name))
-          : DEFAULT_VERSION;
-        applyDownloadTarget(arch, ver, matched);
+        const normalizeMeta = (d) => {
+          if (!d || !d.apk_url) return null;
+          return {
+            tag_name: d.tag_name || (d.version ? `v${d.version}` : ''),
+            name: d.name || (d.version ? `v${d.version}` : ''),
+            assets: [
+              {
+                name: d.apk_name || `miku-${normalizeVersion(d.version || d.tag_name)}.apk`,
+                size: Number(d.apk_size) || 0,
+                browser_download_url: d.apk_url,
+              },
+            ],
+          };
+        };
+
+        const candidates = [apiData, normalizeMeta(metaData)]
+          .filter(Boolean)
+          .map((rel) => {
+            const assets = Array.isArray(rel.assets) ? rel.assets : [];
+            const matched = matchAssetForArch(assets, arch);
+            const ver = normalizeVersion(rel.tag_name || rel.name || (matched && matched.name));
+            return { rel, matched, ver };
+          })
+          .filter((c) => c.matched && c.matched.browser_download_url);
+
+        candidates.sort((a, b) => compareVersions(b.ver, a.ver));
+        const best = candidates[0] || null;
+        if (best) {
+          applyDownloadTarget(arch, best.ver, best.matched);
+        } else {
+          const fallbackRel = apiData || normalizeMeta(metaData);
+          const ver = fallbackRel ? normalizeVersion(fallbackRel.tag_name || fallbackRel.name) : DEFAULT_VERSION;
+          applyDownloadTarget(arch, ver, null);
+        }
         resolved = true;
       })();
 
