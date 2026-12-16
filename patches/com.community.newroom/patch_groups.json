@@ -1456,6 +1456,9 @@
       "res/drawable/selector_download_path_check.xml": "Miku crimson checkmark and subtle ring selector for Save-to storage destinations",
       "res/drawable/ic_sheet_phone_save.xml": "Crisp white vector icon for Save to my phone action row",
       "res/drawable/ic_sheet_trash_red.xml": "Crisp crimson trash vector icon for Delete and Clear action rows",
+      "res/drawable/ic_sheet_dl_resume.xml": "Crisp white vector icon for Resume all action row",
+      "res/drawable/ic_sheet_dl_pause.xml": "Crisp white vector icon for Pause all action row",
+      "res/drawable/ic_sheet_dl_background.xml": "Crisp white vector icon for Download in background action row",
       "res/layout/dialog_locale_language.xml": "Unified OLED/Normal App Language bottom sheet with capsule option pills and Cancel pill",
       "res/layout/dialog_locale_language_item_auto.xml": "Borderless capsule Auto System language pill with active selection checkmark",
       "res/layout/dialog_locale_language_item.xml": "Borderless capsule Language list pill with active selection checkmark",
@@ -1754,6 +1757,7 @@
       "res/drawable/ic_miku_dl_pause.xml": "Crisp vector pause icon for active downloading items",
       "res/drawable/ic_miku_dl_resume.xml": "Crisp vector download/resume arrow icon for paused/failed/waiting download items",
       "res/drawable/ic_miku_dl_more_dots.xml": "Crisp 3-dot overflow menu icon",
+      "res/drawable/bg_miku_dl_count_badge.xml": "Soft crimson-tinted glass pill badge for active downloading count",
       "smali_classes8/app/patches/ui/DownloadsUiHelper.smali": "Coordinates Downloads tab, DownloadPanelActivity, series detail, active/paused/failed queue cards, downloaded library cards, completion transitions, OLED mode sync, and progressive blur header",
       "smali_classes8/app/patches/ui/DownloadsUiHelper$1.smali": "Panel back button click bridge",
       "smali_classes8/app/patches/ui/DownloadsUiHelper$2.smali": "Dynamic layout inset listener eliminating double status-bar top gap",
@@ -1767,6 +1771,7 @@
       "smali_classes8/app/patches/ui/DownloadsUiHelper$10.smali": "Scroll-changed blur invalidator for Downloads blur header",
       "smali_classes8/app/patches/ui/DownloadsUiHelper$11.smali": "Standalone button spring press-bounce touch listener",
       "smali_classes8/app/patches/ui/DownloadsUiHelper$12.smali": "Header back button press feedback listener",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$13.smali": "Play circle click bridge forwarding to card itemView",
       "smali_classes8/app/patches/ui/DownloadsUiHelper$BackChevronView.smali": "Crisp custom vector back chevron matching Settings and Watchlist headers"
     },
     "hooks": [

@@ -597,18 +597,23 @@ MODERN_DOWNLOAD_TASK_CONTROL_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
             android:id="@id/tvResumeAll"
             style="@style/style_medium_text"
             android:layout_width="0.0dp"
-            android:layout_height="50.0dp"
+            android:layout_height="48.0dp"
             android:layout_marginStart="16.0dp"
             android:layout_marginTop="14.0dp"
             android:layout_marginEnd="16.0dp"
             android:background="@drawable/bg_modern_sheet_option_card"
             android:clickable="true"
+            android:drawablePadding="12.0dp"
             android:focusable="true"
-            android:gravity="center"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical|start"
             android:includeFontPadding="false"
+            android:paddingStart="18.0dp"
+            android:paddingEnd="18.0dp"
             android:text="@string/download_resume_all"
-            android:textColor="#fff5f5f7"
+            android:textColor="#fff2f2f7"
             android:textSize="15.0sp"
+            app:drawableStartCompat="@drawable/ic_sheet_dl_resume"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider" />
@@ -678,17 +683,22 @@ MODERN_DOWNLOAD_TASK_CONTROL_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
             android:id="@id/tvBatteryPermission"
             style="@style/style_medium_text"
             android:layout_width="0.0dp"
-            android:layout_height="50.0dp"
+            android:layout_height="48.0dp"
             android:layout_marginStart="16.0dp"
             android:layout_marginEnd="16.0dp"
             android:background="@drawable/bg_modern_sheet_option_card"
             android:clickable="true"
+            android:drawablePadding="12.0dp"
             android:focusable="true"
-            android:gravity="center"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical|start"
             android:includeFontPadding="false"
+            android:paddingStart="18.0dp"
+            android:paddingEnd="18.0dp"
             android:text="@string/download_in_background"
-            android:textColor="#fff5f5f7"
+            android:textColor="#fff2f2f7"
             android:textSize="15.0sp"
+            app:drawableStartCompat="@drawable/ic_sheet_dl_background"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/viewLine1"
@@ -784,6 +794,58 @@ def _transform_download_task_control_manager_dialog(text: str) -> Optional[str]:
     if dim_old in updated:
         updated = updated.replace(dim_old, dim_new, 1)
 
+    if ".method public onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;" not in updated:
+        ovc_anchor = ".method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"
+        if ovc_anchor not in updated:
+            raise RuntimeError("Could not locate onViewCreated anchor in DownloadTaskControlManagerDialog.smali")
+        bottom_sheet_methods = (
+            ".method public onCreate(Landroid/os/Bundle;)V\n"
+            "    .locals 1\n\n"
+            "    invoke-super {p0, p1}, Landroidx/fragment/app/DialogFragment;->onCreate(Landroid/os/Bundle;)V\n\n"
+            "    const/4 p1, 0x0\n\n"
+            "    sget v0, Lcom/transsion/baseui/R$style;->BottomDialogTheme:I\n\n"
+            "    invoke-virtual {p0, p1, v0}, Landroidx/fragment/app/DialogFragment;->setStyle(II)V\n\n"
+            "    return-void\n"
+            ".end method\n\n"
+            ".method public onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;\n"
+            "    .locals 4\n\n"
+            "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;\n\n"
+            "    move-result-object p1\n\n"
+            '    const-string v0, "requireContext(...)"\n\n'
+            "    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+            "    new-instance v0, Lcom/google/android/material/bottomsheet/c;\n\n"
+            "    invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->getTheme()I\n\n"
+            "    move-result v1\n\n"
+            "    invoke-direct {v0, p1, v1}, Lcom/google/android/material/bottomsheet/c;-><init>(Landroid/content/Context;I)V\n\n"
+            "    invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;\n\n"
+            "    move-result-object v1\n\n"
+            "    if-eqz v1, :cond_miku_ctrl_win\n\n"
+            "    sget v2, Lcom/transsion/baseui/R$style;->BaseBottomDialogAnimation:I\n\n"
+            "    invoke-virtual {v1, v2}, Landroid/view/Window;->setWindowAnimations(I)V\n\n"
+            "    const/16 v2, 0x50\n\n"
+            "    invoke-virtual {v1, v2}, Landroid/view/Window;->setGravity(I)V\n\n"
+            "    const v2, 0x3e8f5c29    # 0.28f\n\n"
+            "    invoke-virtual {v1, v2}, Landroid/view/Window;->setDimAmount(F)V\n\n"
+            "    invoke-virtual {v1}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;\n\n"
+            "    move-result-object v2\n\n"
+            "    if-nez v2, :cond_miku_ctrl_attrs\n\n"
+            "    new-instance v2, Landroid/view/WindowManager$LayoutParams;\n\n"
+            "    invoke-direct {v2}, Landroid/view/WindowManager$LayoutParams;-><init>()V\n\n"
+            "    :cond_miku_ctrl_attrs\n"
+            "    sget-object v3, Lcom/transsion/baseui/util/a;->a:Lcom/transsion/baseui/util/a;\n\n"
+            "    invoke-virtual {v3, p1}, Lcom/transsion/baseui/util/a;->b(Landroid/content/Context;)I\n\n"
+            "    move-result p1\n\n"
+            "    iput p1, v2, Landroid/view/WindowManager$LayoutParams;->width:I\n\n"
+            "    const/4 p1, 0x0\n\n"
+            "    invoke-virtual {v1, p1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V\n\n"
+            "    invoke-virtual {v1, v2}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V\n\n"
+            "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->applySheetWindowChrome(Landroid/view/Window;)V\n\n"
+            "    :cond_miku_ctrl_win\n"
+            "    return-object v0\n"
+            ".end method\n\n"
+        )
+        updated = updated.replace(ovc_anchor, bottom_sheet_methods + ovc_anchor, 1)
+
     surface_marker = "Lapp/patches/ui/DialogRedesignHelper;->applySheetSurface("
     if surface_marker not in updated:
         super_re = re.compile(
@@ -812,8 +874,8 @@ def _transform_download_task_control_manager_dialog(text: str) -> Optional[str]:
         if n == 0:
             raise RuntimeError("Could not locate setLayout in DownloadTaskControlManagerDialog.smali")
 
-    bounce_marker = "Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce("
-    if bounce_marker not in updated:
+    style_marker = "Lapp/patches/ui/DialogRedesignHelper;->styleTaskControlButtons("
+    if style_marker not in updated:
         t0_re = re.compile(
             r"(\.method private final t0\(\)V[\s\S]*?)(    return-void\r?\n\.end method)"
         )
@@ -821,12 +883,11 @@ def _transform_download_task_control_manager_dialog(text: str) -> Optional[str]:
             "    iget-object v0, p0, Lcom/transsnet/downloader/dialog/DownloadTaskControlManagerDialog;->e:Lpy/l;\n\n"
             "    if-eqz v0, :cond_miku_ctrl_bounce\n\n"
             "    iget-object v1, v0, Lpy/l;->i:Landroid/widget/TextView;\n\n"
-            "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
+            "    iget-object v2, v0, Lpy/l;->e:Landroid/widget/TextView;\n\n"
+            "    invoke-static {v1, v2}, Lapp/patches/ui/DialogRedesignHelper;->styleTaskControlButtons(Landroid/widget/TextView;Landroid/widget/TextView;)V\n\n"
             "    iget-object v1, v0, Lpy/l;->f:Landroid/widget/TextView;\n\n"
             "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
             "    iget-object v1, v0, Lpy/l;->g:Landroid/widget/TextView;\n\n"
-            "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
-            "    iget-object v1, v0, Lpy/l;->e:Landroid/widget/TextView;\n\n"
             "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
             "    :cond_miku_ctrl_bounce\n"
         )

@@ -102,7 +102,7 @@ jobs:
           mkdir -p "staging/mikupatches"
           
           # Copy project files excluding git metadata, build outputs, and temp files
-          rsync -av --exclude='.git*' --exclude='dist' --exclude='build_staging' --exclude='staging' --exclude='release_notes.md' --exclude='__pycache__' ./ "staging/mikupatches/"
+          rsync -av --exclude='.git*' --exclude='dist' --exclude='build_staging' --exclude='staging' --exclude='release_notes.md' --exclude='__pycache__' --exclude='*.keystore' --exclude='*.jks' ./ "staging/mikupatches/"
           
           # Create clean ZIP and tar.gz archives
           cd staging

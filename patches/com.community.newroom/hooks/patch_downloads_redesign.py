@@ -18,6 +18,7 @@ FRAGMENT_DOWNLOAD_MAIN_XML = """<?xml version="1.0" encoding="utf-8"?>
     android:layout_height="match_parent"
     android:background="@color/bg_01"
     android:clickable="true"
+    android:fitsSystemWindows="false"
     android:focusable="true">
 
     <com.transsion.wrapperad.view.DownloadTopIrregularView
@@ -34,7 +35,8 @@ FRAGMENT_DOWNLOAD_MAIN_XML = """<?xml version="1.0" encoding="utf-8"?>
         android:id="@id/clContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/bg_01">
+        android:background="@color/bg_01"
+        android:fitsSystemWindows="false">
 
         <ImageView
             android:id="@id/v_top_bg"
@@ -142,6 +144,21 @@ FRAGMENT_FILE_MANAGER_XML = """<?xml version="1.0" encoding="utf-8"?>
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@id/view_pager"
+            android:tag="miku_blur_target"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never" />
+
+        <app.patches.ui.ProgressiveBlurHeaderView
+            android:tag="52"
+            android:clickable="false"
+            android:focusable="false"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="120.0dp" />
+
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -191,7 +208,7 @@ FRAGMENT_FILE_MANAGER_XML = """<?xml version="1.0" encoding="utf-8"?>
                     android:includeFontPadding="false"
                     android:text="@string/str_downloads"
                     android:textColor="#fff5f5f7"
-                    android:textSize="20.0sp" />
+                    android:textSize="19.0sp" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@id/tv_available_size"
@@ -219,17 +236,6 @@ FRAGMENT_FILE_MANAGER_XML = """<?xml version="1.0" encoding="utf-8"?>
                 android:layout_height="0.0dp"
                 android:visibility="gone" />
         </com.google.android.material.appbar.AppBarLayout>
-
-        <com.transsion.baseui.widget.NestedScrollableHost
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-            <androidx.viewpager2.widget.ViewPager2
-                android:id="@id/view_pager"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-        </com.transsion.baseui.widget.NestedScrollableHost>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
 """
@@ -245,14 +251,14 @@ LAYOUT_DOWNLOADING_TITLE_XML = """<?xml version="1.0" encoding="utf-8"?>
     android:paddingStart="16.0dp"
     android:paddingTop="8.0dp"
     android:paddingEnd="16.0dp"
-    android:paddingBottom="6.0dp">
+    android:paddingBottom="10.0dp">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@id/tv_title"
         style="@style/style_import_text"
-        android:layout_width="0.0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="12.0dp"
+        android:layout_marginEnd="8.0dp"
         android:ellipsize="end"
         android:gravity="start"
         android:includeFontPadding="false"
@@ -260,11 +266,35 @@ LAYOUT_DOWNLOADING_TITLE_XML = """<?xml version="1.0" encoding="utf-8"?>
         android:text="@string/str_downloading_title"
         android:textAlignment="viewStart"
         android:textColor="#fff5f5f7"
-        android:textSize="15.5sp"
-        app:layout_constraintBottom_toBottomOf="@id/tv_transfer"
-        app:layout_constraintEnd_toStartOf="@id/tv_transfer"
+        android:textSize="19.0sp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/miku_dl_count_badge"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tv_transfer" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/miku_dl_count_badge"
+        style="@style/style_medium_text"
+        android:layout_width="wrap_content"
+        android:layout_height="20.0dp"
+        android:layout_marginEnd="12.0dp"
+        android:background="@drawable/bg_miku_dl_count_badge"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:minWidth="22.0dp"
+        android:paddingStart="7.5dp"
+        android:paddingEnd="7.5dp"
+        android:tag="miku_dl_count_badge"
+        android:textColor="#ffff6b72"
+        android:textSize="11.5sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/tv_transfer"
+        app:layout_constraintStart_toEndOf="@id/tv_title"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.transsion.baseui.widget.GradientTextView
         android:id="@id/tv_transfer"
@@ -284,6 +314,7 @@ LAYOUT_DOWNLOADING_TITLE_XML = """<?xml version="1.0" encoding="utf-8"?>
         app:gradientTvCenterColor="#ffff453a"
         app:gradientTvEndColor="#ffff453a"
         app:gradientTvStartColor="#ffff453a"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -296,7 +327,7 @@ LAYOUT_DOWNLOADING_TITLE_XML = """<?xml version="1.0" encoding="utf-8"?>
         app:cardElevation="0.0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_title">
+        app:layout_constraintTop_toTopOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -396,10 +427,9 @@ LAYOUT_DOWNLOAD_ITEM_COVER_XML = """<?xml version="1.0" encoding="utf-8"?>
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@id/iv_play"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        app:srcCompat="@mipmap/ic_download_item_pause" />
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:visibility="gone" />
 
     <ProgressBar
         android:id="@id/progress_bar"
@@ -419,17 +449,17 @@ ADAPTER_DOWNLOADING_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
     android:id="@id/cl_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="12.0dp"
-    android:paddingTop="4.0dp"
-    android:paddingEnd="12.0dp"
-    android:paddingBottom="6.0dp">
+    android:paddingStart="16.0dp"
+    android:paddingTop="0.0dp"
+    android:paddingEnd="16.0dp"
+    android:paddingBottom="10.0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/miku_dl_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_miku_media_card"
-        android:padding="11.0dp"
+        android:padding="10.0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -438,8 +468,8 @@ ADAPTER_DOWNLOADING_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
         <include
             android:id="@id/card_cover"
             layout="@layout/layout_download_item_cover"
-            android:layout_width="112.0dp"
-            android:layout_height="64.0dp"
+            android:layout_width="116.0dp"
+            android:layout_height="66.0dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -480,13 +510,15 @@ ADAPTER_DOWNLOADING_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@id/iv_more"
-            android:layout_width="32.0dp"
-            android:layout_height="32.0dp"
-            android:padding="7.0dp"
-            android:scaleType="centerInside"
+            android:layout_width="30.0dp"
+            android:layout_height="30.0dp"
+            android:background="@drawable/bg_miku_icon_circle"
+            android:padding="8.0dp"
+            android:scaleType="fitCenter"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_miku_dl_more_dots" />
+            app:srcCompat="@drawable/ic_miku_dl_more_dots"
+            app:tint="#ffb0b0ba" />
 
         <ProgressBar
             android:id="@id/pb_download"
@@ -568,16 +600,15 @@ ADAPTER_DOWNLOADING_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@id/iv_state_bg"
-            android:layout_width="32.0dp"
-            android:layout_height="32.0dp"
+            android:layout_width="28.0dp"
+            android:layout_height="28.0dp"
             android:background="@drawable/bg_miku_dl_circle_glass"
             android:clickable="false"
             android:focusable="false"
-            android:padding="8.0dp"
+            android:padding="7.0dp"
             android:scaleType="centerInside"
             app:layout_constraintBottom_toBottomOf="@id/card_cover"
-            app:layout_constraintEnd_toEndOf="@id/iv_more"
-            app:layout_constraintStart_toStartOf="@id/iv_more"
+            app:layout_constraintEnd_toEndOf="parent"
             app:srcCompat="@drawable/ic_miku_dl_resume" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -596,12 +627,12 @@ ADAPTER_DOWNLOADED_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
         android:id="@+id/miku_dl_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12.0dp"
-        android:layout_marginTop="4.0dp"
-        android:layout_marginEnd="12.0dp"
-        android:layout_marginBottom="6.0dp"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="0.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:layout_marginBottom="10.0dp"
         android:background="@drawable/bg_miku_media_card"
-        android:padding="11.0dp"
+        android:padding="10.0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -654,13 +685,15 @@ ADAPTER_DOWNLOADED_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@id/iv_more"
-            android:layout_width="32.0dp"
-            android:layout_height="32.0dp"
-            android:padding="7.0dp"
-            android:scaleType="centerInside"
+            android:layout_width="30.0dp"
+            android:layout_height="30.0dp"
+            android:background="@drawable/bg_miku_icon_circle"
+            android:padding="8.0dp"
+            android:scaleType="fitCenter"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_miku_dl_more_dots" />
+            app:srcCompat="@drawable/ic_miku_dl_more_dots"
+            app:tint="#ffb0b0ba" />
 
         <com.tn.lib.widget.TnTextView
             android:id="@id/tv_series_count"
@@ -726,7 +759,7 @@ ADAPTER_DOWNLOADED_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
             android:textColor="#ffb0b0bc"
             android:textSize="11.5sp"
             app:layout_constraintBottom_toBottomOf="@id/card_cover"
-            app:layout_constraintEnd_toStartOf="@id/tv_btn"
+            app:layout_constraintEnd_toStartOf="@+id/miku_dl_play_btn"
             app:layout_constraintStart_toStartOf="@id/tv_name"
             app:layout_constraintTop_toBottomOf="@id/tv_file_size" />
 
@@ -749,21 +782,25 @@ ADAPTER_DOWNLOADED_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
 
         <com.tn.lib.widget.TnTextView
             android:id="@id/tv_btn"
-            style="@style/style_import_text"
-            android:layout_width="wrap_content"
-            android:layout_height="28.0dp"
-            android:background="@drawable/bg_miku_dl_play_pill"
-            android:clickable="false"
-            android:focusable="false"
-            android:gravity="center"
-            android:minWidth="60.0dp"
-            android:paddingStart="14.0dp"
-            android:paddingEnd="14.0dp"
-            android:text="@string/play"
-            android:textColor="#ffffffff"
-            android:textSize="12.0sp"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/card_cover"
             app:layout_constraintEnd_toEndOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/miku_dl_play_btn"
+            android:layout_width="28.0dp"
+            android:layout_height="28.0dp"
+            android:background="@drawable/bg_miku_play_circle"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8.5dp"
+            android:scaleType="fitCenter"
+            android:tag="miku_dl_play_btn"
+            app:layout_constraintBottom_toBottomOf="@id/card_cover"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:srcCompat="@drawable/ic_home_watch_play" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
 """
@@ -1011,19 +1048,36 @@ def _patch_downloading_list_fragment(decompiled_dir: str) -> bool:
     if not path:
         return False
     content = _read(path)
-    if "DownloadsUiHelper;->styleDownloadingHeader" in content:
-        return False
+    changed = False
 
-    anchor = "    invoke-virtual {v1, v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V"
-    if anchor not in content:
-        return False
-    replacement = (
-        anchor
-        + "\n\n"
-        + "    invoke-static {v0}, Lapp/patches/ui/DownloadsUiHelper;->styleDownloadingHeader(Landroid/view/View;)V"
-    )
-    _write(path, content.replace(anchor, replacement, 1))
-    return True
+    if "DownloadsUiHelper;->styleDownloadingHeader" not in content:
+        anchor = "    invoke-virtual {v1, v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V"
+        if anchor in content:
+            replacement = (
+                anchor
+                + "\n\n"
+                + "    invoke-static {v0}, Lapp/patches/ui/DownloadsUiHelper;->styleDownloadingHeader(Landroid/view/View;)V"
+            )
+            content = content.replace(anchor, replacement, 1)
+            changed = True
+
+    if "DownloadsUiHelper;->syncDownloadingCountBadge" not in content:
+        v1_re = re.compile(
+            r"(\.method private final v1\(Ljava/util/List;\)V[\s\S]*?"
+            r"invoke-virtual \{v0, p1\}, Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)V)"
+        )
+        new_content, n = v1_re.subn(
+            r"\g<1>\n\n    invoke-static {v0}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadingCountBadge(Landroid/view/View;)V",
+            content,
+            count=1,
+        )
+        if n > 0:
+            content = new_content
+            changed = True
+
+    if changed:
+        _write(path, content)
+    return changed
 
 
 def _patch_downloaded_base_fragment(decompiled_dir: str) -> bool:

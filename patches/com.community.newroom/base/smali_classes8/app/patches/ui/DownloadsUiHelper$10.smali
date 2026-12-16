@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public onScrollChanged()V
-    .locals 1
+    .locals 2
 
     .line 1189
     iget-object v0, p0, Lapp/patches/ui/DownloadsUiHelper$10;->val$blurView:Landroid/view/View;
@@ -55,9 +55,21 @@
     .line 1190
     iget-object v0, p0, Lapp/patches/ui/DownloadsUiHelper$10;->val$blurView:Landroid/view/View;
 
+    instance-of v1, v0, Lapp/patches/ui/ProgressiveBlurHeaderView;
+
+    if-eqz v1, :cond_plain
+
+    check-cast v0, Lapp/patches/ui/ProgressiveBlurHeaderView;
+
+    invoke-virtual {v0}, Lapp/patches/ui/ProgressiveBlurHeaderView;->onScrollChanged()V
+
+    goto :goto_0
+
+    :cond_plain
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
     .line 1192
     :cond_0
+    :goto_0
     return-void
 .end method

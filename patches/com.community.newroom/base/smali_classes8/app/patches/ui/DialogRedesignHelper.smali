@@ -1083,3 +1083,121 @@
     :cond_0
     return-void
 .end method
+
+.method private static bindSheetActionIcon(Landroid/widget/TextView;Ljava/lang/String;)V
+    .locals 4
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    const v1, -0xd0d09
+
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const-string v1, "sans-serif-medium"
+
+    const/4 v2, 0x0
+
+    invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    const-string v1, "drawable"
+
+    invoke-static {v0, p1, v1}, Lapp/patches/ui/DialogRedesignHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p1
+
+    invoke-virtual {p0, p1, v2, v2, v2}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(IIII)V
+
+    if-eqz p1, :cond_2
+
+    const/16 p1, 0xc
+
+    invoke-static {v0, p1}, Lapp/patches/ui/DialogRedesignHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v2
+
+    :cond_2
+    invoke-virtual {p0, v2}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
+
+    return-void
+.end method
+
+.method public static styleTaskControlButtons(Landroid/widget/TextView;Landroid/widget/TextView;)V
+    .locals 4
+
+    if-eqz p0, :cond_1
+
+    invoke-static {p0}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v1, "ic_sheet_dl_resume"
+
+    if-eqz v0, :cond_0
+
+    const-string v2, "download_pause_all"
+
+    const-string v3, "string"
+
+    invoke-static {v0, v2, v3}, Lapp/patches/ui/DialogRedesignHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v0, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    if-eqz v0, :cond_0
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v2}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "ic_sheet_dl_pause"
+
+    :cond_0
+    invoke-static {p0, v1}, Lapp/patches/ui/DialogRedesignHelper;->bindSheetActionIcon(Landroid/widget/TextView;Ljava/lang/String;)V
+
+    :cond_1
+    if-eqz p1, :cond_2
+
+    invoke-static {p1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V
+
+    const-string v0, "ic_sheet_dl_background"
+
+    invoke-static {p1, v0}, Lapp/patches/ui/DialogRedesignHelper;->bindSheetActionIcon(Landroid/widget/TextView;Ljava/lang/String;)V
+
+    :cond_2
+    return-void
+.end method

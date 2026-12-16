@@ -926,15 +926,7 @@
 
     move-result-object v4
 
-    if-eqz v3, :cond_12
-
-    goto :goto_b
-
-    :cond_12
-    move v6, v7
-
-    :goto_b
-    invoke-virtual {v4, v6}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v4, v7}, Landroid/view/View;->setVisibility(I)V
 
     :goto_c
     invoke-direct/range {p0 .. p2}, Lly/f;->D(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lcom/transsion/baselib/db/download/DownloadBean;)V
