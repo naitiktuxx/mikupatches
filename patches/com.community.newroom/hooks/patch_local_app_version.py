@@ -1,24 +1,88 @@
+import json
 import os
 import re
+import time
+import urllib.request
 from pathlib import Path
+from typing import Optional
 
 TARGET_VERSION_CODE = "90020130"
 TARGET_VERSION_NAME = "2.0"
 
+UNIVERSAL_VERSION_CODE_BASE = 900_000_000
+UNIVERSAL_EPOCH_2026_SEC = 1_767_225_600  # 2026-01-01T00:00:00Z
+MAX_ANDROID_VERSION_CODE = 2_147_483_647
+RELEASE_API_URL = "https://api.github.com/repos/naitiktuxx/miku-release/releases/latest"
+
+
+def _compute_time_version_code(build_number_offset: int = 0) -> int:
+    """Return a monotonic 10-second-resolution versionCode shared by CI and local builds."""
+    elapsed_slices = max(0, (int(time.time()) - UNIVERSAL_EPOCH_2026_SEC) // 10)
+    code = UNIVERSAL_VERSION_CODE_BASE + elapsed_slices + max(0, build_number_offset)
+    return min(code, MAX_ANDROID_VERSION_CODE)
+
+
+def _fetch_latest_release_info(timeout: float = 2.5) -> tuple[Optional[str], Optional[int]]:
+    """Best-effort fetch of latest miku-release (versionName, versionCode) for local builds."""
+    for flag in ("MIKU_OFFLINE", "MIKU_SKIP_VERSION_SYNC"):
+        if os.environ.get(flag, "").strip().lower() in ("1", "true", "yes"):
+            return None, None
+
+    try:
+        req = urllib.request.Request(
+            RELEASE_API_URL,
+            headers={
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "MikuPatches-Local",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(data, dict) or data.get("draft"):
+            return None, None
+
+        ver_name = None
+        for raw in (data.get("tag_name") or "", data.get("name") or ""):
+            m = re.search(r"(\d+(?:\.\d+)+)", str(raw))
+            if m:
+                ver_name = m.group(1)
+                break
+
+        remote_code = None
+        body = str(data.get("body") or "")
+        mc = re.search(r"Version code:\s*`?(\d+)`?", body, re.IGNORECASE)
+        if mc:
+            parsed = int(mc.group(1))
+            if 0 < parsed <= MAX_ANDROID_VERSION_CODE:
+                remote_code = parsed
+
+        return ver_name, remote_code
+    except Exception:
+        return None, None
+
 
 def resolve_target_version() -> tuple[str, str]:
-    """Resolve local APK (versionCode, versionName) with optional CI build-number bumping."""
-    version_name = os.environ.get("MIKU_VERSION_NAME", "").strip() or TARGET_VERSION_NAME
-
+    """Resolve local APK (versionCode, versionName) preventing downgrades across CI and local builds."""
+    explicit_name = os.environ.get("MIKU_VERSION_NAME", "").strip()
     explicit_code = os.environ.get("MIKU_VERSION_CODE", "").strip()
+    build_number = os.environ.get("MIKU_BUILD_NUMBER", "").strip()
+    build_offset = int(build_number) if (build_number.isdigit() and int(build_number) > 0) else 0
+
+    if explicit_name:
+        version_name = explicit_name
+        remote_code = None
+    else:
+        synced_name, remote_code = _fetch_latest_release_info()
+        version_name = synced_name or TARGET_VERSION_NAME
+
     if explicit_code.isdigit() and int(explicit_code) > 0:
         return explicit_code, version_name
 
-    build_number = os.environ.get("MIKU_BUILD_NUMBER", "").strip()
-    if build_number.isdigit() and int(build_number) > 0:
-        return str(int(TARGET_VERSION_CODE) + int(build_number)), version_name
+    candidate = _compute_time_version_code(build_offset)
+    if remote_code is not None and remote_code < MAX_ANDROID_VERSION_CODE:
+        candidate = max(candidate, remote_code + 1)
 
-    return TARGET_VERSION_CODE, version_name
+    return str(min(candidate, MAX_ANDROID_VERSION_CODE)), version_name
 
 
 def _update_apktool_yml(

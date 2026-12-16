@@ -271,6 +271,15 @@ class AdbManager:
                 res = Toolchain.run_cmd(cmd, check=False, verbose=verbose)
                 out = (res.stdout + " " + res.stderr).strip()
                 if res.returncode != 0 or "Failure [" in out or "INSTALL_FAILED_" in out:
+                    if "INSTALL_FAILED_VERSION_DOWNGRADE" in out and reinstall:
+                        Console.warning("Version downgrade detected by ADB; retrying with -r -d...")
+                        dg_cmd = f'"{adb_bin}" -s "{target_device}" install-multiple -r -d {apk_args}'
+                        dg_res = Toolchain.run_cmd(dg_cmd, check=False, verbose=verbose)
+                        dg_out = (dg_res.stdout + " " + dg_res.stderr).strip()
+                        if dg_res.returncode == 0 and "Failure [" not in dg_out and "INSTALL_FAILED_" not in dg_out:
+                            Console.success(f"Successfully installed multi-split package on [{target_device}]!")
+                            return True
+                        out = dg_out or out
                     if "INSTALL_FAILED_UPDATE_INCOMPATIBLE" in out:
                         return cls._handle_signature_mismatch(target_path, target_device, reinstall, verbose)
                     Console.error(f"ADB bundle installation failed: {out or f'Exit code {res.returncode}'}")
@@ -290,6 +299,15 @@ class AdbManager:
         res = Toolchain.run_cmd(cmd, check=False, verbose=verbose)
         out = (res.stdout + " " + res.stderr).strip()
         if res.returncode != 0 or "Failure [" in out or "INSTALL_FAILED_" in out:
+            if "INSTALL_FAILED_VERSION_DOWNGRADE" in out and reinstall:
+                Console.warning("Version downgrade detected by ADB; retrying with -r -d...")
+                dg_cmd = f'"{adb_bin}" -s "{target_device}" install -r -d "{target_path}"'
+                dg_res = Toolchain.run_cmd(dg_cmd, check=False, verbose=verbose)
+                dg_out = (dg_res.stdout + " " + dg_res.stderr).strip()
+                if dg_res.returncode == 0 and "Failure [" not in dg_out and "INSTALL_FAILED_" not in dg_out:
+                    Console.success(f"Successfully installed on device [{target_device}]!")
+                    return True
+                out = dg_out or out
             if "INSTALL_FAILED_UPDATE_INCOMPATIBLE" in out:
                 return cls._handle_signature_mismatch(target_path, target_device, reinstall, verbose)
             if "INSTALL_FAILED_MISSING_SPLIT" in out:

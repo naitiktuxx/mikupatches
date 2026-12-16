@@ -2836,110 +2836,132 @@ OFFLINE_DEVICE_99      offline
                 "</manifest>\n"
             )
 
-        PatchEngine.apply_patches(
-            decompiled_dir=dir_on,
-            app_profile=profile,
-            active_status={"set_local_app_version": True},
-        )
-        pkg, ver_name, ver_code = ApktoolRunner.parse_package_and_version(dir_on)
-        self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "2.0", "90020130"))
-        with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
-            yml = f.read()
-        self.assertEqual(yml.count("versionInfo:"), 1)
-        self.assertIn("  versionCode: 90020130\n", yml)
-        self.assertIn("  versionName: 2.0\n", yml)
-        with open(os.path.join(dir_on, "AndroidManifest.xml"), "r", encoding="utf-8") as f:
-            xml = f.read()
-        self.assertIn('android:versionCode="90020130"', xml)
-        self.assertIn('android:versionName="2.0"', xml)
-        self.assertFalse(os.path.exists(os.path.join(dir_on, "smali_classes5/com/transsion/core/utils/a.smali")))
-
-        # Idempotent re-apply keeps single versionInfo block
-        PatchEngine.apply_patches(
-            decompiled_dir=dir_on,
-            app_profile=profile,
-            active_status={"set_local_app_version": True},
-        )
-        with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
-            self.assertEqual(f.read().count("versionInfo:"), 1)
-
-        # Case 2: Toggling OFF leaves apktool.yml untouched even while server spoofing is active
-        dir_off = os.path.join(self.temp_dir, "local_version_off")
-        os.makedirs(dir_off, exist_ok=True)
-        with open(os.path.join(dir_off, "apktool.yml"), "w", encoding="utf-8") as f:
-            f.write("version: 3.0.3\nversionInfo:\n  versionCode: 90020128\n  versionName: 4.0.02.0903.02\n")
-        with open(os.path.join(dir_off, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
-            f.write('<manifest package="com.community.newroom"/>\n')
-        PatchEngine.apply_patches(
-            decompiled_dir=dir_off,
-            app_profile=profile,
-            active_status={"set_local_app_version": False, "spoof_app_version": True},
-        )
-        _, off_name, off_code = ApktoolRunner.parse_package_and_version(dir_off)
-        self.assertEqual((off_name, off_code), ("4.0.02.0903.02", "90020128"))
-
-        # Case 3: Combined with spoof_app_version & bypass_download_stream_ads keeps server versions intact
-        dir_comb = os.path.join(self.temp_dir, "local_version_combined")
-        os.makedirs(dir_comb, exist_ok=True)
-        with open(os.path.join(dir_comb, "apktool.yml"), "w", encoding="utf-8") as f:
-            f.write("version: 3.0.3\napkFileName: MovieBox_4.0.apk\n")
-        with open(os.path.join(dir_comb, "AndroidManifest.xml"), "wb") as f:
-            f.write(b"\x03\x00\x08\x00binary")
-        PatchEngine.apply_patches(
-            decompiled_dir=dir_comb,
-            app_profile=profile,
-            active_status={
-                "set_local_app_version": True,
-                "spoof_app_version": True,
-                "bypass_download_stream_ads": True,
-            },
-        )
-        _, comb_name, comb_code = ApktoolRunner.parse_package_and_version(dir_comb)
-        self.assertEqual((comb_name, comb_code), ("2.0", "90020130"))
-        with open(os.path.join(dir_comb, "AndroidManifest.xml"), "rb") as f:
-            self.assertEqual(f.read(), b"\x03\x00\x08\x00binary")
-        with open(os.path.join(dir_comb, "smali_classes2/com/blankj/utilcode/util/c.smali"), "r", encoding="utf-8") as f:
-            self.assertIn('"99.9.99"', f.read())
-        with open(os.path.join(dir_comb, "smali_classes5/com/transsion/core/utils/a.smali"), "r", encoding="utf-8") as f:
-            self.assertIn('"4.0.04.1127.03"', f.read())
-        with open(os.path.join(dir_comb, "smali_classes4/pg/b.smali"), "r", encoding="utf-8") as f:
-            self.assertIn('"4.0.04.1127.03"', f.read())
-
-        # Case 4: CI build number auto-increments versionCode without changing versionName
-        dir_ci = os.path.join(self.temp_dir, "local_version_ci")
-        os.makedirs(dir_ci, exist_ok=True)
-        with open(os.path.join(dir_ci, "apktool.yml"), "w", encoding="utf-8") as f:
-            f.write("version: 3.0.3\nversionInfo:\n  versionCode: 90020128\n  versionName: 4.0.02.0903.02\n")
-        prev_build = os.environ.get("MIKU_BUILD_NUMBER")
+        prev_offline = os.environ.get("MIKU_OFFLINE")
         prev_code = os.environ.get("MIKU_VERSION_CODE")
+        prev_name = os.environ.get("MIKU_VERSION_NAME")
+        prev_build = os.environ.get("MIKU_BUILD_NUMBER")
         try:
-            os.environ["MIKU_BUILD_NUMBER"] = "24"
+            os.environ["MIKU_OFFLINE"] = "1"
+            os.environ["MIKU_VERSION_CODE"] = "90020130"
+            os.environ.pop("MIKU_VERSION_NAME", None)
+            os.environ.pop("MIKU_BUILD_NUMBER", None)
+
+            PatchEngine.apply_patches(
+                decompiled_dir=dir_on,
+                app_profile=profile,
+                active_status={"set_local_app_version": True},
+            )
+            pkg, ver_name, ver_code = ApktoolRunner.parse_package_and_version(dir_on)
+            self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "2.0", "90020130"))
+            with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
+                yml = f.read()
+            self.assertEqual(yml.count("versionInfo:"), 1)
+            self.assertIn("  versionCode: 90020130\n", yml)
+            self.assertIn("  versionName: 2.0\n", yml)
+            with open(os.path.join(dir_on, "AndroidManifest.xml"), "r", encoding="utf-8") as f:
+                xml = f.read()
+            self.assertIn('android:versionCode="90020130"', xml)
+            self.assertIn('android:versionName="2.0"', xml)
+            self.assertFalse(os.path.exists(os.path.join(dir_on, "smali_classes5/com/transsion/core/utils/a.smali")))
+
+            # Idempotent re-apply keeps single versionInfo block
+            PatchEngine.apply_patches(
+                decompiled_dir=dir_on,
+                app_profile=profile,
+                active_status={"set_local_app_version": True},
+            )
+            with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
+                self.assertEqual(f.read().count("versionInfo:"), 1)
+
+            # Case 2: Toggling OFF leaves apktool.yml untouched even while server spoofing is active
+            dir_off = os.path.join(self.temp_dir, "local_version_off")
+            os.makedirs(dir_off, exist_ok=True)
+            with open(os.path.join(dir_off, "apktool.yml"), "w", encoding="utf-8") as f:
+                f.write("version: 3.0.3\nversionInfo:\n  versionCode: 90020128\n  versionName: 4.0.02.0903.02\n")
+            with open(os.path.join(dir_off, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
+                f.write('<manifest package="com.community.newroom"/>\n')
+            PatchEngine.apply_patches(
+                decompiled_dir=dir_off,
+                app_profile=profile,
+                active_status={"set_local_app_version": False, "spoof_app_version": True},
+            )
+            _, off_name, off_code = ApktoolRunner.parse_package_and_version(dir_off)
+            self.assertEqual((off_name, off_code), ("4.0.02.0903.02", "90020128"))
+
+            # Case 3: Combined with spoof_app_version & bypass_download_stream_ads keeps server versions intact
+            dir_comb = os.path.join(self.temp_dir, "local_version_combined")
+            os.makedirs(dir_comb, exist_ok=True)
+            with open(os.path.join(dir_comb, "apktool.yml"), "w", encoding="utf-8") as f:
+                f.write("version: 3.0.3\napkFileName: MovieBox_4.0.apk\n")
+            with open(os.path.join(dir_comb, "AndroidManifest.xml"), "wb") as f:
+                f.write(b"\x03\x00\x08\x00binary")
+            PatchEngine.apply_patches(
+                decompiled_dir=dir_comb,
+                app_profile=profile,
+                active_status={
+                    "set_local_app_version": True,
+                    "spoof_app_version": True,
+                    "bypass_download_stream_ads": True,
+                },
+            )
+            _, comb_name, comb_code = ApktoolRunner.parse_package_and_version(dir_comb)
+            self.assertEqual((comb_name, comb_code), ("2.0", "90020130"))
+            with open(os.path.join(dir_comb, "AndroidManifest.xml"), "rb") as f:
+                self.assertEqual(f.read(), b"\x03\x00\x08\x00binary")
+            with open(os.path.join(dir_comb, "smali_classes2/com/blankj/utilcode/util/c.smali"), "r", encoding="utf-8") as f:
+                self.assertIn('"99.9.99"', f.read())
+            with open(os.path.join(dir_comb, "smali_classes5/com/transsion/core/utils/a.smali"), "r", encoding="utf-8") as f:
+                self.assertIn('"4.0.04.1127.03"', f.read())
+            with open(os.path.join(dir_comb, "smali_classes4/pg/b.smali"), "r", encoding="utf-8") as f:
+                self.assertIn('"4.0.04.1127.03"', f.read())
+
+            # Case 4: Universal monotonic time-based versionCode (no explicit MIKU_VERSION_CODE) & online sync
+            dir_ci = os.path.join(self.temp_dir, "local_version_ci")
+            os.makedirs(dir_ci, exist_ok=True)
+            with open(os.path.join(dir_ci, "apktool.yml"), "w", encoding="utf-8") as f:
+                f.write("version: 3.0.3\nversionInfo:\n  versionCode: 90020128\n  versionName: 4.0.02.0903.02\n")
             os.environ.pop("MIKU_VERSION_CODE", None)
+            os.environ["MIKU_BUILD_NUMBER"] = "24"
             PatchEngine.apply_patches(
                 decompiled_dir=dir_ci,
                 app_profile=profile,
                 active_status={"set_local_app_version": True},
             )
             _, ci_name, ci_code = ApktoolRunner.parse_package_and_version(dir_ci)
-            self.assertEqual((ci_name, ci_code), ("2.0", "90020154"))
+            self.assertEqual(ci_name, "2.0")
+            self.assertGreaterEqual(int(ci_code), 900_000_000)
+            self.assertLessEqual(int(ci_code), 2_147_483_647)
 
-            os.environ["MIKU_VERSION_CODE"] = "90020999"
-            PatchEngine.apply_patches(
-                decompiled_dir=dir_ci,
-                app_profile=profile,
-                active_status={"set_local_app_version": True},
+            # Mock online release sync ensuring local build >= remote versionCode + 1 and synced versionName
+            import importlib.util, unittest.mock
+            hook_spec = importlib.util.spec_from_file_location(
+                "patch_local_app_version_mod",
+                os.path.join(
+                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    "patches/com.community.newroom/hooks/patch_local_app_version.py",
+                ),
             )
-            _, ov_name, ov_code = ApktoolRunner.parse_package_and_version(dir_ci)
-            self.assertEqual((ov_name, ov_code), ("2.0", "90020999"))
+            hook_mod = importlib.util.module_from_spec(hook_spec)
+            hook_spec.loader.exec_module(hook_mod)
+            os.environ.pop("MIKU_OFFLINE", None)
+            os.environ.pop("MIKU_BUILD_NUMBER", None)
+            with unittest.mock.patch.object(
+                hook_mod, "_fetch_latest_release_info", return_value=("2.2.0", 950_000_000)
+            ):
+                resolved_code, resolved_name = hook_mod.resolve_target_version()
+            self.assertEqual(resolved_name, "2.2.0")
+            self.assertGreaterEqual(int(resolved_code), 950_000_001)
         finally:
-            if prev_build is None:
-                os.environ.pop("MIKU_BUILD_NUMBER", None)
-            else:
-                os.environ["MIKU_BUILD_NUMBER"] = prev_build
-            if prev_code is None:
-                os.environ.pop("MIKU_VERSION_CODE", None)
-            else:
-                os.environ["MIKU_VERSION_CODE"] = prev_code
+            for k, v in (
+                ("MIKU_OFFLINE", prev_offline),
+                ("MIKU_VERSION_CODE", prev_code),
+                ("MIKU_VERSION_NAME", prev_name),
+                ("MIKU_BUILD_NUMBER", prev_build),
+            ):
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
         update_smali_path = os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
