@@ -4445,19 +4445,101 @@
     if-eqz p1, :cond_4
 
     .line 1337
-    const-string p1, "getCachedRemoteVersion"
+    const-string v0, "getCachedRemoteVersion"
 
-    invoke-static {p1, p0}, Lapp/patches/ui/PermissionsHelper;->invokeUpdateStringMethod(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {v0, p0}, Lapp/patches/ui/PermissionsHelper;->invokeUpdateStringMethod(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object v0
+
+    const-string v2, "getLocalVersionName"
+
+    invoke-static {v2, p0}, Lapp/patches/ui/PermissionsHelper;->invokeUpdateStringMethod(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
 
     .line 1338
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result p1
 
     if-nez p1, :cond_2
 
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_miku_sub_no_local
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_miku_sub_no_local
+
+    if-eqz v1, :cond_miku_sub_en_both
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p2, "\u0928\u092f\u093e \u0935\u0930\u094d\u091c\u093c\u0928 v"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, " \u0924\u0948\u092f\u093e\u0930 \u0939\u0948 \u2022 \u092e\u094c\u091c\u0942\u0926\u093e: v"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_0
+
+    :cond_miku_sub_en_both
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p2, "Version v"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, " is ready \u2022 Current: v"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_0
+
+    :cond_miku_sub_no_local
     .line 1339
     if-eqz v1, :cond_1
 
@@ -4472,11 +4554,11 @@
 
     move-result-object p1
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
-    const-string p1, " \u0909\u092a\u0932\u092c\u094d\u0927 \u2022 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u0948\u092a \u0915\u0930\u0947\u0902"
+    const-string p1, " \u0924\u0948\u092f\u093e\u0930 \u0939\u0948 \u2022 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4494,17 +4576,17 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p2, "New release v"
+    const-string p2, "Version v"
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
-    const-string p1, " available \u2022 Tap to download"
+    const-string p1, " is ready \u2022 Tap to download"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4523,13 +4605,13 @@
     if-eqz v1, :cond_3
 
     .line 1344
-    const-string p0, "\u0928\u092f\u093e \u0905\u092a\u0921\u0947\u091f \u0909\u092a\u0932\u092c\u094d\u0927 \u2022 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u0948\u092a \u0915\u0930\u0947\u0902"
+    const-string p0, "\u0928\u092f\u093e Miku \u0905\u092a\u0921\u0947\u091f \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948"
 
     goto :goto_1
 
     .line 1345
     :cond_3
-    const-string p0, "New release available \u2022 Tap to download"
+    const-string p0, "New Miku update is ready to download"
 
     .line 1343
     :goto_1
@@ -5382,6 +5464,30 @@
     move-result-object v7
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    move-object/from16 v7, p1
+
+    invoke-static {v7}, Lapp/patches/ui/PermissionsHelper;->isOfficialWebsiteTitle(Ljava/lang/CharSequence;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_1
+
+    const-string v7, "getSettingTitleText"
+
+    invoke-static {v7, v1}, Lapp/patches/ui/PermissionsHelper;->invokeUpdateStringMethod(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_1
+
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v8
+
+    if-nez v8, :cond_1
+
+    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1009
     :cond_1

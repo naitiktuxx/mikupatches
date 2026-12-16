@@ -182,17 +182,8 @@ def _patch_setting_activity(root: Path, verbose: bool) -> bool:
             "    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
             "    move-result-object v6\n\n"
             "    const/4 v7, 0x1\n\n"
-            '    const-string v8, "Official Website"\n\n'
-            "    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;\n\n"
-            "    move-result-object v2\n\n"
-            "    invoke-virtual {v2}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;\n\n"
-            "    move-result-object v2\n\n"
-            '    const-string v9, "hi"\n\n'
-            "    invoke-virtual {v9, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n"
-            "    move-result v2\n\n"
-            "    if-eqz v2, :cond_miku_site_row_en\n\n"
-            '    const-string v8, "\\u0906\\u0927\\u093f\\u0915\\u093e\\u0930\\u093f\\u0915 \\u0935\\u0947\\u092c\\u0938\\u093e\\u0907\\u091f"\n\n'
-            "    :cond_miku_site_row_en\n"
+            "    invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->getSettingTitleText(Landroid/content/Context;)Ljava/lang/String;\n\n"
+            "    move-result-object v8\n\n"
             "    const/4 v9, 0x0\n\n"
             "    const/4 v10, 0x0\n\n"
             "    const/4 v11, 0x0\n\n"

@@ -484,6 +484,38 @@
 
     if-eqz p0, :cond_0
 
+    const-string p0, "\u0905\u092a\u0921\u0947\u091f \u0921\u093e\u0909\u0928\u0932\u094b\u0921"
+
+    goto :goto_0
+
+    :cond_0
+    const-string p0, "Download Update"
+
+    :goto_0
+    return-object p0
+
+    .line 201
+    :cond_1
+    const-string p0, "naitiktuxx.github.io"
+
+    return-object p0
+.end method
+
+.method public static getSettingTitleText(Landroid/content/Context;)Ljava/lang/String;
+    .locals 0
+
+    invoke-static {p0}, Lapp/patches/ui/MikuUpdateHelper;->isUpdateAvailable(Landroid/content/Context;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    invoke-static {}, Lapp/patches/ui/MikuUpdateHelper;->isHindi()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
     const-string p0, "\u0905\u092a\u0921\u0947\u091f \u0909\u092a\u0932\u092c\u094d\u0927"
 
     goto :goto_0
@@ -494,10 +526,21 @@
     :goto_0
     return-object p0
 
-    .line 201
     :cond_1
-    const-string p0, "naitiktuxx.github.io"
+    invoke-static {}, Lapp/patches/ui/MikuUpdateHelper;->isHindi()Z
 
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    const-string p0, "\u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u0935\u0947\u092c\u0938\u093e\u0907\u091f"
+
+    goto :goto_1
+
+    :cond_2
+    const-string p0, "Official Website"
+
+    :goto_1
     return-object p0
 .end method
 
