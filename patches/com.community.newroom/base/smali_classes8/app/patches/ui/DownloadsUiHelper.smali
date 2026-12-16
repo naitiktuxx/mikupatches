@@ -3661,7 +3661,7 @@
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 591
-    const/high16 v6, 0x41980000    # 19.0f
+    const/high16 v6, 0x41b00000    # 22.0f
 
     invoke-virtual {v1, v3, v6}, Landroid/widget/TextView;->setTextSize(IF)V
 
@@ -3675,6 +3675,10 @@
     move-result-object v6
 
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    const v6, -0x435c28f6    # -0.02f
+
+    invoke-virtual {v1, v6}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
@@ -4518,7 +4522,7 @@
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 401
-    const/high16 v4, 0x41980000    # 19.0f
+    const/high16 v4, 0x41b00000    # 22.0f
 
     invoke-virtual {v2, v3, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
@@ -4532,6 +4536,10 @@
     move-result-object v3
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    const v3, -0x435c28f6    # -0.02f
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
     .line 403
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V

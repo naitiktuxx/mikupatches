@@ -1105,6 +1105,7 @@ def _patch_search_predictive_back(root: Path, verbose: bool) -> int:
             "f",
             "F0",
             "k",
+            "j",
         ),
         (
             "com/transsion/search_pugc/fragment/SearchSubjectFragment.smali",
@@ -1115,10 +1116,21 @@ def _patch_search_predictive_back(root: Path, verbose: bool) -> int:
             "g",
             "N0",
             "l",
+            "k",
         ),
     ]
 
-    for frag_cls, cb_cls, frag_type, hot_type, reg_method, page_field, switch_method, suggest_flag in search_variants:
+    for (
+        frag_cls,
+        cb_cls,
+        frag_type,
+        hot_type,
+        reg_method,
+        page_field,
+        switch_method,
+        suggest_flag,
+        ignore_flag,
+    ) in search_variants:
         frag_rel = _find_smali_rel(root, frag_cls)
         cb_rel = _find_smali_rel(root, cb_cls)
         cb_type = "L" + cb_cls[:-6] + ";"
@@ -1132,36 +1144,46 @@ def _patch_search_predictive_back(root: Path, verbose: bool) -> int:
                 p_field: str = page_field,
                 s_method: str = switch_method,
                 s_flag: str = suggest_flag,
+                i_flag: str = ignore_flag,
             ) -> Optional[str]:
-                if "registerSearchCallback" in text:
-                    return None
                 updated = text
                 # In s0/x0: registerSearchCallback(this, v0, <page_field> instanceof SearchHotFragment)
-                reg_pat = re.compile(
-                    rf"(\.method private final {re.escape(r_method)}\(Landroidx/lifecycle/u;Lkotlin/jvm/functions/Function0;\)Landroidx/activity/u;\s+\.locals )1("
-                    rf".*?invoke-virtual \{{p2, p1, v0\}}, Landroidx/activity/OnBackPressedDispatcher;->i\(Landroidx/lifecycle/u;Landroidx/activity/u;\)V)",
-                    re.DOTALL,
-                )
-                reg_repl = (
-                    r"\g<1>2\g<2>\n\n"
-                    f"    iget-object v1, p0, {f_type}->{p_field}:Landroidx/fragment/app/Fragment;\n\n"
-                    f"    instance-of v1, v1, {h_type}\n\n"
-                    f"    invoke-static {{p0, v0, v1}}, Lapp/patches/ui/PredictiveBackHelper;->registerSearchCallback(Landroidx/fragment/app/Fragment;Landroidx/activity/u;Z)V"
-                )
-                updated = reg_pat.sub(reg_repl, updated, count=1)
+                if "registerSearchCallback" not in updated:
+                    reg_pat = re.compile(
+                        rf"(\.method private final {re.escape(r_method)}\(Landroidx/lifecycle/u;Lkotlin/jvm/functions/Function0;\)Landroidx/activity/u;\s+\.locals )1("
+                        rf".*?invoke-virtual \{{p2, p1, v0\}}, Landroidx/activity/OnBackPressedDispatcher;->i\(Landroidx/lifecycle/u;Landroidx/activity/u;\)V)",
+                        re.DOTALL,
+                    )
+                    reg_repl = (
+                        r"\g<1>2\g<2>\n\n"
+                        f"    iget-object v1, p0, {f_type}->{p_field}:Landroidx/fragment/app/Fragment;\n\n"
+                        f"    instance-of v1, v1, {h_type}\n\n"
+                        f"    invoke-static {{p0, v0, v1}}, Lapp/patches/ui/PredictiveBackHelper;->registerSearchCallback(Landroidx/fragment/app/Fragment;Landroidx/activity/u;Z)V"
+                    )
+                    updated = reg_pat.sub(reg_repl, updated, count=1)
 
                 # In F0/N0(Fragment): syncSearchState(this, p1 instanceof SearchHotFragment)
-                f0_pat = re.compile(
-                    rf"(\.method private final {re.escape(s_method)}\(Landroidx/fragment/app/Fragment;\)V\s+\.locals \d+\s+if-eqz p1, :cond_\d+.*?"
-                    rf"iput-object p1, p0, {re.escape(f_type)}->{re.escape(p_field)}:Landroidx/fragment/app/Fragment;)",
-                    re.DOTALL,
+                if "syncSearchState" not in updated:
+                    f0_pat = re.compile(
+                        rf"(\.method private final {re.escape(s_method)}\(Landroidx/fragment/app/Fragment;\)V\s+\.locals \d+\s+if-eqz p1, :cond_\d+.*?"
+                        rf"iput-object p1, p0, {re.escape(f_type)}->{re.escape(p_field)}:Landroidx/fragment/app/Fragment;)",
+                        re.DOTALL,
+                    )
+                    f0_repl = (
+                        r"\g<1>\n\n"
+                        f"    instance-of v0, p1, {h_type}\n\n"
+                        f"    invoke-static {{p0, v0}}, Lapp/patches/ui/PredictiveBackHelper;->syncSearchState(Landroidx/fragment/app/Fragment;Z)V"
+                    )
+                    updated = f0_pat.sub(f0_repl, updated, count=1)
+
+                # Hide IME before clearing EditText focus when switching to SearchResultFragment
+                updated = updated.replace(
+                    "    invoke-virtual {p1}, Landroid/view/View;->clearFocus()V\n\n"
+                    "    invoke-static {p1}, Lcom/blankj/utilcode/util/KeyboardUtils;->e(Landroid/view/View;)V\n",
+                    "    invoke-static {p1}, Lcom/blankj/utilcode/util/KeyboardUtils;->e(Landroid/view/View;)V\n\n"
+                    "    invoke-virtual {p1}, Landroid/view/View;->clearFocus()V\n",
+                    1,
                 )
-                f0_repl = (
-                    r"\g<1>\n\n"
-                    f"    instance-of v0, p1, {h_type}\n\n"
-                    f"    invoke-static {{p0, v0}}, Lapp/patches/ui/PredictiveBackHelper;->syncSearchState(Landroidx/fragment/app/Fragment;Z)V"
-                )
-                updated = f0_pat.sub(f0_repl, updated, count=1)
 
                 # In SearchBack (x0/D0): returning from SearchResultFragment/SearchSuggestFragment clears query -> Recent (SearchHotFragment)
                 updated = updated.replace(
@@ -1169,6 +1191,14 @@ def _patch_search_predictive_back(root: Path, verbose: bool) -> int:
                     "    const/4 v1, 0x0\n",
                     1,
                 )
+                # Ensure ignoreEditChanged is cleared before setText("") so TextWatcher transitions back to Recent
+                if f"iput-boolean v0, p0, {f_type}->{i_flag}:Z" not in updated:
+                    updated = updated.replace(
+                        f"    iput-boolean v0, p0, {f_type}->{s_flag}:Z\n",
+                        f"    iput-boolean v0, p0, {f_type}->{s_flag}:Z\n\n"
+                        f"    iput-boolean v0, p0, {f_type}->{i_flag}:Z\n",
+                        1,
+                    )
                 return updated if updated != text else None
 
             if _patch_file(root, frag_rel, patch_search_frag, verbose=verbose, tag="SearchSubjectFragment predictive back sync"):
@@ -1176,8 +1206,13 @@ def _patch_search_predictive_back(root: Path, verbose: bool) -> int:
 
         if cb_rel:
             def patch_search_cb(text: str, c_type: str = cb_type, f_type: str = frag_type) -> Optional[str]:
-                if "onSearchBackStarted" in text:
+                if "onSearchBackCommittedAndConsumeIme" in text:
                     return None
+                updated = text.replace(
+                    "    const/4 p1, 0x1\n\n    invoke-direct {p0, p1}, Landroidx/activity/u;-><init>(Z)V\n",
+                    "    const/4 p1, 0x0\n\n    invoke-direct {p0, p1}, Landroidx/activity/u;-><init>(Z)V\n",
+                    1,
+                )
                 preview_methods = (
                     ".method public handleOnBackCancelled()V\n"
                     "    .locals 1\n\n"
@@ -1198,12 +1233,16 @@ def _patch_search_predictive_back(root: Path, verbose: bool) -> int:
                     "    return-void\n"
                     ".end method\n\n"
                 )
-                updated = text.replace(
+                updated = updated.replace(
                     ".method public handleOnBackPressed()V\n    .locals 1\n",
                     preview_methods
                     + ".method public handleOnBackPressed()V\n    .locals 1\n\n"
                     + f"    iget-object v0, p0, {c_type}->b:{f_type}\n\n"
-                    + "    invoke-static {v0}, Lapp/patches/ui/PredictiveBackHelper;->onSearchBackCommitted(Landroidx/fragment/app/Fragment;)V\n",
+                    + "    invoke-static {v0}, Lapp/patches/ui/PredictiveBackHelper;->onSearchBackCommittedAndConsumeIme(Landroidx/fragment/app/Fragment;)Z\n\n"
+                    + "    move-result v0\n\n"
+                    + "    if-eqz v0, :cond_ime_clear\n\n"
+                    + "    return-void\n\n"
+                    + "    :cond_ime_clear\n",
                     1,
                 )
                 return updated if updated != text else None

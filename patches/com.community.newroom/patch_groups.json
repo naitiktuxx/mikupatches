@@ -1366,7 +1366,8 @@
       "smali_classes2/app/patches/ui/PredictiveBackHelper$Api34DialogHelper.smali": "API 34+ interactive OnBackAnimationCallback dialog helper",
       "smali_classes2/app/patches/ui/PredictiveBackHelper$Api34DialogHelper$1.smali": "API 34+ GPU swipe-down BackEvent animation callback for BaseDialog",
       "smali_classes2/app/patches/ui/PredictiveBackHelper$MainBackCallback.smali": "MainActivity tab-history back callback (Profile -> Downloads -> Home -> System UI predictive back)",
-      "smali_classes2/app/patches/ui/PredictiveBackHelper$MainBackDelegate.smali": "MainActivity back-delegate interface for tab history switching"
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$MainBackDelegate.smali": "MainActivity back-delegate interface for tab history switching",
+      "smali_classes2/app/patches/ui/PredictiveBackHelper$SearchImeObserver.smali": "Search WindowInsets and layout observer coordinating IME vs Predictive Back callback state"
     },
     "hooks": [
       "patch_gpu_and_predictive_back.py"

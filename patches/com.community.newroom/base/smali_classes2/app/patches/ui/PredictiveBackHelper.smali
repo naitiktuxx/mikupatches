@@ -9,7 +9,8 @@
         Lapp/patches/ui/PredictiveBackHelper$MainBackCallback;,
         Lapp/patches/ui/PredictiveBackHelper$MainBackDelegate;,
         Lapp/patches/ui/PredictiveBackHelper$Api34DialogHelper;,
-        Lapp/patches/ui/PredictiveBackHelper$Api33DialogHelper;
+        Lapp/patches/ui/PredictiveBackHelper$Api33DialogHelper;,
+        Lapp/patches/ui/PredictiveBackHelper$SearchImeObserver;
     }
 .end annotation
 
@@ -85,6 +86,40 @@
     .end annotation
 .end field
 
+.field private static final SEARCH_IME_LISTENERS:Ljava/util/WeakHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap<",
+            "Landroidx/fragment/app/Fragment;",
+            "Ljava/lang/ref/WeakReference<",
+            "Landroid/view/View;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
+.field private static final SEARCH_IME_VISIBLE:Ljava/util/WeakHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap<",
+            "Landroidx/fragment/app/Fragment;",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final SEARCH_IS_HOT:Ljava/util/WeakHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap<",
+            "Landroidx/fragment/app/Fragment;",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -124,6 +159,24 @@
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_CALLBACKS:Ljava/util/WeakHashMap;
+
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IS_HOT:Ljava/util/WeakHashMap;
+
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IME_VISIBLE:Ljava/util/WeakHashMap;
+
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IME_LISTENERS:Ljava/util/WeakHashMap;
 
     .line 40
     new-instance v0, Ljava/util/WeakHashMap;
@@ -892,6 +945,335 @@
     return-void
 .end method
 
+.method private static attachSearchImeObserver(Landroidx/fragment/app/Fragment;)V
+    .registers 5
+
+    if-nez p0, :cond_has_frag
+
+    return-void
+
+    :cond_has_frag
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_has_view
+
+    return-void
+
+    :cond_has_view
+    sget-object v1, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IME_LISTENERS:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/ref/WeakReference;
+
+    if-eqz v2, :cond_attach
+
+    invoke-virtual {v2}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-ne v2, v0, :cond_attach
+
+    return-void
+
+    :cond_attach
+    new-instance v2, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v2, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    invoke-virtual {v1, p0, v2}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    new-instance v2, Lapp/patches/ui/PredictiveBackHelper$SearchImeObserver;
+
+    invoke-direct {v2, p0}, Lapp/patches/ui/PredictiveBackHelper$SearchImeObserver;-><init>(Landroidx/fragment/app/Fragment;)V
+
+    invoke-static {v0, v2}, Landroidx/core/view/ViewCompat;->setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_done
+
+    invoke-virtual {v1}, Landroid/view/ViewTreeObserver;->isAlive()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_done
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    :cond_done
+    return-void
+.end method
+
+.method private static isImeVisible(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Z
+    .registers 4
+
+    if-eqz p1, :cond_check_root
+
+    invoke-static {}, Landroidx/core/view/WindowInsetsCompat$Type;->ime()I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Landroidx/core/view/WindowInsetsCompat;->isVisible(I)Z
+
+    move-result v0
+
+    return v0
+
+    :cond_check_root
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_has_view
+
+    return v0
+
+    :cond_has_view
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getRootWindowInsets(Landroid/view/View;)Landroidx/core/view/WindowInsetsCompat;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_fallback
+
+    invoke-static {}, Landroidx/core/view/WindowInsetsCompat$Type;->ime()I
+
+    move-result v0
+
+    invoke-virtual {v1, v0}, Landroidx/core/view/WindowInsetsCompat;->isVisible(I)Z
+
+    move-result v0
+
+    return v0
+
+    :cond_fallback
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lapp/patches/ui/PredictiveBackHelper;->findComponentActivity(Landroid/content/Context;)Landroidx/activity/ComponentActivity;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_ret
+
+    invoke-static {v1}, Lcom/blankj/utilcode/util/KeyboardUtils;->g(Landroid/app/Activity;)Z
+
+    move-result v0
+
+    :cond_ret
+    return v0
+.end method
+
+.method private static updateSearchCallbackEnabled(Landroidx/fragment/app/Fragment;)V
+    .registers 4
+
+    if-nez p0, :cond_has_frag
+
+    return-void
+
+    :cond_has_frag
+    sget-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_CALLBACKS:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/ref/WeakReference;
+
+    if-eqz v0, :cond_ret
+
+    invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/activity/u;
+
+    if-eqz v0, :cond_ret
+
+    sget-object v1, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IS_HOT:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Boolean;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_chk_ime
+
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_chk_ime
+
+    goto :cond_apply
+
+    :cond_chk_ime
+    sget-object v1, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IME_VISIBLE:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Boolean;
+
+    if-eqz v1, :cond_enable
+
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_enable
+
+    goto :cond_apply
+
+    :cond_enable
+    const/4 v2, 0x1
+
+    :cond_apply
+    invoke-virtual {v0}, Landroidx/activity/u;->isEnabled()Z
+
+    move-result v1
+
+    if-eq v1, v2, :cond_ret
+
+    invoke-virtual {v0, v2}, Landroidx/activity/u;->setEnabled(Z)V
+
+    :cond_ret
+    return-void
+.end method
+
+.method public static onSearchInsetsChanged(Landroidx/fragment/app/Fragment;Landroidx/core/view/WindowInsetsCompat;)V
+    .registers 4
+
+    if-nez p0, :cond_has_frag
+
+    return-void
+
+    :cond_has_frag
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-static {v0, p1}, Lapp/patches/ui/PredictiveBackHelper;->isImeVisible(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Z
+
+    move-result v0
+
+    sget-object v1, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IME_VISIBLE:Ljava/util/WeakHashMap;
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    invoke-virtual {v1, p0, v0}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {p0}, Lapp/patches/ui/PredictiveBackHelper;->updateSearchCallbackEnabled(Landroidx/fragment/app/Fragment;)V
+
+    return-void
+.end method
+
+.method public static refreshSearchImeState(Landroidx/fragment/app/Fragment;)V
+    .registers 3
+
+    if-nez p0, :cond_has_frag
+
+    return-void
+
+    :cond_has_frag
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_has_view
+
+    return-void
+
+    :cond_has_view
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lapp/patches/ui/PredictiveBackHelper;->isImeVisible(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Z
+
+    move-result v0
+
+    sget-object v1, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IME_VISIBLE:Ljava/util/WeakHashMap;
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    invoke-virtual {v1, p0, v0}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {p0}, Lapp/patches/ui/PredictiveBackHelper;->updateSearchCallbackEnabled(Landroidx/fragment/app/Fragment;)V
+
+    return-void
+.end method
+
+.method public static onSearchBackCommittedAndConsumeIme(Landroidx/fragment/app/Fragment;)Z
+    .registers 4
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_has_frag
+
+    return v0
+
+    :cond_has_frag
+    invoke-static {p0}, Lapp/patches/ui/PredictiveBackHelper;->onSearchBackCommitted(Landroidx/fragment/app/Fragment;)V
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-static {v1, v2}, Lapp/patches/ui/PredictiveBackHelper;->isImeVisible(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_hide_ime
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_ret_false
+
+    invoke-static {v2}, Lcom/blankj/utilcode/util/KeyboardUtils;->g(Landroid/app/Activity;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_ret_false
+
+    :cond_hide_ime
+    if-eqz v1, :cond_hide_act
+
+    invoke-static {v1}, Lcom/blankj/utilcode/util/KeyboardUtils;->e(Landroid/view/View;)V
+
+    :cond_hide_act
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_ret_true
+
+    invoke-static {v1}, Lcom/blankj/utilcode/util/KeyboardUtils;->d(Landroid/app/Activity;)V
+
+    :cond_ret_true
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_ret_false
+    return v0
+.end method
+
 .method public static onSearchBackCommitted(Landroidx/fragment/app/Fragment;)V
     .registers 2
 
@@ -906,7 +1288,7 @@
 
     move-result-object p0
 
-    const/4 v0, 0x1
+    const/4 v0, 0x0
 
     invoke-static {p0, v0}, Lapp/patches/ui/PredictiveBackHelper;->resetViewPreview(Landroid/view/View;Z)V
 
@@ -1146,10 +1528,17 @@
 
     invoke-virtual {v0, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 141
-    xor-int/lit8 p0, p2, 0x1
+    sget-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IS_HOT:Ljava/util/WeakHashMap;
 
-    invoke-virtual {p1, p0}, Landroidx/activity/u;->setEnabled(Z)V
+    invoke-static {p2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    invoke-virtual {v0, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {p0}, Lapp/patches/ui/PredictiveBackHelper;->attachSearchImeObserver(Landroidx/fragment/app/Fragment;)V
+
+    invoke-static {p0}, Lapp/patches/ui/PredictiveBackHelper;->refreshSearchImeState(Landroidx/fragment/app/Fragment;)V
 
     .line 142
     return-void
@@ -1434,7 +1823,7 @@
 .end method
 
 .method public static syncSearchState(Landroidx/fragment/app/Fragment;Z)V
-    .registers 3
+    .registers 4
 
     .line 145
     if-nez p0, :cond_3
@@ -1443,39 +1832,17 @@
 
     .line 146
     :cond_3
-    sget-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_CALLBACKS:Ljava/util/WeakHashMap;
+    sget-object v0, Lapp/patches/ui/PredictiveBackHelper;->SEARCH_IS_HOT:Ljava/util/WeakHashMap;
 
-    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-object p0
+    move-result-object v1
 
-    check-cast p0, Ljava/lang/ref/WeakReference;
+    invoke-virtual {v0, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 147
-    if-eqz p0, :cond_20
+    invoke-static {p0}, Lapp/patches/ui/PredictiveBackHelper;->attachSearchImeObserver(Landroidx/fragment/app/Fragment;)V
 
-    .line 148
-    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    invoke-static {p0}, Lapp/patches/ui/PredictiveBackHelper;->refreshSearchImeState(Landroidx/fragment/app/Fragment;)V
 
-    move-result-object p0
-
-    check-cast p0, Landroidx/activity/u;
-
-    .line 149
-    if-eqz p0, :cond_20
-
-    invoke-virtual {p0}, Landroidx/activity/u;->isEnabled()Z
-
-    move-result v0
-
-    if-ne v0, p1, :cond_20
-
-    .line 150
-    xor-int/lit8 p1, p1, 0x1
-
-    invoke-virtual {p0, p1}, Landroidx/activity/u;->setEnabled(Z)V
-
-    .line 153
-    :cond_20
     return-void
 .end method

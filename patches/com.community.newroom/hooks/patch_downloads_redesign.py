@@ -201,14 +201,17 @@ FRAGMENT_FILE_MANAGER_XML = """<?xml version="1.0" encoding="utf-8"?>
                 android:paddingBottom="8.0dp">
 
                 <com.tn.lib.widget.TnTextView
-                    style="@style/style_import_text"
                     android:layout_width="0.0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1.0"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="start|center_vertical"
                     android:includeFontPadding="false"
+                    android:letterSpacing="-0.02"
                     android:text="@string/str_downloads"
                     android:textColor="#fff5f5f7"
-                    android:textSize="19.0sp" />
+                    android:textSize="22.0sp"
+                    android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@id/tv_available_size"
@@ -255,18 +258,20 @@ LAYOUT_DOWNLOADING_TITLE_XML = """<?xml version="1.0" encoding="utf-8"?>
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@id/tv_title"
-        style="@style/style_import_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8.0dp"
         android:ellipsize="end"
-        android:gravity="start"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="start|center_vertical"
         android:includeFontPadding="false"
+        android:letterSpacing="-0.02"
         android:maxLines="1"
         android:text="@string/str_downloading_title"
         android:textAlignment="viewStart"
         android:textColor="#fff5f5f7"
-        android:textSize="19.0sp"
+        android:textSize="22.0sp"
+        android:textStyle="bold"
         app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/miku_dl_count_badge"
