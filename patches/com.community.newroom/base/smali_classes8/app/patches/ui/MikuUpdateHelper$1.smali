@@ -54,6 +54,239 @@
     return-void
 .end method
 
+.method private tryFetchRedirectTag(Ljava/lang/String;)I
+    .locals 8
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    :try_start_0
+    new-instance v2, Ljava/net/URL;
+
+    invoke-direct {v2, p1}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/net/HttpURLConnection;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
+
+    :try_start_1
+    invoke-virtual {p1, v1}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
+
+    const-string v0, "HEAD"
+
+    invoke-virtual {p1, v0}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+
+    const/16 v0, 0xfa0
+
+    invoke-virtual {p1, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    invoke-virtual {p1, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    invoke-virtual {p1, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
+
+    const-string v0, "Cache-Control"
+
+    const-string v2, "no-cache"
+
+    invoke-virtual {p1, v0, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string v0, "User-Agent"
+
+    iget-object v2, p0, Lapp/patches/ui/MikuUpdateHelper$1;->val$localVer:Ljava/lang/String;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "Miku-Android/"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p1, v0, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v0
+
+    const/16 v2, 0x12c
+
+    if-lt v0, v2, :cond_2
+
+    const/16 v2, 0x190
+
+    if-ge v0, v2, :cond_2
+
+    const-string v0, "Location"
+
+    invoke-virtual {p1, v0}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_2
+
+    const-string v2, "/tag/"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
+
+    move-result v2
+
+    if-ltz v2, :cond_2
+
+    add-int/lit8 v2, v2, 0x5
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v2, "?"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v2
+
+    if-ltz v2, :cond_0
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_0
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->normalizeVersion(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_2
+
+    iget-object v3, p0, Lapp/patches/ui/MikuUpdateHelper$1;->val$sp:Landroid/content/SharedPreferences;
+
+    invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    const-string v4, "remote_ver"
+
+    invoke-interface {v3, v4, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    const-string v3, "remote_tag"
+
+    invoke-interface {v2, v3, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v2, "last_check_ms"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v3
+
+    invoke-interface {v0, v2, v3, v4}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v2, "cached_local_ver"
+
+    iget-object v3, p0, Lapp/patches/ui/MikuUpdateHelper$1;->val$localVer:Ljava/lang/String;
+
+    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v2, "cached_local_code"
+
+    iget-wide v3, p0, Lapp/patches/ui/MikuUpdateHelper$1;->val$localCode:J
+
+    invoke-interface {v0, v2, v3, v4}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v2, "etag"
+
+    invoke-interface {v0, v2}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    const/4 v0, 0x1
+
+    if-eqz p1, :cond_1
+
+    :try_start_2
+    invoke-virtual {p1}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    :catchall_0
+    :cond_1
+    return v0
+
+    :cond_2
+    if-eqz p1, :cond_3
+
+    :try_start_3
+    invoke-virtual {p1}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_3
+
+    goto :goto_0
+
+    :catchall_1
+    move-exception v0
+
+    move-object v0, p1
+
+    goto :goto_1
+
+    :catchall_2
+    move-exception p1
+
+    goto :goto_1
+
+    :catchall_3
+    :cond_3
+    :goto_0
+    return v1
+
+    :goto_1
+    if-eqz v0, :cond_4
+
+    :try_start_4
+    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_4
+
+    :catchall_4
+    :cond_4
+    return v1
+.end method
+
 .method private tryFetchUrl(Ljava/lang/String;Ljava/lang/String;Z)I
     .locals 11
 
@@ -509,14 +742,12 @@
 
     const/4 v0, 0x0
 
-    :try_start_0
-    const-string v1, "https://api.github.com/repos/naitiktuxx/miku-release/releases/latest"
-
-    iget-object v2, p0, Lapp/patches/ui/MikuUpdateHelper$1;->val$cachedEtag:Ljava/lang/String;
-
     const/4 v3, 0x1
 
-    invoke-direct {p0, v1, v2, v3}, Lapp/patches/ui/MikuUpdateHelper$1;->tryFetchUrl(Ljava/lang/String;Ljava/lang/String;Z)I
+    :try_start_0
+    const-string v1, "https://github.com/naitiktuxx/miku-release/releases/latest"
+
+    invoke-direct {p0, v1}, Lapp/patches/ui/MikuUpdateHelper$1;->tryFetchRedirectTag(Ljava/lang/String;)I
 
     move-result v1
 
@@ -549,21 +780,36 @@
     invoke-direct {p0, v1, v2, v0}, Lapp/patches/ui/MikuUpdateHelper$1;->tryFetchUrl(Ljava/lang/String;Ljava/lang/String;Z)I
 
     move-result v1
+
+    :cond_0
+    if-nez v1, :cond_1
+
+    const-string v1, "https://api.github.com/repos/naitiktuxx/miku-release/releases/latest"
+
+    iget-object v2, p0, Lapp/patches/ui/MikuUpdateHelper$1;->val$cachedEtag:Ljava/lang/String;
+
+    invoke-direct {p0, v1, v2, v3}, Lapp/patches/ui/MikuUpdateHelper$1;->tryFetchUrl(Ljava/lang/String;Ljava/lang/String;Z)I
+
+    move-result v1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    :cond_0
-    if-ne v1, v3, :cond_1
-
-    goto :goto_0
-
     :cond_1
-    move v3, v0
+    if-eq v1, v3, :cond_2
 
-    :goto_0
-    invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->-$$Nest$sfputsInFlight(Z)V
+    const/4 v2, 0x2
 
-    if-eqz v3, :cond_2
+    if-ne v1, v2, :cond_3
+
+    :cond_2
+    move v0, v3
+
+    :cond_3
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Lapp/patches/ui/MikuUpdateHelper;->-$$Nest$sfputsInFlight(Z)V
+
+    if-eqz v0, :cond_4
 
     invoke-static {}, Lapp/patches/ui/MikuUpdateHelper;->-$$Nest$sfgetMAIN_HANDLER()Landroid/os/Handler;
 
@@ -575,7 +821,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    :cond_2
+    :cond_4
     return-void
 
     :catchall_0

@@ -2,18 +2,45 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Optional
 
 TARGET_VERSION_CODE = "90020130"
-TARGET_VERSION_NAME = "2.2.1"
+TARGET_VERSION_NAME = "2.3.0"
 
 UNIVERSAL_VERSION_CODE_BASE = 900_000_000
 UNIVERSAL_EPOCH_2026_SEC = 1_767_225_600  # 2026-01-01T00:00:00Z
 MAX_ANDROID_VERSION_CODE = 2_147_483_647
+LATEST_RELEASE_URL = "https://github.com/naitiktuxx/miku-release/releases/latest"
 METADATA_URL = "https://raw.githubusercontent.com/naitiktuxx/miku-release/metadata/latest.json"
 RELEASE_API_URL = "https://api.github.com/repos/naitiktuxx/miku-release/releases/latest"
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _parse_ver_tuple(ver_str: Optional[str]) -> tuple[int, ...]:
+    if not ver_str:
+        return ()
+    m = re.search(r"(\d+(?:\.\d+)+)", str(ver_str))
+    if not m:
+        return ()
+    try:
+        return tuple(int(part) for part in m.group(1).split("."))
+    except ValueError:
+        return ()
+
+
+def _pick_newer_version(ver_a: Optional[str], ver_b: Optional[str]) -> Optional[str]:
+    ta = _parse_ver_tuple(ver_a)
+    tb = _parse_ver_tuple(ver_b)
+    if ta and tb:
+        return ver_a if ta >= tb else ver_b
+    return ver_a if ta else (ver_b if tb else None)
 
 
 def _compute_time_version_code(build_number_offset: int = 0) -> int:
@@ -23,13 +50,45 @@ def _compute_time_version_code(build_number_offset: int = 0) -> int:
     return min(code, MAX_ANDROID_VERSION_CODE)
 
 
+def _fetch_redirect_version_name(timeout: float = 2.5) -> Optional[str]:
+    """Fetch the latest release tag via HEAD redirect (0-second CDN cache lag, no JSON API limit)."""
+    opener = urllib.request.build_opener(_NoRedirectHandler())
+    req = urllib.request.Request(
+        LATEST_RELEASE_URL,
+        method="HEAD",
+        headers={"User-Agent": "MikuPatches-Local", "Cache-Control": "no-cache"},
+    )
+    location = ""
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            if resp is not None:
+                headers = getattr(resp, "headers", None)
+                if headers is not None:
+                    location = headers.get("Location") or ""
+                if not location and hasattr(resp, "geturl"):
+                    location = resp.geturl() or ""
+    except urllib.error.HTTPError as err:
+        if err.headers is not None:
+            location = err.headers.get("Location") or ""
+    except Exception:
+        return None
+
+    m = re.search(r"/tag/v?(\d+(?:\.\d+)+)", location)
+    return m.group(1) if m else None
+
+
 def _fetch_latest_release_info(timeout: float = 2.5) -> tuple[Optional[str], Optional[int]]:
     """Best-effort fetch of latest miku-release (versionName, versionCode) for local builds."""
     for flag in ("MIKU_OFFLINE", "MIKU_SKIP_VERSION_SYNC"):
         if os.environ.get(flag, "").strip().lower() in ("1", "true", "yes"):
             return None, None
 
-    # 1. Try rate-limit-free metadata/latest.json first
+    # 1. Zero-lag HEAD redirect on /releases/latest gives exact latest tag immediately
+    redirect_ver = _fetch_redirect_version_name(timeout=timeout)
+    meta_ver: Optional[str] = None
+    remote_code: Optional[int] = None
+
+    # 2. Fetch rate-limit-free metadata/latest.json for version_code (and fallback version)
     try:
         req = urllib.request.Request(
             f"{METADATA_URL}?t={int(time.time())}",
@@ -38,53 +97,53 @@ def _fetch_latest_release_info(timeout: float = 2.5) -> tuple[Optional[str], Opt
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         if isinstance(data, dict):
-            ver_name = None
             for raw in (data.get("version") or "", data.get("tag_name") or "", data.get("name") or ""):
                 m = re.search(r"(\d+(?:\.\d+)+)", str(raw))
                 if m:
-                    ver_name = m.group(1)
+                    meta_ver = m.group(1)
                     break
-            remote_code = None
             raw_code = str(data.get("version_code") or "").strip()
             if raw_code.isdigit() and 0 < int(raw_code) <= MAX_ANDROID_VERSION_CODE:
                 remote_code = int(raw_code)
-            if ver_name or remote_code:
-                return ver_name, remote_code
     except Exception:
         pass
 
-    # 2. Fallback to GitHub Releases API
-    try:
-        req = urllib.request.Request(
-            RELEASE_API_URL,
-            headers={
-                "Accept": "application/vnd.github+json",
-                "User-Agent": "MikuPatches-Local",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        if not isinstance(data, dict) or data.get("draft"):
-            return None, None
+    best_ver = _pick_newer_version(redirect_ver, meta_ver)
 
-        ver_name = None
-        for raw in (data.get("tag_name") or "", data.get("name") or ""):
-            m = re.search(r"(\d+(?:\.\d+)+)", str(raw))
-            if m:
-                ver_name = m.group(1)
-                break
+    # 3. Query GitHub Releases API only if we still lack version/code or metadata lagged behind redirect
+    need_api = best_ver is None or remote_code is None or (
+        redirect_ver is not None and meta_ver is not None and redirect_ver != meta_ver
+    )
+    if need_api:
+        try:
+            req = urllib.request.Request(
+                RELEASE_API_URL,
+                headers={
+                    "Accept": "application/vnd.github+json",
+                    "User-Agent": "MikuPatches-Local",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if isinstance(data, dict) and not data.get("draft"):
+                api_ver = None
+                for raw in (data.get("tag_name") or "", data.get("name") or ""):
+                    m = re.search(r"(\d+(?:\.\d+)+)", str(raw))
+                    if m:
+                        api_ver = m.group(1)
+                        break
+                best_ver = _pick_newer_version(best_ver, api_ver)
 
-        remote_code = None
-        body = str(data.get("body") or "")
-        mc = re.search(r"Version code:\s*`?(\d+)`?", body, re.IGNORECASE)
-        if mc:
-            parsed = int(mc.group(1))
-            if 0 < parsed <= MAX_ANDROID_VERSION_CODE:
-                remote_code = parsed
+                body = str(data.get("body") or "")
+                mc = re.search(r"Version code:\s*`?(\d+)`?", body, re.IGNORECASE)
+                if mc:
+                    parsed = int(mc.group(1))
+                    if 0 < parsed <= MAX_ANDROID_VERSION_CODE:
+                        remote_code = max(remote_code or 0, parsed)
+        except Exception:
+            pass
 
-        return ver_name, remote_code
-    except Exception:
-        return None, None
+    return best_ver, remote_code
 
 
 def resolve_target_version() -> tuple[str, str]:

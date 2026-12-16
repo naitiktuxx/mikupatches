@@ -2954,16 +2954,16 @@ OFFLINE_DEVICE_99      offline
                 active_status={"set_local_app_version": True},
             )
             pkg, ver_name, ver_code = ApktoolRunner.parse_package_and_version(dir_on)
-            self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "2.2.1", "90020130"))
+            self.assertEqual((pkg, ver_name, ver_code), ("com.community.newroom", "2.3.0", "90020130"))
             with open(os.path.join(dir_on, "apktool.yml"), "r", encoding="utf-8") as f:
                 yml = f.read()
             self.assertEqual(yml.count("versionInfo:"), 1)
             self.assertIn("  versionCode: 90020130\n", yml)
-            self.assertIn("  versionName: 2.2.1\n", yml)
+            self.assertIn("  versionName: 2.3.0\n", yml)
             with open(os.path.join(dir_on, "AndroidManifest.xml"), "r", encoding="utf-8") as f:
                 xml = f.read()
             self.assertIn('android:versionCode="90020130"', xml)
-            self.assertIn('android:versionName="2.2.1"', xml)
+            self.assertIn('android:versionName="2.3.0"', xml)
             self.assertFalse(os.path.exists(os.path.join(dir_on, "smali_classes5/com/transsion/core/utils/a.smali")))
 
             # Idempotent re-apply keeps single versionInfo block
@@ -3007,7 +3007,7 @@ OFFLINE_DEVICE_99      offline
                 },
             )
             _, comb_name, comb_code = ApktoolRunner.parse_package_and_version(dir_comb)
-            self.assertEqual((comb_name, comb_code), ("2.2.1", "90020130"))
+            self.assertEqual((comb_name, comb_code), ("2.3.0", "90020130"))
             with open(os.path.join(dir_comb, "AndroidManifest.xml"), "rb") as f:
                 self.assertEqual(f.read(), b"\x03\x00\x08\x00binary")
             with open(os.path.join(dir_comb, "smali_classes2/com/blankj/utilcode/util/c.smali"), "r", encoding="utf-8") as f:
@@ -3030,12 +3030,12 @@ OFFLINE_DEVICE_99      offline
                 active_status={"set_local_app_version": True},
             )
             _, ci_name, ci_code = ApktoolRunner.parse_package_and_version(dir_ci)
-            self.assertEqual(ci_name, "2.2.1")
+            self.assertEqual(ci_name, "2.3.0")
             self.assertGreaterEqual(int(ci_code), 900_000_000)
             self.assertLessEqual(int(ci_code), 2_147_483_647)
 
-            # Mock online release sync ensuring local build >= remote versionCode + 1 and synced versionName
-            import importlib.util, unittest.mock
+            # Mock online release sync ensuring local build >= remote versionCode and synced versionName
+            import email.message, importlib.util, io, json, unittest.mock, urllib.error
             hook_spec = importlib.util.spec_from_file_location(
                 "patch_local_app_version_mod",
                 os.path.join(
@@ -3053,6 +3053,35 @@ OFFLINE_DEVICE_99      offline
                 resolved_code, resolved_name = hook_mod.resolve_target_version()
             self.assertEqual(resolved_name, "2.2.0")
             self.assertGreaterEqual(int(resolved_code), 950_000_000)
+
+            # Verify HEAD redirect tag extraction and preference over stale metadata JSON
+            hdrs = email.message.Message()
+            hdrs["Location"] = "https://github.com/naitiktuxx/miku-release/releases/tag/v2.3.2"
+            redirect_err = urllib.error.HTTPError(
+                hook_mod.LATEST_RELEASE_URL, 302, "Found", hdrs, None
+            )
+            fake_opener = unittest.mock.MagicMock()
+            fake_opener.open.side_effect = redirect_err
+            with unittest.mock.patch.object(hook_mod.urllib.request, "build_opener", return_value=fake_opener):
+                self.assertEqual(hook_mod._fetch_redirect_version_name(), "2.3.2")
+
+            class _FakeResp(io.BytesIO):
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    return False
+
+            def _fake_urlopen(req, timeout=2.5):
+                url = getattr(req, "full_url", str(req))
+                if "raw.githubusercontent.com" in url:
+                    return _FakeResp(json.dumps({"version": "2.3.0", "version_code": 903020076}).encode("utf-8"))
+                raise urllib.error.HTTPError(url, 403, "rate limit", email.message.Message(), None)
+
+            with unittest.mock.patch.object(hook_mod, "_fetch_redirect_version_name", return_value="2.3.1"):
+                with unittest.mock.patch.object(hook_mod.urllib.request, "urlopen", side_effect=_fake_urlopen):
+                    synced_name, synced_code = hook_mod._fetch_latest_release_info()
+            self.assertEqual(synced_name, "2.3.1")
+            self.assertEqual(synced_code, 903020076)
         finally:
             for k, v in (
                 ("MIKU_OFFLINE", prev_offline),
@@ -3065,14 +3094,22 @@ OFFLINE_DEVICE_99      offline
                 else:
                     os.environ[k] = v
 
-        update_smali_path = os.path.join(
+        ui_dir = os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "patches/com.community.newroom/base/smali_classes8/app/patches/ui/MikuUpdateHelper.smali",
+            "patches/com.community.newroom/base/smali_classes8/app/patches/ui",
         )
-        with open(update_smali_path, "r", encoding="utf-8") as f:
+        with open(os.path.join(ui_dir, "MikuUpdateHelper.smali"), "r", encoding="utf-8") as f:
             update_smali = f.read()
-        self.assertIn("if-gtz p1, :cond_7", update_smali)
-        self.assertIn("if-gtz p0, :cond_5", update_smali)
+        self.assertIn("compareDottedVersions(Ljava/lang/String;Ljava/lang/String;)I", update_smali)
+        self.assertIn("parseVersionSegment(Ljava/lang/String;)J", update_smali)
+        self.assertIn("if-lez p0, :cond_2", update_smali)
+        self.assertIn('"cached_local_ver"', update_smali)
+        self.assertIn('"cached_local_code"', update_smali)
+        with open(os.path.join(ui_dir, "MikuUpdateHelper$1.smali"), "r", encoding="utf-8") as f:
+            worker_smali = f.read()
+        self.assertIn("tryFetchRedirectTag(Ljava/lang/String;)I", worker_smali)
+        self.assertIn("https://github.com/naitiktuxx/miku-release/releases/latest", worker_smali)
+        self.assertIn('"HEAD"', worker_smali)
 
     def test_modern_ranking_blur_header(self):
         profile = AppManager.find_app_profile("com.community.newroom")
