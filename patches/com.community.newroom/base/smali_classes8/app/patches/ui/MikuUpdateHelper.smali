@@ -688,7 +688,7 @@
     .line 168
     cmp-long p0, v7, v2
 
-    if-eqz p0, :cond_5
+    if-gtz p0, :cond_5
 
     .line 169
     return v6
@@ -767,7 +767,7 @@
 
     cmp-long p1, p1, v2
 
-    if-eqz p1, :cond_7
+    if-gtz p1, :cond_7
 
     .line 188
     return v6

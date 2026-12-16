@@ -2905,6 +2905,51 @@ OFFLINE_DEVICE_99      offline
         with open(os.path.join(dir_comb, "smali_classes4/pg/b.smali"), "r", encoding="utf-8") as f:
             self.assertIn('"4.0.04.1127.03"', f.read())
 
+        # Case 4: CI build number auto-increments versionCode without changing versionName
+        dir_ci = os.path.join(self.temp_dir, "local_version_ci")
+        os.makedirs(dir_ci, exist_ok=True)
+        with open(os.path.join(dir_ci, "apktool.yml"), "w", encoding="utf-8") as f:
+            f.write("version: 3.0.3\nversionInfo:\n  versionCode: 90020128\n  versionName: 4.0.02.0903.02\n")
+        prev_build = os.environ.get("MIKU_BUILD_NUMBER")
+        prev_code = os.environ.get("MIKU_VERSION_CODE")
+        try:
+            os.environ["MIKU_BUILD_NUMBER"] = "24"
+            os.environ.pop("MIKU_VERSION_CODE", None)
+            PatchEngine.apply_patches(
+                decompiled_dir=dir_ci,
+                app_profile=profile,
+                active_status={"set_local_app_version": True},
+            )
+            _, ci_name, ci_code = ApktoolRunner.parse_package_and_version(dir_ci)
+            self.assertEqual((ci_name, ci_code), ("2.0", "90020154"))
+
+            os.environ["MIKU_VERSION_CODE"] = "90020999"
+            PatchEngine.apply_patches(
+                decompiled_dir=dir_ci,
+                app_profile=profile,
+                active_status={"set_local_app_version": True},
+            )
+            _, ov_name, ov_code = ApktoolRunner.parse_package_and_version(dir_ci)
+            self.assertEqual((ov_name, ov_code), ("2.0", "90020999"))
+        finally:
+            if prev_build is None:
+                os.environ.pop("MIKU_BUILD_NUMBER", None)
+            else:
+                os.environ["MIKU_BUILD_NUMBER"] = prev_build
+            if prev_code is None:
+                os.environ.pop("MIKU_VERSION_CODE", None)
+            else:
+                os.environ["MIKU_VERSION_CODE"] = prev_code
+
+        update_smali_path = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "patches/com.community.newroom/base/smali_classes8/app/patches/ui/MikuUpdateHelper.smali",
+        )
+        with open(update_smali_path, "r", encoding="utf-8") as f:
+            update_smali = f.read()
+        self.assertIn("if-gtz p1, :cond_7", update_smali)
+        self.assertIn("if-gtz p0, :cond_5", update_smali)
+
     def test_modern_ranking_blur_header(self):
         profile = AppManager.find_app_profile("com.community.newroom")
         self.assertIsNotNone(profile)
