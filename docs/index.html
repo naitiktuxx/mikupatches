@@ -530,7 +530,16 @@
       const SUPABASE_URL = 'https://biarqohhtajhgnoygtfp.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_Or1necOzytCqtagTaLtL8A_csdTWuJt';
       const ENDPOINT = `${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/mikupatches_events`;
-
+            const VISITOR_KEY = 'miku_vid';
+      let visitorId = null;
+      try {
+        visitorId = localStorage.getItem(VISITOR_KEY);
+        if (!visitorId) {
+          visitorId = (crypto.randomUUID && crypto.randomUUID()) ||
+            `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+          localStorage.setItem(VISITOR_KEY, visitorId);
+        }
+      } catch (_) {}
       function detectOS() {
         const ua = navigator.userAgent || '';
         if (/android/i.test(ua)) return 'Android';
@@ -574,6 +583,7 @@
               event_type: eventType,
               os: detectOS(),
               browser: detectBrowser(),
+              visitor_id: visitorId,
             }),
             keepalive: true,
           }).catch(() => {});
