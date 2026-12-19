@@ -525,5 +525,81 @@
       });
     })();
   </script>
+    <script>
+    (function initSupabaseEvents() {
+      const SUPABASE_URL = 'https://biarqohhtajhgnoygtfp.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_Or1necOzytCqtagTaLtL8A_csdTWuJt';
+      const ENDPOINT = `${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/mikupatches_events`;
+
+      function detectOS() {
+        const ua = navigator.userAgent || '';
+        if (/android/i.test(ua)) return 'Android';
+        if (/iphone|ipad|ipod/i.test(ua)) return 'iOS';
+        if (/windows/i.test(ua)) return 'Windows';
+        if (/macintosh|mac os x/i.test(ua)) return 'macOS';
+        if (/linux/i.test(ua)) return 'Linux';
+        return 'Other';
+      }
+
+      function detectBrowser() {
+        const ua = navigator.userAgent || '';
+        if (/edg\//i.test(ua)) return 'Edge';
+        if (/opr\/|opera/i.test(ua)) return 'Opera';
+        if (/firefox|fxios/i.test(ua)) return 'Firefox';
+        if (/crios|chrome|chromium/i.test(ua)) return 'Chrome';
+        if (/safari/i.test(ua)) return 'Safari';
+        return 'Other';
+      }
+
+      function trackEvent(eventType) {
+        if (
+          !SUPABASE_URL ||
+          !SUPABASE_ANON_KEY ||
+          SUPABASE_URL.startsWith('YOUR_') ||
+          SUPABASE_ANON_KEY.startsWith('YOUR_')
+        ) {
+          return;
+        }
+
+        try {
+          fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              Prefer: 'return=minimal',
+            },
+            body: JSON.stringify({
+              event_type: eventType,
+              os: detectOS(),
+              browser: detectBrowser(),
+            }),
+            keepalive: true,
+          }).catch(() => {});
+        } catch (_) {}
+      }
+
+      trackEvent('page_view');
+
+      const downloadBtn = document.getElementById('download-btn');
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', () => trackEvent('download_click'));
+      }
+
+      const dockMap = [
+        { selector: 'a[href="https://github.com/naitiktuxx/mikupatches"]', event: 'patches_repo_click' },
+        { selector: 'a[href="https://github.com/naitiktuxx/miku-release"]', event: 'release_repo_click' },
+        { selector: 'a[href="https://github.com/naitiktuxx/miku-release/releases"]', event: 'releases_click' },
+      ];
+
+      dockMap.forEach(({ selector, event }) => {
+        const el = document.querySelector(selector);
+        if (el) {
+          el.addEventListener('click', () => trackEvent(event));
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
