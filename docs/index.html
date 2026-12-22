@@ -542,20 +542,39 @@
       } catch (_) {}
       function detectOS() {
         const ua = navigator.userAgent || '';
-        if (/android/i.test(ua)) return 'Android';
-        if (/iphone|ipad|ipod/i.test(ua)) return 'iOS';
-        if (/windows/i.test(ua)) return 'Windows';
-        if (/macintosh|mac os x/i.test(ua)) return 'macOS';
-        if (/linux/i.test(ua)) return 'Linux';
+        const touch = navigator.maxTouchPoints || 0;
+        const chPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || '';
+        if (/ipad/i.test(ua)) return 'iPadOS';
+        if (/iphone|ipod/i.test(ua)) return 'iOS';
+        if ((/macintosh/i.test(ua) || chPlatform === 'macOS') && touch > 1) return 'iPadOS';
+        if (/android/i.test(ua) || chPlatform === 'Android') {
+          return /tablet|sm-t|gt-p|gt-n/i.test(ua) || !/mobile/i.test(ua) ? 'Android Tablet' : 'Android';
+        }
+        if (/\bcros\b/i.test(ua) || chPlatform === 'Chrome OS' || chPlatform === 'ChromeOS') return 'ChromeOS';
+        if (/windows/i.test(ua) || chPlatform === 'Windows') return 'Windows';
+        if (/macintosh|mac os x/i.test(ua) || chPlatform === 'macOS') return 'macOS';
+        if (/linux|x11/i.test(ua) || chPlatform === 'Linux') return 'Linux';
         return 'Other';
       }
 
       function detectBrowser() {
         const ua = navigator.userAgent || '';
-        if (/edg\//i.test(ua)) return 'Edge';
-        if (/opr\/|opera/i.test(ua)) return 'Opera';
+        const brands = (navigator.userAgentData && Array.isArray(navigator.userAgentData.brands))
+          ? navigator.userAgentData.brands.map(b => b.brand).join(' ')
+          : '';
+        if (/edg\/|edga\/|edgios\//i.test(ua) || /Microsoft Edge/i.test(brands)) return 'Edge';
+        if (/opr\/|opios\/|opera/i.test(ua) || /Opera/i.test(brands)) return 'Opera';
+        if (/samsungbrowser/i.test(ua) || /Samsung Internet/i.test(brands)) return 'Samsung Internet';
+        if (/brave/i.test(ua) || /Brave/i.test(brands) || (navigator.brave && typeof navigator.brave.isBrave === 'function')) return 'Brave';
+        if (/vivaldi/i.test(ua) || /Vivaldi/i.test(brands)) return 'Vivaldi';
+        if (/duckduckgo|ddg\//i.test(ua)) return 'DuckDuckGo';
+        if (/miuibrowser/i.test(ua)) return 'MIUI Browser';
+        if (/huaweibrowser|hbpc/i.test(ua)) return 'Huawei Browser';
+        if (/ucbrowser/i.test(ua)) return 'UC Browser';
+        if (/yabrowser/i.test(ua)) return 'Yandex';
         if (/firefox|fxios/i.test(ua)) return 'Firefox';
-        if (/crios|chrome|chromium/i.test(ua)) return 'Chrome';
+        if (/gsa\//i.test(ua)) return 'Google App';
+        if (/crios|chrome|chromium/i.test(ua) || /Google Chrome|Chromium/i.test(brands)) return 'Chrome';
         if (/safari/i.test(ua)) return 'Safari';
         return 'Other';
       }
