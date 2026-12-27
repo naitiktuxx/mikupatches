@@ -400,16 +400,10 @@
     iget-object v6, v2, Lapp/patches/ui/MeUiHelper$WatchlistViewHolder;->card:Landroid/view/View;
 
     .line 1663
-    if-eqz v7, :cond_5
+    invoke-static {v8}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
 
-    const/high16 v9, -0x1000000
+    move-result v9
 
-    goto :goto_2
-
-    :cond_5
-    const v9, -0xedede8
-
-    :goto_2
     invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v9

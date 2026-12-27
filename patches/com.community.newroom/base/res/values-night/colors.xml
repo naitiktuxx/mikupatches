@@ -145,6 +145,7 @@
     <color name="mini_bottom_dialog_bg_telegram_press">#ff40b1e0</color>
     <color name="mini_bottom_dialog_bg_whatsapp_press">#ff40d25d</color>
     <color name="mini_bottom_dialog_item_btn_bg">#99333640</color>
+    <color name="miku_card_bg">#ff0f0f0f</color>
     <color name="mini_color_bg_01">#ff181818</color>
     <color name="mini_color_bg_02">#ff181818</color>
     <color name="mini_color_black_white">@color/mini_color_title_text</color>

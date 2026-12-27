@@ -84,7 +84,11 @@
     .line 1453
     iget-object p1, p0, Lapp/patches/ui/PermissionsHelper$CardSegmentDrawable;->mFillPaint:Landroid/graphics/Paint;
 
-    const p2, 0x12ffffff
+    const/4 p2, 0x0
+
+    invoke-static {p2}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
+
+    move-result p2
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 

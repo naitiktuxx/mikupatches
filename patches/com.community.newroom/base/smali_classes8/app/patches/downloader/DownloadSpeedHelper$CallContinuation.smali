@@ -12,7 +12,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x1a
+    accessFlags = 0x18
     name = "CallContinuation"
 .end annotation
 
@@ -50,13 +50,13 @@
         }
     .end annotation
 
-    .line 86
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 87
+    .line 58
     iput-object p1, p0, Lapp/patches/downloader/DownloadSpeedHelper$CallContinuation;->future:Ljava/util/concurrent/CompletableFuture;
 
-    .line 88
+    .line 59
     return-void
 .end method
 
@@ -65,7 +65,7 @@
 .method public getContext()Lkotlin/coroutines/CoroutineContext;
     .locals 1
 
-    .line 92
+    .line 63
     sget-object v0, Lkotlin/coroutines/EmptyCoroutineContext;->INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
 
     return-object v0
@@ -74,11 +74,11 @@
 .method public resumeWith(Ljava/lang/Object;)V
     .locals 1
 
-    .line 97
+    .line 68
     iget-object v0, p0, Lapp/patches/downloader/DownloadSpeedHelper$CallContinuation;->future:Ljava/util/concurrent/CompletableFuture;
 
     invoke-virtual {v0, p1}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
 
-    .line 98
+    .line 69
     return-void
 .end method

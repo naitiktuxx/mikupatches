@@ -4,7 +4,7 @@
     android:id="@id/root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#ff16161d"
+    android:background="@color/miku_card_bg"
     android:foreground="@drawable/bg_filter_poster_card_border"
     android:paddingBottom="8.0dp"
     app:cornerRadius="12.0dp">

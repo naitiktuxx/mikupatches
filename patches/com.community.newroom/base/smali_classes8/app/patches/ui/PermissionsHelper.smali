@@ -379,6 +379,8 @@
     .line 1206
     :cond_6
     :goto_1
+    invoke-static {p0}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
+
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0

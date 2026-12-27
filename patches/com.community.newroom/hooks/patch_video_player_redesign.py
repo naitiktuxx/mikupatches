@@ -290,7 +290,7 @@ ADAPTER_RESOURCE_COLLECTION_XML = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 MOVIE_DETAIL_FOR_YOU_ITEM_XML = """<?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView android:id="@id/item" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="@drawable/bg_home_feed_card_border" android:layout_marginStart="2.0dp" android:layout_marginEnd="2.0dp" app:cardBackgroundColor="#FF16161D" app:cardCornerRadius="10.0dp" app:cardElevation="0.0dp"
+<androidx.cardview.widget.CardView android:id="@id/item" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="@drawable/bg_home_feed_card_border" android:layout_marginStart="2.0dp" android:layout_marginEnd="2.0dp" app:cardBackgroundColor="@color/miku_card_bg" app:cardCornerRadius="10.0dp" app:cardElevation="0.0dp"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
         <com.google.android.material.imageview.ShapeableImageView android:id="@id/iv_stills" android:layout_width="0.0dp" android:layout_height="0.0dp" android:scaleType="centerCrop" app:layout_constraintDimensionRatio="h,16:9" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />

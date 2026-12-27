@@ -15,7 +15,7 @@
 
 
 # static fields
-.field private static final COLOR_CARD_BG:I = 0x12ffffff
+.field private static final COLOR_CARD_BG:I = -0xf0f0f1
 
 .field private static final COLOR_CARD_BORDER:I = 0x16ffffff
 
@@ -1218,7 +1218,9 @@
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     .line 445
-    const v9, 0x12ffffff
+    invoke-static {v1}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
+
+    move-result v9
 
     invoke-virtual {v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
@@ -1568,7 +1570,9 @@
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     .line 695
-    const v3, 0x12ffffff
+    invoke-static {p0}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
+
+    move-result v3
 
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 

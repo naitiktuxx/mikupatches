@@ -31,6 +31,8 @@
     .end annotation
 .end field
 
+.field private static volatile sCachedCardBg:I
+
 .field private static volatile sCachedEnabled:Ljava/lang/Boolean;
 
 .field private static final sHookedDecorViews:Ljava/util/Set;
@@ -2362,6 +2364,60 @@
     :cond_2d
     :goto_2d
     const p0, -0xf4f4f1
+
+    return p0
+.end method
+
+.method public static resolveCardBgColor(Landroid/content/Context;)I
+    .registers 5
+
+    sget v0, Lapp/patches/ui/OledModeHelper;->sCachedCardBg:I
+
+    if-eqz v0, :cond_5
+
+    return v0
+
+    :cond_5
+    if-eqz p0, :cond_2c
+
+    :try_start_7
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const-string v1, "miku_card_bg"
+
+    const-string v2, "color"
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_2c
+
+    invoke-virtual {p0}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object p0
+
+    invoke-virtual {v0, v1, p0}, Landroid/content/res/Resources;->getColor(ILandroid/content/res/Resources$Theme;)I
+
+    move-result p0
+
+    sput p0, Lapp/patches/ui/OledModeHelper;->sCachedCardBg:I
+    :try_end_29
+    .catchall {:try_start_7 .. :try_end_29} :catchall_2b
+
+    return p0
+
+    :catchall_2b
+    move-exception p0
+
+    :cond_2c
+    const p0, -0xf0f0f1
 
     return p0
 .end method

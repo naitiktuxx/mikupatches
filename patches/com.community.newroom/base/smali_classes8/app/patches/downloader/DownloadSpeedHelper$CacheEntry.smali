@@ -9,7 +9,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x1a
+    accessFlags = 0x18
     name = "CacheEntry"
 .end annotation
 
@@ -25,31 +25,36 @@
     .end annotation
 .end field
 
-.field final timestampMs:J
+.field final expiresAtMs:J
+
+.field final fetchedAtMs:J
 
 
 # direct methods
-.method constructor <init>(Lcom/tn/lib/net/bean/BaseDto;J)V
+.method constructor <init>(Lcom/tn/lib/net/bean/BaseDto;JJ)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Lcom/tn/lib/net/bean/BaseDto<",
             "Lcom/transsnet/downloader/bean/DownloadListBean;",
-            ">;J)V"
+            ">;JJ)V"
         }
     .end annotation
 
-    .line 114
+    .line 43
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 115
+    .line 44
     iput-object p1, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
 
-    .line 116
-    iput-wide p2, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->timestampMs:J
+    .line 45
+    iput-wide p2, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->fetchedAtMs:J
 
-    .line 117
+    .line 46
+    iput-wide p4, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->expiresAtMs:J
+
+    .line 47
     return-void
 .end method
 
@@ -58,24 +63,28 @@
 .method isExpired(J)Z
     .locals 2
 
-    .line 120
-    iget-wide v0, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->timestampMs:J
+    .line 50
+    iget-object v0, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->dto:Lcom/tn/lib/net/bean/BaseDto;
 
-    sub-long/2addr p1, v0
+    if-eqz v0, :cond_1
 
-    const-wide/32 v0, 0x493e0
+    iget-wide v0, p0, Lapp/patches/downloader/DownloadSpeedHelper$CacheEntry;->expiresAtMs:J
 
     cmp-long p1, p1, v0
 
-    if-lez p1, :cond_0
-
-    const/4 p1, 0x1
+    if-ltz p1, :cond_0
 
     goto :goto_0
 
     :cond_0
     const/4 p1, 0x0
 
+    goto :goto_1
+
+    :cond_1
     :goto_0
+    const/4 p1, 0x1
+
+    :goto_1
     return p1
 .end method

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.transsion.baseui.widget.RoundedConstraintLayout android:background="#ff16161d" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="@drawable/bg_filter_poster_card_border" app:cornerRadius="12.0dp"
+<com.transsion.baseui.widget.RoundedConstraintLayout android:background="@color/miku_card_bg" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="@drawable/bg_filter_poster_card_border" app:cornerRadius="12.0dp"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <com.google.android.material.imageview.ShapeableImageView android:id="@id/iv_cover" android:layout_width="match_parent" android:layout_height="149.0dp" android:scaleType="centerCrop" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <com.transsion.shorttv.base.widget.CornerTextView android:id="@id/tv_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="5.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />

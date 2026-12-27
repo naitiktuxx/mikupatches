@@ -2,5 +2,5 @@
 <shape android:shape="rectangle"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <corners android:radius="14.0dp" />
-    <solid android:color="#ff16161d" />
+    <solid android:color="@color/miku_card_bg" />
 </shape>

@@ -1,0 +1,14471 @@
+.class public final Lapp/patches/downloader/DownloadSheetController;
+.super Ljava/lang/Object;
+.source "DownloadSheetController.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lapp/patches/downloader/DownloadSheetController$FetchResult;,
+        Lapp/patches/downloader/DownloadSheetController$VariantData;,
+        Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;,
+        Lapp/patches/downloader/DownloadSheetController$SeasonSession;,
+        Lapp/patches/downloader/DownloadSheetController$FetchTask;,
+        Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+    }
+.end annotation
+
+
+# static fields
+.field private static final ACTIVE_VM_JOBS:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/String;",
+            "Lkotlinx/coroutines/t1;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final BACKOFF_UNTIL_MS:Ljava/util/concurrent/atomic/AtomicLong;
+
+.field private static final CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+.field private static final DETAIL_PATH_LOCKS:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/String;",
+            "Ljava/lang/Object;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final DOWNLOAD_RESOLVE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+.field private static final ERR_STREAK:Ljava/util/concurrent/atomic/AtomicInteger;
+
+.field private static final H5_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+.field private static final H5_QUEUE:Ljava/util/concurrent/PriorityBlockingQueue;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/PriorityBlockingQueue<",
+            "Ljava/lang/Runnable;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final H5_WORKERS:I = 0x4
+
+.field private static final INITIAL_H5_LOOKAHEAD:I = 0x8
+
+.field private static final LINK_EXPIRY_BUFFER_MS:J = 0xea60L
+
+.field private static final LINK_FALLBACK_TTL_MS:J = 0x2932e0L
+
+.field private static final MAIN:Landroid/os/Handler;
+
+.field private static final MANAGED_FRAGMENTS:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/Object;",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final MOVIE_FALLBACK_ATTEMPTED:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final PRIO_NEAR:I = 0x2
+
+.field private static final PRIO_PAGE:I = 0x3
+
+.field private static final PRIO_URGENT:I = 0x0
+
+.field private static final PRIO_VISIBLE:I = 0x1
+
+.field private static final RESOURCE_PAGE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+.field private static final SEASON_LIST_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/String;",
+            "Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final SEASON_OBSERVER_BOUND:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/Object;",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/String;",
+            "Lapp/patches/downloader/DownloadSheetController$SeasonSession;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public static final STATE_FAILED:I = 0x2
+
+.field public static final STATE_LOADING:I = 0x0
+
+.field public static final STATE_READY:I = 0x1
+
+.field private static final TAG:Ljava/lang/String; = "MikuDLDiag"
+
+.field private static final TASK_SEQ:Ljava/util/concurrent/atomic/AtomicLong;
+
+.field private static volatile activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+.field private static volatile activeFormatSizeListener:Lkotlin/jvm/functions/Function1;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lkotlin/jvm/functions/Function1<",
+            "Ljava/lang/String;",
+            "Lkotlin/Unit;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static volatile activeGroupBinding:Lpy/z;
+
+.field private static volatile activeGroupId:Ljava/lang/String;
+
+.field private static volatile activeLanguageKey:Ljava/lang/String;
+
+.field private static volatile activeLastPageFrom:Ljava/lang/String;
+
+.field private static volatile activeMainBinding:Lpy/a0;
+
+.field private static volatile activeOps:Ljava/lang/String;
+
+.field private static volatile activePageFrom:Ljava/lang/String;
+
+.field private static volatile activeRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+.field private static volatile activeResolution:I
+
+.field private static volatile activeRetryAction:Ljava/lang/Runnable;
+
+.field private static volatile activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+.field private static volatile activeSeason:I
+
+.field private static volatile activeSelectListener:Lkotlin/jvm/functions/Function2;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lkotlin/jvm/functions/Function2<",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;",
+            "Ljava/lang/Boolean;",
+            "Lkotlin/Unit;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static volatile activeSessionKey:Ljava/lang/String;
+
+.field private static volatile activeSubject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+.field private static volatile activeSubjectId:Ljava/lang/String;
+
+.field private static volatile lastRenderedTabResolutions:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static volatile lastRenderedTabSel:I
+
+.field private static final pendingChangedEps:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static volatile pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+.field private static volatile uiUpdateScheduled:Z
+
+.field private static volatile visibleEndIdx:I
+
+.field private static volatile visibleStartIdx:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 10
+
+    .line 94
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    .line 95
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
+
+    const-wide/16 v1, 0x1
+
+    invoke-direct {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    .line 96
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
+
+    const-wide/16 v1, 0x0
+
+    invoke-direct {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->TASK_SEQ:Ljava/util/concurrent/atomic/AtomicLong;
+
+    .line 97
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-direct {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->BACKOFF_UNTIL_MS:Ljava/util/concurrent/atomic/AtomicLong;
+
+    .line 98
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->ERR_STREAK:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    .line 100
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->ACTIVE_VM_JOBS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    .line 101
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    .line 102
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->DETAIL_PATH_LOCKS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    .line 104
+    new-instance v0, Ljava/util/concurrent/PriorityBlockingQueue;
+
+    invoke-direct {v0}, Ljava/util/concurrent/PriorityBlockingQueue;-><init>()V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->H5_QUEUE:Ljava/util/concurrent/PriorityBlockingQueue;
+
+    .line 105
+    new-instance v2, Ljava/util/concurrent/ThreadPoolExecutor;
+
+    sget-object v7, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    sget-object v8, Lapp/patches/downloader/DownloadSheetController;->H5_QUEUE:Ljava/util/concurrent/PriorityBlockingQueue;
+
+    new-instance v9, Lapp/patches/downloader/DownloadSheetController$1;
+
+    invoke-direct {v9}, Lapp/patches/downloader/DownloadSheetController$1;-><init>()V
+
+    const/4 v3, 0x4
+
+    const/4 v4, 0x4
+
+    const-wide/16 v5, 0x3c
+
+    invoke-direct/range {v2 .. v9}, Ljava/util/concurrent/ThreadPoolExecutor;-><init>(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;Ljava/util/concurrent/ThreadFactory;)V
+
+    sput-object v2, Lapp/patches/downloader/DownloadSheetController;->H5_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    .line 121
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$2;
+
+    invoke-direct {v0}, Lapp/patches/downloader/DownloadSheetController$2;-><init>()V
+
+    invoke-static {v0}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor(Ljava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ExecutorService;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->RESOURCE_PAGE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+    .line 130
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$3;
+
+    invoke-direct {v0}, Lapp/patches/downloader/DownloadSheetController$3;-><init>()V
+
+    invoke-static {v0}, Ljava/util/concurrent/Executors;->newCachedThreadPool(Ljava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ExecutorService;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->DOWNLOAD_RESOLVE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+    .line 141
+    const-string v0, "default"
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    .line 142
+    const/4 v0, 0x0
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 143
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSubjectId:Ljava/lang/String;
+
+    .line 144
+    sput v1, Lapp/patches/downloader/DownloadSheetController;->activeSeason:I
+
+    .line 145
+    sput v1, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 146
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 147
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+    .line 148
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    .line 149
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeGroupBinding:Lpy/z;
+
+    .line 150
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSubject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    .line 151
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeGroupId:Ljava/lang/String;
+
+    .line 152
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activePageFrom:Ljava/lang/String;
+
+    .line 153
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeLastPageFrom:Ljava/lang/String;
+
+    .line 154
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeOps:Ljava/lang/String;
+
+    .line 155
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSelectListener:Lkotlin/jvm/functions/Function2;
+
+    .line 156
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeFormatSizeListener:Lkotlin/jvm/functions/Function1;
+
+    .line 157
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+    .line 158
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeRetryAction:Ljava/lang/Runnable;
+
+    .line 159
+    sput v1, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    .line 160
+    const/16 v2, 0xf
+
+    sput v2, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    .line 161
+    sput-boolean v1, Lapp/patches/downloader/DownloadSheetController;->uiUpdateScheduled:Z
+
+    .line 162
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object v1
+
+    sput-object v1, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    .line 163
+    const/4 v1, -0x1
+
+    sput v1, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabSel:I
+
+    .line 164
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    invoke-static {v1}, Ljava/util/Collections;->synchronizedSet(Ljava/util/Set;)Ljava/util/Set;
+
+    move-result-object v1
+
+    sput-object v1, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    .line 165
+    new-instance v1, Ljava/util/WeakHashMap;
+
+    invoke-direct {v1}, Ljava/util/WeakHashMap;-><init>()V
+
+    invoke-static {v1}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v1
+
+    sput-object v1, Lapp/patches/downloader/DownloadSheetController;->MANAGED_FRAGMENTS:Ljava/util/Map;
+
+    .line 166
+    new-instance v1, Ljava/util/WeakHashMap;
+
+    invoke-direct {v1}, Ljava/util/WeakHashMap;-><init>()V
+
+    invoke-static {v1}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v1
+
+    sput-object v1, Lapp/patches/downloader/DownloadSheetController;->SEASON_OBSERVER_BOUND:Ljava/util/Map;
+
+    .line 167
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+    .line 168
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->SEASON_LIST_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    .line 169
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->MOVIE_FALLBACK_ATTEMPTED:Ljava/util/concurrent/ConcurrentHashMap;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    .line 201
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method static synthetic access$000()Ljava/util/concurrent/atomic/AtomicLong;
+    .locals 1
+
+    .line 78
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->TASK_SEQ:Ljava/util/concurrent/atomic/AtomicLong;
+
+    return-object v0
+.end method
+
+.method static synthetic access$100(Lapp/patches/downloader/DownloadSheetController$FetchTask;)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSheetController;->executeFetchTask(Lapp/patches/downloader/DownloadSheetController$FetchTask;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1000(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1, p2}, Lapp/patches/downloader/DownloadSheetController;->syncQualityTabsForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1100()Landroid/os/Handler;
+    .locals 1
+
+    .line 78
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1302(Z)Z
+    .locals 0
+
+    .line 78
+    sput-boolean p0, Lapp/patches/downloader/DownloadSheetController;->uiUpdateScheduled:Z
+
+    return p0
+.end method
+
+.method static synthetic access$1400(JLjava/lang/String;)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1, p2}, Lapp/patches/downloader/DownloadSheetController;->flushRowUiRefresh(JLjava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1500(JLapp/patches/downloader/DownloadSheetController$SeasonSession;IIIZLjava/util/concurrent/CompletableFuture;)V
+    .locals 0
+
+    .line 78
+    invoke-static/range {p0 .. p7}, Lapp/patches/downloader/DownloadSheetController;->enqueueEpisodeTask(JLapp/patches/downloader/DownloadSheetController$SeasonSession;IIIZLjava/util/concurrent/CompletableFuture;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1600(Lcom/transsion/baselib/db/download/DownloadBean;Lapp/patches/downloader/DownloadSheetController$VariantData;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1, p2}, Lapp/patches/downloader/DownloadSheetController;->applyVariantToBean(Lcom/transsion/baselib/db/download/DownloadBean;Lapp/patches/downloader/DownloadSheetController$VariantData;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1700()Lcom/transsnet/downloader/adapter/g;
+    .locals 1
+
+    .line 78
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1800()V
+    .locals 0
+
+    .line 78
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->recomputeSelectionTotals()V
+
+    return-void
+.end method
+
+.method static synthetic access$1900(Lpy/a0;Ljava/lang/Runnable;)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1}, Lapp/patches/downloader/DownloadSheetController;->finishDownloadButtonUi(Lpy/a0;Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method static synthetic access$2000(Landroid/content/Context;ILjava/util/List;)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1, p2}, Lapp/patches/downloader/DownloadSheetController;->reportDownloadFailures(Landroid/content/Context;ILjava/util/List;)V
+
+    return-void
+.end method
+
+.method static synthetic access$202(Ljava/util/List;)Ljava/util/List;
+    .locals 0
+
+    .line 78
+    sput-object p0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2100(Ljava/lang/String;Ljava/lang/String;II)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/downloader/DownloadSheetController;->fetchH5BundleWithStatus(Ljava/lang/String;Ljava/lang/String;II)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$2200(Ljava/lang/Object;)J
+    .locals 2
+
+    .line 78
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSheetController;->parseLongFlexible(Ljava/lang/Object;)J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method static synthetic access$302(I)I
+    .locals 0
+
+    .line 78
+    sput p0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabSel:I
+
+    return p0
+.end method
+
+.method static synthetic access$400(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/String;J)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/downloader/DownloadSheetController;->prioritizeFromRecyclerView(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/String;J)V
+
+    return-void
+.end method
+
+.method static synthetic access$500()Ljava/util/concurrent/atomic/AtomicLong;
+    .locals 1
+
+    .line 78
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    return-object v0
+.end method
+
+.method static synthetic access$600(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1}, Lapp/patches/downloader/DownloadSheetController;->logEpisodeSourceComparison(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    return-void
+.end method
+
+.method static synthetic access$700(JLjava/lang/String;I)V
+    .locals 0
+
+    .line 78
+    invoke-static {p0, p1, p2, p3}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+
+    return-void
+.end method
+
+.method static synthetic access$800()I
+    .locals 1
+
+    .line 78
+    sget v0, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    return v0
+.end method
+
+.method static synthetic access$900()Ljava/lang/String;
+    .locals 1
+
+    .line 78
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public static activateSeasonList(Lqy/a;Lpy/a0;Lpy/z;Lcom/transsnet/downloader/adapter/g;Landroidx/recyclerview/widget/RecyclerView;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Ljava/lang/Runnable;)V
+    .locals 9
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lqy/a;",
+            "Lpy/a0;",
+            "Lpy/z;",
+            "Lcom/transsnet/downloader/adapter/g;",
+            "Landroidx/recyclerview/widget/RecyclerView;",
+            "Lcom/transsion/moviedetailapi/bean/Subject;",
+            "Ljava/lang/String;",
+            "II",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;",
+            "Lkotlin/jvm/functions/Function2<",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;",
+            "Ljava/lang/Boolean;",
+            "Lkotlin/Unit;",
+            ">;",
+            "Lkotlin/jvm/functions/Function1<",
+            "Ljava/lang/String;",
+            "Lkotlin/Unit;",
+            ">;",
+            "Ljava/lang/Runnable;",
+            ")V"
+        }
+    .end annotation
+
+    .line 846
+    move-object/from16 v1, p13
+
+    move-object/from16 v2, p14
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+
+    .line 847
+    invoke-static/range {p6 .. p7}, Lapp/patches/downloader/DownloadSheetController;->makeSessionKey(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 848
+    sput-object v5, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 849
+    sput-object p6, Lapp/patches/downloader/DownloadSheetController;->activeSubjectId:Ljava/lang/String;
+
+    .line 850
+    sput p7, Lapp/patches/downloader/DownloadSheetController;->activeSeason:I
+
+    .line 851
+    sput p8, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 852
+    sput-object p3, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 853
+    sput-object p4, Lapp/patches/downloader/DownloadSheetController;->activeRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+    .line 854
+    sput-object p1, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    .line 855
+    sput-object p2, Lapp/patches/downloader/DownloadSheetController;->activeGroupBinding:Lpy/z;
+
+    .line 856
+    sput-object p5, Lapp/patches/downloader/DownloadSheetController;->activeSubject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    .line 857
+    sput-object p9, Lapp/patches/downloader/DownloadSheetController;->activeGroupId:Ljava/lang/String;
+
+    .line 858
+    sput-object p10, Lapp/patches/downloader/DownloadSheetController;->activePageFrom:Ljava/lang/String;
+
+    .line 859
+    sput-object p11, Lapp/patches/downloader/DownloadSheetController;->activeLastPageFrom:Ljava/lang/String;
+
+    .line 860
+    sput-object p12, Lapp/patches/downloader/DownloadSheetController;->activeOps:Ljava/lang/String;
+
+    .line 861
+    sput-object v2, Lapp/patches/downloader/DownloadSheetController;->activeSelectListener:Lkotlin/jvm/functions/Function2;
+
+    .line 862
+    sput-object p15, Lapp/patches/downloader/DownloadSheetController;->activeFormatSizeListener:Lkotlin/jvm/functions/Function1;
+
+    .line 863
+    sput-object p16, Lapp/patches/downloader/DownloadSheetController;->activeRetryAction:Ljava/lang/Runnable;
+
+    .line 864
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    .line 865
+    const/4 v0, -0x1
+
+    sput v0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabSel:I
+
+    .line 867
+    invoke-static/range {p1 .. p2}, Lapp/patches/downloader/DownloadSheetController;->hideMainAndGroupOverlays(Lpy/a0;Lpy/z;)V
+
+    .line 869
+    const/4 p2, 0x1
+
+    const/4 v6, 0x0
+
+    if-eqz p3, :cond_6
+
+    .line 870
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    .line 871
+    if-eqz v1, :cond_0
+
+    .line 872
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    .line 874
+    :cond_0
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_4
+
+    .line 875
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->clear()V
+
+    .line 876
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_4
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 877
+    if-nez v7, :cond_1
+
+    goto :goto_0
+
+    .line 878
+    :cond_1
+    invoke-static {p3, v7}, Lapp/patches/downloader/DownloadSheetController;->isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_2
+
+    .line 879
+    invoke-virtual {v7, v6}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+
+    .line 880
+    goto :goto_0
+
+    .line 882
+    :cond_2
+    invoke-virtual {v7}, Lcom/transsion/baselib/db/download/DownloadBean;->isCheck()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_3
+
+    .line 883
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v7}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 885
+    :cond_3
+    goto :goto_0
+
+    .line 888
+    :cond_4
+    :try_start_0
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->h0()Lr6/f;
+
+    move-result-object v0
+
+    .line 889
+    if-eqz v0, :cond_5
+
+    .line 890
+    invoke-virtual {v0}, Lr6/f;->s()V
+
+    .line 891
+    invoke-virtual {v0, p2}, Lr6/f;->t(Z)V
+
+    .line 892
+    invoke-virtual {v0, v6}, Lr6/f;->y(Z)V
+
+    .line 893
+    invoke-virtual {v0, v6}, Lr6/f;->z(Z)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_1
+
+    .line 895
+    :catchall_0
+    move-exception v0
+
+    :cond_5
+    :goto_1
+    nop
+
+    .line 896
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->notifyDataSetChanged()V
+
+    .line 899
+    :cond_6
+    if-eqz v2, :cond_7
+
+    if-eqz p3, :cond_7
+
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_7
+
+    .line 900
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-static {p3, v0}, Lapp/patches/downloader/DownloadSheetController;->areAllSelectableChecked(Lcom/transsnet/downloader/adapter/g;Ljava/util/List;)Z
+
+    move-result v0
+
+    .line 901
+    new-instance v7, Ljava/util/ArrayList;
+
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v8
+
+    invoke-direct {v7, v8}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    invoke-interface {v2, v7, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 902
+    invoke-virtual {p3}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Lapp/patches/downloader/DownloadSheetController;->updateDownloadButtonState(Lpy/a0;Ljava/util/List;)V
+
+    .line 903
+    goto :goto_2
+
+    .line 904
+    :cond_7
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, Lapp/patches/downloader/DownloadSheetController;->updateDownloadButtonState(Lpy/a0;Ljava/util/List;)V
+
+    .line 907
+    :goto_2
+    invoke-static {p4, v5, v3, v4}, Lapp/patches/downloader/DownloadSheetController;->attachScrollListener(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/String;J)V
+
+    .line 909
+    nop
+
+    .line 910
+    if-eqz v1, :cond_8
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result p1
+
+    sub-int/2addr p1, p2
+
+    goto :goto_3
+
+    :cond_8
+    move p1, v6
+
+    :goto_3
+    const/16 p2, 0xe
+
+    invoke-static {p2, p1}, Ljava/lang/Math;->min(II)I
+
+    move-result p1
+
+    .line 911
+    if-eqz p4, :cond_a
+
+    invoke-virtual {p4}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
+
+    move-result-object p2
+
+    instance-of p2, p2, Landroidx/recyclerview/widget/LinearLayoutManager;
+
+    if-eqz p2, :cond_a
+
+    .line 912
+    invoke-virtual {p4}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
+
+    move-result-object p2
+
+    check-cast p2, Landroidx/recyclerview/widget/LinearLayoutManager;
+
+    .line 913
+    invoke-virtual {p2}, Landroidx/recyclerview/widget/LinearLayoutManager;->findFirstVisibleItemPosition()I
+
+    move-result v0
+
+    .line 914
+    invoke-virtual {p2}, Landroidx/recyclerview/widget/LinearLayoutManager;->findLastVisibleItemPosition()I
+
+    move-result p2
+
+    .line 915
+    if-ltz v0, :cond_9
+
+    move v6, v0
+
+    .line 916
+    :cond_9
+    if-lt p2, v0, :cond_a
+
+    move p1, p2
+
+    .line 918
+    :cond_a
+    sput v6, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    .line 919
+    sput p1, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    .line 921
+    sget-object p2, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p2, v5}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 922
+    if-eqz p2, :cond_b
+
+    .line 923
+    iput-object p0, p2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->lastApi:Lqy/a;
+
+    .line 924
+    invoke-static {v3, v4, p2}, Lapp/patches/downloader/DownloadSheetController;->syncQualityTabsForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    .line 925
+    move p6, p1
+
+    move-object p3, p2
+
+    move/from16 p4, p8
+
+    move-wide p1, v3
+
+    move p5, v6
+
+    invoke-static/range {p1 .. p6}, Lapp/patches/downloader/DownloadSheetController;->enqueueMissingForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;III)V
+
+    .line 926
+    move-object v0, p3
+
+    invoke-static {p1, p2, p0, v0}, Lapp/patches/downloader/DownloadSheetController;->startBackgroundResourceMetadata(JLqy/a;Lapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    .line 928
+    :cond_b
+    return-void
+.end method
+
+.method private static applyVariantToBean(Lcom/transsion/baselib/db/download/DownloadBean;Lapp/patches/downloader/DownloadSheetController$VariantData;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+    .locals 5
+
+    .line 2098
+    iget-object v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->url:Ljava/lang/String;
+
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setUrl(Ljava/lang/String;)V
+
+    .line 2099
+    iget-object v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->sourceUrl:Ljava/lang/String;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->sourceUrl:Ljava/lang/String;
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->url:Ljava/lang/String;
+
+    :goto_0
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setSourceUrl(Ljava/lang/String;)V
+
+    .line 2100
+    iget-object v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->resourceId:Ljava/lang/String;
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->resourceId:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 2101
+    iget-object v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->resourceId:Ljava/lang/String;
+
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setResourceId(Ljava/lang/String;)V
+
+    .line 2103
+    :cond_1
+    iget v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->resolution:I
+
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setResolution(I)V
+
+    .line 2104
+    iget-wide v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->sizeBytes:J
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setSize(Ljava/lang/Long;)V
+
+    .line 2105
+    iget-wide v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->sizeBytes:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_2
+
+    iget-wide v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->sizeBytes:J
+
+    const/4 v4, 0x1
+
+    invoke-static {v0, v1, v4}, Loh/b;->a(JI)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_1
+
+    :cond_2
+    const-string v0, ""
+
+    :goto_1
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setSizeFormat(Ljava/lang/String;)V
+
+    .line 2106
+    iget-wide v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->durationVal:J
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_3
+
+    iget-wide v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->durationVal:J
+
+    goto :goto_2
+
+    :cond_3
+    if-eqz p2, :cond_4
+
+    iget-wide v0, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    goto :goto_2
+
+    :cond_4
+    move-wide v0, v2
+
+    .line 2107
+    :goto_2
+    cmp-long p2, v0, v2
+
+    if-lez p2, :cond_5
+
+    .line 2108
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Lcom/transsion/baselib/db/download/DownloadBean;->setDuration(Ljava/lang/Long;)V
+
+    .line 2110
+    :cond_5
+    iget-wide v0, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->fetchedAtMs:J
+
+    invoke-virtual {p0, v0, v1}, Lcom/transsion/baselib/db/download/DownloadBean;->setUrlCreateAt(J)V
+
+    .line 2111
+    iget-object p2, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    if-eqz p2, :cond_6
+
+    iget-object p2, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    invoke-virtual {p0, p2}, Lcom/transsion/baselib/db/download/DownloadBean;->setVipInfo(Lcom/transsion/baselib/db/download/VipInfo;)V
+
+    .line 2112
+    :cond_6
+    iget-object p2, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->extSubtitle:Ljava/util/List;
+
+    if-eqz p2, :cond_7
+
+    iget-object p1, p1, Lapp/patches/downloader/DownloadSheetController$VariantData;->extSubtitle:Ljava/util/List;
+
+    invoke-virtual {p0, p1}, Lcom/transsion/baselib/db/download/DownloadBean;->setSubtitleList(Ljava/util/List;)V
+
+    .line 2113
+    :cond_7
+    invoke-virtual {p0}, Lcom/transsion/baselib/db/download/DownloadBean;->getResourceId()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 2114
+    if-eqz p1, :cond_9
+
+    const-string p2, "ph_"
+
+    invoke-virtual {p1, p2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_9
+
+    .line 2116
+    :try_start_0
+    sget-object p2, Lcom/transsnet/downloader/manager/DownloadEsHelper;->m:Lcom/transsnet/downloader/manager/DownloadEsHelper$a;
+
+    invoke-virtual {p2}, Lcom/transsnet/downloader/manager/DownloadEsHelper$a;->a()Lcom/transsnet/downloader/manager/DownloadEsHelper;
+
+    move-result-object p2
+
+    invoke-virtual {p2, p1}, Lcom/transsnet/downloader/manager/DownloadEsHelper;->q(Ljava/lang/String;)Lcom/transsion/baselib/db/download/DownloadBean;
+
+    move-result-object p1
+
+    .line 2117
+    if-eqz p1, :cond_8
+
+    .line 2118
+    invoke-virtual {p1}, Lcom/transsion/baselib/db/download/DownloadBean;->getStatus()I
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Lcom/transsion/baselib/db/download/DownloadBean;->setStatus(I)V
+
+    goto :goto_3
+
+    .line 2120
+    :cond_8
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Lcom/transsion/baselib/db/download/DownloadBean;->setStatus(I)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_3
+
+    .line 2122
+    :catchall_0
+    move-exception p0
+
+    :goto_3
+    nop
+
+    .line 2124
+    :cond_9
+    return-void
+.end method
+
+.method private static areAllSelectableChecked(Lcom/transsnet/downloader/adapter/g;Ljava/util/List;)Z
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/transsnet/downloader/adapter/g;",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;)Z"
+        }
+    .end annotation
+
+    .line 1196
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_5
+
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_1
+
+    .line 1197
+    :cond_0
+    nop
+
+    .line 1198
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    move v1, v0
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 1199
+    invoke-static {p0, v2}, Lapp/patches/downloader/DownloadSheetController;->isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_1
+
+    goto :goto_0
+
+    .line 1200
+    :cond_1
+    add-int/lit8 v1, v1, 0x1
+
+    .line 1201
+    invoke-virtual {v2}, Lcom/transsion/baselib/db/download/DownloadBean;->isCheck()Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    return v0
+
+    .line 1202
+    :cond_2
+    goto :goto_0
+
+    .line 1203
+    :cond_3
+    if-lez v1, :cond_4
+
+    const/4 v0, 0x1
+
+    :cond_4
+    return v0
+
+    .line 1196
+    :cond_5
+    :goto_1
+    return v0
+.end method
+
+.method private static attachScrollListener(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/String;J)V
+    .locals 1
+
+    .line 931
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 932
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+    if-eqz v0, :cond_1
+
+    .line 934
+    :try_start_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+    invoke-virtual {p0, v0}, Landroidx/recyclerview/widget/RecyclerView;->removeOnScrollListener(Landroidx/recyclerview/widget/RecyclerView$r;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 935
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    nop
+
+    .line 937
+    :cond_1
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$5;
+
+    invoke-direct {v0, p1, p2, p3}, Lapp/patches/downloader/DownloadSheetController$5;-><init>(Ljava/lang/String;J)V
+
+    .line 950
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+    .line 951
+    invoke-virtual {p0, v0}, Landroidx/recyclerview/widget/RecyclerView;->addOnScrollListener(Landroidx/recyclerview/widget/RecyclerView$r;)V
+
+    .line 952
+    return-void
+.end method
+
+.method public static bindEpisodeRowState(Lcom/transsnet/downloader/adapter/g;Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Lcom/transsion/baselib/db/download/DownloadBean;)V
+    .locals 18
+
+    .line 1245
+    move-object/from16 v0, p1
+
+    move-object/from16 v1, p2
+
+    if-eqz v0, :cond_21
+
+    if-nez v1, :cond_0
+
+    goto/16 :goto_b
+
+    .line 1246
+    :cond_0
+    sget v2, Lcom/transsnet/downloader/R$id;->tv_size:I
+
+    invoke-virtual {v0, v2}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getViewOrNull(I)Landroid/view/View;
+
+    move-result-object v2
+
+    .line 1247
+    sget v3, Lcom/transsnet/downloader/R$id;->v_size_line:I
+
+    invoke-virtual {v0, v3}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getViewOrNull(I)Landroid/view/View;
+
+    move-result-object v3
+
+    .line 1248
+    sget v4, Lcom/transsnet/downloader/R$id;->tv_time:I
+
+    invoke-virtual {v0, v4}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getViewOrNull(I)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 1249
+    instance-of v5, v2, Landroid/widget/TextView;
+
+    if-eqz v5, :cond_20
+
+    instance-of v5, v4, Landroid/widget/TextView;
+
+    if-nez v5, :cond_1
+
+    goto/16 :goto_a
+
+    .line 1251
+    :cond_1
+    check-cast v2, Landroid/widget/TextView;
+
+    .line 1252
+    check-cast v4, Landroid/widget/TextView;
+
+    .line 1253
+    sget v5, Lcom/transsnet/downloader/R$id;->iv_check:I
+
+    invoke-virtual {v0, v5}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getViewOrNull(I)Landroid/view/View;
+
+    move-result-object v5
+
+    .line 1256
+    const/4 v6, 0x0
+
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 1257
+    const/4 v7, 0x0
+
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setClickable(Z)V
+
+    .line 1258
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 1259
+    invoke-virtual {v4, v7, v7, v7, v7}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 1260
+    invoke-virtual {v4, v6, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+
+    .line 1261
+    const v8, -0x66000001
+
+    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1262
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1264
+    sget-object v8, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    if-eqz v8, :cond_2
+
+    sget-object v8, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    sget-object v9, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v8, v9}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    goto :goto_0
+
+    :cond_2
+    move-object v8, v6
+
+    .line 1265
+    :goto_0
+    const/16 v11, 0x8
+
+    if-eqz v8, :cond_1b
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getSe()I
+
+    move-result v12
+
+    iget v13, v8, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    if-eq v12, v13, :cond_3
+
+    const-wide/16 v16, 0x0
+
+    goto/16 :goto_8
+
+    .line 1277
+    :cond_3
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->isUnable()Z
+
+    move-result v12
+
+    if-eqz v12, :cond_4
+
+    .line 1278
+    return-void
+
+    .line 1281
+    :cond_4
+    iget-object v12, v8, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getEp()I
+
+    move-result v13
+
+    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v13
+
+    invoke-virtual {v12, v13}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v12
+
+    check-cast v12, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1282
+    if-nez v12, :cond_5
+
+    return-void
+
+    .line 1284
+    :cond_5
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getResolution()I
+
+    move-result v13
+
+    if-lez v13, :cond_6
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getResolution()I
+
+    move-result v13
+
+    goto :goto_1
+
+    :cond_6
+    sget v13, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 1285
+    :goto_1
+    iget-object v14, v12, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v13
+
+    invoke-virtual {v14, v13}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v13
+
+    check-cast v13, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    .line 1286
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v14
+
+    .line 1287
+    const-wide/16 v16, 0x0
+
+    const/4 v9, 0x1
+
+    if-eqz v13, :cond_7
+
+    invoke-virtual {v13, v14, v15}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result v10
+
+    if-nez v10, :cond_7
+
+    .line 1288
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getUrl()Ljava/lang/String;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_7
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getUrl()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v10
+
+    if-nez v10, :cond_7
+
+    move v10, v9
+
+    goto :goto_2
+
+    :cond_7
+    move v10, v7
+
+    .line 1290
+    :goto_2
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    if-eqz v10, :cond_11
+
+    .line 1291
+    iget-object v6, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v6, v13}, Landroid/view/View;->setAlpha(F)V
+
+    .line 1292
+    iget-object v6, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v6, v9}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 1293
+    iget-object v0, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v0, v9}, Landroid/view/View;->setClickable(Z)V
+
+    .line 1294
+    if-eqz v5, :cond_8
+
+    .line 1295
+    invoke-virtual {v5, v13}, Landroid/view/View;->setAlpha(F)V
+
+    .line 1296
+    invoke-virtual {v5, v9}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 1298
+    :cond_8
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1299
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getSizeFormat()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1300
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_b
+
+    .line 1301
+    :cond_9
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getSize()Ljava/lang/Long;
+
+    move-result-object v0
+
+    .line 1302
+    if-eqz v0, :cond_a
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v5
+
+    cmp-long v5, v5, v16
+
+    if-lez v5, :cond_a
+
+    .line 1303
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v5
+
+    invoke-static {v5, v6, v9}, Loh/b;->a(JI)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_3
+
+    .line 1305
+    :cond_a
+    const-string v0, "Ready"
+
+    .line 1308
+    :cond_b
+    :goto_3
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1310
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getDuration()Ljava/lang/Long;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_c
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getDuration()Ljava/lang/Long;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v5
+
+    goto :goto_4
+
+    :cond_c
+    move-wide/from16 v5, v16
+
+    .line 1311
+    :goto_4
+    cmp-long v0, v5, v16
+
+    if-lez v0, :cond_f
+
+    .line 1312
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getCanPlay()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_d
+
+    goto :goto_5
+
+    :cond_d
+    const-wide/16 v0, 0x3e8
+
+    mul-long/2addr v5, v0
+
+    .line 1313
+    :goto_5
+    invoke-static {v5, v6}, Lcom/transsion/baseui/util/TimeUtilKt;->n(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1314
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1315
+    if-eqz v3, :cond_e
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->setVisibility(I)V
+
+    .line 1316
+    :cond_e
+    goto :goto_6
+
+    .line 1317
+    :cond_f
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1318
+    if-eqz v3, :cond_10
+
+    invoke-virtual {v3, v11}, Landroid/view/View;->setVisibility(I)V
+
+    .line 1320
+    :cond_10
+    :goto_6
+    return-void
+
+    .line 1324
+    :cond_11
+    invoke-virtual {v12}, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->isFullyResolved()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_18
+
+    .line 1325
+    invoke-virtual {v1, v7}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+
+    .line 1326
+    if-eqz p0, :cond_12
+
+    invoke-virtual/range {p0 .. p0}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_12
+
+    .line 1327
+    invoke-virtual/range {p0 .. p0}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v10
+
+    invoke-virtual {v10, v1}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1329
+    :cond_12
+    iget-object v1, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v1, v6}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 1330
+    iget-object v1, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v1, v7}, Landroid/view/View;->setClickable(Z)V
+
+    .line 1331
+    iget-object v1, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v1, v7}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 1332
+    instance-of v1, v5, Landroid/widget/ImageView;
+
+    if-eqz v1, :cond_13
+
+    .line 1333
+    invoke-virtual {v5, v7}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 1334
+    invoke-virtual {v5, v7}, Landroid/view/View;->setSelected(Z)V
+
+    .line 1335
+    move-object v1, v5
+
+    check-cast v1, Landroid/widget/ImageView;
+
+    sget v10, Lcom/transsnet/downloader/R$drawable;->selector_download_group_check:I
+
+    invoke-virtual {v1, v10}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    .line 1338
+    :cond_13
+    iget-object v1, v12, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_15
+
+    .line 1340
+    iget-object v0, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    const v1, 0x3ee66666    # 0.45f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    .line 1341
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1342
+    const v0, -0x5f5b55
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1343
+    invoke-static {v12}, Lapp/patches/downloader/DownloadSheetController;->buildAvailableQualitiesLabel(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1344
+    if-eqz v3, :cond_14
+
+    invoke-virtual {v3, v11}, Landroid/view/View;->setVisibility(I)V
+
+    .line 1345
+    :cond_14
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setVisibility(I)V
+
+    goto :goto_7
+
+    .line 1348
+    :cond_15
+    iget-object v0, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v0, v13}, Landroid/view/View;->setAlpha(F)V
+
+    .line 1349
+    if-eqz v5, :cond_16
+
+    const v0, 0x3eb33333    # 0.35f
+
+    invoke-virtual {v5, v0}, Landroid/view/View;->setAlpha(F)V
+
+    .line 1350
+    :cond_16
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1351
+    const/16 v0, -0x7580
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1352
+    const-string v0, "Failed to load"
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1353
+    if-eqz v3, :cond_17
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->setVisibility(I)V
+
+    .line 1354
+    :cond_17
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1355
+    const-string v0, "Retry"
+
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1356
+    const v0, -0xb2a6
+
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1357
+    invoke-virtual {v4, v6, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+
+    .line 1358
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 1359
+    const v1, 0x28e50914
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 1360
+    const/high16 v1, 0x41800000    # 16.0f
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 1361
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 1362
+    const/16 v0, 0x12
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v4, v0, v1, v0, v1}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 1363
+    invoke-virtual {v4, v9}, Landroid/widget/TextView;->setClickable(Z)V
+
+    .line 1364
+    iget-object v0, v8, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    .line 1365
+    new-instance v1, Lapp/patches/downloader/DownloadSheetController$6;
+
+    invoke-direct {v1, v0, v12}, Lapp/patches/downloader/DownloadSheetController$6;-><init>(Ljava/lang/String;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    invoke-virtual {v4, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 1372
+    :goto_7
+    return-void
+
+    .line 1376
+    :cond_18
+    iget-object v1, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v1, v13}, Landroid/view/View;->setAlpha(F)V
+
+    .line 1377
+    iget-object v1, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v1, v9}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 1378
+    iget-object v0, v0, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->itemView:Landroid/view/View;
+
+    invoke-virtual {v0, v9}, Landroid/view/View;->setClickable(Z)V
+
+    .line 1379
+    if-eqz v5, :cond_19
+
+    .line 1380
+    invoke-virtual {v5, v13}, Landroid/view/View;->setAlpha(F)V
+
+    .line 1381
+    invoke-virtual {v5, v9}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 1383
+    :cond_19
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1384
+    const v0, 0x77ffffff
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1385
+    const-string v0, "Loading details..."
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1386
+    if-eqz v3, :cond_1a
+
+    invoke-virtual {v3, v11}, Landroid/view/View;->setVisibility(I)V
+
+    .line 1387
+    :cond_1a
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1388
+    return-void
+
+    .line 1265
+    :cond_1b
+    const-wide/16 v16, 0x0
+
+    .line 1266
+    :goto_8
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getDuration()Ljava/lang/Long;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1c
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getDuration()Ljava/lang/Long;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v5
+
+    cmp-long v0, v5, v16
+
+    if-gtz v0, :cond_1e
+
+    .line 1267
+    :cond_1c
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getUrl()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1e
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getUrl()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1e
+
+    .line 1268
+    if-eqz v3, :cond_1d
+
+    invoke-virtual {v3, v11}, Landroid/view/View;->setVisibility(I)V
+
+    .line 1269
+    :cond_1d
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setVisibility(I)V
+
+    goto :goto_9
+
+    .line 1271
+    :cond_1e
+    if-eqz v3, :cond_1f
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->setVisibility(I)V
+
+    .line 1272
+    :cond_1f
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1274
+    :goto_9
+    return-void
+
+    .line 1249
+    :cond_20
+    :goto_a
+    return-void
+
+    .line 1245
+    :cond_21
+    :goto_b
+    return-void
+.end method
+
+.method private static buildAvailableQualitiesLabel(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)Ljava/lang/String;
+    .locals 4
+
+    .line 1095
+    new-instance v0, Ljava/util/TreeSet;
+
+    iget-object p0, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/ConcurrentHashMap;->keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/util/TreeSet;-><init>(Ljava/util/Collection;)V
+
+    .line 1096
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Only "
+
+    invoke-direct {p0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 1097
+    nop
+
+    .line 1098
+    invoke-virtual {v0}, Ljava/util/TreeSet;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    :cond_0
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Integer;
+
+    .line 1099
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    if-gtz v3, :cond_1
+
+    goto :goto_0
+
+    .line 1100
+    :cond_1
+    if-nez v1, :cond_2
+
+    const-string v1, ", "
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 1101
+    :cond_2
+    nop
+
+    .line 1102
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v1
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/16 v2, 0x70
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 1103
+    const/4 v1, 0x0
+
+    goto :goto_0
+
+    .line 1104
+    :cond_3
+    if-eqz v1, :cond_4
+
+    const-string p0, "Unavailable"
+
+    goto :goto_1
+
+    :cond_4
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_1
+    return-object p0
+.end method
+
+.method public static buildInstantDownloadBeans(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;Lcom/transsion/moviedetailapi/bean/ResourcesSeason;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+    .locals 35
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;",
+            "Lcom/transsion/moviedetailapi/bean/ResourcesSeason;",
+            "Lcom/transsion/moviedetailapi/bean/Subject;",
+            "Ljava/lang/String;",
+            "II",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ")",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;"
+        }
+    .end annotation
+
+    .line 713
+    move-object/from16 v2, p2
+
+    move-object/from16 v7, p3
+
+    move/from16 v1, p4
+
+    move/from16 v3, p5
+
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v27
+
+    .line 714
+    move-object/from16 v0, p1
+
+    invoke-static {v7, v0, v2, v1, v3}, Lapp/patches/downloader/DownloadSheetController;->getOrCreateSession(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/ResourcesSeason;Lcom/transsion/moviedetailapi/bean/Subject;II)Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    move-result-object v0
+
+    .line 715
+    iget-object v4, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    .line 716
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v5
+
+    .line 717
+    nop
+
+    .line 718
+    if-eqz p0, :cond_0
+
+    invoke-virtual/range {p0 .. p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;->getSubjectType()Ljava/lang/Integer;
+
+    move-result-object v6
+
+    if-eqz v6, :cond_0
+
+    .line 719
+    invoke-virtual/range {p0 .. p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;->getSubjectType()Ljava/lang/Integer;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/Integer;->intValue()I
+
+    move-result v6
+
+    goto :goto_0
+
+    .line 720
+    :cond_0
+    if-eqz v2, :cond_1
+
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/Subject;->getSubjectType()Ljava/lang/Integer;
+
+    move-result-object v6
+
+    if-eqz v6, :cond_1
+
+    .line 721
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/Subject;->getSubjectType()Ljava/lang/Integer;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/Integer;->intValue()I
+
+    move-result v6
+
+    goto :goto_0
+
+    .line 723
+    :cond_1
+    const/4 v6, 0x2
+
+    :goto_0
+    const-string v26, ""
+
+    if-eqz v2, :cond_2
+
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/Subject;->getTitle()Ljava/lang/String;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_2
+
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/Subject;->getTitle()Ljava/lang/String;
+
+    move-result-object v8
+
+    move-object/from16 v29, v8
+
+    goto :goto_1
+
+    :cond_2
+    move-object/from16 v29, v26
+
+    .line 724
+    :goto_1
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v8
+
+    .line 726
+    new-instance v10, Ljava/util/ArrayList;
+
+    invoke-direct {v10, v5}, Ljava/util/ArrayList;-><init>(I)V
+
+    .line 727
+    const/4 v12, 0x0
+
+    :goto_2
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v13
+
+    const-string v14, "ph_"
+
+    const/16 v16, 0x0
+
+    if-ge v12, v13, :cond_f
+
+    .line 728
+    invoke-interface {v4, v12}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v13
+
+    check-cast v13, Ljava/lang/Integer;
+
+    invoke-virtual {v13}, Ljava/lang/Integer;->intValue()I
+
+    move-result v13
+
+    .line 729
+    const/16 p0, 0x0
+
+    iget-object v11, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    const/16 p1, 0x1
+
+    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    invoke-virtual {v11, v15}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v11
+
+    check-cast v11, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 730
+    if-eqz v11, :cond_3
+
+    iget-object v15, v11, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v15, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    goto :goto_3
+
+    :cond_3
+    move-object/from16 v2, v16
+
+    .line 731
+    :goto_3
+    if-eqz v2, :cond_4
+
+    invoke-virtual {v2, v8, v9}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result v15
+
+    if-nez v15, :cond_4
+
+    move/from16 v15, p1
+
+    goto :goto_4
+
+    :cond_4
+    move/from16 v15, p0
+
+    .line 736
+    :goto_4
+    nop
+
+    .line 737
+    move-object/from16 v30, v4
+
+    iget-object v4, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    .line 738
+    nop
+
+    .line 739
+    nop
+
+    .line 740
+    nop
+
+    .line 741
+    const-wide/16 v17, 0x0
+
+    if-eqz v15, :cond_b
+
+    .line 742
+    iget-object v14, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->resourceId:Ljava/lang/String;
+
+    .line 743
+    iget-object v15, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->name:Ljava/lang/String;
+
+    if-eqz v15, :cond_5
+
+    iget-object v15, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->name:Ljava/lang/String;
+
+    invoke-virtual {v15}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v15
+
+    if-nez v15, :cond_5
+
+    iget-object v15, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->name:Ljava/lang/String;
+
+    goto :goto_5
+
+    :cond_5
+    move-object/from16 v15, v29
+
+    .line 744
+    :goto_5
+    move-object/from16 v19, v4
+
+    iget-object v4, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->url:Ljava/lang/String;
+
+    .line 745
+    move-object/from16 v20, v4
+
+    move/from16 v31, v5
+
+    iget-wide v4, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->sizeBytes:J
+
+    .line 746
+    move-wide/from16 v21, v4
+
+    iget-wide v4, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->durationVal:J
+
+    cmp-long v4, v4, v17
+
+    if-lez v4, :cond_6
+
+    iget-wide v4, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->durationVal:J
+
+    goto :goto_6
+
+    :cond_6
+    if-eqz v11, :cond_7
+
+    iget-wide v4, v11, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    goto :goto_6
+
+    :cond_7
+    move-wide/from16 v4, v17
+
+    .line 747
+    :goto_6
+    cmp-long v11, v4, v17
+
+    if-lez v11, :cond_8
+
+    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v16
+
+    .line 748
+    :cond_8
+    iget-object v4, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    if-eqz v4, :cond_9
+
+    iget-object v4, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    goto :goto_7
+
+    :cond_9
+    move-object/from16 v4, v19
+
+    .line 749
+    :goto_7
+    iget-object v5, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->extSubtitle:Ljava/util/List;
+
+    .line 750
+    iget-object v11, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->postId:Ljava/lang/String;
+
+    .line 751
+    move-object/from16 p1, v4
+
+    iget-object v4, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->sourceUrl:Ljava/lang/String;
+
+    if-eqz v4, :cond_a
+
+    iget-object v2, v2, Lapp/patches/downloader/DownloadSheetController$VariantData;->sourceUrl:Ljava/lang/String;
+
+    goto :goto_8
+
+    :cond_a
+    move-object/from16 v2, v20
+
+    .line 752
+    :goto_8
+    move-object/from16 v25, p1
+
+    move-object/from16 v17, v5
+
+    move-wide/from16 v4, v21
+
+    move-object/from16 v21, v2
+
+    move-object/from16 v2, v16
+
+    move-object/from16 v16, v11
+
+    move-object/from16 v11, v20
+
+    goto :goto_a
+
+    .line 753
+    :cond_b
+    move-object/from16 v19, v4
+
+    move/from16 v31, v5
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v4, "_"
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v14
+
+    .line 754
+    nop
+
+    .line 755
+    nop
+
+    .line 756
+    nop
+
+    .line 757
+    if-eqz v11, :cond_c
+
+    iget-wide v4, v11, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    cmp-long v2, v4, v17
+
+    if-lez v2, :cond_c
+
+    iget-wide v4, v11, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    goto :goto_9
+
+    :cond_c
+    move-wide/from16 v4, v17
+
+    .line 758
+    :goto_9
+    cmp-long v2, v4, v17
+
+    if-lez v2, :cond_d
+
+    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v2
+
+    move-wide/from16 v4, v17
+
+    move-object/from16 v25, v19
+
+    move-object/from16 v11, v26
+
+    move-object/from16 v21, v11
+
+    move-object/from16 v15, v29
+
+    move-object/from16 v17, v16
+
+    goto :goto_a
+
+    :cond_d
+    move-object/from16 v2, v16
+
+    move-wide/from16 v4, v17
+
+    move-object/from16 v25, v19
+
+    move-object/from16 v11, v26
+
+    move-object/from16 v21, v11
+
+    move-object/from16 v15, v29
+
+    move-object/from16 v17, v2
+
+    .line 760
+    :goto_a
+    move-wide/from16 v18, v8
+
+    new-instance v8, Lcom/transsion/moviedetailapi/DownloadItem;
+
+    .line 761
+    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v4
+
+    .line 762
+    move-object v5, v10
+
+    move-object v10, v15
+
+    move-object/from16 v15, v16
+
+    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v16
+
+    invoke-static/range {p0 .. p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v20
+
+    .line 763
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v22
+
+    invoke-static/range {p0 .. p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v23
+
+    const-string v24, ""
+
+    move v9, v12
+
+    const/4 v12, 0x1
+
+    move/from16 v32, v9
+
+    move-object v9, v14
+
+    const-string v14, ""
+
+    move-wide/from16 v33, v18
+
+    move/from16 v18, v1
+
+    move-object v1, v5
+
+    move/from16 v19, v13
+
+    move-object v13, v4
+
+    move-wide/from16 v4, v33
+
+    invoke-direct/range {v8 .. v25}, Lcom/transsion/moviedetailapi/DownloadItem;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/List;IILjava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Lcom/transsion/baselib/db/download/VipInfo;)V
+
+    .line 764
+    if-eqz v2, :cond_e
+
+    invoke-virtual {v8, v2}, Lcom/transsion/moviedetailapi/DownloadItem;->setDuration(Ljava/lang/Long;)V
+
+    .line 765
+    :cond_e
+    invoke-interface {v1, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 727
+    add-int/lit8 v12, v32, 0x1
+
+    move-object/from16 v2, p2
+
+    move-object v10, v1
+
+    move-wide v8, v4
+
+    move-object/from16 v4, v30
+
+    move/from16 v5, v31
+
+    move/from16 v1, p4
+
+    goto/16 :goto_2
+
+    .line 768
+    :cond_f
+    move/from16 v31, v5
+
+    move-object v1, v10
+
+    const/16 p0, 0x0
+
+    const/16 p1, 0x1
+
+    new-instance v3, Lcom/transsnet/downloader/bean/DownloadListBean;
+
+    .line 771
+    if-eqz p2, :cond_10
+
+    invoke-virtual/range {p2 .. p2}, Lcom/transsion/moviedetailapi/bean/Subject;->getCover()Lcom/transsion/moviedetailapi/bean/Cover;
+
+    move-result-object v2
+
+    goto :goto_b
+
+    :cond_10
+    move-object/from16 v2, v16
+
+    .line 777
+    :goto_b
+    invoke-static/range {p0 .. p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v12
+
+    .line 778
+    invoke-static/range {p5 .. p5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v13
+
+    .line 779
+    if-eqz p2, :cond_11
+
+    invoke-virtual/range {p2 .. p2}, Lcom/transsion/moviedetailapi/bean/Subject;->getDurationSeconds()Ljava/lang/Integer;
+
+    move-result-object v4
+
+    goto :goto_c
+
+    :cond_11
+    move-object/from16 v4, v16
+
+    .line 780
+    :goto_c
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object v15
+
+    .line 782
+    if-eqz p2, :cond_12
+
+    invoke-virtual/range {p2 .. p2}, Lcom/transsion/moviedetailapi/bean/Subject;->getGenre()Ljava/lang/String;
+
+    move-result-object v5
+
+    move-object/from16 v17, v5
+
+    goto :goto_d
+
+    :cond_12
+    move-object/from16 v17, v16
+
+    .line 785
+    :goto_d
+    invoke-static/range {v31 .. v31}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v20
+
+    .line 786
+    if-eqz p2, :cond_13
+
+    invoke-virtual/range {p2 .. p2}, Lcom/transsion/moviedetailapi/bean/Subject;->getCountryName()Ljava/lang/String;
+
+    move-result-object v5
+
+    move-object/from16 v21, v5
+
+    goto :goto_e
+
+    :cond_13
+    move-object/from16 v21, v16
+
+    .line 787
+    :goto_e
+    if-eqz p2, :cond_14
+
+    invoke-virtual/range {p2 .. p2}, Lcom/transsion/moviedetailapi/bean/Subject;->getReleaseDate()Ljava/lang/String;
+
+    move-result-object v16
+
+    :cond_14
+    move-object/from16 v22, v16
+
+    add-int/lit8 v5, v31, -0x1
+
+    .line 790
+    move/from16 v8, p0
+
+    invoke-static {v8, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v25
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    const/4 v5, 0x0
+
+    const/16 v16, 0x0
+
+    const/16 v18, 0x0
+
+    const/16 v19, 0x0
+
+    const/16 v23, 0x0
+
+    const/16 v24, 0x0
+
+    move-object/from16 v11, v29
+
+    move-object v9, v4
+
+    move-object v4, v1
+
+    move-object v1, v14
+
+    move-object v14, v9
+
+    move-object/from16 v26, v0
+
+    move v10, v6
+
+    move-object/from16 v9, v29
+
+    move-object v6, v2
+
+    move/from16 v29, v8
+
+    move/from16 v2, p1
+
+    move-object/from16 v8, p6
+
+    invoke-direct/range {v3 .. v26}, Lcom/transsnet/downloader/bean/DownloadListBean;-><init>(Ljava/util/List;Lcom/transsion/moviedetailapi/bean/Pager;Lcom/transsion/moviedetailapi/bean/Cover;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/transsion/moviedetailapi/bean/ShortTVFavInfo;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;ZIILcom/transsion/baselib/db/download/VipInfo;)V
+
+    .line 793
+    move-object/from16 v33, v9
+
+    move-object v9, v7
+
+    move-object/from16 v7, v33
+
+    sget-object v0, Lcom/transsnet/downloader/util/DownloadUtil;->a:Lcom/transsnet/downloader/util/DownloadUtil;
+
+    const/4 v8, 0x0
+
+    move/from16 v10, p4
+
+    move/from16 v11, p5
+
+    move-object/from16 v4, p7
+
+    move-object/from16 v5, p8
+
+    move-object/from16 v6, p9
+
+    move-object v12, v1
+
+    move v13, v2
+
+    move-object v1, v3
+
+    move/from16 v14, v29
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v3, p6
+
+    invoke-virtual/range {v0 .. v8}, Lcom/transsnet/downloader/util/DownloadUtil;->x(Lcom/transsnet/downloader/bean/DownloadListBean;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 795
+    if-nez v0, :cond_15
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    :cond_15
+    move-object v1, v0
+
+    .line 797
+    move v2, v14
+
+    :goto_f
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-ge v2, v0, :cond_19
+
+    .line 798
+    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 799
+    if-nez v0, :cond_16
+
+    goto :goto_11
+
+    .line 800
+    :cond_16
+    invoke-virtual {v0, v2}, Lcom/transsion/baselib/db/download/DownloadBean;->setIndex(I)V
+
+    .line 801
+    invoke-virtual {v0, v2}, Lcom/transsion/baselib/db/download/DownloadBean;->setResourcePosition(I)V
+
+    .line 802
+    invoke-virtual {v0}, Lcom/transsion/baselib/db/download/DownloadBean;->getResourceId()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 803
+    if-eqz v3, :cond_18
+
+    invoke-virtual {v3, v12}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_18
+
+    .line 805
+    :try_start_0
+    sget-object v4, Lcom/transsnet/downloader/manager/DownloadEsHelper;->m:Lcom/transsnet/downloader/manager/DownloadEsHelper$a;
+
+    invoke-virtual {v4}, Lcom/transsnet/downloader/manager/DownloadEsHelper$a;->a()Lcom/transsnet/downloader/manager/DownloadEsHelper;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v3}, Lcom/transsnet/downloader/manager/DownloadEsHelper;->q(Ljava/lang/String;)Lcom/transsion/baselib/db/download/DownloadBean;
+
+    move-result-object v3
+
+    .line 806
+    if-eqz v3, :cond_17
+
+    .line 807
+    invoke-virtual {v3}, Lcom/transsion/baselib/db/download/DownloadBean;->getStatus()I
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Lcom/transsion/baselib/db/download/DownloadBean;->setStatus(I)V
+
+    .line 808
+    invoke-virtual {v0, v13}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_10
+
+    .line 810
+    :catchall_0
+    move-exception v0
+
+    :cond_17
+    :goto_10
+    goto :goto_11
+
+    .line 812
+    :cond_18
+    invoke-virtual {v0, v14}, Lcom/transsion/baselib/db/download/DownloadBean;->setStatus(I)V
+
+    .line 797
+    :goto_11
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_f
+
+    .line 816
+    :cond_19
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v2
+
+    sub-long v2, v2, v27
+
+    .line 817
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "subj="
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v6, " se="
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v6, " res="
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v6, " rows="
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 819
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v6, " durMs="
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 817
+    const-string v2, "INSTANT_LIST_BUILT"
+
+    invoke-static {v2, v4, v5, v0}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 820
+    return-object v1
+.end method
+
+.method public static buildResolutionItems(Lcom/transsion/moviedetailapi/bean/ResourcesSeason;I)Ljava/util/List;
+    .locals 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/transsion/moviedetailapi/bean/ResourcesSeason;",
+            "I)",
+            "Ljava/util/List<",
+            "Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;",
+            ">;"
+        }
+    .end annotation
+
+    .line 631
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 632
+    if-eqz p0, :cond_2
+
+    .line 633
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 634
+    if-eqz p0, :cond_2
+
+    .line 635
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0, v0, v1}, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->computeLiveAvailableResolutions(J)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 636
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    .line 637
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    invoke-direct {v1, v2}, Ljava/util/ArrayList;-><init>(I)V
+
+    .line 638
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Integer;
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v4
+
+    .line 639
+    new-instance v3, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;
+
+    if-ne v4, p1, :cond_0
+
+    const/4 v2, 0x1
+
+    goto :goto_1
+
+    :cond_0
+    const/4 v2, 0x0
+
+    :goto_1
+    move v7, v2
+
+    const/4 v8, 0x0
+
+    iget-object v9, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    const-wide/16 v5, 0x0
+
+    invoke-direct/range {v3 .. v9}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;-><init>(IJZILcom/transsion/baselib/db/download/VipInfo;)V
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 640
+    goto :goto_0
+
+    .line 641
+    :cond_1
+    return-object v1
+
+    .line 645
+    :cond_2
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static cacheSeasonList(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;)V
+    .locals 2
+
+    .line 2418
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    if-eqz p1, :cond_0
+
+    .line 2419
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->SEASON_LIST_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v1, "|lang="
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2421
+    :cond_0
+    return-void
+.end method
+
+.method public static cancelOldRequests(Ljava/lang/String;)V
+    .locals 4
+
+    .line 370
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+
+    move-result-wide v0
+
+    .line 371
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "reason="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v2, "CANCEL"
+
+    invoke-static {v2, v0, v1, p0}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 372
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->ACTIVE_VM_JOBS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/ConcurrentHashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_1
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Map$Entry;
+
+    .line 373
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lkotlinx/coroutines/t1;
+
+    .line 374
+    if-eqz v0, :cond_0
+
+    .line 376
+    :try_start_0
+    invoke-interface {v0, v1}, Lkotlinx/coroutines/t1;->cancel(Ljava/util/concurrent/CancellationException;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 377
+    :goto_1
+    goto :goto_2
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_1
+
+    .line 379
+    :cond_0
+    :goto_2
+    goto :goto_0
+
+    .line 380
+    :cond_1
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->ACTIVE_VM_JOBS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
+
+    .line 381
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->H5_QUEUE:Ljava/util/concurrent/PriorityBlockingQueue;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/PriorityBlockingQueue;->clear()V
+
+    .line 382
+    sput-object v1, Lapp/patches/downloader/DownloadSheetController;->pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+    .line 383
+    sput-object v1, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 384
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object p0
+
+    sput-object p0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    .line 385
+    const/4 p0, -0x1
+
+    sput p0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabSel:I
+
+    .line 386
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSheetController;->clearQualityTabs(Lpy/a0;)V
+
+    .line 387
+    return-void
+.end method
+
+.method private static clearBeanLinkKeepingMeta(Lcom/transsion/baselib/db/download/DownloadBean;Ljava/lang/String;II)V
+    .locals 3
+
+    .line 2127
+    const-string v0, ""
+
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setUrl(Ljava/lang/String;)V
+
+    .line 2128
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setSourceUrl(Ljava/lang/String;)V
+
+    .line 2129
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "ph_"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, "_"
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p0}, Lcom/transsion/baselib/db/download/DownloadBean;->getEp()I
+
+    move-result p2
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/transsion/baselib/db/download/DownloadBean;->setResourceId(Ljava/lang/String;)V
+
+    .line 2130
+    const-wide/16 p1, 0x0
+
+    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/transsion/baselib/db/download/DownloadBean;->setSize(Ljava/lang/Long;)V
+
+    .line 2131
+    invoke-virtual {p0, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setSizeFormat(Ljava/lang/String;)V
+
+    .line 2132
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Lcom/transsion/baselib/db/download/DownloadBean;->setStatus(I)V
+
+    .line 2133
+    return-void
+.end method
+
+.method public static clearMovieFallbackMark(Ljava/lang/String;)V
+    .locals 1
+
+    .line 2414
+    if-eqz p0, :cond_0
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->MOVIE_FALLBACK_ATTEMPTED:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2415
+    :cond_0
+    return-void
+.end method
+
+.method public static clearQualityTabs(Lpy/a0;)V
+    .locals 2
+
+    .line 428
+    if-eqz p0, :cond_2
+
+    iget-object v0, p0, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;
+
+    if-nez v0, :cond_0
+
+    goto :goto_1
+
+    .line 429
+    :cond_0
+    nop
+
+    .line 430
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$4;
+
+    invoke-direct {v0, p0}, Lapp/patches/downloader/DownloadSheetController$4;-><init>(Lpy/a0;)V
+
+    .line 442
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
+    move-result-object p0
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    if-ne p0, v1, :cond_1
+
+    .line 443
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+
+    goto :goto_0
+
+    .line 445
+    :cond_1
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    invoke-virtual {p0, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 447
+    :goto_0
+    return-void
+
+    .line 428
+    :cond_2
+    :goto_1
+    return-void
+.end method
+
+.method private static enqueueEpisodeTask(JLapp/patches/downloader/DownloadSheetController$SeasonSession;IIIZLjava/util/concurrent/CompletableFuture;)V
+    .locals 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(J",
+            "Lapp/patches/downloader/DownloadSheetController$SeasonSession;",
+            "IIIZ",
+            "Ljava/util/concurrent/CompletableFuture<",
+            "Ljava/lang/Boolean;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 1465
+    move-object/from16 v8, p7
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    cmp-long v0, p0, v0
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    .line 1466
+    :cond_0
+    iget-object v0, p2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1467
+    if-nez v0, :cond_2
+
+    .line 1468
+    if-eqz v8, :cond_1
+
+    sget-object p0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-virtual {v8, p0}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1469
+    :cond_1
+    return-void
+
+    .line 1471
+    :cond_2
+    if-eqz v8, :cond_3
+
+    .line 1472
+    iput-object v8, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1474
+    :cond_3
+    if-nez p6, :cond_4
+
+    iget-object v1, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v1, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_4
+
+    .line 1475
+    return-void
+
+    .line 1477
+    :cond_4
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1478
+    sget-object v9, Lapp/patches/downloader/DownloadSheetController;->H5_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$FetchTask;
+
+    move-wide v1, p0
+
+    move-object v3, p2
+
+    move v4, p3
+
+    move v5, p4
+
+    move v6, p5
+
+    move/from16 v7, p6
+
+    invoke-direct/range {v0 .. v8}, Lapp/patches/downloader/DownloadSheetController$FetchTask;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;IIIZLjava/util/concurrent/CompletableFuture;)V
+
+    invoke-virtual {v9, v0}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+
+    .line 1479
+    return-void
+.end method
+
+.method private static enqueueMissingForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;III)V
+    .locals 2
+
+    .line 1450
+    iget-object v0, p2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x1
+
+    add-int/lit8 v1, p4, 0xf
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    invoke-static {p5, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result p5
+
+    .line 1451
+    invoke-static/range {p0 .. p5}, Lapp/patches/downloader/DownloadSheetController;->enqueueVisibleSlice(JLapp/patches/downloader/DownloadSheetController$SeasonSession;III)V
+
+    .line 1452
+    return-void
+.end method
+
+.method private static enqueueVisibleSlice(JLapp/patches/downloader/DownloadSheetController$SeasonSession;III)V
+    .locals 16
+
+    .line 1435
+    move-object/from16 v2, p2
+
+    move/from16 v8, p4
+
+    move/from16 v9, p5
+
+    const/4 v0, 0x0
+
+    invoke-static {v0, v8}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    .line 1436
+    iget-object v1, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    const/4 v10, 0x1
+
+    sub-int/2addr v1, v10
+
+    add-int/lit8 v3, v9, 0x8
+
+    invoke-static {v1, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v11
+
+    .line 1437
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v12
+
+    .line 1438
+    move v14, v0
+
+    :goto_0
+    if-gt v14, v11, :cond_2
+
+    .line 1439
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v0, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    .line 1440
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1441
+    move/from16 v15, p3
+
+    invoke-static {v0, v15, v12, v13}, Lapp/patches/downloader/DownloadSheetController;->needsH5Fetch(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;IJ)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    .line 1442
+    if-gt v14, v9, :cond_0
+
+    move v4, v10
+
+    goto :goto_1
+
+    :cond_0
+    const/4 v0, 0x2
+
+    move v4, v0
+
+    .line 1443
+    :goto_1
+    sub-int v0, v14, v8
+
+    invoke-static {v0}, Ljava/lang/Math;->abs(I)I
+
+    move-result v5
+
+    .line 1444
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    move-wide/from16 v0, p0
+
+    invoke-static/range {v0 .. v7}, Lapp/patches/downloader/DownloadSheetController;->enqueueEpisodeTask(JLapp/patches/downloader/DownloadSheetController$SeasonSession;IIIZLjava/util/concurrent/CompletableFuture;)V
+
+    .line 1438
+    :cond_1
+    add-int/lit8 v14, v14, 0x1
+
+    move-object/from16 v2, p2
+
+    goto :goto_0
+
+    .line 1447
+    :cond_2
+    return-void
+.end method
+
+.method private static executeFetchTask(Lapp/patches/downloader/DownloadSheetController$FetchTask;)V
+    .locals 25
+
+    .line 1662
+    move-object/from16 v1, p0
+
+    iget-object v2, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->session:Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 1663
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v3, v0
+
+    check-cast v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1664
+    nop
+
+    .line 1666
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    :try_start_0
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v10
+
+    cmp-long v0, v8, v10
+
+    if-nez v0, :cond_33
+
+    if-nez v3, :cond_0
+
+    goto/16 :goto_6
+
+    .line 1670
+    :cond_0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v8
+
+    .line 1671
+    iget-boolean v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->forceRefresh:Z
+
+    if-nez v0, :cond_4
+
+    iget-boolean v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    if-eqz v0, :cond_4
+
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    .line 1672
+    sget v0, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    invoke-static {v3, v0, v8, v9}, Lapp/patches/downloader/DownloadSheetController;->findAnyFreshVariant(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;IJ)Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    move-result-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    .line 1673
+    if-eqz v0, :cond_4
+
+    .line 1674
+    nop
+
+    .line 1766
+    if-eqz v3, :cond_1
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_1
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v5}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_1
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_2
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v5}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_2
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_3
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1675
+    :cond_3
+    return-void
+
+    .line 1679
+    :cond_4
+    :try_start_1
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    invoke-static {v2, v8, v9}, Lapp/patches/downloader/DownloadSheetController;->resolveDetailPathCoalesced(Lapp/patches/downloader/DownloadSheetController$SeasonSession;J)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1680
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v10, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v10}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v10
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    cmp-long v8, v8, v10
+
+    if-eqz v8, :cond_8
+
+    .line 1766
+    if-eqz v3, :cond_5
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_5
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_5
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_6
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_6
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_7
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1680
+    :cond_7
+    return-void
+
+    .line 1681
+    :cond_8
+    if-eqz v0, :cond_2e
+
+    :try_start_2
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_9
+
+    goto/16 :goto_5
+
+    .line 1690
+    :cond_9
+    iget v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->priority:I
+
+    if-nez v8, :cond_a
+
+    const/4 v8, 0x3
+
+    goto :goto_0
+
+    :cond_a
+    const/4 v8, 0x2
+
+    .line 1691
+    :goto_0
+    move v9, v5
+
+    :goto_1
+    if-gt v9, v8, :cond_2b
+
+    .line 1692
+    iget-wide v10, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v12, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v12}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v12
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    cmp-long v10, v10, v12
+
+    if-eqz v10, :cond_e
+
+    .line 1766
+    if-eqz v3, :cond_b
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_b
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_b
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_c
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_c
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_d
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_d
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1692
+    :cond_d
+    return-void
+
+    .line 1693
+    :cond_e
+    :try_start_3
+    iget-wide v10, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    invoke-static {v10, v11}, Lapp/patches/downloader/DownloadSheetController;->waitForSharedBackoff(J)Z
+
+    move-result v10
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    if-nez v10, :cond_12
+
+    .line 1766
+    if-eqz v3, :cond_f
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_f
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_f
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_10
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_10
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_11
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1693
+    :cond_11
+    return-void
+
+    .line 1695
+    :cond_12
+    :try_start_4
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v10
+
+    .line 1696
+    iget-object v12, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v13, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    iget v14, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v12, v0, v13, v14}, Lapp/patches/downloader/DownloadSheetController;->fetchH5BundleWithStatus(Ljava/lang/String;Ljava/lang/String;II)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+
+    move-result-object v12
+
+    .line 1697
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v13
+
+    sub-long v22, v13, v10
+
+    .line 1699
+    iget-wide v10, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v13, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v13}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v13
+
+    cmp-long v10, v10, v13
+
+    if-eqz v10, :cond_16
+
+    .line 1700
+    const-string v15, "DROP_LATE"
+
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v10, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    iget v11, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    iget v12, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const-string v24, ""
+
+    move-object/from16 v18, v0
+
+    move-wide/from16 v16, v8
+
+    move/from16 v19, v10
+
+    move/from16 v20, v11
+
+    move/from16 v21, v12
+
+    invoke-static/range {v15 .. v24}, Lapp/patches/downloader/DownloadDiagLog;->logH5Worker(Ljava/lang/String;JLjava/lang/String;IIIJLjava/lang/String;)V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+
+    .line 1766
+    if-eqz v3, :cond_13
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_13
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_13
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_14
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_14
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_15
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_15
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1701
+    :cond_15
+    return-void
+
+    .line 1704
+    :cond_16
+    :try_start_5
+    iget-object v10, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->bundle:Lorg/json/JSONObject;
+
+    if-eqz v10, :cond_21
+
+    .line 1705
+    iget-object v0, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->bundle:Lorg/json/JSONObject;
+
+    invoke-static {v2, v3, v0}, Lapp/patches/downloader/DownloadSheetController;->ingestH5Bundle(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;Lorg/json/JSONObject;)I
+
+    move-result v0
+
+    .line 1706
+    if-lez v0, :cond_1b
+
+    .line 1707
+    sget-object v8, Lapp/patches/downloader/DownloadSheetController;->ERR_STREAK:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v8, v7}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+
+    .line 1708
+    iput-boolean v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    .line 1709
+    iput-boolean v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Succeeded:Z
+
+    .line 1710
+    iput v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 1711
+    iget v8, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    iput v8, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastHttpCode:I
+
+    .line 1712
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
+
+    .line 1713
+    nop
+
+    .line 1714
+    :try_start_6
+    iget-boolean v8, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    if-eqz v8, :cond_17
+
+    .line 1715
+    invoke-static {v2, v3}, Lapp/patches/downloader/DownloadSheetController;->logEpisodeSourceComparison(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    .line 1717
+    :cond_17
+    const-string v15, "OK"
+
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v10, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v11, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    iget v13, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    iget v12, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    new-instance v14, Ljava/lang/StringBuilder;
+
+    invoke-direct {v14}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "variants="
+
+    invoke-virtual {v14, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v4, " h5Q="
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v4, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Qualities:Ljava/util/Set;
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v24
+
+    move-wide/from16 v16, v8
+
+    move-object/from16 v18, v10
+
+    move/from16 v19, v11
+
+    move/from16 v21, v12
+
+    move/from16 v20, v13
+
+    invoke-static/range {v15 .. v24}, Lapp/patches/downloader/DownloadDiagLog;->logH5Worker(Ljava/lang/String;JLjava/lang/String;IIIJLjava/lang/String;)V
+
+    .line 1719
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v8, v9, v0, v4}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+
+    .line 1766
+    if-eqz v3, :cond_18
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_18
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v5}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_18
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_19
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v5}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_19
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_1a
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1a
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1720
+    :cond_1a
+    return-void
+
+    .line 1757
+    :catchall_0
+    move-exception v0
+
+    move v4, v5
+
+    goto/16 :goto_7
+
+    .line 1722
+    :cond_1b
+    :try_start_7
+    iput-boolean v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    .line 1723
+    iput-boolean v7, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Succeeded:Z
+
+    .line 1724
+    iget v0, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    iput v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastHttpCode:I
+
+    .line 1725
+    const-string v0, "No streams"
+
+    iput-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;
+
+    .line 1726
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1c
+
+    const/4 v4, 0x2
+
+    iput v4, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 1727
+    :cond_1c
+    iget-boolean v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    if-eqz v0, :cond_1d
+
+    invoke-static {v2, v3}, Lapp/patches/downloader/DownloadSheetController;->logEpisodeSourceComparison(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    .line 1728
+    :cond_1d
+    const-string v15, "EMPTY"
+
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v4, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    iget v10, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    iget v11, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const-string v24, ""
+
+    move-object/from16 v18, v0
+
+    move/from16 v19, v4
+
+    move-wide/from16 v16, v8
+
+    move/from16 v20, v10
+
+    move/from16 v21, v11
+
+    invoke-static/range {v15 .. v24}, Lapp/patches/downloader/DownloadDiagLog;->logH5Worker(Ljava/lang/String;JLjava/lang/String;IIIJLjava/lang/String;)V
+
+    .line 1730
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v8, v9, v0, v4}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_1
+
+    .line 1766
+    if-eqz v3, :cond_1e
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_1e
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_1e
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_1f
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_1f
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_20
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_20
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1731
+    :cond_20
+    return-void
+
+    .line 1734
+    :cond_21
+    :try_start_8
+    iget v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    iput v4, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastHttpCode:I
+
+    .line 1735
+    iget-object v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+
+    if-eqz v4, :cond_22
+
+    iget-object v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+
+    goto :goto_2
+
+    :cond_22
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "HTTP "
+
+    invoke-virtual {v4, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget v10, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    invoke-virtual {v4, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    :goto_2
+    iput-object v4, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;
+
+    .line 1736
+    iget-boolean v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->rateLimited:Z
+
+    if-nez v4, :cond_24
+
+    iget v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const/16 v10, 0x1ad
+
+    if-eq v4, v10, :cond_24
+
+    iget v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const/16 v10, 0x1f7
+
+    if-eq v4, v10, :cond_24
+
+    iget v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const/16 v10, 0x1f4
+
+    if-ge v4, v10, :cond_24
+
+    iget v4, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    if-nez v4, :cond_23
+
+    goto :goto_3
+
+    :cond_23
+    move v4, v7
+
+    goto :goto_4
+
+    :cond_24
+    :goto_3
+    move v4, v5
+
+    .line 1738
+    :goto_4
+    if-eqz v4, :cond_25
+
+    if-ge v9, v8, :cond_25
+
+    .line 1739
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->ERR_STREAK:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
+
+    move-result v19
+
+    .line 1740
+    add-int/lit8 v4, v19, -0x1
+
+    const/4 v10, 0x4
+
+    invoke-static {v4, v10}, Ljava/lang/Math;->min(II)I
+
+    move-result v4
+
+    const-wide/16 v10, 0x1
+
+    shl-long/2addr v10, v4
+
+    const-wide/16 v13, 0x1c2
+
+    mul-long/2addr v10, v13
+
+    const-wide/16 v13, 0x1f40
+
+    invoke-static {v13, v14, v10, v11}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v10
+
+    .line 1741
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v13
+
+    const-wide/16 v15, 0xff
+
+    and-long/2addr v13, v15
+
+    .line 1742
+    add-long v20, v10, v13
+
+    .line 1743
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->BACKOFF_UNTIL_MS:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v10
+
+    add-long v10, v10, v20
+
+    invoke-virtual {v4, v10, v11}, Ljava/util/concurrent/atomic/AtomicLong;->set(J)V
+
+    .line 1744
+    iget-wide v13, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v15, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v4, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    iget v10, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    iget v11, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    move/from16 v16, v4
+
+    move/from16 v17, v10
+
+    move/from16 v18, v11
+
+    invoke-static/range {v13 .. v21}, Lapp/patches/downloader/DownloadDiagLog;->logBackoff(JLjava/lang/String;IIIIJ)V
+
+    .line 1746
+    nop
+
+    .line 1691
+    add-int/lit8 v9, v9, 0x1
+
+    goto/16 :goto_1
+
+    .line 1748
+    :cond_25
+    const-string v15, "FAIL"
+
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v4, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    iget v10, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    iget v11, v12, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    new-instance v12, Ljava/lang/StringBuilder;
+
+    invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v13, "err="
+
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    iget-object v13, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;
+
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v24
+
+    move-object/from16 v18, v0
+
+    move/from16 v19, v4
+
+    move-wide/from16 v16, v8
+
+    move/from16 v20, v10
+
+    move/from16 v21, v11
+
+    invoke-static/range {v15 .. v24}, Lapp/patches/downloader/DownloadDiagLog;->logH5Worker(Ljava/lang/String;JLjava/lang/String;IIIJLjava/lang/String;)V
+
+    .line 1750
+    iput-boolean v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    .line 1751
+    iput-boolean v7, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Succeeded:Z
+
+    .line 1752
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_26
+
+    const/4 v4, 0x2
+
+    iput v4, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 1753
+    :cond_26
+    iget-boolean v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    if-eqz v0, :cond_27
+
+    invoke-static {v2, v3}, Lapp/patches/downloader/DownloadSheetController;->logEpisodeSourceComparison(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    .line 1754
+    :cond_27
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v8, v9, v0, v4}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_1
+
+    .line 1766
+    if-eqz v3, :cond_28
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_28
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_28
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_29
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_29
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_2a
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2a
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1755
+    :cond_2a
+    return-void
+
+    .line 1766
+    :cond_2b
+    if-eqz v3, :cond_2c
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_2c
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_2c
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_2d
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_2d
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_3e
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3e
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    goto/16 :goto_9
+
+    .line 1682
+    :cond_2e
+    :goto_5
+    :try_start_9
+    const-string v0, "No detail path"
+
+    iput-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;
+
+    .line 1683
+    iput-boolean v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    .line 1684
+    iput-boolean v7, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Succeeded:Z
+
+    .line 1685
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2f
+
+    const/4 v4, 0x2
+
+    iput v4, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 1686
+    :cond_2f
+    iget-wide v8, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v8, v9, v0, v4}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_1
+
+    .line 1766
+    if-eqz v3, :cond_30
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_30
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_30
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_31
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_31
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_32
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_32
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1687
+    :cond_32
+    return-void
+
+    .line 1667
+    :cond_33
+    :goto_6
+    :try_start_a
+    const-string v8, "DROP_STALE"
+
+    iget-wide v9, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v11, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v12, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    iget v13, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    const-string v17, ""
+
+    const/4 v14, 0x0
+
+    const-wide/16 v15, 0x0
+
+    invoke-static/range {v8 .. v17}, Lapp/patches/downloader/DownloadDiagLog;->logH5Worker(Ljava/lang/String;JLjava/lang/String;IIIJLjava/lang/String;)V
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_1
+
+    .line 1766
+    if-eqz v3, :cond_34
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v4, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_34
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_34
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_35
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_35
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_36
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_36
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1668
+    :cond_36
+    return-void
+
+    .line 1757
+    :catchall_1
+    move-exception v0
+
+    move v4, v7
+
+    .line 1758
+    :goto_7
+    if-eqz v3, :cond_3b
+
+    .line 1759
+    :try_start_b
+    iput-boolean v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    .line 1760
+    iput-boolean v7, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Succeeded:Z
+
+    .line 1761
+    iget-object v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_37
+
+    const/4 v5, 0x2
+
+    iput v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 1762
+    :cond_37
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;
+
+    .line 1763
+    iget-wide v7, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    iget v5, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v7, v8, v0, v5}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_2
+
+    goto :goto_8
+
+    .line 1766
+    :catchall_2
+    move-exception v0
+
+    if-eqz v3, :cond_38
+
+    .line 1767
+    iget-object v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v7, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    invoke-virtual {v5, v7}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v5, :cond_38
+
+    .line 1769
+    iget-object v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v7
+
+    invoke-virtual {v5, v7}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_38
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v3, :cond_39
+
+    .line 1774
+    iget-object v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_39
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v5, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v3, v3, v5
+
+    if-nez v3, :cond_3a
+
+    iget-object v3, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_3a
+
+    .line 1778
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v5, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v5, v3, v4, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    invoke-virtual {v1, v5}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1787
+    :cond_3a
+    throw v0
+
+    .line 1766
+    :cond_3b
+    :goto_8
+    if-eqz v3, :cond_3c
+
+    .line 1767
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget v5, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->ep:I
+
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1768
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_3c
+
+    .line 1769
+    iget-object v0, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1770
+    iput-object v6, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    .line 1773
+    :cond_3c
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v0, :cond_3d
+
+    .line 1774
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->externalWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    .line 1777
+    :cond_3d
+    iget-wide v3, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-nez v0, :cond_3e
+
+    iget-object v0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3e
+
+    .line 1778
+    iget-wide v0, v1, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    .line 1779
+    nop
+
+    .line 1780
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v4, Lapp/patches/downloader/DownloadSheetController$9;
+
+    invoke-direct {v4, v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController$9;-><init>(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    :goto_9
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1786
+    nop
+
+    .line 1788
+    :cond_3e
+    return-void
+.end method
+
+.method public static extractSeasonEpisodeNumbers(Lcom/transsion/moviedetailapi/bean/ResourcesSeason;)Ljava/util/List;
+    .locals 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/transsion/moviedetailapi/bean/ResourcesSeason;",
+            ")",
+            "Ljava/util/List<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+
+    .line 552
+    if-nez p0, :cond_0
+
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 553
+    :cond_0
+    new-instance v0, Ljava/util/TreeSet;
+
+    invoke-direct {v0}, Ljava/util/TreeSet;-><init>()V
+
+    .line 554
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getAllEp()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 555
+    if-eqz v1, :cond_3
+
+    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    .line 556
+    const-string v2, ","
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 557
+    array-length v2, v1
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v2, :cond_3
+
+    aget-object v4, v1, v3
+
+    .line 558
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 559
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    goto :goto_2
+
+    .line 561
+    :cond_1
+    :try_start_0
+    invoke-static {v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v4
+
+    .line 562
+    if-lez v4, :cond_2
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_1
+
+    .line 563
+    :catch_0
+    move-exception v4
+
+    :cond_2
+    :goto_1
+    nop
+
+    .line 557
+    :goto_2
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    .line 566
+    :cond_3
+    invoke-virtual {v0}, Ljava/util/TreeSet;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    .line 567
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getMaxEp()I
+
+    move-result v1
+
+    .line 568
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getResolutions()Ljava/util/List;
+
+    move-result-object p0
+
+    .line 569
+    if-eqz p0, :cond_5
+
+    .line 570
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_3
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/transsion/moviedetailapi/bean/ResolutionItem;
+
+    .line 571
+    if-eqz v2, :cond_4
+
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getEpNum()I
+
+    move-result v3
+
+    if-le v3, v1, :cond_4
+
+    .line 572
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getEpNum()I
+
+    move-result v1
+
+    .line 574
+    :cond_4
+    goto :goto_3
+
+    .line 576
+    :cond_5
+    if-lez v1, :cond_6
+
+    const/16 p0, 0x1388
+
+    if-gt v1, p0, :cond_6
+
+    .line 577
+    const/4 p0, 0x1
+
+    :goto_4
+    if-gt p0, v1, :cond_6
+
+    .line 578
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z
+
+    .line 577
+    add-int/lit8 p0, p0, 0x1
+
+    goto :goto_4
+
+    .line 582
+    :cond_6
+    new-instance p0, Ljava/util/ArrayList;
+
+    invoke-direct {p0, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    return-object p0
+.end method
+
+.method private static fetchH5BundleWithStatus(Ljava/lang/String;Ljava/lang/String;II)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+    .locals 16
+
+    .line 1855
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    const-string v2, "id"
+
+    const-string v3, "size"
+
+    const-string v4, "duration"
+
+    const-string v5, "url"
+
+    new-instance v6, Lapp/patches/downloader/DownloadSheetController$FetchResult;
+
+    const/4 v7, 0x0
+
+    invoke-direct {v6, v7}, Lapp/patches/downloader/DownloadSheetController$FetchResult;-><init>(Lapp/patches/downloader/DownloadSheetController$1;)V
+
+    .line 1856
+    const/4 v7, 0x0
+
+    if-lez p2, :cond_0
+
+    move/from16 v8, p2
+
+    goto :goto_0
+
+    :cond_0
+    move v8, v7
+
+    :goto_0
+    invoke-static {v8}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 1857
+    if-lez p3, :cond_1
+
+    move/from16 v9, p3
+
+    goto :goto_1
+
+    :cond_1
+    move v9, v7
+
+    :goto_1
+    invoke-static {v9}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v9
+
+    .line 1858
+    invoke-static {v0, v1, v8, v9}, Lapp/patches/downloader/DownloadSheetController;->fetchH5DownloadOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+
+    move-result-object v10
+
+    .line 1859
+    iget-object v11, v10, Lapp/patches/downloader/DownloadSheetController$FetchResult;->bundle:Lorg/json/JSONObject;
+
+    if-eqz v11, :cond_2
+
+    return-object v10
+
+    .line 1860
+    :cond_2
+    iget-boolean v11, v10, Lapp/patches/downloader/DownloadSheetController$FetchResult;->rateLimited:Z
+
+    if-nez v11, :cond_d
+
+    iget v11, v10, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const/16 v12, 0x1ad
+
+    if-eq v11, v12, :cond_d
+
+    iget v11, v10, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const/16 v12, 0x1f7
+
+    if-ne v11, v12, :cond_3
+
+    goto/16 :goto_4
+
+    .line 1862
+    :cond_3
+    const-string v11, "0"
+
+    invoke-virtual {v11, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    const-string v13, "1"
+
+    if-eqz v12, :cond_4
+
+    invoke-virtual {v11, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-eqz v12, :cond_4
+
+    .line 1863
+    invoke-static {v0, v1, v13, v13}, Lapp/patches/downloader/DownloadSheetController;->fetchH5DownloadOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+
+    move-result-object v11
+
+    .line 1864
+    iget-object v12, v11, Lapp/patches/downloader/DownloadSheetController$FetchResult;->bundle:Lorg/json/JSONObject;
+
+    if-eqz v12, :cond_6
+
+    return-object v11
+
+    .line 1865
+    :cond_4
+    invoke-virtual {v13, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-eqz v12, :cond_6
+
+    invoke-virtual {v11, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-nez v12, :cond_5
+
+    invoke-virtual {v13, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-eqz v12, :cond_6
+
+    .line 1866
+    :cond_5
+    invoke-static {v0, v1, v11, v11}, Lapp/patches/downloader/DownloadSheetController;->fetchH5DownloadOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+
+    move-result-object v11
+
+    .line 1867
+    iget-object v12, v11, Lapp/patches/downloader/DownloadSheetController$FetchResult;->bundle:Lorg/json/JSONObject;
+
+    if-eqz v12, :cond_7
+
+    return-object v11
+
+    .line 1865
+    :cond_6
+    nop
+
+    .line 1871
+    :cond_7
+    :try_start_0
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "https://h5.aoneroom.com/spa/videoPlayPage/movies/"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    const-string v12, "?id="
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    const-string v12, "&type=/movie/detail"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    .line 1872
+    invoke-static {v0, v1, v8, v9, v11}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5PlayDataOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    .line 1873
+    if-eqz v0, :cond_c
+
+    .line 1874
+    const-string v1, "streams"
+
+    invoke-virtual {v0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    .line 1875
+    if-eqz v0, :cond_c
+
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v1
+
+    if-lez v1, :cond_c
+
+    .line 1876
+    new-instance v1, Lorg/json/JSONArray;
+
+    invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
+
+    .line 1877
+    nop
+
+    :goto_2
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v8
+
+    if-ge v7, v8, :cond_b
+
+    .line 1878
+    invoke-virtual {v0, v7}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v8
+
+    .line 1879
+    if-nez v8, :cond_8
+
+    move-object/from16 p2, v0
+
+    goto :goto_3
+
+    .line 1880
+    :cond_8
+    const-string v9, ""
+
+    invoke-virtual {v8, v5, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    .line 1881
+    const-wide/16 v11, 0x0
+
+    invoke-virtual {v8, v4, v11, v12}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v13
+
+    .line 1882
+    invoke-virtual {v8, v3}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v15
+
+    move-wide/from16 p0, v11
+
+    invoke-static {v15}, Lapp/patches/downloader/DownloadSheetController;->parseLongFlexible(Ljava/lang/Object;)J
+
+    move-result-wide v11
+
+    .line 1883
+    invoke-static {v9, v13, v14, v11, v12}, Lcom/mymovie/playbackfix/H5StreamResolver;->isTrapVideoEntry(Ljava/lang/String;JJ)Z
+
+    move-result v15
+
+    if-eqz v15, :cond_9
+
+    move-object/from16 p2, v0
+
+    goto :goto_3
+
+    .line 1884
+    :cond_9
+    new-instance v15, Lorg/json/JSONObject;
+
+    invoke-direct {v15}, Lorg/json/JSONObject;-><init>()V
+
+    .line 1885
+    move-object/from16 p2, v0
+
+    invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v8, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v15, v2, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1886
+    invoke-virtual {v15, v5, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1887
+    const-string v0, "resolutions"
+
+    const-string v9, "480"
+
+    invoke-virtual {v8, v0, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1888
+    const-string v8, "resolution"
+
+    const/16 v9, 0x1e0
+
+    invoke-static {v0, v9}, Lapp/patches/downloader/DownloadSheetController;->parseIntFlexible(Ljava/lang/String;I)I
+
+    move-result v0
+
+    invoke-virtual {v15, v8, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 1889
+    invoke-virtual {v15, v3, v11, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1890
+    cmp-long v0, v13, p0
+
+    if-lez v0, :cond_a
+
+    invoke-virtual {v15, v4, v13, v14}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1891
+    :cond_a
+    invoke-virtual {v1, v15}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    .line 1877
+    :goto_3
+    add-int/lit8 v7, v7, 0x1
+
+    move-object/from16 v0, p2
+
+    goto :goto_2
+
+    .line 1893
+    :cond_b
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
+
+    move-result v0
+
+    if-lez v0, :cond_c
+
+    .line 1894
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+
+    .line 1895
+    const-string v2, "downloads"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1896
+    const/16 v1, 0xc8
+
+    iput v1, v6, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    .line 1897
+    iput-object v0, v6, Lapp/patches/downloader/DownloadSheetController$FetchResult;->bundle:Lorg/json/JSONObject;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 1898
+    return-object v6
+
+    .line 1902
+    :catchall_0
+    move-exception v0
+
+    :cond_c
+    nop
+
+    .line 1904
+    return-object v10
+
+    .line 1860
+    :cond_d
+    :goto_4
+    return-object v10
+.end method
+
+.method private static fetchH5DownloadOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lapp/patches/downloader/DownloadSheetController$FetchResult;
+    .locals 7
+
+    .line 1908
+    const-string v0, ""
+
+    const-string v1, "UTF-8"
+
+    new-instance v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v2, v3}, Lapp/patches/downloader/DownloadSheetController$FetchResult;-><init>(Lapp/patches/downloader/DownloadSheetController$1;)V
+
+    .line 1909
+    nop
+
+    .line 1911
+    :try_start_0
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "https://h5.aoneroom.com/spa/videoPlayPage/movies/"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, "?id="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, "&type=/movie/detail"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 1912
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "https://h5.aoneroom.com/wefeed-h5-bff/web/subject/download?subjectId="
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    .line 1913
+    invoke-static {p0, v1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v5, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v5, "&se="
+
+    invoke-virtual {p0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    .line 1914
+    invoke-static {p2, v1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p2, "&ep="
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    .line 1915
+    invoke-static {p3, v1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p2, "&detail_path="
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    .line 1916
+    invoke-static {p1, v1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1917
+    new-instance p1, Lokhttp3/Request$Builder;
+
+    invoke-direct {p1}, Lokhttp3/Request$Builder;-><init>()V
+
+    .line 1918
+    invoke-virtual {p1, p0}, Lokhttp3/Request$Builder;->url(Ljava/lang/String;)Lokhttp3/Request$Builder;
+
+    move-result-object p0
+
+    const-string p1, "User-Agent"
+
+    const-string p2, "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+
+    .line 1919
+    invoke-virtual {p0, p1, p2}, Lokhttp3/Request$Builder;->header(Ljava/lang/String;Ljava/lang/String;)Lokhttp3/Request$Builder;
+
+    move-result-object p0
+
+    const-string p1, "Accept"
+
+    const-string p2, "application/json"
+
+    .line 1920
+    invoke-virtual {p0, p1, p2}, Lokhttp3/Request$Builder;->header(Ljava/lang/String;Ljava/lang/String;)Lokhttp3/Request$Builder;
+
+    move-result-object p0
+
+    const-string p1, "Referer"
+
+    .line 1921
+    invoke-virtual {p0, p1, v4}, Lokhttp3/Request$Builder;->header(Ljava/lang/String;Ljava/lang/String;)Lokhttp3/Request$Builder;
+
+    move-result-object p0
+
+    const-string p1, "X-No-High-Risk-Restrict"
+
+    const-string p2, "1"
+
+    .line 1922
+    invoke-virtual {p0, p1, p2}, Lokhttp3/Request$Builder;->header(Ljava/lang/String;Ljava/lang/String;)Lokhttp3/Request$Builder;
+
+    move-result-object p0
+
+    .line 1923
+    invoke-virtual {p0}, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
+
+    move-result-object p0
+
+    .line 1924
+    sget-object p1, Lcom/mymovie/playbackfix/H5StreamResolver;->API_CLIENT:Lokhttp3/OkHttpClient;
+
+    invoke-static {p1, p0}, Lapp/patches/downloader/DownloadDiagLog;->executeH5CallWithDiag(Lokhttp3/OkHttpClient;Lokhttp3/Request;)Lokhttp3/Response;
+
+    move-result-object v3
+
+    .line 1925
+    invoke-virtual {v3}, Lokhttp3/Response;->code()I
+
+    move-result p0
+
+    iput p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    .line 1926
+    iget p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const/16 p1, 0x1ad
+
+    const/4 p2, 0x1
+
+    if-eq p0, p1, :cond_11
+
+    iget p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    const/16 p3, 0x1f7
+
+    if-ne p0, p3, :cond_0
+
+    goto/16 :goto_8
+
+    .line 1931
+    :cond_0
+    invoke-virtual {v3}, Lokhttp3/Response;->isSuccessful()Z
+
+    move-result p0
+
+    if-nez p0, :cond_2
+
+    .line 1932
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p1, "HTTP "
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    iget p1, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    iput-object p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_7
+
+    .line 1933
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_1
+
+    .line 1972
+    :try_start_1
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    .line 1933
+    :cond_1
+    :goto_0
+    return-object v2
+
+    .line 1935
+    :cond_2
+    :try_start_2
+    invoke-virtual {v3}, Lokhttp3/Response;->body()Lokhttp3/ResponseBody;
+
+    move-result-object p0
+
+    .line 1936
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Lokhttp3/ResponseBody;->string()Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_1
+
+    :cond_3
+    move-object p0, v0
+
+    .line 1937
+    :goto_1
+    if-eqz p0, :cond_f
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_4
+
+    goto/16 :goto_6
+
+    .line 1941
+    :cond_4
+    new-instance p3, Lorg/json/JSONObject;
+
+    invoke-direct {p3, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    .line 1942
+    const-string p0, "code"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p3, p0, v1}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result p0
+
+    .line 1943
+    const-string v4, "message"
+
+    invoke-virtual {p3, v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 1944
+    if-eqz p0, :cond_9
+
+    .line 1945
+    sget-object p3, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v4, p3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p3
+
+    .line 1946
+    const-string v1, "limit"
+
+    invoke-virtual {p3, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    const-string v1, "frequent"
+
+    invoke-virtual {p3, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    const-string v1, "risk"
+
+    invoke-virtual {p3, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_5
+
+    if-ne p0, p1, :cond_6
+
+    .line 1947
+    :cond_5
+    iput-boolean p2, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->rateLimited:Z
+
+    .line 1949
+    :cond_6
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_7
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p2, "code="
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    :cond_7
+    iput-object v4, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_7
+
+    .line 1950
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_8
+
+    .line 1972
+    :try_start_3
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    goto :goto_2
+
+    :catchall_1
+    move-exception p0
+
+    .line 1950
+    :cond_8
+    :goto_2
+    return-object v2
+
+    .line 1952
+    :cond_9
+    :try_start_4
+    const-string p0, "data"
+
+    invoke-virtual {p3, p0}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    .line 1953
+    if-eqz p0, :cond_d
+
+    .line 1954
+    const-string p1, "limited"
+
+    invoke-virtual {p0, p1, v1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_b
+
+    .line 1955
+    iput-boolean p2, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->rateLimited:Z
+
+    .line 1956
+    const-string p0, "Rate limited"
+
+    iput-object p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_7
+
+    .line 1957
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_a
+
+    .line 1972
+    :try_start_5
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+
+    goto :goto_3
+
+    :catchall_2
+    move-exception p0
+
+    .line 1957
+    :cond_a
+    :goto_3
+    return-object v2
+
+    .line 1959
+    :cond_b
+    :try_start_6
+    const-string p1, "downloads"
+
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object p1
+
+    .line 1960
+    if-eqz p1, :cond_d
+
+    invoke-virtual {p1}, Lorg/json/JSONArray;->length()I
+
+    move-result p1
+
+    if-lez p1, :cond_d
+
+    .line 1961
+    iput-object p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->bundle:Lorg/json/JSONObject;
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_7
+
+    .line 1962
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_c
+
+    .line 1972
+    :try_start_7
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+
+    goto :goto_4
+
+    :catchall_3
+    move-exception p0
+
+    .line 1962
+    :cond_c
+    :goto_4
+    return-object v2
+
+    .line 1965
+    :cond_d
+    :try_start_8
+    const-string p0, "No downloads in response"
+
+    iput-object p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_7
+
+    .line 1966
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_e
+
+    .line 1972
+    :try_start_9
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_4
+
+    goto :goto_5
+
+    :catchall_4
+    move-exception p0
+
+    .line 1966
+    :cond_e
+    :goto_5
+    return-object v2
+
+    .line 1938
+    :cond_f
+    :goto_6
+    :try_start_a
+    const-string p0, "Empty body"
+
+    iput-object p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_7
+
+    .line 1939
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_10
+
+    .line 1972
+    :try_start_b
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_5
+
+    goto :goto_7
+
+    :catchall_5
+    move-exception p0
+
+    .line 1939
+    :cond_10
+    :goto_7
+    return-object v2
+
+    .line 1927
+    :cond_11
+    :goto_8
+    :try_start_c
+    iput-boolean p2, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->rateLimited:Z
+
+    .line 1928
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p1, "Rate limited ("
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    iget p1, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->httpCode:I
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p1, ")"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    iput-object p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_7
+
+    .line 1929
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_12
+
+    .line 1972
+    :try_start_d
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_6
+
+    goto :goto_9
+
+    :catchall_6
+    move-exception p0
+
+    .line 1929
+    :cond_12
+    :goto_9
+    return-object v2
+
+    .line 1967
+    :catchall_7
+    move-exception p0
+
+    .line 1968
+    :try_start_e
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_13
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p3, ":"
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_13
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    iput-object p0, v2, Lapp/patches/downloader/DownloadSheetController$FetchResult;->error:Ljava/lang/String;
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_9
+
+    .line 1969
+    nop
+
+    .line 1971
+    if-eqz v3, :cond_14
+
+    .line 1972
+    :try_start_f
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_8
+
+    goto :goto_a
+
+    :catchall_8
+    move-exception p0
+
+    .line 1969
+    :cond_14
+    :goto_a
+    return-object v2
+
+    .line 1971
+    :catchall_9
+    move-exception p0
+
+    if-eqz v3, :cond_15
+
+    .line 1972
+    :try_start_10
+    invoke-virtual {v3}, Lokhttp3/Response;->close()V
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_a
+
+    goto :goto_b
+
+    :catchall_a
+    move-exception p1
+
+    .line 1974
+    :cond_15
+    :goto_b
+    throw p0
+.end method
+
+.method private static findAnyFreshVariant(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;IJ)Lapp/patches/downloader/DownloadSheetController$VariantData;
+    .locals 0
+
+    .line 1791
+    if-lez p1, :cond_0
+
+    .line 1792
+    iget-object p0, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    .line 1793
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p2, p3}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    return-object p0
+
+    .line 1795
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method private static findNearestResolution(Ljava/util/List;I)I
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/lang/Integer;",
+            ">;I)I"
+        }
+    .end annotation
+
+    .line 471
+    if-eqz p0, :cond_4
+
+    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    .line 472
+    :cond_0
+    const/4 v0, 0x0
+
+    invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    .line 473
+    sub-int v1, v0, p1
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(I)I
+
+    move-result v1
+
+    .line 474
+    const/4 v2, 0x1
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    if-ge v2, v3, :cond_3
+
+    .line 475
+    invoke-interface {p0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Integer;
+
+    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    .line 476
+    sub-int v4, v3, p1
+
+    invoke-static {v4}, Ljava/lang/Math;->abs(I)I
+
+    move-result v4
+
+    .line 477
+    if-lt v4, v1, :cond_1
+
+    if-ne v4, v1, :cond_2
+
+    if-le v3, v0, :cond_2
+
+    .line 478
+    :cond_1
+    nop
+
+    .line 479
+    move v0, v3
+
+    move v1, v4
+
+    .line 474
+    :cond_2
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    .line 482
+    :cond_3
+    return v0
+
+    .line 471
+    :cond_4
+    :goto_1
+    return p1
+.end method
+
+.method public static findResolutionIndex(Ljava/util/List;I)I
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;",
+            ">;I)I"
+        }
+    .end annotation
+
+    .line 649
+    const/4 v0, -0x1
+
+    if-eqz p0, :cond_3
+
+    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_1
+
+    .line 650
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_2
+
+    .line 651
+    invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;
+
+    invoke-virtual {v2}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;->getResolution()I
+
+    move-result v2
+
+    if-ne v2, p1, :cond_1
+
+    return v1
+
+    .line 650
+    :cond_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    .line 653
+    :cond_2
+    return v0
+
+    .line 649
+    :cond_3
+    :goto_1
+    return v0
+.end method
+
+.method public static findSeason(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;I)Lcom/transsion/moviedetailapi/bean/ResourcesSeason;
+    .locals 4
+
+    .line 596
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_6
+
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;->getSeasons()Ljava/util/List;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_6
+
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;->getSeasons()Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_1
+
+    .line 597
+    :cond_0
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;->getSeasons()Ljava/util/List;
+
+    move-result-object p0
+
+    .line 598
+    nop
+
+    .line 599
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_5
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;
+
+    .line 600
+    if-nez v1, :cond_1
+
+    goto :goto_0
+
+    .line 601
+    :cond_1
+    invoke-virtual {v1}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getSe()I
+
+    move-result v2
+
+    if-ne v2, p1, :cond_2
+
+    return-object v1
+
+    .line 602
+    :cond_2
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v1}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getSe()I
+
+    move-result v2
+
+    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getSe()I
+
+    move-result v3
+
+    if-ge v2, v3, :cond_4
+
+    :cond_3
+    move-object v0, v1
+
+    .line 603
+    :cond_4
+    goto :goto_0
+
+    .line 604
+    :cond_5
+    return-object v0
+
+    .line 596
+    :cond_6
+    :goto_1
+    return-object v0
+.end method
+
+.method private static finishDownloadButtonUi(Lpy/a0;Ljava/lang/Runnable;)V
+    .locals 3
+
+    .line 2278
+    if-eqz p0, :cond_3
+
+    .line 2279
+    iget-object v0, p0, Lpy/a0;->y:Landroid/view/View;
+
+    const/16 v1, 0x8
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lpy/a0;->y:Landroid/view/View;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 2280
+    :cond_0
+    iget-object v0, p0, Lpy/a0;->i:Landroidx/appcompat/widget/AppCompatImageView;
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lpy/a0;->i:Landroidx/appcompat/widget/AppCompatImageView;
+
+    invoke-virtual {v0, v2}, Landroidx/appcompat/widget/AppCompatImageView;->setVisibility(I)V
+
+    .line 2281
+    :cond_1
+    iget-object v0, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {v0, v2}, Landroidx/appcompat/widget/AppCompatTextView;->setVisibility(I)V
+
+    .line 2282
+    :cond_2
+    iget-object v0, p0, Lpy/a0;->o:Landroid/widget/ProgressBar;
+
+    if-eqz v0, :cond_3
+
+    iget-object p0, p0, Lpy/a0;->o:Landroid/widget/ProgressBar;
+
+    invoke-virtual {p0, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
+
+    .line 2284
+    :cond_3
+    if-eqz p1, :cond_4
+
+    .line 2286
+    :try_start_0
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 2287
+    :goto_0
+    goto :goto_1
+
+    :catchall_0
+    move-exception p0
+
+    goto :goto_0
+
+    .line 2289
+    :cond_4
+    :goto_1
+    return-void
+.end method
+
+.method private static flushRowUiRefresh(JLjava/lang/String;)V
+    .locals 18
+
+    .line 2027
+    move-wide/from16 v0, p0
+
+    move-object/from16 v2, p2
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+
+    cmp-long v3, v0, v3
+
+    if-nez v3, :cond_12
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_0
+
+    goto/16 :goto_5
+
+    .line 2031
+    :cond_0
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 2032
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v4, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 2033
+    if-eqz v3, :cond_11
+
+    if-nez v2, :cond_1
+
+    goto/16 :goto_4
+
+    .line 2038
+    :cond_1
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    monitor-enter v4
+
+    .line 2039
+    :try_start_0
+    sget-object v5, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    const/4 v6, 0x0
+
+    new-array v7, v6, [Ljava/lang/Integer;
+
+    invoke-interface {v5, v7}, Ljava/util/Set;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, [Ljava/lang/Integer;
+
+    .line 2040
+    sget-object v7, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    invoke-interface {v7}, Ljava/util/Set;->clear()V
+
+    .line 2041
+    monitor-exit v4
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 2042
+    invoke-virtual {v3}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v4
+
+    .line 2043
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v7
+
+    .line 2044
+    sget v9, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 2045
+    nop
+
+    .line 2047
+    array-length v10, v5
+
+    move v11, v6
+
+    move v12, v11
+
+    :goto_0
+    if-ge v11, v10, :cond_b
+
+    aget-object v13, v5, v11
+
+    .line 2048
+    iget-object v14, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->epToIndex:Ljava/util/Map;
+
+    invoke-interface {v14, v13}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v14
+
+    check-cast v14, Ljava/lang/Integer;
+
+    .line 2049
+    if-nez v14, :cond_2
+
+    move-object/from16 v16, v4
+
+    move-object/from16 v17, v5
+
+    move v4, v6
+
+    goto/16 :goto_2
+
+    .line 2050
+    :cond_2
+    invoke-virtual {v14}, Ljava/lang/Integer;->intValue()I
+
+    move-result v14
+
+    .line 2051
+    if-ltz v14, :cond_a
+
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v15
+
+    if-lt v14, v15, :cond_3
+
+    move-object/from16 v16, v4
+
+    move-object/from16 v17, v5
+
+    move v4, v6
+
+    goto/16 :goto_2
+
+    .line 2052
+    :cond_3
+    invoke-interface {v4, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v15
+
+    check-cast v15, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 2053
+    iget-object v6, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v6, v13}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 2054
+    if-eqz v15, :cond_9
+
+    if-nez v6, :cond_4
+
+    move-object/from16 v16, v4
+
+    move-object/from16 v17, v5
+
+    const/4 v4, 0x0
+
+    goto :goto_2
+
+    .line 2056
+    :cond_4
+    invoke-virtual {v15}, Lcom/transsion/baselib/db/download/DownloadBean;->isCheck()Z
+
+    move-result v13
+
+    .line 2057
+    move-object/from16 v16, v4
+
+    iget-object v4, v6, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    move-object/from16 v17, v5
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    .line 2058
+    if-eqz v4, :cond_5
+
+    invoke-virtual {v4, v7, v8}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result v5
+
+    if-nez v5, :cond_5
+
+    .line 2059
+    invoke-static {v15, v4, v6}, Lapp/patches/downloader/DownloadSheetController;->applyVariantToBean(Lcom/transsion/baselib/db/download/DownloadBean;Lapp/patches/downloader/DownloadSheetController$VariantData;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    const/4 v4, 0x0
+
+    goto :goto_1
+
+    .line 2061
+    :cond_5
+    iget-object v4, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v5, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-static {v15, v4, v5, v9}, Lapp/patches/downloader/DownloadSheetController;->clearBeanLinkKeepingMeta(Lcom/transsion/baselib/db/download/DownloadBean;Ljava/lang/String;II)V
+
+    .line 2062
+    invoke-virtual {v6}, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->isFullyResolved()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_6
+
+    .line 2063
+    const/4 v4, 0x0
+
+    invoke-virtual {v15, v4}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+
+    goto :goto_1
+
+    .line 2062
+    :cond_6
+    const/4 v4, 0x0
+
+    .line 2066
+    :goto_1
+    if-nez v13, :cond_7
+
+    invoke-static {v3, v15}, Lapp/patches/downloader/DownloadSheetController;->isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_8
+
+    .line 2067
+    :cond_7
+    const/4 v5, 0x1
+
+    move v12, v5
+
+    .line 2069
+    :cond_8
+    invoke-virtual {v3, v14}, Lcom/transsnet/downloader/adapter/g;->notifyItemChanged(I)V
+
+    goto :goto_2
+
+    .line 2054
+    :cond_9
+    move-object/from16 v16, v4
+
+    move-object/from16 v17, v5
+
+    const/4 v4, 0x0
+
+    goto :goto_2
+
+    .line 2051
+    :cond_a
+    move-object/from16 v16, v4
+
+    move-object/from16 v17, v5
+
+    move v4, v6
+
+    .line 2047
+    :goto_2
+    add-int/lit8 v11, v11, 0x1
+
+    move v6, v4
+
+    move-object/from16 v4, v16
+
+    move-object/from16 v5, v17
+
+    goto/16 :goto_0
+
+    .line 2073
+    :cond_b
+    move-object/from16 v16, v4
+
+    move v4, v6
+
+    invoke-static {v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController;->syncQualityTabsForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    .line 2075
+    if-eqz v12, :cond_c
+
+    .line 2076
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->recomputeSelectionTotals()V
+
+    .line 2080
+    :cond_c
+    invoke-interface/range {v16 .. v16}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-lez v0, :cond_10
+
+    .line 2081
+    nop
+
+    .line 2082
+    nop
+
+    .line 2083
+    invoke-interface/range {v16 .. v16}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    move v6, v4
+
+    :goto_3
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_f
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 2084
+    if-nez v1, :cond_d
+
+    goto :goto_3
+
+    .line 2085
+    :cond_d
+    iget-object v3, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getEp()I
+
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v3, v1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 2086
+    if-eqz v1, :cond_e
+
+    invoke-virtual {v1}, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->isFullyResolved()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_e
+
+    .line 2087
+    add-int/lit8 v6, v6, 0x1
+
+    .line 2088
+    iget-object v1, v1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_e
+
+    add-int/lit8 v4, v4, 0x1
+
+    .line 2090
+    :cond_e
+    goto :goto_3
+
+    .line 2091
+    :cond_f
+    invoke-interface/range {v16 .. v16}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-ne v6, v0, :cond_10
+
+    if-nez v4, :cond_10
+
+    .line 2092
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->activeGroupBinding:Lpy/z;
+
+    invoke-static {v0, v1}, Lapp/patches/downloader/DownloadSheetController;->hideMainAndGroupOverlays(Lpy/a0;Lpy/z;)V
+
+    .line 2095
+    :cond_10
+    return-void
+
+    .line 2041
+    :catchall_0
+    move-exception v0
+
+    :try_start_1
+    monitor-exit v4
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw v0
+
+    .line 2034
+    :cond_11
+    :goto_4
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->clear()V
+
+    .line 2035
+    return-void
+
+    .line 2028
+    :cond_12
+    :goto_5
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->clear()V
+
+    .line 2029
+    return-void
+.end method
+
+.method public static getCachedSeasonList(Ljava/lang/String;)Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;
+    .locals 2
+
+    .line 2424
+    if-eqz p0, :cond_1
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    .line 2425
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->SEASON_LIST_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v1, "|lang="
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;
+
+    return-object p0
+
+    .line 2424
+    :cond_1
+    :goto_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public static getGeneration()J
+    .locals 2
+
+    .line 355
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public static getOrCreateSession(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/ResourcesSeason;Lcom/transsion/moviedetailapi/bean/Subject;II)Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+    .locals 7
+
+    .line 658
+    invoke-static {p0, p3}, Lapp/patches/downloader/DownloadSheetController;->makeSessionKey(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 659
+    invoke-static {p1}, Lapp/patches/downloader/DownloadSheetController;->extractSeasonEpisodeNumbers(Lcom/transsion/moviedetailapi/bean/ResourcesSeason;)Ljava/util/List;
+
+    move-result-object v5
+
+    .line 660
+    sget-object p4, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p4, v1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p4
+
+    check-cast p4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 661
+    if-eqz p4, :cond_1
+
+    iget-object v0, p4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    invoke-interface {v5}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ne v0, v2, :cond_1
+
+    iget-object v0, p4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    .line 662
+    invoke-interface {v0, v5}, Ljava/util/List;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    .line 663
+    if-eqz p2, :cond_0
+
+    iput-object p2, p4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    .line 664
+    :cond_0
+    return-object p4
+
+    .line 666
+    :cond_1
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    .line 668
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getVipInfo()Lcom/transsion/baselib/db/download/VipInfo;
+
+    move-result-object v2
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v2, 0x0
+
+    :goto_0
+    move-object v6, v2
+
+    move-object v2, p0
+
+    move v3, p3
+
+    invoke-direct/range {v0 .. v6}, Lapp/patches/downloader/DownloadSheetController$SeasonSession;-><init>(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/List;Lcom/transsion/baselib/db/download/VipInfo;)V
+
+    .line 669
+    iput-object p2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    .line 670
+    if-eqz p1, :cond_4
+
+    invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getResolutions()Ljava/util/List;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_4
+
+    .line 671
+    invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getResolutions()Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_1
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/transsion/moviedetailapi/bean/ResolutionItem;
+
+    .line 672
+    if-eqz p1, :cond_3
+
+    invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getResolution()I
+
+    move-result p2
+
+    if-lez p2, :cond_3
+
+    .line 673
+    iget-object p2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->seasonInfoResolutions:Ljava/util/Set;
+
+    invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getResolution()I
+
+    move-result p1
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-interface {p2, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 675
+    :cond_3
+    goto :goto_1
+
+    .line 677
+    :cond_4
+    if-eqz p4, :cond_7
+
+    .line 678
+    iget-object p0, p4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/ConcurrentHashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_2
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_6
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/util/Map$Entry;
+
+    .line 679
+    iget-object p2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object p3
+
+    invoke-virtual {p2, p3}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 680
+    if-eqz p2, :cond_5
+
+    .line 681
+    iget-object p3, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-object v2, v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p3, v2}, Ljava/util/concurrent/ConcurrentHashMap;->putAll(Ljava/util/Map;)V
+
+    .line 682
+    iget-object p3, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Qualities:Ljava/util/Set;
+
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-object v2, v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Qualities:Ljava/util/Set;
+
+    invoke-interface {p3, v2}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    .line 683
+    iget-object p3, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceQualities:Ljava/util/Set;
+
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-object v2, v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceQualities:Ljava/util/Set;
+
+    invoke-interface {p3, v2}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    .line 684
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-boolean p3, p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    iput-boolean p3, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    .line 685
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-boolean p3, p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Succeeded:Z
+
+    iput-boolean p3, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Succeeded:Z
+
+    .line 686
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-boolean p3, p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    iput-boolean p3, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    .line 687
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-boolean p3, p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceSucceeded:Z
+
+    iput-boolean p3, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceSucceeded:Z
+
+    .line 688
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget-wide v2, p3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    iput-wide v2, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    .line 689
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    iget p1, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    iput p1, p2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 691
+    :cond_5
+    goto :goto_2
+
+    .line 692
+    :cond_6
+    iget-object p0, p4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    iput-object p0, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    .line 694
+    :cond_7
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0, v1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 695
+    return-object v0
+.end method
+
+.method public static handleEmptySeasonList(Lpy/a0;Lpy/z;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;ZLandroid/view/View$OnClickListener;)V
+    .locals 0
+
+    .line 2504
+    if-nez p2, :cond_1
+
+    .line 2505
+    nop
+
+    .line 2507
+    if-eqz p3, :cond_0
+
+    const-string p2, "Couldn\'t load episode list. Tap Retry."
+
+    goto :goto_0
+
+    :cond_0
+    const-string p2, "No internet connection. Tap Retry."
+
+    .line 2505
+    :goto_0
+    invoke-static {p0, p1, p2, p4}, Lapp/patches/downloader/DownloadSheetController;->showErrorStateWithRetry(Lpy/a0;Lpy/z;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    goto :goto_1
+
+    .line 2510
+    :cond_1
+    const-string p2, "No downloadable episodes found. Tap Retry."
+
+    invoke-static {p0, p1, p2, p4}, Lapp/patches/downloader/DownloadSheetController;->showErrorStateWithRetry(Lpy/a0;Lpy/z;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    .line 2512
+    :goto_1
+    return-void
+.end method
+
+.method public static harvestResourceBean(Ljava/lang/String;ILcom/transsnet/downloader/bean/DownloadListBean;)V
+    .locals 26
+
+    .line 1608
+    if-eqz p0, :cond_10
+
+    if-eqz p2, :cond_10
+
+    invoke-virtual/range {p2 .. p2}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    goto/16 :goto_8
+
+    .line 1609
+    :cond_0
+    invoke-static/range {p0 .. p1}, Lapp/patches/downloader/DownloadSheetController;->makeSessionKey(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1610
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 1611
+    if-nez v1, :cond_1
+
+    return-void
+
+    .line 1613
+    :cond_1
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    .line 1614
+    invoke-virtual/range {p2 .. p2}, Lcom/transsnet/downloader/bean/DownloadListBean;->getItems()Ljava/util/List;
+
+    move-result-object v4
+
+    .line 1615
+    new-instance v5, Ljava/util/HashSet;
+
+    invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
+
+    .line 1616
+    const/16 v20, 0x0
+
+    move/from16 v6, v20
+
+    :goto_0
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    if-ge v6, v7, :cond_e
+
+    .line 1617
+    invoke-interface {v4, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Lcom/transsion/moviedetailapi/DownloadItem;
+
+    .line 1618
+    if-nez v7, :cond_2
+
+    move-object/from16 v23, v0
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 v16, v2
+
+    move-object/from16 p2, v4
+
+    move-object v1, v5
+
+    move/from16 v21, v6
+
+    goto/16 :goto_6
+
+    .line 1619
+    :cond_2
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getEp()I
+
+    move-result v8
+
+    .line 1620
+    if-gtz v8, :cond_3
+
+    move-object/from16 v23, v0
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 v16, v2
+
+    move-object/from16 p2, v4
+
+    move-object v1, v5
+
+    move/from16 v21, v6
+
+    goto/16 :goto_6
+
+    .line 1621
+    :cond_3
+    iget-object v9, v1, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-virtual {v9, v10}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1622
+    if-nez v9, :cond_4
+
+    move-object/from16 v23, v0
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 v16, v2
+
+    move-object/from16 p2, v4
+
+    move-object v1, v5
+
+    move/from16 v21, v6
+
+    goto/16 :goto_6
+
+    .line 1624
+    :cond_4
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getDuration()Ljava/lang/Long;
+
+    move-result-object v10
+
+    const-wide/16 v11, 0x0
+
+    if-eqz v10, :cond_5
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getDuration()Ljava/lang/Long;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v13
+
+    goto :goto_1
+
+    :cond_5
+    move-wide v13, v11
+
+    .line 1625
+    :goto_1
+    cmp-long v10, v13, v11
+
+    if-lez v10, :cond_6
+
+    move-wide/from16 p0, v11
+
+    iget-wide v11, v9, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    cmp-long v10, v11, p0
+
+    if-gtz v10, :cond_7
+
+    .line 1626
+    iput-wide v13, v9, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    .line 1627
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-interface {v5, v10}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_2
+
+    .line 1625
+    :cond_6
+    move-wide/from16 p0, v11
+
+    .line 1629
+    :cond_7
+    :goto_2
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getResolution()Ljava/lang/Integer;
+
+    move-result-object v10
+
+    if-eqz v10, :cond_8
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getResolution()Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/Integer;->intValue()I
+
+    move-result v10
+
+    goto :goto_3
+
+    :cond_8
+    move/from16 v10, v20
+
+    .line 1630
+    :goto_3
+    move-object v11, v4
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getUrl()Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 1631
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getSize()Ljava/lang/Long;
+
+    move-result-object v12
+
+    if-eqz v12, :cond_9
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getSize()Ljava/lang/Long;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v15
+
+    move-object/from16 p2, v5
+
+    move v12, v6
+
+    move-wide v5, v15
+
+    goto :goto_4
+
+    :cond_9
+    move-object/from16 p2, v5
+
+    move v12, v6
+
+    move-wide/from16 v5, p0
+
+    .line 1632
+    :goto_4
+    if-lez v10, :cond_d
+
+    if-eqz v4, :cond_d
+
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v15
+
+    if-nez v15, :cond_d
+
+    .line 1633
+    invoke-static {v4, v13, v14, v5, v6}, Lcom/mymovie/playbackfix/H5StreamResolver;->isTrapVideoEntry(Ljava/lang/String;JJ)Z
+
+    move-result v15
+
+    if-nez v15, :cond_c
+
+    .line 1634
+    iget-object v15, v9, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceQualities:Ljava/util/Set;
+
+    move-object/from16 p0, v1
+
+    invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-interface {v15, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 1635
+    const/4 v1, 0x1
+
+    iput-boolean v1, v9, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceSucceeded:Z
+
+    .line 1636
+    invoke-static {v4, v2, v3}, Lapp/patches/downloader/DownloadSheetController;->parseUrlExpiryMs(Ljava/lang/String;J)J
+
+    move-result-wide v18
+
+    .line 1637
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getResourceId()Ljava/lang/String;
+
+    move-result-object v15
+
+    if-eqz v15, :cond_a
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getResourceId()Ljava/lang/String;
+
+    move-result-object v15
+
+    goto :goto_5
+
+    :cond_a
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v15, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v15
+
+    const-string v1, "_"
+
+    invoke-virtual {v15, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v15
+
+    .line 1638
+    :goto_5
+    move-wide/from16 v16, v2
+
+    new-instance v2, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    .line 1640
+    move-object v1, v11
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getName()Ljava/lang/String;
+
+    move-result-object v11
+
+    move v3, v12
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getPostId()Ljava/lang/String;
+
+    move-result-object v12
+
+    move/from16 v21, v3
+
+    move v3, v10
+
+    move-wide/from16 v24, v13
+
+    move-object v14, v9
+
+    move-wide/from16 v9, v24
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getSourceUrl()Ljava/lang/String;
+
+    move-result-object v13
+
+    .line 1641
+    move-object/from16 v22, v14
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getVipInfo()Lcom/transsion/baselib/db/download/VipInfo;
+
+    move-result-object v14
+
+    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/DownloadItem;->getExtSubtitle()Ljava/util/List;
+
+    move-result-object v7
+
+    move-object/from16 v23, v15
+
+    move-object v15, v7
+
+    move-wide/from16 v24, v5
+
+    move v6, v8
+
+    move-wide/from16 v7, v24
+
+    move-object v5, v4
+
+    move-object/from16 v24, v1
+
+    move-object/from16 v1, p2
+
+    move-object/from16 p2, v24
+
+    move-object/from16 v24, v23
+
+    move-object/from16 v23, v0
+
+    move-object/from16 v0, v22
+
+    move/from16 v22, v6
+
+    move-object/from16 v6, v24
+
+    invoke-direct/range {v2 .. v19}, Lapp/patches/downloader/DownloadSheetController$VariantData;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/transsion/baselib/db/download/VipInfo;Ljava/util/List;JJ)V
+
+    .line 1642
+    iget-object v4, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v4, v3, v2}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1643
+    iget v2, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    if-nez v2, :cond_b
+
+    .line 1644
+    const/4 v2, 0x1
+
+    iput v2, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 1646
+    :cond_b
+    invoke-static/range {v22 .. v22}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-interface {v1, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_6
+
+    .line 1633
+    :cond_c
+    move-object/from16 v23, v0
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 v16, v2
+
+    move/from16 v21, v12
+
+    move-object/from16 v1, p2
+
+    move-object/from16 p2, v11
+
+    goto :goto_6
+
+    .line 1632
+    :cond_d
+    move-object/from16 v23, v0
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 v16, v2
+
+    move/from16 v21, v12
+
+    move-object/from16 v1, p2
+
+    move-object/from16 p2, v11
+
+    .line 1616
+    :goto_6
+    add-int/lit8 v6, v21, 0x1
+
+    move-object/from16 v4, p2
+
+    move-object v5, v1
+
+    move-wide/from16 v2, v16
+
+    move-object/from16 v0, v23
+
+    move-object/from16 v1, p0
+
+    goto/16 :goto_0
+
+    .line 1649
+    :cond_e
+    move-object/from16 v23, v0
+
+    move-object v1, v5
+
+    invoke-interface {v1}, Ljava/util/Set;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_f
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    move-object/from16 v2, v23
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_f
+
+    .line 1650
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+
+    .line 1651
+    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_7
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_f
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Integer;
+
+    .line 1652
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v1
+
+    invoke-static {v3, v4, v2, v1}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+
+    .line 1653
+    goto :goto_7
+
+    .line 1655
+    :cond_f
+    return-void
+
+    .line 1608
+    :cond_10
+    :goto_8
+    return-void
+.end method
+
+.method private static hasAnyActiveWorkForSession(Lapp/patches/downloader/DownloadSheetController$SeasonSession;J)Z
+    .locals 6
+
+    .line 450
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_6
+
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v1
+
+    cmp-long v1, p1, v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_2
+
+    .line 451
+    :cond_0
+    iget-wide v1, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->metaInflightGen:J
+
+    cmp-long v1, v1, p1
+
+    const/4 v2, 0x1
+
+    if-nez v1, :cond_1
+
+    return v2
+
+    .line 452
+    :cond_1
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->H5_QUEUE:Ljava/util/concurrent/PriorityBlockingQueue;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/PriorityBlockingQueue;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    .line 453
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->H5_QUEUE:Ljava/util/concurrent/PriorityBlockingQueue;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/PriorityBlockingQueue;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_3
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Runnable;
+
+    .line 454
+    instance-of v4, v3, Lapp/patches/downloader/DownloadSheetController$FetchTask;
+
+    if-eqz v4, :cond_2
+
+    .line 455
+    check-cast v3, Lapp/patches/downloader/DownloadSheetController$FetchTask;
+
+    .line 456
+    iget-wide v4, v3, Lapp/patches/downloader/DownloadSheetController$FetchTask;->generation:J
+
+    cmp-long v4, v4, p1
+
+    if-nez v4, :cond_2
+
+    iget-object v4, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    iget-object v3, v3, Lapp/patches/downloader/DownloadSheetController$FetchTask;->session:Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    iget-object v3, v3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    .line 457
+    return v2
+
+    .line 460
+    :cond_2
+    goto :goto_0
+
+    .line 462
+    :cond_3
+    iget-object p0, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/ConcurrentHashMap;->values()Ljava/util/Collection;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_1
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_5
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 463
+    if-eqz p1, :cond_4
+
+    iget-object p1, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/ConcurrentHashMap;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_4
+
+    .line 464
+    return v2
+
+    .line 466
+    :cond_4
+    goto :goto_1
+
+    .line 467
+    :cond_5
+    return v0
+
+    .line 450
+    :cond_6
+    :goto_2
+    return v0
+.end method
+
+.method public static hasReliableSeasonEpisodes(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;I)Z
+    .locals 7
+
+    .line 586
+    invoke-static {p0, p1}, Lapp/patches/downloader/DownloadSheetController;->findSeason(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;I)Lcom/transsion/moviedetailapi/bean/ResourcesSeason;
+
+    move-result-object v0
+
+    .line 587
+    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->extractSeasonEpisodeNumbers(Lcom/transsion/moviedetailapi/bean/ResourcesSeason;)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 588
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    .line 589
+    const/4 v2, 0x1
+
+    xor-int/2addr v1, v2
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "se="
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v5, " reliable="
+
+    invoke-virtual {p1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v5, " epCount="
+
+    invoke-virtual {p1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    .line 590
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v0, " isNull="
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    if-nez p0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v2, 0x0
+
+    :goto_0
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 589
+    const-string p1, "SEASON_CHECK"
+
+    invoke-static {p1, v3, v4, p0}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 592
+    return v1
+.end method
+
+.method public static hideMainAndGroupOverlays(Lpy/a0;Lpy/z;)V
+    .locals 2
+
+    .line 2341
+    const/16 v0, 0x8
+
+    if-eqz p0, :cond_1
+
+    .line 2342
+    iget-object v1, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    if-eqz v1, :cond_0
+
+    iget-object v1, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    invoke-virtual {v1, v0}, Lcom/noober/background/view/BLFrameLayout;->setVisibility(I)V
+
+    .line 2343
+    :cond_0
+    iget-object v1, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    if-eqz v1, :cond_1
+
+    iget-object p0, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2345
+    :cond_1
+    if-eqz p1, :cond_3
+
+    .line 2346
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    if-eqz p0, :cond_2
+
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2347
+    :cond_2
+    iget-object p0, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    if-eqz p0, :cond_3
+
+    iget-object p0, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2349
+    :cond_3
+    return-void
+.end method
+
+.method private static ingestH5Bundle(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;Lorg/json/JSONObject;)I
+    .locals 24
+
+    .line 1978
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    const-string v2, "downloads"
+
+    move-object/from16 v3, p2
+
+    invoke-virtual {v3, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v2
+
+    .line 1979
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_8
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v4
+
+    if-nez v4, :cond_0
+
+    goto/16 :goto_3
+
+    .line 1980
+    :cond_0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    .line 1981
+    nop
+
+    .line 1982
+    move/from16 v23, v3
+
+    :goto_0
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    if-ge v3, v6, :cond_7
+
+    .line 1983
+    invoke-virtual {v2, v3}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v6
+
+    .line 1984
+    if-nez v6, :cond_1
+
+    move-wide/from16 v19, v4
+
+    goto/16 :goto_2
+
+    .line 1985
+    :cond_1
+    const-string v7, "url"
+
+    const-string v8, ""
+
+    invoke-virtual {v6, v7, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 1986
+    if-eqz v8, :cond_6
+
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_2
+
+    move-wide/from16 v19, v4
+
+    goto/16 :goto_2
+
+    .line 1987
+    :cond_2
+    const-string v7, "size"
+
+    invoke-virtual {v6, v7}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lapp/patches/downloader/DownloadSheetController;->parseLongFlexible(Ljava/lang/Object;)J
+
+    move-result-wide v10
+
+    .line 1988
+    const-string v7, "duration"
+
+    invoke-virtual {v6, v7}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lapp/patches/downloader/DownloadSheetController;->parseLongFlexible(Ljava/lang/Object;)J
+
+    move-result-wide v12
+
+    .line 1989
+    const-wide/16 v14, 0x0
+
+    cmp-long v7, v12, v14
+
+    if-gtz v7, :cond_3
+
+    iget-wide v12, v1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->knownDuration:J
+
+    .line 1990
+    :cond_3
+    invoke-static {v8, v12, v13, v10, v11}, Lcom/mymovie/playbackfix/H5StreamResolver;->isTrapVideoEntry(Ljava/lang/String;JJ)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_4
+
+    move-wide/from16 v19, v4
+
+    goto/16 :goto_2
+
+    .line 1992
+    :cond_4
+    const-string v7, "resolution"
+
+    const/16 v9, 0x1e0
+
+    invoke-virtual {v6, v7, v9}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v7
+
+    .line 1993
+    if-gtz v7, :cond_5
+
+    goto :goto_1
+
+    :cond_5
+    move v9, v7
+
+    .line 1994
+    :goto_1
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v14, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    const-string v14, "_"
+
+    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    iget v15, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-virtual {v7, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    iget v15, v1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->ep:I
+
+    invoke-virtual {v7, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v14, "id"
+
+    invoke-virtual {v6, v14, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 1995
+    invoke-static {v9}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v8, v6, v7}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 1996
+    invoke-static {v8, v4, v5}, Lapp/patches/downloader/DownloadSheetController;->parseUrlExpiryMs(Ljava/lang/String;J)J
+
+    move-result-wide v21
+
+    .line 1998
+    move-wide/from16 v19, v4
+
+    new-instance v5, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    iget-object v4, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    const/16 v18, 0x0
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    move-object/from16 v16, v7
+
+    move/from16 v17, v9
+
+    move-object v9, v6
+
+    move/from16 v6, v17
+
+    move-object/from16 v17, v4
+
+    invoke-direct/range {v5 .. v22}, Lapp/patches/downloader/DownloadSheetController$VariantData;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/transsion/baselib/db/download/VipInfo;Ljava/util/List;JJ)V
+
+    .line 2001
+    iget-object v4, v1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    invoke-virtual {v4, v7, v5}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2002
+    iget-object v4, v1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Qualities:Ljava/util/Set;
+
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-interface {v4, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 2003
+    add-int/lit8 v23, v23, 0x1
+
+    goto :goto_2
+
+    .line 1986
+    :cond_6
+    move-wide/from16 v19, v4
+
+    .line 1982
+    :goto_2
+    add-int/lit8 v3, v3, 0x1
+
+    move-wide/from16 v4, v19
+
+    goto/16 :goto_0
+
+    .line 2005
+    :cond_7
+    return v23
+
+    .line 1979
+    :cond_8
+    :goto_3
+    return v3
+.end method
+
+.method public static isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+    .locals 4
+
+    .line 1068
+    const/4 p0, 0x0
+
+    if-eqz p1, :cond_8
+
+    invoke-virtual {p1}, Lcom/transsion/baselib/db/download/DownloadBean;->isUnable()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_2
+
+    .line 1071
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 1072
+    const/4 v1, 0x1
+
+    if-nez v0, :cond_1
+
+    return v1
+
+    .line 1073
+    :cond_1
+    sget-object v2, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v2, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 1074
+    if-eqz v0, :cond_7
+
+    invoke-virtual {p1}, Lcom/transsion/baselib/db/download/DownloadBean;->getSe()I
+
+    move-result v2
+
+    iget v3, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    if-eq v2, v3, :cond_2
+
+    goto :goto_1
+
+    .line 1077
+    :cond_2
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p1}, Lcom/transsion/baselib/db/download/DownloadBean;->getEp()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1078
+    if-nez v0, :cond_3
+
+    return v1
+
+    .line 1080
+    :cond_3
+    invoke-virtual {p1}, Lcom/transsion/baselib/db/download/DownloadBean;->getResolution()I
+
+    move-result v2
+
+    if-lez v2, :cond_4
+
+    invoke-virtual {p1}, Lcom/transsion/baselib/db/download/DownloadBean;->getResolution()I
+
+    move-result p1
+
+    goto :goto_0
+
+    :cond_4
+    sget p1, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 1081
+    :goto_0
+    iget-object v2, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-virtual {v2, p1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    .line 1082
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    .line 1083
+    if-eqz p1, :cond_5
+
+    invoke-virtual {p1, v2, v3}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result p1
+
+    if-nez p1, :cond_5
+
+    .line 1084
+    return v1
+
+    .line 1087
+    :cond_5
+    invoke-virtual {v0}, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->isFullyResolved()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_6
+
+    .line 1088
+    return p0
+
+    .line 1091
+    :cond_6
+    return v1
+
+    .line 1075
+    :cond_7
+    :goto_1
+    return v1
+
+    .line 1069
+    :cond_8
+    :goto_2
+    return p0
+.end method
+
+.method public static isManagedFragment(Ljava/lang/Object;)Z
+    .locals 2
+
+    .line 2443
+    if-eqz p0, :cond_0
+
+    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->MANAGED_FRAGMENTS:Ljava/util/Map;
+
+    invoke-interface {v1, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
+.end method
+
+.method public static isUnifiedSessionActive()Z
+    .locals 1
+
+    .line 2429
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+    if-nez v0, :cond_1
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    const/4 v0, 0x1
+
+    :goto_1
+    return v0
+.end method
+
+.method private static logEpisodeSourceComparison(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+    .locals 4
+
+    .line 1593
+    if-eqz p0, :cond_3
+
+    if-nez p1, :cond_0
+
+    goto :goto_0
+
+    .line 1594
+    :cond_0
+    iget v0, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->ep:I
+
+    const/16 v1, 0xa
+
+    if-le v0, v1, :cond_1
+
+    iget v0, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->ep:I
+
+    rem-int/2addr v0, v1
+
+    if-nez v0, :cond_2
+
+    .line 1595
+    :cond_1
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "subj="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " se="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget p0, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v2, " ep="
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    iget v2, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->ep:I
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v2, " resQ="
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    iget-object v2, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceQualities:Ljava/util/Set;
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v2, " h5Q="
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    iget-object v2, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Qualities:Ljava/util/Set;
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v2, " merged="
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    new-instance v2, Ljava/util/TreeSet;
+
+    iget-object p1, p1, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    .line 1599
+    invoke-virtual {p1}, Ljava/util/concurrent/ConcurrentHashMap;->keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+
+    move-result-object p1
+
+    invoke-direct {v2, p1}, Ljava/util/TreeSet;-><init>(Ljava/util/Collection;)V
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1595
+    const-string p1, "SRC_CMP"
+
+    invoke-static {p1, v0, v1, p0}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 1601
+    :cond_2
+    return-void
+
+    .line 1593
+    :cond_3
+    :goto_0
+    return-void
+.end method
+
+.method public static makeSessionKey(Ljava/lang/String;I)Ljava/lang/String;
+    .locals 2
+
+    .line 418
+    if-eqz p0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const-string p0, ""
+
+    .line 419
+    :goto_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    if-eqz v0, :cond_1
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    goto :goto_1
+
+    :cond_1
+    const-string v0, "default"
+
+    .line 420
+    :goto_1
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v1, "|se="
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p1, "|lang="
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static markManagedFragment(Ljava/lang/Object;Z)V
+    .locals 1
+
+    .line 2433
+    if-eqz p0, :cond_1
+
+    .line 2434
+    if-eqz p1, :cond_0
+
+    .line 2435
+    sget-object p1, Lapp/patches/downloader/DownloadSheetController;->MANAGED_FRAGMENTS:Ljava/util/Map;
+
+    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-interface {p1, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    .line 2437
+    :cond_0
+    sget-object p1, Lapp/patches/downloader/DownloadSheetController;->MANAGED_FRAGMENTS:Ljava/util/Map;
+
+    invoke-interface {p1, p0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2440
+    :cond_1
+    :goto_0
+    return-void
+.end method
+
+.method private static needsH5Fetch(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;IJ)Z
+    .locals 2
+
+    .line 1455
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    .line 1456
+    :cond_0
+    iget-object v1, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    .line 1457
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1, p2, p3}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result p2
+
+    if-nez p2, :cond_1
+
+    return v0
+
+    .line 1458
+    :cond_1
+    iget-boolean p0, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    if-eqz p0, :cond_2
+
+    if-nez p1, :cond_2
+
+    return v0
+
+    .line 1459
+    :cond_2
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public static onManagedFragmentReady(Ljava/lang/Object;Lqy/a;Lpy/a0;Lpy/z;Lcom/transsnet/downloader/adapter/g;Landroidx/recyclerview/widget/RecyclerView;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Ljava/lang/Runnable;)Z
+    .locals 29
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            "Lqy/a;",
+            "Lpy/a0;",
+            "Lpy/z;",
+            "Lcom/transsnet/downloader/adapter/g;",
+            "Landroidx/recyclerview/widget/RecyclerView;",
+            "Lkotlin/jvm/functions/Function2<",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;",
+            "Ljava/lang/Boolean;",
+            "Lkotlin/Unit;",
+            ">;",
+            "Lkotlin/jvm/functions/Function1<",
+            "Ljava/lang/String;",
+            "Lkotlin/Unit;",
+            ">;",
+            "Ljava/lang/Runnable;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 2489
+    invoke-static/range {p0 .. p0}, Lapp/patches/downloader/DownloadSheetController;->isManagedFragment(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    return v1
+
+    .line 2490
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+    .line 2491
+    if-eqz v0, :cond_3
+
+    if-nez p4, :cond_1
+
+    goto :goto_1
+
+    .line 2492
+    :cond_1
+    iget-object v2, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->seasonList:Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;
+
+    iget-object v3, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->season:Lcom/transsion/moviedetailapi/bean/ResourcesSeason;
+
+    iget-object v4, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->subject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    iget-object v5, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->subjectId:Ljava/lang/String;
+
+    iget v6, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->se:I
+
+    iget v7, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->resolution:I
+
+    iget-object v8, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->groupId:Ljava/lang/String;
+
+    iget-object v9, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->pageFrom:Ljava/lang/String;
+
+    iget-object v10, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->lastPageFrom:Ljava/lang/String;
+
+    iget-object v11, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->ops:Ljava/lang/String;
+
+    invoke-static/range {v2 .. v11}, Lapp/patches/downloader/DownloadSheetController;->buildInstantDownloadBeans(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;Lcom/transsion/moviedetailapi/bean/ResourcesSeason;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object v25
+
+    .line 2495
+    nop
+
+    .line 2496
+    iget-object v1, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->mainBinding:Lpy/a0;
+
+    if-eqz v1, :cond_2
+
+    iget-object v1, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->mainBinding:Lpy/a0;
+
+    move-object v13, v1
+
+    goto :goto_0
+
+    :cond_2
+    move-object/from16 v13, p2
+
+    :goto_0
+    iget-object v1, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->subject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    iget-object v2, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->subjectId:Ljava/lang/String;
+
+    iget v3, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->se:I
+
+    iget v4, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->resolution:I
+
+    iget-object v5, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->groupId:Ljava/lang/String;
+
+    iget-object v6, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->pageFrom:Ljava/lang/String;
+
+    iget-object v7, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->lastPageFrom:Ljava/lang/String;
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->ops:Ljava/lang/String;
+
+    .line 2495
+    move-object/from16 v12, p1
+
+    move-object/from16 v14, p3
+
+    move-object/from16 v15, p4
+
+    move-object/from16 v16, p5
+
+    move-object/from16 v26, p6
+
+    move-object/from16 v27, p7
+
+    move-object/from16 v28, p8
+
+    move-object/from16 v24, v0
+
+    move-object/from16 v17, v1
+
+    move-object/from16 v18, v2
+
+    move/from16 v19, v3
+
+    move/from16 v20, v4
+
+    move-object/from16 v21, v5
+
+    move-object/from16 v22, v6
+
+    move-object/from16 v23, v7
+
+    invoke-static/range {v12 .. v28}, Lapp/patches/downloader/DownloadSheetController;->activateSeasonList(Lqy/a;Lpy/a0;Lpy/z;Lcom/transsnet/downloader/adapter/g;Landroidx/recyclerview/widget/RecyclerView;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Ljava/lang/Runnable;)V
+
+    .line 2500
+    const/4 v0, 0x1
+
+    return v0
+
+    .line 2491
+    :cond_3
+    :goto_1
+    return v1
+.end method
+
+.method public static onSheetDestroy()V
+    .locals 2
+
+    .line 390
+    const-string v0, "onDestroy"
+
+    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->cancelOldRequests(Ljava/lang/String;)V
+
+    .line 391
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+    if-eqz v0, :cond_0
+
+    .line 393
+    :try_start_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->removeOnScrollListener(Landroidx/recyclerview/widget/RecyclerView$r;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 394
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    nop
+
+    .line 396
+    :cond_0
+    const/4 v0, 0x0
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 397
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+    .line 398
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    .line 399
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeGroupBinding:Lpy/z;
+
+    .line 400
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSelectListener:Lkotlin/jvm/functions/Function2;
+
+    .line 401
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeFormatSizeListener:Lkotlin/jvm/functions/Function1;
+
+    .line 402
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeScrollListener:Landroidx/recyclerview/widget/RecyclerView$r;
+
+    .line 403
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 404
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->activeRetryAction:Ljava/lang/Runnable;
+
+    .line 405
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->clear()V
+
+    .line 406
+    return-void
+.end method
+
+.method private static parseEpochGuessMs(Ljava/lang/String;)J
+    .locals 6
+
+    .line 2653
+    const-wide/16 v0, 0x0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    goto :goto_0
+
+    .line 2655
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v2
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 2656
+    const-wide/32 v4, 0x3b9aca00
+
+    cmp-long p0, v2, v4
+
+    if-ltz p0, :cond_1
+
+    const-wide v4, 0x2540be400L
+
+    cmp-long p0, v2, v4
+
+    if-gez p0, :cond_1
+
+    .line 2657
+    const-wide/16 v0, 0x3e8
+
+    mul-long/2addr v2, v0
+
+    return-wide v2
+
+    .line 2659
+    :cond_1
+    const-wide v4, 0xe8d4a51000L
+
+    cmp-long p0, v2, v4
+
+    if-ltz p0, :cond_2
+
+    const-wide v4, 0x9184e72a000L
+
+    cmp-long p0, v2, v4
+
+    if-gez p0, :cond_2
+
+    .line 2660
+    return-wide v2
+
+    .line 2662
+    :catch_0
+    move-exception p0
+
+    :cond_2
+    nop
+
+    .line 2663
+    return-wide v0
+
+    .line 2653
+    :cond_3
+    :goto_0
+    return-wide v0
+.end method
+
+.method private static parseIntFlexible(Ljava/lang/String;I)I
+    .locals 1
+
+    .line 2675
+    if-eqz p0, :cond_1
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    .line 2676
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p0
+
+    :catchall_0
+    move-exception p0
+
+    return p1
+
+    .line 2675
+    :cond_1
+    :goto_0
+    return p1
+.end method
+
+.method private static parseLongFlexible(Ljava/lang/Object;)J
+    .locals 2
+
+    .line 2667
+    instance-of v0, p0, Ljava/lang/Number;
+
+    if-eqz v0, :cond_0
+
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v0
+
+    return-wide v0
+
+    .line 2668
+    :cond_0
+    instance-of v0, p0, Ljava/lang/String;
+
+    if-eqz v0, :cond_1
+
+    .line 2669
+    :try_start_0
+    check-cast p0, Ljava/lang/String;
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-wide v0
+
+    :catchall_0
+    move-exception p0
+
+    .line 2671
+    :cond_1
+    const-wide/16 v0, 0x0
+
+    return-wide v0
+.end method
+
+.method public static parseUrlExpiryMs(Ljava/lang/String;J)J
+    .locals 10
+
+    .line 2635
+    const-wide/32 v0, 0x2932e0
+
+    add-long v1, p1, v0
+
+    .line 2636
+    if-eqz p0, :cond_4
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    .line 2638
+    :cond_0
+    :try_start_0
+    invoke-static {p0}, Lokhttp3/HttpUrl;->parse(Ljava/lang/String;)Lokhttp3/HttpUrl;
+
+    move-result-object p0
+
+    .line 2639
+    if-nez p0, :cond_1
+
+    return-wide v1
+
+    .line 2640
+    :cond_1
+    const-string v3, "exp"
+
+    const-string v4, "expires"
+
+    const-string v5, "expire"
+
+    const-string v6, "Expires"
+
+    const-string v7, "deadline"
+
+    const-string v8, "validto"
+
+    const-string v9, "e"
+
+    filled-new-array/range {v3 .. v9}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 2641
+    const/4 v3, 0x0
+
+    :goto_0
+    const/4 v4, 0x7
+
+    if-ge v3, v4, :cond_3
+
+    aget-object v4, v0, v3
+
+    .line 2642
+    invoke-virtual {p0, v4}, Lokhttp3/HttpUrl;->queryParameter(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 2643
+    invoke-static {v4}, Lapp/patches/downloader/DownloadSheetController;->parseEpochGuessMs(Ljava/lang/String;)J
+
+    move-result-wide v4
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 2644
+    const-wide/32 v6, 0x5265c00
+
+    sub-long v6, p1, v6
+
+    cmp-long v6, v4, v6
+
+    if-lez v6, :cond_2
+
+    const-wide/32 v6, 0x240c8400
+
+    add-long/2addr v6, p1
+
+    cmp-long v6, v4, v6
+
+    if-gez v6, :cond_2
+
+    .line 2645
+    return-wide v4
+
+    .line 2641
+    :cond_2
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    .line 2648
+    :catchall_0
+    move-exception v0
+
+    :cond_3
+    nop
+
+    .line 2649
+    return-wide v1
+
+    .line 2636
+    :cond_4
+    :goto_1
+    return-wide v1
+.end method
+
+.method public static prepareUnifiedSeason(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;Lcom/transsion/moviedetailapi/bean/ResourcesSeason;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lpy/a0;)V
+    .locals 12
+
+    .line 2469
+    invoke-static {p3, p0}, Lapp/patches/downloader/DownloadSheetController;->cacheSeasonList(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;)V
+
+    .line 2470
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move-object v3, p2
+
+    move-object v4, p3
+
+    move/from16 v5, p4
+
+    move/from16 v6, p5
+
+    move-object/from16 v7, p6
+
+    move-object/from16 v8, p7
+
+    move-object/from16 v9, p8
+
+    move-object/from16 v10, p9
+
+    move-object/from16 v11, p10
+
+    invoke-direct/range {v0 .. v11}, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;-><init>(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;Lcom/transsion/moviedetailapi/bean/ResourcesSeason;Lcom/transsion/moviedetailapi/bean/Subject;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lpy/a0;)V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+    .line 2473
+    sput-object p10, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    .line 2474
+    sput-object p3, Lapp/patches/downloader/DownloadSheetController;->activeSubjectId:Ljava/lang/String;
+
+    .line 2475
+    sput p4, Lapp/patches/downloader/DownloadSheetController;->activeSeason:I
+
+    .line 2476
+    sput p5, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 2477
+    return-void
+.end method
+
+.method private static prioritizeFromRecyclerView(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/String;J)V
+    .locals 7
+
+    .line 955
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    cmp-long v0, p2, v0
+
+    if-nez v0, :cond_6
+
+    if-nez p0, :cond_0
+
+    goto :goto_0
+
+    .line 956
+    :cond_0
+    invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroidx/recyclerview/widget/LinearLayoutManager;
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    .line 957
+    :cond_1
+    invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
+
+    move-result-object p0
+
+    check-cast p0, Landroidx/recyclerview/widget/LinearLayoutManager;
+
+    .line 958
+    invoke-virtual {p0}, Landroidx/recyclerview/widget/LinearLayoutManager;->findFirstVisibleItemPosition()I
+
+    move-result v0
+
+    .line 959
+    invoke-virtual {p0}, Landroidx/recyclerview/widget/LinearLayoutManager;->findLastVisibleItemPosition()I
+
+    move-result p0
+
+    .line 960
+    if-gez v0, :cond_2
+
+    const/4 v0, 0x0
+
+    :cond_2
+    move v5, v0
+
+    .line 961
+    if-ge p0, v5, :cond_3
+
+    add-int/lit8 p0, v5, 0xc
+
+    :cond_3
+    move v6, p0
+
+    .line 962
+    sget p0, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    if-ne v5, p0, :cond_4
+
+    sget p0, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    if-ne v6, p0, :cond_4
+
+    return-void
+
+    .line 963
+    :cond_4
+    sput v5, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    .line 964
+    sput v6, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    .line 965
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    move-object v3, p0
+
+    check-cast v3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 966
+    if-eqz v3, :cond_5
+
+    .line 967
+    sget v4, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    move-wide v1, p2
+
+    invoke-static/range {v1 .. v6}, Lapp/patches/downloader/DownloadSheetController;->enqueueVisibleSlice(JLapp/patches/downloader/DownloadSheetController$SeasonSession;III)V
+
+    .line 969
+    :cond_5
+    return-void
+
+    .line 955
+    :cond_6
+    :goto_0
+    return-void
+.end method
+
+.method private static recomputeSelectionTotals()V
+    .locals 11
+
+    .line 1207
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 1208
+    if-nez v0, :cond_0
+
+    return-void
+
+    .line 1209
+    :cond_0
+    invoke-virtual {v0}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v1
+
+    .line 1210
+    invoke-virtual {v0}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v2
+
+    .line 1211
+    if-eqz v2, :cond_1
+
+    .line 1212
+    invoke-virtual {v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->clear()V
+
+    .line 1214
+    :cond_1
+    nop
+
+    .line 1215
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    const-wide/16 v4, 0x0
+
+    move-wide v6, v4
+
+    :cond_2
+    :goto_0
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_7
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 1216
+    if-nez v8, :cond_3
+
+    goto :goto_0
+
+    .line 1217
+    :cond_3
+    invoke-static {v0, v8}, Lapp/patches/downloader/DownloadSheetController;->isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_4
+
+    .line 1218
+    invoke-virtual {v8}, Lcom/transsion/baselib/db/download/DownloadBean;->isUnable()Z
+
+    move-result v9
+
+    if-nez v9, :cond_2
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v8, v9}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+
+    goto :goto_0
+
+    .line 1221
+    :cond_4
+    invoke-virtual {v8}, Lcom/transsion/baselib/db/download/DownloadBean;->isCheck()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_6
+
+    .line 1222
+    if-eqz v2, :cond_5
+
+    invoke-virtual {v2, v8}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 1223
+    :cond_5
+    invoke-virtual {v8}, Lcom/transsion/baselib/db/download/DownloadBean;->getSize()Ljava/lang/Long;
+
+    move-result-object v8
+
+    .line 1224
+    if-eqz v8, :cond_6
+
+    invoke-virtual {v8}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v9
+
+    cmp-long v9, v9, v4
+
+    if-lez v9, :cond_6
+
+    .line 1225
+    invoke-virtual {v8}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v8
+
+    add-long/2addr v6, v8
+
+    .line 1228
+    :cond_6
+    goto :goto_0
+
+    .line 1229
+    :cond_7
+    cmp-long v3, v6, v4
+
+    if-lez v3, :cond_8
+
+    const/4 v3, 0x1
+
+    invoke-static {v6, v7, v3}, Loh/b;->a(JI)Ljava/lang/String;
+
+    move-result-object v3
+
+    goto :goto_1
+
+    :cond_8
+    const-string v3, ""
+
+    .line 1230
+    :goto_1
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeFormatSizeListener:Lkotlin/jvm/functions/Function1;
+
+    if-eqz v4, :cond_9
+
+    .line 1231
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeFormatSizeListener:Lkotlin/jvm/functions/Function1;
+
+    invoke-interface {v4, v3}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1233
+    :cond_9
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeSelectListener:Lkotlin/jvm/functions/Function2;
+
+    if-eqz v3, :cond_b
+
+    .line 1234
+    if-eqz v2, :cond_a
+
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    goto :goto_2
+
+    :cond_a
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object v3
+
+    .line 1235
+    :goto_2
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeSelectListener:Lkotlin/jvm/functions/Function2;
+
+    invoke-static {v0, v1}, Lapp/patches/downloader/DownloadSheetController;->areAllSelectableChecked(Lcom/transsnet/downloader/adapter/g;Ljava/util/List;)Z
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    invoke-interface {v4, v3, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1237
+    :cond_b
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    invoke-static {v0, v2}, Lapp/patches/downloader/DownloadSheetController;->updateDownloadButtonState(Lpy/a0;Ljava/util/List;)V
+
+    .line 1238
+    return-void
+.end method
+
+.method private static reportDownloadFailures(Landroid/content/Context;ILjava/util/List;)V
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/content/Context;",
+            "I",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 2292
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 2293
+    if-lez p1, :cond_1
+
+    .line 2294
+    const-string v1, "Started downloading "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " episode"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 2295
+    const/4 v1, 0x1
+
+    if-eq p1, v1, :cond_0
+
+    const/16 v1, 0x73
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 2296
+    :cond_0
+    const-string v1, ".\n\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    .line 2298
+    :cond_1
+    const-string v1, "Could not start download.\n\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 2300
+    :goto_0
+    const-string v1, "Failed ("
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-interface {p2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "):\n"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 2301
+    const/16 v1, 0x8
+
+    invoke-interface {p2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    .line 2302
+    const/4 v2, 0x0
+
+    :goto_1
+    if-ge v2, v1, :cond_2
+
+    .line 2303
+    const-string v3, "\u2022 "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-interface {p2, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/String;
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const/16 v4, 0xa
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 2302
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1
+
+    .line 2305
+    :cond_2
+    invoke-interface {p2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-le v2, v1, :cond_3
+
+    .line 2306
+    const-string v2, "\u2022 ...and "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-interface {p2}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    sub-int/2addr v3, v1
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " more (tap Retry on failed rows)"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 2308
+    :cond_3
+    if-eqz p0, :cond_4
+
+    .line 2310
+    :try_start_0
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string p0, "Download Status"
+
+    .line 2311
+    invoke-virtual {v1, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    .line 2312
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string v0, "OK"
+
+    .line 2313
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    .line 2314
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 2315
+    return-void
+
+    .line 2316
+    :catchall_0
+    move-exception p0
+
+    .line 2319
+    :cond_4
+    :try_start_1
+    sget-object p0, Luh/b;->a:Luh/b$a;
+
+    if-lez p1, :cond_5
+
+    .line 2320
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "Queued "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v0, "; "
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-interface {p2}, Ljava/util/List;->size()I
+
+    move-result p2
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, " failed \u2014 tap Retry on failed rows"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    goto :goto_2
+
+    .line 2321
+    :cond_5
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "Failed to resolve "
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-interface {p2}, Ljava/util/List;->size()I
+
+    move-result p2
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, " episode(s)"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 2319
+    :goto_2
+    invoke-virtual {p0, p1}, Luh/b$a;->e(Ljava/lang/CharSequence;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_3
+
+    .line 2322
+    :catchall_1
+    move-exception p0
+
+    :goto_3
+    nop
+
+    .line 2323
+    return-void
+.end method
+
+.method public static resolveCheckedAndDownload(Landroid/content/Context;Lpy/a0;Ljava/util/concurrent/CopyOnWriteArrayList;Lcom/transsnet/downloader/manager/g;Lcom/transsnet/downloader/manager/StartDownloadHelper;Ljava/lang/Runnable;)V
+    .locals 12
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/content/Context;",
+            "Lpy/a0;",
+            "Ljava/util/concurrent/CopyOnWriteArrayList<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;",
+            "Lcom/transsnet/downloader/manager/g;",
+            "Lcom/transsnet/downloader/manager/StartDownloadHelper;",
+            "Ljava/lang/Runnable;",
+            ")V"
+        }
+    .end annotation
+
+    .line 2146
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    .line 2147
+    if-eqz p2, :cond_5
+
+    invoke-virtual {p2}, Ljava/util/concurrent/CopyOnWriteArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    .line 2151
+    :cond_0
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    .line 2152
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 2153
+    invoke-virtual {p2}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p2
+
+    :goto_0
+    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 2154
+    invoke-static {v0, v1}, Lapp/patches/downloader/DownloadSheetController;->isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    .line 2155
+    invoke-interface {v3, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 2157
+    :cond_1
+    goto :goto_0
+
+    .line 2158
+    :cond_2
+    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
+
+    move-result p2
+
+    const/4 v0, 0x0
+
+    if-eqz p2, :cond_3
+
+    .line 2159
+    invoke-static {p1, v0}, Lapp/patches/downloader/DownloadSheetController;->finishDownloadButtonUi(Lpy/a0;Ljava/lang/Runnable;)V
+
+    .line 2160
+    return-void
+
+    .line 2162
+    :cond_3
+    sget-object p2, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 2163
+    if-eqz p2, :cond_4
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    move-object v0, p2
+
+    check-cast v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    :cond_4
+    move-object v2, v0
+
+    .line 2164
+    sget v4, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 2166
+    sget-object p2, Lapp/patches/downloader/DownloadSheetController;->DOWNLOAD_RESOLVE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+    new-instance v1, Lapp/patches/downloader/DownloadSheetController$11;
+
+    move-object v11, p0
+
+    move-object v9, p1
+
+    move-object v7, p3
+
+    move-object/from16 v8, p4
+
+    move-object/from16 v10, p5
+
+    invoke-direct/range {v1 .. v11}, Lapp/patches/downloader/DownloadSheetController$11;-><init>(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Ljava/util/List;IJLcom/transsnet/downloader/manager/g;Lcom/transsnet/downloader/manager/StartDownloadHelper;Lpy/a0;Ljava/lang/Runnable;Landroid/content/Context;)V
+
+    invoke-interface {p2, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    .line 2275
+    return-void
+
+    .line 2148
+    :cond_5
+    :goto_1
+    move-object/from16 v10, p5
+
+    invoke-static {p1, v10}, Lapp/patches/downloader/DownloadSheetController;->finishDownloadButtonUi(Lpy/a0;Ljava/lang/Runnable;)V
+
+    .line 2149
+    return-void
+.end method
+
+.method private static resolveDetailPathCoalesced(Lapp/patches/downloader/DownloadSheetController$SeasonSession;J)Ljava/lang/String;
+    .locals 17
+
+    .line 1815
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    if-eqz v1, :cond_0
+
+    iget-object v1, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    .line 1816
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    return-object v0
+
+    .line 1818
+    :cond_0
+    sget-object v1, Lcom/mymovie/playbackfix/H5StreamResolver;->DETAIL_PATH_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget-object v2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    .line 1819
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    .line 1820
+    iput-object v1, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    .line 1821
+    return-object v1
+
+    .line 1823
+    :cond_1
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->DETAIL_PATH_LOCKS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget-object v2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    .line 1824
+    if-nez v1, :cond_2
+
+    .line 1825
+    new-instance v1, Ljava/lang/Object;
+
+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+
+    .line 1826
+    sget-object v2, Lapp/patches/downloader/DownloadSheetController;->DETAIL_PATH_LOCKS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget-object v3, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v2, v3, v1}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    .line 1827
+    if-eqz v2, :cond_2
+
+    move-object v1, v2
+
+    .line 1829
+    :cond_2
+    monitor-enter v1
+
+    .line 1830
+    :try_start_0
+    sget-object v2, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v2
+
+    cmp-long v2, p1, v2
+
+    if-eqz v2, :cond_3
+
+    monitor-exit v1
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    .line 1831
+    :cond_3
+    iget-object v2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    if-eqz v2, :cond_4
+
+    iget-object v2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_4
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    monitor-exit v1
+
+    return-object v0
+
+    .line 1832
+    :cond_4
+    sget-object v2, Lcom/mymovie/playbackfix/H5StreamResolver;->DETAIL_PATH_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    iget-object v3, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    .line 1833
+    if-eqz v2, :cond_5
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_8
+
+    .line 1834
+    :cond_5
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v2
+
+    .line 1835
+    iget-object v4, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-static {v4}, Lcom/mymovie/playbackfix/H5StreamResolver;->getDetailPath(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 1836
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v5
+
+    sub-long v14, v5, v2
+
+    .line 1837
+    const-string v7, "DETAIL_PATH"
+
+    iget-object v10, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v11, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    .line 1838
+    if-eqz v4, :cond_6
+
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_6
+
+    const/16 v2, 0xc8
+
+    goto :goto_0
+
+    :cond_6
+    const/4 v2, 0x0
+
+    :goto_0
+    move v13, v2
+
+    if-eqz v4, :cond_7
+
+    const-string v2, "ok"
+
+    goto :goto_1
+
+    :cond_7
+    const-string v2, "miss"
+
+    :goto_1
+    move-object/from16 v16, v2
+
+    .line 1837
+    const/4 v12, 0x0
+
+    move-wide/from16 v8, p1
+
+    invoke-static/range {v7 .. v16}, Lapp/patches/downloader/DownloadDiagLog;->logH5Worker(Ljava/lang/String;JLjava/lang/String;IIIJLjava/lang/String;)V
+
+    move-object v2, v4
+
+    .line 1840
+    :cond_8
+    if-eqz v2, :cond_9
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_9
+
+    .line 1841
+    iput-object v2, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->detailPath:Ljava/lang/String;
+
+    .line 1843
+    :cond_9
+    monitor-exit v1
+
+    return-object v2
+
+    .line 1844
+    :catchall_0
+    move-exception v0
+
+    monitor-exit v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v0
+.end method
+
+.method public static resolveInitialResolution(Lcom/transsion/moviedetailapi/bean/ResourcesSeason;II)I
+    .locals 2
+
+    .line 608
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResourcesSeason;->getResolutions()Ljava/util/List;
+
+    move-result-object p0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    .line 609
+    :goto_0
+    if-eqz p0, :cond_5
+
+    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    .line 610
+    if-lez p1, :cond_2
+
+    .line 611
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_1
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/moviedetailapi/bean/ResolutionItem;
+
+    .line 612
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v1}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getResolution()I
+
+    move-result v1
+
+    if-ne v1, p1, :cond_1
+
+    return p1
+
+    .line 613
+    :cond_1
+    goto :goto_1
+
+    .line 615
+    :cond_2
+    if-lez p2, :cond_4
+
+    .line 616
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_2
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/moviedetailapi/bean/ResolutionItem;
+
+    .line 617
+    if-eqz v1, :cond_3
+
+    invoke-virtual {v1}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getResolution()I
+
+    move-result v1
+
+    if-ne v1, p2, :cond_3
+
+    return p2
+
+    .line 618
+    :cond_3
+    goto :goto_2
+
+    .line 620
+    :cond_4
+    const/4 v0, 0x0
+
+    invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/transsion/moviedetailapi/bean/ResolutionItem;
+
+    .line 621
+    if-eqz p0, :cond_5
+
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getResolution()I
+
+    move-result v0
+
+    if-lez v0, :cond_5
+
+    invoke-virtual {p0}, Lcom/transsion/moviedetailapi/bean/ResolutionItem;->getResolution()I
+
+    move-result p0
+
+    return p0
+
+    .line 623
+    :cond_5
+    if-lez p1, :cond_6
+
+    return p1
+
+    .line 624
+    :cond_6
+    if-lez p2, :cond_7
+
+    return p2
+
+    .line 625
+    :cond_7
+    const/16 p0, 0x1e0
+
+    return p0
+.end method
+
+.method public static resolveMovieFallbackIfEmpty(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/Subject;Lpy/a0;Lpy/z;Landroidx/lifecycle/b0;Landroid/view/View$OnClickListener;)V
+    .locals 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcom/transsion/moviedetailapi/bean/Subject;",
+            "Lpy/a0;",
+            "Lpy/z;",
+            "Landroidx/lifecycle/b0<",
+            "Lcom/transsnet/downloader/bean/DownloadListBean;",
+            ">;",
+            "Landroid/view/View$OnClickListener;",
+            ")V"
+        }
+    .end annotation
+
+    .line 2521
+    if-eqz p0, :cond_2
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    move-object v5, p2
+
+    move-object v6, p3
+
+    move-object v7, p5
+
+    goto :goto_0
+
+    .line 2525
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+
+    .line 2526
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "|"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 2527
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->MOVIE_FALLBACK_ATTEMPTED:Ljava/util/concurrent/ConcurrentHashMap;
+
+    const-string v2, "1"
+
+    invoke-virtual {v1, v0, v2}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    .line 2528
+    const-string p0, "No downloadable sources found. Tap Retry."
+
+    invoke-static {p2, p3, p0, p5}, Lapp/patches/downloader/DownloadSheetController;->showErrorStateWithRetry(Lpy/a0;Lpy/z;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    .line 2529
+    return-void
+
+    .line 2531
+    :cond_1
+    invoke-static {p2, p3}, Lapp/patches/downloader/DownloadSheetController;->showLoadingState(Lpy/a0;Lpy/z;)V
+
+    .line 2532
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->DOWNLOAD_RESOLVE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+    new-instance v1, Lapp/patches/downloader/DownloadSheetController$12;
+
+    move-object v2, p0
+
+    move-object v8, p1
+
+    move-object v5, p2
+
+    move-object v6, p3
+
+    move-object v9, p4
+
+    move-object v7, p5
+
+    invoke-direct/range {v1 .. v9}, Lapp/patches/downloader/DownloadSheetController$12;-><init>(Ljava/lang/String;JLpy/a0;Lpy/z;Landroid/view/View$OnClickListener;Lcom/transsion/moviedetailapi/bean/Subject;Landroidx/lifecycle/b0;)V
+
+    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    .line 2632
+    return-void
+
+    .line 2521
+    :cond_2
+    move-object v5, p2
+
+    move-object v6, p3
+
+    move-object v7, p5
+
+    .line 2522
+    :goto_0
+    const-string p0, "Failed to load download info. Tap Retry."
+
+    invoke-static {v5, v6, p0, v7}, Lapp/patches/downloader/DownloadSheetController;->showErrorStateWithRetry(Lpy/a0;Lpy/z;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    .line 2523
+    return-void
+.end method
+
+.method public static retrySingleEpisode(Ljava/lang/String;I)V
+    .locals 8
+
+    .line 1391
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    move-object v2, p0
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 1392
+    if-nez v2, :cond_0
+
+    return-void
+
+    .line 1393
+    :cond_0
+    iget-object p0, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1394
+    if-nez p0, :cond_1
+
+    return-void
+
+    .line 1395
+    :cond_1
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    .line 1396
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "subj="
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-object v4, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, " se="
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget v4, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, " ep="
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "EP_RETRY"
+
+    invoke-static {v4, v0, v1, v3}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 1397
+    const/4 v3, 0x0
+
+    iput v3, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->state:I
+
+    .line 1398
+    iput-boolean v3, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    .line 1399
+    iget-boolean v4, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceSucceeded:Z
+
+    if-nez v4, :cond_2
+
+    .line 1400
+    iput-boolean v3, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    .line 1402
+    :cond_2
+    const/4 v3, 0x0
+
+    iput-object v3, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;
+
+    .line 1403
+    iget-object v3, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    invoke-static {v0, v1, v3, p1}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+
+    .line 1404
+    const/4 v6, 0x1
+
+    const/4 v7, 0x0
+
+    const/4 v4, 0x0
+
+    move v5, p1
+
+    move v3, p1
+
+    invoke-static/range {v0 .. v7}, Lapp/patches/downloader/DownloadSheetController;->enqueueEpisodeTask(JLapp/patches/downloader/DownloadSheetController$SeasonSession;IIIZLjava/util/concurrent/CompletableFuture;)V
+
+    .line 1406
+    iget-boolean p1, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    if-nez p1, :cond_3
+
+    iget-object p1, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->lastApi:Lqy/a;
+
+    if-eqz p1, :cond_3
+
+    .line 1407
+    move-wide v4, v0
+
+    iget-object v1, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->lastApi:Lqy/a;
+
+    .line 1408
+    sget-object p1, Lapp/patches/downloader/DownloadSheetController;->RESOURCE_PAGE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$7;
+
+    move-object v3, p0
+
+    invoke-direct/range {v0 .. v5}, Lapp/patches/downloader/DownloadSheetController$7;-><init>(Lqy/a;Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;J)V
+
+    invoke-interface {p1, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    .line 1428
+    :cond_3
+    return-void
+.end method
+
+.method private static scheduleAllVisibleRefresh(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+    .locals 4
+
+    .line 1584
+    if-nez p2, :cond_0
+
+    return-void
+
+    .line 1585
+    :cond_0
+    const/4 v0, 0x0
+
+    sget v1, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    .line 1586
+    iget-object v1, p2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    add-int/lit8 v1, v1, -0x1
+
+    sget v2, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    const/16 v3, 0xe
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    .line 1587
+    nop
+
+    :goto_0
+    if-gt v0, v1, :cond_1
+
+    .line 1588
+    iget-object v2, p2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    iget-object v3, p2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v3, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Integer;
+
+    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    invoke-static {p0, p1, v2, v3}, Lapp/patches/downloader/DownloadSheetController;->scheduleRowUiRefresh(JLjava/lang/String;I)V
+
+    .line 1587
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    .line 1590
+    :cond_1
+    return-void
+.end method
+
+.method private static scheduleRowUiRefresh(JLjava/lang/String;I)V
+    .locals 2
+
+    .line 2013
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    cmp-long v0, p0, v0
+
+    if-nez v0, :cond_2
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    .line 2014
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->pendingChangedEps:Ljava/util/Set;
+
+    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p3
+
+    invoke-interface {v0, p3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 2015
+    sget-boolean p3, Lapp/patches/downloader/DownloadSheetController;->uiUpdateScheduled:Z
+
+    if-eqz p3, :cond_1
+
+    return-void
+
+    .line 2016
+    :cond_1
+    const/4 p3, 0x1
+
+    sput-boolean p3, Lapp/patches/downloader/DownloadSheetController;->uiUpdateScheduled:Z
+
+    .line 2017
+    sget-object p3, Lapp/patches/downloader/DownloadSheetController;->MAIN:Landroid/os/Handler;
+
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$10;
+
+    invoke-direct {v0, p0, p1, p2}, Lapp/patches/downloader/DownloadSheetController$10;-><init>(JLjava/lang/String;)V
+
+    const-wide/16 p0, 0x3c
+
+    invoke-virtual {p3, v0, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 2024
+    return-void
+
+    .line 2013
+    :cond_2
+    :goto_0
+    return-void
+.end method
+
+.method public static scrollToEpisodeRangeAndPrioritize(I)V
+    .locals 6
+
+    .line 972
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 973
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->activeRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+    .line 974
+    if-eqz v0, :cond_4
+
+    if-nez v1, :cond_0
+
+    goto :goto_1
+
+    .line 975
+    :cond_0
+    mul-int/lit8 p0, p0, 0x32
+
+    const/4 v2, 0x0
+
+    invoke-static {v2, p0}, Ljava/lang/Math;->max(II)I
+
+    move-result p0
+
+    .line 976
+    invoke-virtual {v0}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x1
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    .line 977
+    if-le p0, v0, :cond_1
+
+    move p0, v0
+
+    .line 978
+    :cond_1
+    invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
+
+    move-result-object v3
+
+    instance-of v3, v3, Landroidx/recyclerview/widget/LinearLayoutManager;
+
+    if-eqz v3, :cond_2
+
+    .line 979
+    invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/recyclerview/widget/LinearLayoutManager;
+
+    invoke-virtual {v1, p0, v2}, Landroidx/recyclerview/widget/LinearLayoutManager;->scrollToPositionWithOffset(II)V
+
+    goto :goto_0
+
+    .line 981
+    :cond_2
+    invoke-virtual {v1, p0}, Landroidx/recyclerview/widget/RecyclerView;->scrollToPosition(I)V
+
+    .line 983
+    :goto_0
+    sput p0, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    .line 984
+    add-int/lit8 p0, p0, 0xf
+
+    invoke-static {v0, p0}, Ljava/lang/Math;->min(II)I
+
+    move-result p0
+
+    sput p0, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    .line 985
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {p0, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    move-object v2, p0
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 986
+    if-eqz v2, :cond_3
+
+    .line 987
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    sget v3, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    sget v4, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    sget v5, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    invoke-static/range {v0 .. v5}, Lapp/patches/downloader/DownloadSheetController;->enqueueVisibleSlice(JLapp/patches/downloader/DownloadSheetController$SeasonSession;III)V
+
+    .line 989
+    :cond_3
+    return-void
+
+    .line 974
+    :cond_4
+    :goto_1
+    return-void
+.end method
+
+.method public static selectAllInPlace(Lcom/transsnet/downloader/adapter/g;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Z
+    .locals 12
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/transsnet/downloader/adapter/g;",
+            "Z",
+            "Lkotlin/jvm/functions/Function2<",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;",
+            "Ljava/lang/Boolean;",
+            "Lkotlin/Unit;",
+            ">;",
+            "Lkotlin/jvm/functions/Function1<",
+            "Ljava/lang/String;",
+            "Lkotlin/Unit;",
+            ">;)Z"
+        }
+    .end annotation
+
+    .line 1151
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    .line 1152
+    :cond_0
+    invoke-virtual {p0}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v1
+
+    .line 1153
+    invoke-virtual {p0}, Lcom/transsnet/downloader/adapter/g;->F1()Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    move-result-object v2
+
+    .line 1154
+    if-eqz v2, :cond_1
+
+    invoke-virtual {v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->clear()V
+
+    .line 1156
+    :cond_1
+    nop
+
+    .line 1157
+    nop
+
+    .line 1158
+    const-wide/16 v3, 0x0
+
+    move v5, v0
+
+    move v8, v5
+
+    move-wide v6, v3
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v9
+
+    if-ge v5, v9, :cond_7
+
+    .line 1159
+    invoke-interface {v1, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 1160
+    if-nez v9, :cond_2
+
+    goto :goto_1
+
+    .line 1161
+    :cond_2
+    invoke-static {p0, v9}, Lapp/patches/downloader/DownloadSheetController;->isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_5
+
+    .line 1162
+    add-int/lit8 v8, v8, 0x1
+
+    .line 1163
+    invoke-virtual {v9, p1}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+
+    .line 1164
+    if-eqz p1, :cond_6
+
+    .line 1165
+    if-eqz v2, :cond_3
+
+    invoke-virtual {v2, v9}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 1166
+    :cond_3
+    invoke-virtual {v9}, Lcom/transsion/baselib/db/download/DownloadBean;->getSize()Ljava/lang/Long;
+
+    move-result-object v9
+
+    .line 1167
+    if-eqz v9, :cond_4
+
+    invoke-virtual {v9}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v10
+
+    cmp-long v10, v10, v3
+
+    if-lez v10, :cond_4
+
+    .line 1168
+    invoke-virtual {v9}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v9
+
+    add-long/2addr v6, v9
+
+    .line 1170
+    :cond_4
+    goto :goto_1
+
+    .line 1172
+    :cond_5
+    invoke-virtual {v9}, Lcom/transsion/baselib/db/download/DownloadBean;->isUnable()Z
+
+    move-result v10
+
+    if-nez v10, :cond_6
+
+    .line 1173
+    invoke-virtual {v9, v0}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+
+    .line 1158
+    :cond_6
+    :goto_1
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    .line 1177
+    :cond_7
+    invoke-virtual {p0}, Lcom/transsnet/downloader/adapter/g;->notifyDataSetChanged()V
+
+    .line 1179
+    cmp-long p0, v6, v3
+
+    const/4 v1, 0x1
+
+    if-lez p0, :cond_8
+
+    invoke-static {v6, v7, v1}, Loh/b;->a(JI)Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_2
+
+    :cond_8
+    const-string p0, ""
+
+    .line 1180
+    :goto_2
+    if-eqz p3, :cond_9
+
+    .line 1181
+    invoke-interface {p3, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1183
+    :cond_9
+    if-eqz p1, :cond_a
+
+    if-lez v8, :cond_a
+
+    move p0, v1
+
+    goto :goto_3
+
+    :cond_a
+    move p0, v0
+
+    .line 1184
+    :goto_3
+    if-eqz p2, :cond_c
+
+    .line 1185
+    if-eqz v2, :cond_b
+
+    new-instance p1, Ljava/util/ArrayList;
+
+    invoke-direct {p1, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    goto :goto_4
+
+    :cond_b
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object p1
+
+    .line 1186
+    :goto_4
+    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p3
+
+    invoke-interface {p2, p1, p3}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1188
+    :cond_c
+    sget-object p1, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    invoke-static {p1, v2}, Lapp/patches/downloader/DownloadSheetController;->updateDownloadButtonState(Lpy/a0;Ljava/util/List;)V
+
+    .line 1189
+    sget-object p1, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide p1
+
+    new-instance p3, Ljava/lang/StringBuilder;
+
+    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "selectAll="
+
+    invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p3
+
+    invoke-virtual {p3, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p3, " selectable="
+
+    invoke-virtual {p0, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p3, " count="
+
+    invoke-virtual {p0, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    .line 1191
+    if-eqz v2, :cond_d
+
+    invoke-virtual {v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->size()I
+
+    move-result v0
+
+    :cond_d
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1189
+    const-string p3, "SELECT_ALL"
+
+    invoke-static {p3, p1, p2, p0}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 1192
+    return v1
+.end method
+
+.method public static setActiveLanguageKey(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 3
+
+    .line 409
+    const-string v0, ""
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_0
+
+    :cond_0
+    move-object p0, v0
+
+    .line 410
+    :goto_0
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 411
+    :cond_1
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p1, ":"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 412
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2
+
+    const-string p0, "default"
+
+    .line 413
+    :cond_2
+    sput-object p0, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    .line 414
+    sget-object p1, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "lang="
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, "LANG_SET"
+
+    invoke-static {p1, v0, v1, p0}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 415
+    return-void
+.end method
+
+.method public static shouldRegisterSeasonObserver(Ljava/lang/Object;)Z
+    .locals 4
+
+    .line 2447
+    const/4 v0, 0x1
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    .line 2448
+    :cond_0
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->SEASON_OBSERVER_BOUND:Ljava/util/Map;
+
+    monitor-enter v1
+
+    .line 2449
+    :try_start_0
+    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->SEASON_OBSERVER_BOUND:Ljava/util/Map;
+
+    invoke-interface {v3, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    .line 2450
+    monitor-exit v1
+
+    const/4 p0, 0x0
+
+    return p0
+
+    .line 2452
+    :cond_1
+    sget-object v2, Lapp/patches/downloader/DownloadSheetController;->SEASON_OBSERVER_BOUND:Ljava/util/Map;
+
+    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-interface {v2, p0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2453
+    monitor-exit v1
+
+    return v0
+
+    .line 2454
+    :catchall_0
+    move-exception p0
+
+    monitor-exit v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p0
+.end method
+
+.method public static showErrorStateWithRetry(Lpy/a0;Lpy/z;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+    .locals 5
+
+    .line 2352
+    if-eqz p2, :cond_0
+
+    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const-string p2, "Failed to load episodes. Please try again."
+
+    .line 2353
+    :goto_0
+    const-string v0, "Retry"
+
+    const v1, -0x33000001    # -1.3421772E8f
+
+    const/16 v2, 0x8
+
+    const/4 v3, 0x0
+
+    if-eqz p0, :cond_4
+
+    iget-object v4, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    if-eqz v4, :cond_4
+
+    .line 2354
+    iget-object p1, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    invoke-virtual {p1, v2}, Lcom/noober/background/view/BLFrameLayout;->setVisibility(I)V
+
+    .line 2355
+    :cond_1
+    iget-object p1, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2356
+    iget-object p1, p0, Lpy/a0;->t:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p1, :cond_2
+
+    .line 2357
+    iget-object p1, p0, Lpy/a0;->t:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1, p2}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 2358
+    iget-object p1, p0, Lpy/a0;->t:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1, v1}, Landroidx/appcompat/widget/AppCompatTextView;->setTextColor(I)V
+
+    .line 2360
+    :cond_2
+    iget-object p1, p0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p1, :cond_3
+
+    .line 2361
+    iget-object p1, p0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1, v3}, Landroidx/appcompat/widget/AppCompatTextView;->setVisibility(I)V
+
+    .line 2362
+    iget-object p1, p0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 2363
+    if-eqz p3, :cond_3
+
+    iget-object p0, p0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, p3}, Landroidx/appcompat/widget/AppCompatTextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 2365
+    :cond_3
+    return-void
+
+    .line 2367
+    :cond_4
+    if-eqz p1, :cond_7
+
+    iget-object p0, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    if-eqz p0, :cond_7
+
+    .line 2368
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    if-eqz p0, :cond_5
+
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2369
+    :cond_5
+    iget-object p0, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2370
+    iget-object p0, p1, Lpy/z;->f:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p0, :cond_6
+
+    .line 2371
+    iget-object p0, p1, Lpy/z;->f:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, p2}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 2372
+    iget-object p0, p1, Lpy/z;->f:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, v1}, Landroidx/appcompat/widget/AppCompatTextView;->setTextColor(I)V
+
+    .line 2374
+    :cond_6
+    iget-object p0, p1, Lpy/z;->g:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p0, :cond_7
+
+    .line 2375
+    iget-object p0, p1, Lpy/z;->g:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, v3}, Landroidx/appcompat/widget/AppCompatTextView;->setVisibility(I)V
+
+    .line 2376
+    iget-object p0, p1, Lpy/z;->g:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, v0}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 2377
+    if-eqz p3, :cond_7
+
+    iget-object p0, p1, Lpy/z;->g:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, p3}, Landroidx/appcompat/widget/AppCompatTextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 2380
+    :cond_7
+    return-void
+.end method
+
+.method public static showLoadingState(Lpy/a0;Lpy/z;)V
+    .locals 2
+
+    .line 2330
+    const/16 v0, 0x8
+
+    if-eqz p0, :cond_1
+
+    .line 2331
+    iget-object v1, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    if-eqz v1, :cond_0
+
+    iget-object v1, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2332
+    :cond_0
+    iget-object v1, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    if-eqz v1, :cond_1
+
+    iget-object p0, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Lcom/noober/background/view/BLFrameLayout;->setVisibility(I)V
+
+    .line 2334
+    :cond_1
+    if-eqz p1, :cond_3
+
+    .line 2335
+    iget-object p0, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    if-eqz p0, :cond_2
+
+    iget-object p0, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2336
+    :cond_2
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    if-eqz p0, :cond_3
+
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2338
+    :cond_3
+    return-void
+.end method
+
+.method public static showQualityUnavailableState(Lpy/a0;Lpy/z;I)V
+    .locals 4
+
+    .line 2383
+    if-lez p2, :cond_0
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "Not available in "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    const-string v0, "p"
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    goto :goto_0
+
+    :cond_0
+    const-string p2, "Not available in this quality"
+
+    .line 2384
+    :goto_0
+    const v0, -0x33000001    # -1.3421772E8f
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x8
+
+    if-eqz p1, :cond_4
+
+    iget-object v3, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    if-eqz v3, :cond_4
+
+    .line 2385
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    if-eqz p0, :cond_1
+
+    iget-object p0, p1, Lpy/z;->b:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2386
+    :cond_1
+    iget-object p0, p1, Lpy/z;->c:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2387
+    iget-object p0, p1, Lpy/z;->f:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p0, :cond_2
+
+    .line 2388
+    iget-object p0, p1, Lpy/z;->f:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, p2}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 2389
+    iget-object p0, p1, Lpy/z;->f:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, v0}, Landroidx/appcompat/widget/AppCompatTextView;->setTextColor(I)V
+
+    .line 2391
+    :cond_2
+    iget-object p0, p1, Lpy/z;->g:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p0, :cond_3
+
+    .line 2392
+    iget-object p0, p1, Lpy/z;->g:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, v2}, Landroidx/appcompat/widget/AppCompatTextView;->setVisibility(I)V
+
+    .line 2394
+    :cond_3
+    return-void
+
+    .line 2396
+    :cond_4
+    if-eqz p0, :cond_7
+
+    iget-object p1, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    if-eqz p1, :cond_7
+
+    .line 2397
+    iget-object p1, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    if-eqz p1, :cond_5
+
+    iget-object p1, p0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;
+
+    invoke-virtual {p1, v2}, Lcom/noober/background/view/BLFrameLayout;->setVisibility(I)V
+
+    .line 2398
+    :cond_5
+    iget-object p1, p0, Lpy/a0;->n:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 2399
+    iget-object p1, p0, Lpy/a0;->t:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p1, :cond_6
+
+    .line 2400
+    iget-object p1, p0, Lpy/a0;->t:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1, p2}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 2401
+    iget-object p1, p0, Lpy/a0;->t:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/AppCompatTextView;->setTextColor(I)V
+
+    .line 2403
+    :cond_6
+    iget-object p1, p0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz p1, :cond_7
+
+    .line 2404
+    iget-object p0, p0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p0, v2}, Landroidx/appcompat/widget/AppCompatTextView;->setVisibility(I)V
+
+    .line 2407
+    :cond_7
+    return-void
+.end method
+
+.method private static startBackgroundResourceMetadata(JLqy/a;Lapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+    .locals 2
+
+    .line 1488
+    iget-object v0, p3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    .line 1489
+    if-gtz v0, :cond_0
+
+    return-void
+
+    .line 1490
+    :cond_0
+    if-nez p2, :cond_3
+
+    .line 1491
+    iget-object p2, p3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p2}, Ljava/util/concurrent/ConcurrentHashMap;->values()Ljava/util/Collection;
+
+    move-result-object p2
+
+    invoke-interface {p2}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object p2
+
+    :goto_0
+    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1492
+    if-eqz v0, :cond_1
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, v0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    .line 1493
+    :cond_1
+    goto :goto_0
+
+    .line 1494
+    :cond_2
+    invoke-static {p0, p1, p3}, Lapp/patches/downloader/DownloadSheetController;->scheduleAllVisibleRefresh(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    .line 1495
+    return-void
+
+    .line 1497
+    :cond_3
+    iget-wide v0, p3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->metaInflightGen:J
+
+    cmp-long v0, v0, p0
+
+    if-nez v0, :cond_4
+
+    return-void
+
+    .line 1498
+    :cond_4
+    iput-wide p0, p3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->metaInflightGen:J
+
+    .line 1499
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->RESOURCE_PAGE_EXEC:Ljava/util/concurrent/ExecutorService;
+
+    new-instance v1, Lapp/patches/downloader/DownloadSheetController$8;
+
+    invoke-direct {v1, p3, p0, p1, p2}, Lapp/patches/downloader/DownloadSheetController$8;-><init>(Lapp/patches/downloader/DownloadSheetController$SeasonSession;JLqy/a;)V
+
+    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    .line 1581
+    return-void
+.end method
+
+.method public static switchQualityInPlace(I)V
+    .locals 20
+
+    .line 996
+    move/from16 v3, p0
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    .line 997
+    sput v3, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 998
+    sget-object v2, Lapp/patches/downloader/DownloadSheetController;->pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+    .line 999
+    if-eqz v2, :cond_0
+
+    .line 1000
+    iput v3, v2, Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;->resolution:I
+
+    .line 1002
+    :cond_0
+    sget-object v2, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 1003
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 1004
+    if-eqz v2, :cond_b
+
+    if-nez v4, :cond_1
+
+    goto/16 :goto_4
+
+    .line 1005
+    :cond_1
+    sget-object v5, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v5, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 1006
+    if-nez v2, :cond_2
+
+    return-void
+
+    .line 1008
+    :cond_2
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v6
+
+    .line 1009
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v8
+
+    .line 1010
+    invoke-virtual {v4}, Lcom/transsnet/downloader/adapter/g;->getData()Ljava/util/List;
+
+    move-result-object v10
+
+    .line 1011
+    nop
+
+    .line 1012
+    nop
+
+    .line 1013
+    nop
+
+    .line 1015
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    :goto_0
+    invoke-interface {v10}, Ljava/util/List;->size()I
+
+    move-result v15
+
+    if-ge v11, v15, :cond_8
+
+    .line 1016
+    invoke-interface {v10, v11}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v15
+
+    check-cast v15, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 1017
+    if-nez v15, :cond_3
+
+    move-object/from16 v17, v4
+
+    move-wide/from16 v18, v6
+
+    const/4 v5, 0x0
+
+    goto :goto_2
+
+    .line 1018
+    :cond_3
+    iget-object v5, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v15}, Lcom/transsion/baselib/db/download/DownloadBean;->getEp()I
+
+    move-result v16
+
+    move-object/from16 v17, v4
+
+    invoke-static/range {v16 .. v16}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v5, v4}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    .line 1019
+    invoke-virtual {v15, v3}, Lcom/transsion/baselib/db/download/DownloadBean;->setResolution(I)V
+
+    .line 1020
+    if-eqz v4, :cond_7
+
+    .line 1021
+    iget-object v5, v4, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    move-wide/from16 v18, v6
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    .line 1022
+    if-eqz v5, :cond_4
+
+    invoke-virtual {v5, v8, v9}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result v6
+
+    if-nez v6, :cond_4
+
+    .line 1023
+    invoke-static {v15, v5, v4}, Lapp/patches/downloader/DownloadSheetController;->applyVariantToBean(Lcom/transsion/baselib/db/download/DownloadBean;Lapp/patches/downloader/DownloadSheetController$VariantData;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
+
+    .line 1024
+    add-int/lit8 v14, v14, 0x1
+
+    const/4 v5, 0x0
+
+    goto :goto_2
+
+    .line 1026
+    :cond_4
+    iget-object v6, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v7, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-static {v15, v6, v7, v3}, Lapp/patches/downloader/DownloadSheetController;->clearBeanLinkKeepingMeta(Lcom/transsion/baselib/db/download/DownloadBean;Ljava/lang/String;II)V
+
+    .line 1027
+    invoke-virtual {v4}, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->isFullyResolved()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_5
+
+    if-nez v5, :cond_5
+
+    .line 1028
+    const/4 v4, 0x0
+
+    invoke-virtual {v15, v4}, Lcom/transsion/baselib/db/download/DownloadBean;->setCheck(Z)V
+
+    .line 1029
+    add-int/lit8 v12, v12, 0x1
+
+    const/4 v5, 0x0
+
+    goto :goto_2
+
+    .line 1031
+    :cond_5
+    if-eqz v5, :cond_6
+
+    .line 1032
+    const/4 v5, 0x0
+
+    iput-boolean v5, v4, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    goto :goto_1
+
+    .line 1031
+    :cond_6
+    const/4 v5, 0x0
+
+    .line 1034
+    :goto_1
+    add-int/lit8 v13, v13, 0x1
+
+    goto :goto_2
+
+    .line 1020
+    :cond_7
+    move-wide/from16 v18, v6
+
+    const/4 v5, 0x0
+
+    .line 1015
+    :goto_2
+    add-int/lit8 v11, v11, 0x1
+
+    move-object/from16 v4, v17
+
+    move-wide/from16 v6, v18
+
+    goto :goto_0
+
+    .line 1040
+    :cond_8
+    move-object/from16 v17, v4
+
+    move-wide/from16 v18, v6
+
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    .line 1041
+    sget-object v5, Lapp/patches/downloader/DownloadSheetController;->activeGroupBinding:Lpy/z;
+
+    .line 1042
+    invoke-interface {v10}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    if-lez v6, :cond_9
+
+    invoke-interface {v10}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    if-ne v12, v6, :cond_9
+
+    if-nez v13, :cond_9
+
+    .line 1043
+    invoke-static {v4, v5, v3}, Lapp/patches/downloader/DownloadSheetController;->showQualityUnavailableState(Lpy/a0;Lpy/z;I)V
+
+    goto :goto_3
+
+    .line 1045
+    :cond_9
+    invoke-static {v4, v5}, Lapp/patches/downloader/DownloadSheetController;->hideMainAndGroupOverlays(Lpy/a0;Lpy/z;)V
+
+    .line 1048
+    :goto_3
+    invoke-virtual/range {v17 .. v17}, Lcom/transsnet/downloader/adapter/g;->notifyDataSetChanged()V
+
+    .line 1049
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->recomputeSelectionTotals()V
+
+    .line 1050
+    invoke-static {v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController;->syncQualityTabsForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    .line 1052
+    if-lez v13, :cond_a
+
+    .line 1053
+    sget v4, Lapp/patches/downloader/DownloadSheetController;->visibleStartIdx:I
+
+    sget v5, Lapp/patches/downloader/DownloadSheetController;->visibleEndIdx:I
+
+    invoke-static/range {v0 .. v5}, Lapp/patches/downloader/DownloadSheetController;->enqueueMissingForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;III)V
+
+    .line 1056
+    :cond_a
+    invoke-static {}, Lapp/patches/downloader/DownloadDiagLog;->nowMs()J
+
+    move-result-wide v4
+
+    sub-long v4, v4, v18
+
+    .line 1057
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "res="
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " total="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    .line 1058
+    invoke-interface {v10}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " readyCache="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " unavail="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " needFetch="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " durMs="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 1057
+    const-string v3, "QUALITY_SWITCH_INPLACE"
+
+    invoke-static {v3, v0, v1, v2}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 1061
+    return-void
+
+    .line 1004
+    :cond_b
+    :goto_4
+    return-void
+.end method
+
+.method public static syncQualityTabsForActiveSession()V
+    .locals 3
+
+    .line 486
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    .line 487
+    if-nez v0, :cond_0
+
+    return-void
+
+    .line 488
+    :cond_0
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    .line 489
+    if-nez v0, :cond_1
+
+    return-void
+
+    .line 490
+    :cond_1
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v1
+
+    invoke-static {v1, v2, v0}, Lapp/patches/downloader/DownloadSheetController;->syncQualityTabsForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+
+    .line 491
+    return-void
+.end method
+
+.method private static syncQualityTabsForSession(JLapp/patches/downloader/DownloadSheetController$SeasonSession;)V
+    .locals 19
+
+    .line 494
+    move-wide/from16 v0, p0
+
+    move-object/from16 v2, p2
+
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+
+    cmp-long v3, v0, v3
+
+    if-nez v3, :cond_a
+
+    if-eqz v2, :cond_a
+
+    iget-object v3, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeSessionKey:Ljava/lang/String;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_0
+
+    goto/16 :goto_3
+
+    .line 495
+    :cond_0
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeMainBinding:Lpy/a0;
+
+    .line 496
+    if-eqz v3, :cond_9
+
+    iget-object v4, v3, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;
+
+    if-nez v4, :cond_1
+
+    goto/16 :goto_2
+
+    .line 498
+    :cond_1
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    .line 499
+    invoke-virtual {v2, v4, v5}, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->computeLiveAvailableResolutions(J)Ljava/util/List;
+
+    move-result-object v4
+
+    .line 500
+    invoke-interface {v4}, Ljava/util/List;->isEmpty()Z
+
+    move-result v5
+
+    const/4 v6, -0x1
+
+    if-eqz v5, :cond_3
+
+    .line 501
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    .line 502
+    iget-object v0, v3, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;
+
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1, v6}, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->setResolutionTabsSilent(Ljava/util/List;I)V
+
+    .line 503
+    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+
+    move-result-object v0
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    .line 504
+    sput v6, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabSel:I
+
+    .line 506
+    :cond_2
+    return-void
+
+    .line 509
+    :cond_3
+    sget v5, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    .line 510
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    invoke-interface {v4, v7}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    .line 514
+    const-string v8, " se="
+
+    const-string v9, "subj="
+
+    if-nez v7, :cond_4
+
+    invoke-static {v2, v0, v1}, Lapp/patches/downloader/DownloadSheetController;->hasAnyActiveWorkForSession(Lapp/patches/downloader/DownloadSheetController$SeasonSession;J)Z
+
+    move-result v7
+
+    if-nez v7, :cond_4
+
+    .line 515
+    invoke-static {v4, v5}, Lapp/patches/downloader/DownloadSheetController;->findNearestResolution(Ljava/util/List;I)I
+
+    move-result v7
+
+    .line 516
+    if-lez v7, :cond_4
+
+    if-eq v7, v5, :cond_4
+
+    .line 517
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-object v6, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget v2, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " from="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " to="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " live="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "AUTO_SWITCH_NEAREST"
+
+    invoke-static {v3, v0, v1, v2}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 520
+    invoke-static {v7}, Lapp/patches/downloader/DownloadSheetController;->switchQualityInPlace(I)V
+
+    .line 521
+    return-void
+
+    .line 525
+    :cond_4
+    nop
+
+    .line 526
+    new-instance v5, Ljava/util/ArrayList;
+
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    invoke-direct {v5, v7}, Ljava/util/ArrayList;-><init>(I)V
+
+    .line 527
+    const/4 v7, 0x0
+
+    move v10, v7
+
+    :goto_0
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v11
+
+    if-ge v10, v11, :cond_7
+
+    .line 528
+    invoke-interface {v4, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v11
+
+    check-cast v11, Ljava/lang/Integer;
+
+    invoke-virtual {v11}, Ljava/lang/Integer;->intValue()I
+
+    move-result v13
+
+    .line 529
+    sget v11, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    if-ne v13, v11, :cond_5
+
+    const/4 v11, 0x1
+
+    move/from16 v16, v11
+
+    goto :goto_1
+
+    :cond_5
+    move/from16 v16, v7
+
+    .line 530
+    :goto_1
+    if-eqz v16, :cond_6
+
+    move v6, v10
+
+    .line 531
+    :cond_6
+    new-instance v12, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;
+
+    const/16 v17, 0x0
+
+    iget-object v11, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
+
+    const-wide/16 v14, 0x0
+
+    move-object/from16 v18, v11
+
+    invoke-direct/range {v12 .. v18}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;-><init>(IJZILcom/transsion/baselib/db/download/VipInfo;)V
+
+    invoke-interface {v5, v12}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 527
+    add-int/lit8 v10, v10, 0x1
+
+    goto :goto_0
+
+    .line 534
+    :cond_7
+    sget-object v7, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    invoke-interface {v4, v7}, Ljava/util/List;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_8
+
+    sget v7, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabSel:I
+
+    if-ne v6, v7, :cond_8
+
+    .line 535
+    return-void
+
+    .line 538
+    :cond_8
+    new-instance v7, Ljava/util/ArrayList;
+
+    invoke-direct {v7, v4}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    sput-object v7, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabResolutions:Ljava/util/List;
+
+    .line 539
+    sput v6, Lapp/patches/downloader/DownloadSheetController;->lastRenderedTabSel:I
+
+    .line 540
+    iget-object v3, v3, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;
+
+    invoke-virtual {v3, v5, v6}, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->setResolutionTabsSilent(Ljava/util/List;I)V
+
+    .line 541
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-object v5, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget v5, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v5, " lang="
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-object v2, v2, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->languageKey:Ljava/lang/String;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " tabs="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " curRes="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    sget v3, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " selIdx="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "TABS_SYNC"
+
+    invoke-static {v3, v0, v1, v2}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+
+    .line 545
+    return-void
+
+    .line 496
+    :cond_9
+    :goto_2
+    return-void
+
+    .line 494
+    :cond_a
+    :goto_3
+    return-void
+.end method
+
+.method public static trackVmJob(Ljava/lang/String;Lkotlinx/coroutines/t1;)V
+    .locals 4
+
+    .line 359
+    if-eqz p0, :cond_2
+
+    if-nez p1, :cond_0
+
+    goto :goto_1
+
+    .line 360
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->ACTIVE_VM_JOBS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lkotlinx/coroutines/t1;
+
+    .line 361
+    if-eqz v0, :cond_1
+
+    if-eq v0, p1, :cond_1
+
+    .line 363
+    const/4 p1, 0x0
+
+    :try_start_0
+    invoke-interface {v0, p1}, Lkotlinx/coroutines/t1;->cancel(Ljava/util/concurrent/CancellationException;)V
+
+    .line 364
+    const-string p1, "CANCEL_VM_JOB"
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "op="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p1, v0, v1, p0}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 365
+    :catchall_0
+    move-exception p0
+
+    :goto_0
+    nop
+
+    .line 367
+    :cond_1
+    return-void
+
+    .line 359
+    :cond_2
+    :goto_1
+    return-void
+.end method
+
+.method public static updateDownloadButtonState(Lpy/a0;Ljava/util/List;)V
+    .locals 11
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lpy/a0;",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 1108
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 1109
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
+
+    .line 1110
+    nop
+
+    .line 1111
+    nop
+
+    .line 1112
+    const-wide/16 v1, 0x0
+
+    const/4 v3, 0x0
+
+    if-eqz p1, :cond_3
+
+    .line 1113
+    move-wide v6, v1
+
+    move v4, v3
+
+    move v5, v4
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result v8
+
+    if-ge v4, v8, :cond_4
+
+    .line 1114
+    invoke-interface {p1, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    .line 1115
+    if-eqz v8, :cond_2
+
+    invoke-static {v0, v8}, Lapp/patches/downloader/DownloadSheetController;->isEpisodeSelectable(Lcom/transsnet/downloader/adapter/g;Lcom/transsion/baselib/db/download/DownloadBean;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_1
+
+    goto :goto_1
+
+    .line 1116
+    :cond_1
+    add-int/lit8 v5, v5, 0x1
+
+    .line 1117
+    invoke-virtual {v8}, Lcom/transsion/baselib/db/download/DownloadBean;->getSize()Ljava/lang/Long;
+
+    move-result-object v8
+
+    .line 1118
+    if-eqz v8, :cond_2
+
+    invoke-virtual {v8}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v9
+
+    cmp-long v9, v9, v1
+
+    if-lez v9, :cond_2
+
+    .line 1119
+    invoke-virtual {v8}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v8
+
+    add-long/2addr v6, v8
+
+    .line 1113
+    :cond_2
+    :goto_1
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
+
+    .line 1112
+    :cond_3
+    move-wide v6, v1
+
+    move v5, v3
+
+    .line 1123
+    :cond_4
+    iget-object p1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
+
+    const/4 v0, 0x1
+
+    if-eqz p1, :cond_7
+
+    .line 1124
+    if-gtz v5, :cond_5
+
+    .line 1125
+    nop
+
+    .line 1127
+    :try_start_0
+    iget-object p1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1}, Landroidx/appcompat/widget/AppCompatTextView;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    sget v1, Lcom/transsnet/downloader/R$string;->str_download:I
+
+    invoke-virtual {p1, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 1128
+    goto :goto_2
+
+    :catchall_0
+    move-exception p1
+
+    const-string p1, "Download"
+
+    .line 1129
+    :goto_2
+    iget-object v1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {v1, p1}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1130
+    goto :goto_3
+
+    .line 1131
+    :cond_5
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    const-string v4, "Download ("
+
+    invoke-direct {p1, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const/16 v4, 0x29
+
+    invoke-virtual {p1, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    .line 1132
+    cmp-long v1, v6, v1
+
+    if-lez v1, :cond_6
+
+    .line 1133
+    const-string v1, " \u00b7 "
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-static {v6, v7, v0}, Loh/b;->a(JI)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 1135
+    :cond_6
+    iget-object v1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1138
+    :cond_7
+    :goto_3
+    iget-object p1, p0, Lpy/a0;->b:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    if-eqz p1, :cond_a
+
+    .line 1139
+    if-lez v5, :cond_8
+
+    move v3, v0
+
+    .line 1140
+    :cond_8
+    iget-object p1, p0, Lpy/a0;->b:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    invoke-virtual {p1, v3}, Landroidx/appcompat/widget/LinearLayoutCompat;->setEnabled(Z)V
+
+    .line 1141
+    iget-object p1, p0, Lpy/a0;->b:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    invoke-virtual {p1, v3}, Landroidx/appcompat/widget/LinearLayoutCompat;->setClickable(Z)V
+
+    .line 1142
+    iget-object p0, p0, Lpy/a0;->b:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    if-eqz v3, :cond_9
+
+    const/high16 p1, 0x3f800000    # 1.0f
+
+    goto :goto_4
+
+    :cond_9
+    const p1, 0x3ee66666    # 0.45f
+
+    :goto_4
+    invoke-virtual {p0, p1}, Landroidx/appcompat/widget/LinearLayoutCompat;->setAlpha(F)V
+
+    .line 1144
+    :cond_a
+    return-void
+.end method
+
+.method private static waitForSharedBackoff(J)Z
+    .locals 6
+
+    .line 1799
+    nop
+
+    :goto_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    cmp-long v0, p0, v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_1
+
+    .line 1800
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->BACKOFF_UNTIL_MS:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v2
+
+    .line 1801
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    sub-long/2addr v2, v4
+
+    .line 1802
+    const-wide/16 v4, 0x0
+
+    cmp-long v0, v2, v4
+
+    if-gtz v0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 1803
+    :cond_0
+    const-wide/16 v4, 0x96
+
+    invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v2
+
+    .line 1805
+    :try_start_0
+    invoke-static {v2, v3}, Ljava/lang/Thread;->sleep(J)V
+    :try_end_0
+    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 1809
+    nop
+
+    .line 1810
+    goto :goto_0
+
+    .line 1806
+    :catch_0
+    move-exception p0
+
+    .line 1807
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Thread;->interrupt()V
+
+    .line 1808
+    return v1
+
+    .line 1811
+    :cond_1
+    return v1
+.end method

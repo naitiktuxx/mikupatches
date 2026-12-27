@@ -695,8 +695,20 @@
 
     const-wide/32 v1, 0x80000
 
-    if-nez p0, :cond_4
+    if-eqz p0, :cond_res_pos_check
 
+    invoke-virtual {p2}, Lokhttp3/Response;->isSuccessful()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    goto :goto_0_harvest
+
+    :goto_0_harvest
+    goto :cond_2
+
+    :cond_res_pos_check
     const-string p0, "/wefeed-mobile-bff/subject-api/resource-position/v2"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

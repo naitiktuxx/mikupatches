@@ -15,7 +15,7 @@
 # static fields
 .field private static final BG_EXEC:Ljava/util/concurrent/ExecutorService;
 
-.field private static final CARD_BG_DARK:I = -0xedede8
+.field private static final CARD_BG_DARK:I = -0xf0f0f1
 
 .field private static final CARD_BG_OLED:I = -0x1000000
 
@@ -1637,16 +1637,10 @@
     move-result-object v3
 
     .line 806
-    if-eqz v14, :cond_8
+    invoke-static {v4}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
 
-    const/high16 v5, -0x1000000
+    move-result v5
 
-    goto :goto_5
-
-    :cond_8
-    const v5, -0xedede8
-
-    :goto_5
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
@@ -5157,16 +5151,10 @@
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     .line 2139
-    if-eqz v0, :cond_0
+    invoke-static {p0}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
 
-    const/high16 v4, -0x1000000
+    move-result v4
 
-    goto :goto_0
-
-    :cond_0
-    const v4, -0xedede8
-
-    :goto_0
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 2140
@@ -7839,16 +7827,10 @@
     move-result-object v6
 
     .line 680
-    if-eqz v1, :cond_1
+    invoke-static {p1}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
 
-    move v7, v3
+    move-result v7
 
-    goto :goto_0
-
-    :cond_1
-    const v7, -0xedede8
-
-    :goto_0
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v7
@@ -7885,44 +7867,14 @@
     .line 687
     new-instance v7, Landroid/graphics/drawable/GradientDrawable;
 
-    sget-object v8, Landroid/graphics/drawable/GradientDrawable$Orientation;->TOP_BOTTOM:Landroid/graphics/drawable/GradientDrawable$Orientation;
+    invoke-direct {v7}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 690
-    if-eqz v1, :cond_3
+    .line 693
+    invoke-static {p1}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
 
-    const v9, -0xf1f0ec
+    move-result v8
 
-    goto :goto_2
-
-    :cond_3
-    const v9, -0xe8e7e0
-
-    .line 691
-    :goto_2
-    if-eqz v1, :cond_4
-
-    const v10, -0xf9f9f8
-
-    goto :goto_3
-
-    :cond_4
-    const v10, -0xeeede8
-
-    .line 692
-    :goto_3
-    if-eqz v1, :cond_5
-
-    goto :goto_4
-
-    :cond_5
-    const v3, -0xf3f2ee
-
-    :goto_4
-    filled-new-array {v9, v10, v3}, [I
-
-    move-result-object v3
-
-    invoke-direct {v7, v8, v3}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
+    invoke-virtual {v7, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 694
     invoke-virtual {v7, v4}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
@@ -9139,16 +9091,10 @@
     move-result-object v5
 
     .line 1743
-    if-eqz v0, :cond_1
+    invoke-static {p1}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
 
-    move v6, v2
+    move-result v6
 
-    goto :goto_0
-
-    :cond_1
-    const v6, -0xedede8
-
-    :goto_0
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v6
@@ -9185,44 +9131,14 @@
     .line 1750
     new-instance v6, Landroid/graphics/drawable/GradientDrawable;
 
-    sget-object v7, Landroid/graphics/drawable/GradientDrawable$Orientation;->TOP_BOTTOM:Landroid/graphics/drawable/GradientDrawable$Orientation;
+    invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1753
-    if-eqz v0, :cond_3
+    .line 1756
+    invoke-static {p1}, Lapp/patches/ui/OledModeHelper;->resolveCardBgColor(Landroid/content/Context;)I
 
-    const v8, -0xf1f0ec
+    move-result v7
 
-    goto :goto_2
-
-    :cond_3
-    const v8, -0xe8e7e0
-
-    .line 1754
-    :goto_2
-    if-eqz v0, :cond_4
-
-    const v9, -0xf9f9f8
-
-    goto :goto_3
-
-    :cond_4
-    const v9, -0xeeede8
-
-    .line 1755
-    :goto_3
-    if-eqz v0, :cond_5
-
-    goto :goto_4
-
-    :cond_5
-    const v2, -0xf3f2ee
-
-    :goto_4
-    filled-new-array {v8, v9, v2}, [I
-
-    move-result-object v2
-
-    invoke-direct {v6, v7, v2}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
+    invoke-virtual {v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 1757
     invoke-virtual {v6, v3}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V

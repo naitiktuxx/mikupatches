@@ -82,7 +82,7 @@
                 android:layout_marginTop="14.0dp"
                 android:layout_marginRight="16.0dp"
                 android:layout_marginHorizontal="16.0dp"
-                android:background="#ff16161d"
+                android:background="@color/miku_card_bg"
                 android:foreground="@drawable/bg_filter_poster_card_border"
                 android:padding="12.0dp"
                 app:cornerRadius="12.0dp">

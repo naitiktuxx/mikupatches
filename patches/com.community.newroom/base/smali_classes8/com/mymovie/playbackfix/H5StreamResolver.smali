@@ -7,9 +7,9 @@
 
 
 # static fields
-.field private static final API_CLIENT:Lokhttp3/OkHttpClient;
+.field public static final API_CLIENT:Lokhttp3/OkHttpClient;
 
-.field private static final DETAIL_PATH_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+.field public static final DETAIL_PATH_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/concurrent/ConcurrentHashMap<",
@@ -1870,7 +1870,7 @@
     return-object v1
 .end method
 
-.method private static fetchH5PlayDataOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+.method public static fetchH5PlayDataOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
     .locals 3
 
     .line 706
@@ -2086,7 +2086,7 @@
     return-object p0
 .end method
 
-.method private static getDetailPath(Ljava/lang/String;)Ljava/lang/String;
+.method public static getDetailPath(Ljava/lang/String;)Ljava/lang/String;
     .locals 4
 
     .line 581
