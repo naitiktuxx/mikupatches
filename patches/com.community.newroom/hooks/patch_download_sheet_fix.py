@@ -130,7 +130,7 @@ def _transform_vm(s: str) -> str:
     )
 
 
-def _transform_vm_simple_flow_gen_guard(cls_tail: str, op_label: str) -> Callable[[str], str]:
+def _transform_vm_simple_flow_gen_guard(cls_tail: str, op_label: str, gen_getter: str = "getGeneration") -> Callable[[str], str]:
     cls_desc = f"Lcom/transsnet/downloader/viewmodel/{cls_tail};"
 
     def _fn(s: str) -> str:
@@ -151,14 +151,14 @@ def _transform_vm_simple_flow_gen_guard(cls_tail: str, op_label: str) -> Callabl
         s = _sub_regex(
             s,
             r"(:cond_3\s+invoke-static \{p1\}, Lkotlin/ResultKt;->b\(Ljava/lang/Object;\)V\s+)",
-            rf"\g<1>invoke-static {{}}, Lapp/patches/downloader/DownloadSheetController;->getGeneration()J\n\n    move-result-wide v7\n\n    iput-wide v7, p0, {cls_desc}->mGen:J\n\n    ",
+            rf"\g<1>invoke-static {{}}, Lapp/patches/downloader/DownloadSheetController;->{gen_getter}()J\n\n    move-result-wide v7\n\n    iput-wide v7, p0, {cls_desc}->mGen:J\n\n    ",
             label=f"{cls_tail} capture mGen",
         )
         return _sub_regex(
             s,
             r"(invoke-interface \{v1, p1, p0\}, Lkotlinx/coroutines/flow/c;->emit\(Ljava/lang/Object;Lkotlin/coroutines/Continuation;\)Ljava/lang/Object;)",
             rf"iget-wide v7, p0, {cls_desc}->mGen:J\n\n"
-            r"    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->getGeneration()J\n\n"
+            rf"    invoke-static {{}}, Lapp/patches/downloader/DownloadSheetController;->{gen_getter}()J\n\n"
             r"    move-result-wide v9\n\n"
             r"    cmp-long v7, v7, v9\n\n"
             r"    if-eqz v7, :cond_emit_gen_ok\n\n"
@@ -201,6 +201,59 @@ def _transform_vm_download_list_gen_guard(s: str) -> str:
         r"    goto :goto_2\n\n"
         r"    :cond_dl_emit_gen_ok\n    ",
         label="getDownloadList guard stale emit",
+    )
+
+
+def _transform_vm_season_flow_outer(s: str) -> str:
+    if "->mSubjectId:Ljava/lang/String;" in s:
+        return s
+    s = _sub_regex(
+        s,
+        r"(\.method public final invokeSuspend\(Ljava/lang/Object;\)Ljava/lang/Object;\s+)\.locals 5",
+        r"\g<1>.locals 7",
+        label="getResourcesSeasonInfo$1 bump locals",
+    )
+    return _sub_regex(
+        s,
+        r"(new-instance v1, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel\$getResourcesSeasonInfo\$1\$a;\s+"
+        r"iget-object v3, p0, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel\$getResourcesSeasonInfo\$1;->this\$0:Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\s+"
+        r"invoke-direct \{v1, v3\}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel\$getResourcesSeasonInfo\$1\$a;-><init>\(Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\)V)",
+        r"\g<1>\n\n"
+        "    iget-object v3, p0, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1;->$subjectId:Ljava/lang/String;\n\n"
+        "    iput-object v3, v1, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1$a;->mSubjectId:Ljava/lang/String;\n\n"
+        "    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->getGeneration()J\n\n"
+        "    move-result-wide v4\n\n"
+        "    iput-wide v4, v1, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1$a;->mGen:J",
+        label="getResourcesSeasonInfo$1 tag collector subject+gen",
+    )
+
+
+def _transform_vm_season_collector(s: str) -> str:
+    if "->mSubjectId:Ljava/lang/String;" in s:
+        return s
+    s = _sub_regex(
+        s,
+        r"(\.field final synthetic a:Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\s+)",
+        r"\g<1>.field public mGen:J\n\n.field public mSubjectId:Ljava/lang/String;\n\n",
+        label="getResourcesSeasonInfo$1$a add mGen/mSubjectId",
+    )
+    s = _sub_regex(
+        s,
+        r"(\.method public final a\(Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;Lkotlin/coroutines/Continuation;\)Ljava/lang/Object;\s+)\.locals 0\s+",
+        r"\g<1>.locals 3\n\n"
+        "    iget-object v0, p0, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1$a;->mSubjectId:Ljava/lang/String;\n\n"
+        "    iget-wide v1, p0, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1$a;->mGen:J\n\n"
+        "    invoke-static {v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController;->isExpectedSeasonSubject(Ljava/lang/String;J)Z\n\n"
+        "    move-result v0\n\n"
+        "    if-eqz v0, :cond_stale_season_drop\n\n    ",
+        label="getResourcesSeasonInfo$1$a check subject+gen",
+    )
+    return _sub_regex(
+        s,
+        r"(    sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;\s+return-object p1)",
+        "    :cond_stale_season_drop\n"
+        r"\g<1>",
+        label="getResourcesSeasonInfo$1$a stale drop label",
     )
 
 
@@ -376,13 +429,100 @@ def _transform_group_fragment(s: str) -> str:
 
     s = _sub_regex(
         s,
+        r"(const-string v1, \"PAGE\"\s+iput-object v1, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->H:Ljava/lang/String;[\s\S]*?)iget v8, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->J:I",
+        r"\g<1>const/16 v8, 0x14",
+        label="GroupFragment loadData legacy PAGE perPage=20",
+    )
+
+    s = _sub_regex(
+        s,
+        r"(\.method public retryLoadData\(\)V\s+\.locals \d+\s+)",
+        r"\g<1>iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->x:Ljava/lang/String;\n\n"
+        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->clearGroupMovieFallback(Ljava/lang/String;)V\n\n    ",
+        label="GroupFragment retryLoadData clear movie fallback mark",
+    )
+
+    s = _sub_regex(
+        s,
+        r"(\.method public final t1\(Z\)V)",
+        ".method public final setResolutionForFallback(I)V\n"
+        "    .locals 0\n\n"
+        "    iput p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->m:I\n\n"
+        "    return-void\n"
+        ".end method\n\n"
+        r"\g<1>",
+        label="GroupFragment add setResolutionForFallback",
+    )
+
+    s = _sub_regex(
+        s,
         r"(\.method private static final i1\([^\)]+\)Lkotlin/Unit;\s+\.locals 17\s+move-object/from16 v0, p0\s+invoke-direct/range \{p0 \.\. p0\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->hideLoading\(\)V\s+)",
         r"\g<1>invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->isManagedFragment(Ljava/lang/Object;)Z\n\n"
         "    move-result v1\n\n"
         "    if-eqz v1, :cond_i1_unmanaged\n\n"
         "    sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
         "    return-object v0\n\n"
-        "    :cond_i1_unmanaged\n    ",
+        "    :cond_i1_unmanaged\n"
+        "    const/4 v1, 0x0\n\n"
+        "    if-eqz p1, :cond_i1_chk_fb\n\n"
+        "    invoke-static/range {p1 .. p1}, Lapp/patches/downloader/DownloadSpeedHelper;->hasTrapOrEmpty(Lcom/transsnet/downloader/bean/DownloadListBean;)Z\n\n"
+        "    move-result v2\n\n"
+        "    if-nez v2, :cond_i1_chk_fb\n\n"
+        "    iget-object v3, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->x:Ljava/lang/String;\n\n"
+        "    iget-object v4, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->w:Lcom/transsion/moviedetailapi/bean/Subject;\n\n"
+        "    iget v5, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->s:I\n\n"
+        "    move-object v1, v0\n\n"
+        "    move-object/from16 v2, p1\n\n"
+        "    invoke-static/range {v1 .. v5}, Lapp/patches/downloader/DownloadSheetController;->onLegacyGroupMovieResult(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;Lcom/transsnet/downloader/bean/DownloadListBean;Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/Subject;I)V\n\n"
+        "    goto :cond_i1_legacy_go\n\n"
+        "    :cond_i1_chk_fb\n"
+        "    iget-object v2, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->l:Lcom/transsnet/downloader/adapter/g;\n\n"
+        "    if-eqz v2, :cond_i1_no_items\n\n"
+        "    invoke-virtual {v2}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->getData()Ljava/util/List;\n\n"
+        "    move-result-object v2\n\n"
+        "    if-eqz v2, :cond_i1_no_items\n\n"
+        "    invoke-interface {v2}, Ljava/util/List;->size()I\n\n"
+        "    move-result v2\n\n"
+        "    if-nez v2, :cond_i1_legacy_go\n\n"
+        "    :cond_i1_no_items\n"
+        "    iget-object v2, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->v:Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n"
+        "    if-eqz v2, :cond_i1_fb_done\n\n"
+        "    invoke-virtual {v2}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->s()Landroidx/lifecycle/b0;\n\n"
+        "    move-result-object v5\n\n"
+        "    sget-object v2, Lnh/m;->a:Lnh/m;\n\n"
+        "    invoke-virtual {v2}, Lnh/m;->e()Z\n\n"
+        "    move-result v6\n\n"
+        "    iget-object v2, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->x:Ljava/lang/String;\n\n"
+        "    iget-object v3, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->w:Lcom/transsion/moviedetailapi/bean/Subject;\n\n"
+        "    iget v4, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->s:I\n\n"
+        "    move-object v1, v0\n\n"
+        "    invoke-static/range {v1 .. v6}, Lapp/patches/downloader/DownloadSheetController;->tryStartGroupMovieFallback(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/Subject;ILandroidx/lifecycle/b0;Z)Z\n\n"
+        "    move-result v1\n\n"
+        "    if-eqz v1, :cond_i1_fb_done\n\n"
+        "    sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
+        "    return-object v0\n\n"
+        "    :cond_i1_fb_done\n"
+        "    const/4 v1, 0x0\n\n"
+        "    if-eqz p1, :cond_i1_legacy_go\n\n"
+        "    invoke-virtual/range {p0 .. p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
+        "    move-result-object v2\n\n"
+        "    check-cast v2, Lpy/z;\n\n"
+        "    new-instance v3, Lcom/transsnet/downloader/fragment/x1;\n\n"
+        "    invoke-direct {v3, v0}, Lcom/transsnet/downloader/fragment/x1;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;)V\n\n"
+        "    sget-object v1, Lnh/m;->a:Lnh/m;\n\n"
+        "    invoke-virtual {v1}, Lnh/m;->e()Z\n\n"
+        "    move-result v1\n\n"
+        "    if-eqz v1, :cond_i1_offline_msg\n\n"
+        '    const-string v4, "Couldn\'t load download sources. Tap Retry."\n\n'
+        "    goto :goto_i1_err_show\n\n"
+        "    :cond_i1_offline_msg\n"
+        '    const-string v4, "No internet connection. Tap Retry."\n\n'
+        "    :goto_i1_err_show\n"
+        "    const/4 v5, 0x0\n\n"
+        "    invoke-static {v5, v2, v4, v3}, Lapp/patches/downloader/DownloadSheetController;->showErrorStateWithRetry(Lpy/a0;Lpy/z;Ljava/lang/String;Landroid/view/View$OnClickListener;)V\n\n"
+        "    sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
+        "    return-object v0\n\n"
+        "    :cond_i1_legacy_go\n    ",
         label="GroupFragment i1 skip if managed",
     )
     s = _sub_regex(
@@ -477,43 +617,110 @@ def _transform_main_fragment(s: str) -> str:
         "    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n"
         "    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n"
         "    move-result-object v0\n\n"
-        "    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->z1()V\n\n"
-        "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;\n\n"
-        "    move-result-object v1\n\n"
-        "    invoke-virtual {v1, v0}, Landroidx/fragment/app/FragmentManager;->k0(Ljava/lang/String;)Landroidx/fragment/app/Fragment;\n\n"
-        "    move-result-object v1\n\n"
-        "    if-nez v1, :cond_uni_mark\n\n"
+        "    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->clearChildFragments()V\n\n"
         "    const/4 v1, 0x0\n\n"
         "    invoke-direct {p0, p1, p2, v1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->n1(IIZ)Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n\n"
         "    move-result-object v1\n\n"
-        "    :cond_uni_mark\n"
-        "    check-cast v1, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n\n"
         "    const/4 v2, 0x1\n\n"
         "    invoke-static {v1, v2}, Lapp/patches/downloader/DownloadSheetController;->markManagedFragment(Ljava/lang/Object;Z)V\n\n"
         "    iput-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n\n"
         "    iget-boolean v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->u:Z\n\n"
         "    invoke-virtual {v1, v2}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->t1(Z)V\n\n"
-        "    invoke-virtual {v1}, Landroidx/fragment/app/Fragment;->isAdded()Z\n\n"
-        "    move-result v2\n\n"
-        "    if-eqz v2, :cond_uni_add\n\n"
-        "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;\n\n"
-        "    move-result-object v0\n\n"
-        "    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n"
-        "    move-result-object v0\n\n"
-        "    invoke-virtual {v0, v1}, Landroidx/fragment/app/w;->y(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;\n\n"
-        "    move-result-object v0\n\n"
-        "    invoke-virtual {v0}, Landroidx/fragment/app/w;->l()V\n\n"
-        "    invoke-virtual {v1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;->attachUnifiedSession()V\n\n"
-        "    return-void\n\n"
-        "    :cond_uni_add\n"
         "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;\n\n"
         "    move-result-object v2\n\n"
         "    invoke-virtual {v2}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n"
         "    move-result-object v2\n\n"
         "    sget v3, Lcom/transsnet/downloader/R$id;->fl_content:I\n\n"
-        "    invoke-virtual {v2, v3, v1, v0}, Landroidx/fragment/app/w;->c(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/w;\n\n"
+        "    invoke-virtual {v2, v3, v1, v0}, Landroidx/fragment/app/w;->t(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/w;\n\n"
         "    move-result-object v0\n\n"
         "    invoke-virtual {v0}, Landroidx/fragment/app/w;->l()V\n\n"
+        "    return-void\n"
+        ".end method\n\n"
+        ".method private final clearChildFragments()V\n"
+        "    .locals 3\n\n"
+        "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->isAdded()Z\n\n"
+        "    move-result v0\n\n"
+        "    if-eqz v0, :cond_ccf_done\n\n"
+        "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->isDetached()Z\n\n"
+        "    move-result v0\n\n"
+        "    if-nez v0, :cond_ccf_done\n\n"
+        "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;\n\n"
+        "    move-result-object v0\n\n"
+        "    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->y0()Ljava/util/List;\n\n"
+        "    move-result-object v0\n\n"
+        "    if-eqz v0, :cond_ccf_done\n\n"
+        "    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;\n\n"
+        "    move-result-object v0\n\n"
+        "    :goto_ccf_loop\n"
+        "    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z\n\n"
+        "    move-result v1\n\n"
+        "    if-eqz v1, :cond_ccf_done\n\n"
+        "    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;\n\n"
+        "    move-result-object v1\n\n"
+        "    check-cast v1, Landroidx/fragment/app/Fragment;\n\n"
+        "    if-eqz v1, :goto_ccf_loop\n\n"
+        "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;\n\n"
+        "    move-result-object v2\n\n"
+        "    invoke-virtual {v2}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;\n\n"
+        "    move-result-object v2\n\n"
+        "    invoke-virtual {v2, v1}, Landroidx/fragment/app/w;->r(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;\n\n"
+        "    move-result-object v1\n\n"
+        "    invoke-virtual {v1}, Landroidx/fragment/app/w;->l()V\n\n"
+        "    goto :goto_ccf_loop\n\n"
+        "    :cond_ccf_done\n"
+        "    return-void\n"
+        ".end method\n\n"
+        ".method private final onDubSelected(Lcom/transsion/moviedetailapi/bean/DubsInfo;)V\n"
+        "    .locals 5\n\n"
+        "    if-eqz p1, :cond_ods_done\n\n"
+        "    invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getSubjectId()Ljava/lang/String;\n\n"
+        "    move-result-object v0\n\n"
+        "    if-eqz v0, :cond_ods_done\n\n"
+        "    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z\n\n"
+        "    move-result v1\n\n"
+        "    if-nez v1, :cond_ods_done\n\n"
+        "    iget-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n"
+        "    move-result v1\n\n"
+        "    if-eqz v1, :cond_ods_proceed\n\n"
+        "    return-void\n\n"
+        "    :cond_ods_proceed\n"
+        "    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
+        "    move-result-object v1\n\n"
+        "    check-cast v1, Lpy/a0;\n\n"
+        "    iget-object v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E:Ljava/util/concurrent/CopyOnWriteArrayList;\n\n"
+        "    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n"
+        "    move-result-object v3\n\n"
+        "    invoke-static {v1, v2, v3, p1}, Lapp/patches/downloader/DownloadSheetController;->beginDubSwitch(Lpy/a0;Ljava/util/List;Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;Lcom/transsion/moviedetailapi/bean/DubsInfo;)Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\n\n"
+        "    move-result-object v2\n\n"
+        "    iput-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    const/4 v4, 0x0\n\n"
+        "    iput-object v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;\n\n"
+        "    iput-object v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->B:Lcom/transsion/baseui/widget/magicindicator/ORCommonNavigator;\n\n"
+        "    iput-object v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n\n"
+        "    const/4 v4, 0x0\n\n"
+        "    iput v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G:I\n\n"
+        "    iput v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->C:I\n\n"
+        "    iput v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I\n\n"
+        "    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->clearChildFragments()V\n\n"
+        "    if-eqz v2, :cond_ods_fetch\n\n"
+        "    if-eqz v1, :cond_ods_vm_q\n\n"
+        "    iget-object p1, v1, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;\n\n"
+        "    if-eqz p1, :cond_ods_vm_q\n\n"
+        "    invoke-static {p1}, Ljg/c;->g(Landroid/view/View;)V\n\n"
+        "    :cond_ods_vm_q\n"
+        "    if-eqz v3, :cond_ods_done\n\n"
+        "    invoke-virtual {v3}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->y()Landroidx/lifecycle/b0;\n\n"
+        "    move-result-object p1\n\n"
+        "    if-eqz p1, :cond_ods_done\n\n"
+        "    invoke-virtual {p1, v2}, Landroidx/lifecycle/b0;->q(Ljava/lang/Object;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_ods_fetch\n"
+        "    const/4 p1, 0x0\n\n"
+        "    invoke-static {v1, p1}, Lapp/patches/downloader/DownloadSheetController;->showLoadingState(Lpy/a0;Lpy/z;)V\n\n"
+        "    if-eqz v3, :cond_ods_done\n\n"
+        "    invoke-virtual {v3, v0}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->u(Ljava/lang/String;)V\n\n"
+        "    :cond_ods_done\n"
         "    return-void\n"
         ".end method\n\n"
     )
@@ -540,15 +747,21 @@ def _transform_main_fragment(s: str) -> str:
         s,
         ".method public retryLoadData()V",
         ".method public retryLoadData()V\n"
-        "    .locals 3\n\n"
+        "    .locals 4\n\n"
         '    const-string v0, "retry"\n\n'
         "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->cancelOldRequests(Ljava/lang/String;)V\n\n"
         "    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
         "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->clearMovieFallbackMark(Ljava/lang/String;)V\n\n"
+        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->setExpectedSeasonSubjectId(Ljava/lang/String;)V\n\n"
         "    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
         "    move-result-object v1\n\n"
         "    check-cast v1, Lpy/a0;\n\n"
+        "    iget-object v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E:Ljava/util/concurrent/CopyOnWriteArrayList;\n\n"
+        '    const-string v3, "retry"\n\n'
+        "    invoke-static {v1, v2, v3}, Lapp/patches/downloader/DownloadSheetController;->clearSelectionsAndCardsForSwitch(Lpy/a0;Ljava/util/List;Ljava/lang/String;)V\n\n"
+        "    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->clearChildFragments()V\n\n"
         "    const/4 v2, 0x0\n\n"
+        "    iput-object v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n\n"
         "    invoke-static {v1, v2}, Lapp/patches/downloader/DownloadSheetController;->showLoadingState(Lpy/a0;Lpy/z;)V\n\n"
         "    if-eqz v0, :cond_retry_done\n\n"
         "    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n"
@@ -578,8 +791,107 @@ def _transform_main_fragment(s: str) -> str:
         "    invoke-virtual {v1}, Lcom/transsion/moviedetailapi/bean/Subject;->currentDubLandName()Ljava/lang/String;\n\n"
         "    move-result-object v1\n\n"
         "    invoke-static {v2, v1}, Lapp/patches/downloader/DownloadSheetController;->setActiveLanguageKey(Ljava/lang/String;Ljava/lang/String;)V\n\n"
-        "    :cond_lang_init_done\n    ",
+        "    :cond_lang_init_done\n"
+        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->setExpectedSeasonSubjectId(Ljava/lang/String;)V\n\n    ",
         label="MainFragment initViewModel setActiveLanguageKey & clear tabs",
+    )
+
+    # 4a. P1 (Dubs list observer): preserve active dub o on retry, sync DubsInfo.isSelected + activeLanguageKey
+    s = _sub_regex(
+        s,
+        r"(    :cond_0\s+iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->n:Lcom/transsion/moviedetailapi/bean/Subject;\s+const/4 v2, 0x0\s+if-eqz v0, :cond_1\s+invoke-virtual \{v0\}, Lcom/transsion/moviedetailapi/bean/Subject;->getSubjectId\(\)Ljava/lang/String;\s+move-result-object v0\s+goto :goto_0\s+:cond_1\s+move-object v0, v2\s+:goto_0\s+iput-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;)",
+        "    :cond_0\n"
+        "    const/4 v2, 0x0\n\n"
+        "    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    if-eqz v0, :cond_p1_from_n\n\n"
+        "    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z\n\n"
+        "    move-result v3\n\n"
+        "    if-eqz v3, :cond_p1_has_o\n\n"
+        "    :cond_p1_from_n\n"
+        "    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->n:Lcom/transsion/moviedetailapi/bean/Subject;\n\n"
+        "    if-eqz v0, :cond_1\n\n"
+        "    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/Subject;->getSubjectId()Ljava/lang/String;\n\n"
+        "    move-result-object v0\n\n"
+        "    goto :goto_0\n\n"
+        "    :cond_1\n"
+        "    move-object v0, v2\n\n"
+        "    :goto_0\n"
+        "    iput-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    :cond_p1_has_o",
+        label="MainFragment P1 preserve active dub o",
+    )
+    s = _sub_regex(
+        s,
+        r"(    check-cast v4, Lcom/transsion/moviedetailapi/bean/DubsInfo;\s+"
+        r"invoke-virtual \{v4\}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getSubjectId\(\)Ljava/lang/String;\s+"
+        r"move-result-object v4\s+"
+        r"iget-object v5, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->n:Lcom/transsion/moviedetailapi/bean/Subject;\s+"
+        r"if-eqz v5, :cond_4\s+"
+        r"invoke-virtual \{v5\}, Lcom/transsion/moviedetailapi/bean/Subject;->getSubjectId\(\)Ljava/lang/String;\s+"
+        r"move-result-object v5\s+"
+        r"goto :goto_1\s+"
+        r":cond_4\s+move-object v5, v2\s+"
+        r":goto_1\s+invoke-static \{v4, v5\}, Lkotlin/jvm/internal/Intrinsics;->c\(Ljava/lang/Object;Ljava/lang/Object;\)Z\s+"
+        r"move-result v4\s+"
+        r"if-eqz v4, :cond_3\s+"
+        r"move-object v2, v3\s+"
+        r":cond_5\s+check-cast v2, Lcom/transsion/moviedetailapi/bean/DubsInfo;\s+"
+        r"if-eqz v2, :cond_6\s+"
+        r"const/4 v0, 0x1\s+"
+        r"invoke-virtual \{v2, v0\}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->setSelected\(Z\)V\s+"
+        r"invoke-interface \{p1, v2\}, Ljava/util/List;->indexOf\(Ljava/lang/Object;\)I\s+move-result v1\s+"
+        r":cond_6)",
+        "    check-cast v4, Lcom/transsion/moviedetailapi/bean/DubsInfo;\n\n"
+        "    const/4 v5, 0x0\n\n"
+        "    invoke-virtual {v4, v5}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->setSelected(Z)V\n\n"
+        "    invoke-virtual {v4}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getSubjectId()Ljava/lang/String;\n\n"
+        "    move-result-object v4\n\n"
+        "    iget-object v5, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    invoke-static {v4, v5}, Lkotlin/jvm/internal/Intrinsics;->c(Ljava/lang/Object;Ljava/lang/Object;)Z\n\n"
+        "    move-result v4\n\n"
+        "    if-eqz v4, :cond_3\n\n"
+        "    if-nez v2, :cond_3\n\n"
+        "    move-object v2, v3\n\n"
+        "    goto :cond_3\n\n"
+        "    :cond_5\n"
+        "    check-cast v2, Lcom/transsion/moviedetailapi/bean/DubsInfo;\n\n"
+        "    if-eqz v2, :cond_6\n\n"
+        "    const/4 v0, 0x1\n\n"
+        "    invoke-virtual {v2, v0}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->setSelected(Z)V\n\n"
+        "    invoke-interface {p1, v2}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I\n\n"
+        "    move-result v1\n\n"
+        "    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n"
+        "    move-result-object v3\n\n"
+        "    const/4 v4, 0x0\n\n"
+        "    if-eqz v3, :cond_p1_vm_sl0\n\n"
+        "    invoke-virtual {v3}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->y()Landroidx/lifecycle/b0;\n\n"
+        "    move-result-object v3\n\n"
+        "    if-eqz v3, :cond_p1_vm_sl0\n\n"
+        "    invoke-virtual {v3}, Landroidx/lifecycle/LiveData;->f()Ljava/lang/Object;\n\n"
+        "    move-result-object v3\n\n"
+        "    check-cast v3, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\n\n"
+        "    move-object v4, v3\n\n"
+        "    :cond_p1_vm_sl0\n"
+        "    invoke-static {v0, v2, v4}, Lapp/patches/downloader/DownloadSheetController;->syncActiveDubFromObserver(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/DubsInfo;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;)V\n\n"
+        "    :cond_6",
+        label="MainFragment P1 sync selected dub & cache key",
+    )
+    s = _sub_regex(
+        s,
+        r"(    :cond_7\s+:goto_2\s+)(check-cast p1, Ljava/util/Collection;)",
+        r"\g<1>iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    invoke-static {v0, p1, v1}, Lapp/patches/downloader/DownloadSheetController;->logDubListState(Ljava/lang/String;Ljava/util/List;I)V\n\n"
+        r"    \g<2>",
+        label="MainFragment P1 log dub list state",
+    )
+    s = _sub_regex(
+        s,
+        r"(    :cond_9\s+)(invoke-virtual \{p0\}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding\(\))",
+        r"\g<1>iget-object p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    invoke-static {p1}, Lapp/patches/downloader/DownloadSheetController;->logDubEmptyReceived(Ljava/lang/String;)V\n\n"
+        r"    \g<2>",
+        label="MainFragment P1 log empty dubs",
     )
 
     # 4b. Disable Download button initially in initView (nothing selected yet)
@@ -602,82 +914,33 @@ def _transform_main_fragment(s: str) -> str:
         label="MainFragment onDestroy clean controller",
     )
 
-    # 6. C1 & D1 (Audio language switch): setActiveLanguageKey + cancelOldRequests + clear tabs + hit SEASON_LIST_CACHE!
-    s = _sub_regex(
+    # 6. C1 & D1 (Audio language switch): unified onDubSelected -> updates ViewModel.y() on cache hit,
+    #    clears selections/cards immediately, guards stale responses!
+    s = _replace_method(
         s,
-        r"(\.method private static final C1\([^\)]+\)Lkotlin/Unit;\s+)\.locals \d+(\s+invoke-virtual \{p1\}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getSubjectId\(\)Ljava/lang/String;\s+move-result-object v0\s+if-eqz v0, :cond_3\s+)",
-        r"\g<1>.locals 4\g<2>invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getLanCode()Ljava/lang/String;\n\n"
-        "    move-result-object v1\n\n"
-        "    invoke-virtual {p1}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getLanName()Ljava/lang/String;\n\n"
-        "    move-result-object v2\n\n"
-        "    invoke-static {v1, v2}, Lapp/patches/downloader/DownloadSheetController;->setActiveLanguageKey(Ljava/lang/String;Ljava/lang/String;)V\n\n"
-        '    const-string v1, "lang_switch_c1"\n\n'
-        "    invoke-static {v1}, Lapp/patches/downloader/DownloadSheetController;->cancelOldRequests(Ljava/lang/String;)V\n\n"
-        "    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
-        "    move-result-object v1\n\n"
-        "    check-cast v1, Lpy/a0;\n\n"
-        "    invoke-static {v1}, Lapp/patches/downloader/DownloadSheetController;->clearQualityTabs(Lpy/a0;)V\n\n    ",
-        label="MainFragment C1 cancelOldRequests & language key & clear tabs",
-    )
-    s = _sub_regex(
-        s,
-        r"(invoke-virtual \{p0\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0\(\)Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\s+move-result-object v1\s+if-eqz v1, :cond_2\s+invoke-virtual \{v1, v0\}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->u\(Ljava/lang/String;\)V)",
-        "invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->getCachedSeasonList(Ljava/lang/String;)Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\n\n"
-        "    move-result-object v1\n\n"
-        "    if-eqz v1, :cond_c1_fetch\n\n"
-        "    iget-object v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;\n\n"
-        "    if-eqz v2, :cond_c1_res0\n\n"
-        "    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I\n\n"
-        "    move-result v2\n\n"
-        "    goto :goto_c1_call\n\n"
-        "    :cond_c1_res0\n"
-        "    const/4 v2, 0x0\n\n"
-        "    :goto_c1_call\n"
-        "    invoke-static {p0, v2, v1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->R1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;ILcom/transsion/moviedetailapi/bean/ResourcesSeasonList;)Lkotlin/Unit;\n\n"
-        "    goto :cond_2\n\n"
-        "    :cond_c1_fetch\n"
-        r"    \g<1>",
-        label="MainFragment C1 cached season hit",
+        ".method private static final C1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;Lcom/transsion/moviedetailapi/bean/DubsInfo;)Lkotlin/Unit;",
+        ".method private static final C1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;Lcom/transsion/moviedetailapi/bean/DubsInfo;)Lkotlin/Unit;\n"
+        "    .locals 0\n\n"
+        "    invoke-direct {p0, p1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->onDubSelected(Lcom/transsion/moviedetailapi/bean/DubsInfo;)V\n\n"
+        "    sget-object p0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
+        "    return-object p0\n"
+        ".end method",
     )
 
-    s = _sub_regex(
+    s = _replace_method(
         s,
-        r"(\.method private static final D1\([^\)]+\)Lkotlin/Unit;\s+)\.locals \d+([\s\S]*?invoke-virtual \{p2\}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getSubjectId\(\)Ljava/lang/String;\s+move-result-object p1\s+if-eqz p1, :cond_2\s+)",
-        r"\g<1>.locals 4\g<2>invoke-virtual {p2}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getLanCode()Ljava/lang/String;\n\n"
-        "    move-result-object v0\n\n"
-        "    invoke-virtual {p2}, Lcom/transsion/moviedetailapi/bean/DubsInfo;->getLanName()Ljava/lang/String;\n\n"
-        "    move-result-object v1\n\n"
-        "    invoke-static {v0, v1}, Lapp/patches/downloader/DownloadSheetController;->setActiveLanguageKey(Ljava/lang/String;Ljava/lang/String;)V\n\n"
-        '    const-string v0, "lang_switch_d1"\n\n'
-        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->cancelOldRequests(Ljava/lang/String;)V\n\n"
-        "    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
-        "    move-result-object v0\n\n"
-        "    check-cast v0, Lpy/a0;\n\n"
-        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->clearQualityTabs(Lpy/a0;)V\n\n    ",
-        label="MainFragment D1 cancelOldRequests & language key & clear tabs",
-    )
-    s = _sub_regex(
-        s,
-        r"(invoke-virtual \{p0\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0\(\)Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\s+move-result-object p0\s+if-eqz p0, :cond_2\s+invoke-virtual \{p0, p1\}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->u\(Ljava/lang/String;\)V)",
-        "invoke-static {p1}, Lapp/patches/downloader/DownloadSheetController;->getCachedSeasonList(Ljava/lang/String;)Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\n\n"
-        "    move-result-object v0\n\n"
-        "    if-eqz v0, :cond_d1_fetch\n\n"
-        "    iget-object p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;\n\n"
-        "    if-eqz p1, :cond_d1_res0\n\n"
-        "    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I\n\n"
-        "    move-result p1\n\n"
-        "    goto :goto_d1_call\n\n"
-        "    :cond_d1_res0\n"
-        "    const/4 p1, 0x0\n\n"
-        "    :goto_d1_call\n"
-        "    invoke-static {p0, p1, v0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->R1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;ILcom/transsion/moviedetailapi/bean/ResourcesSeasonList;)Lkotlin/Unit;\n\n"
-        "    goto :cond_2\n\n"
-        "    :cond_d1_fetch\n"
-        r"    \g<1>",
-        label="MainFragment D1 cached season hit",
+        ".method private static final D1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;ILcom/transsion/moviedetailapi/bean/DubsInfo;)Lkotlin/Unit;",
+        ".method private static final D1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;ILcom/transsion/moviedetailapi/bean/DubsInfo;)Lkotlin/Unit;\n"
+        "    .locals 0\n\n"
+        '    const-string p1, "item"\n\n'
+        "    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+        "    invoke-direct {p0, p2}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->onDubSelected(Lcom/transsion/moviedetailapi/bean/DubsInfo;)V\n\n"
+        "    sget-object p0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
+        "    return-object p0\n"
+        ".end method",
     )
 
-    # 7. J1 (Season switch): cancel old work + clear old quality tabs + use cached ResourcesSeasonList immediately if available!
+    # 7. J1 (Season switch): cancel old work + clear old quality tabs + clear selections & old cards immediately!
     s = _sub_regex(
         s,
         r"(\.method private static final J1\([^\)]+\)Lkotlin/Unit;\s+\.locals \d+\s+)",
@@ -686,8 +949,14 @@ def _transform_main_fragment(s: str) -> str:
         "    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
         "    move-result-object v0\n\n"
         "    check-cast v0, Lpy/a0;\n\n"
-        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->clearQualityTabs(Lpy/a0;)V\n\n    ",
-        label="MainFragment J1 cancelOldRequests & clearQualityTabs",
+        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->clearQualityTabs(Lpy/a0;)V\n\n"
+        "    iget-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E:Ljava/util/concurrent/CopyOnWriteArrayList;\n\n"
+        '    const-string v2, "season_switch"\n\n'
+        "    invoke-static {v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController;->clearSelectionsAndCardsForSwitch(Lpy/a0;Ljava/util/List;Ljava/lang/String;)V\n\n"
+        "    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->clearChildFragments()V\n\n"
+        "    const/4 v0, 0x0\n\n"
+        "    iput-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;\n\n    ",
+        label="MainFragment J1 cancelOldRequests & clearQualityTabs & clearSelections",
     )
     s = _sub_regex(
         s,
@@ -762,13 +1031,36 @@ def _transform_main_fragment(s: str) -> str:
         "    move-result-object v1\n\n"
         "    invoke-virtual {v4, v1}, Landroidx/lifecycle/b0;->q(Ljava/lang/Object;)V\n\n"
         "    :cond_r1_se_ld_done\n"
+        "    iget-object v1, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->o:Ljava/lang/String;\n\n"
+        "    invoke-virtual/range {p0 .. p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->s0()Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;\n\n"
+        "    move-result-object v4\n\n"
+        "    const/4 v5, 0x0\n\n"
+        "    if-eqz v4, :cond_r1_log_vm0\n\n"
+        "    invoke-virtual {v4}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->y()Landroidx/lifecycle/b0;\n\n"
+        "    move-result-object v4\n\n"
+        "    if-eqz v4, :cond_r1_log_vm0\n\n"
+        "    invoke-virtual {v4}, Landroidx/lifecycle/LiveData;->f()Ljava/lang/Object;\n\n"
+        "    move-result-object v4\n\n"
+        "    check-cast v4, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\n\n"
+        "    move-object v5, v4\n\n"
+        "    :cond_r1_log_vm0\n"
+        "    iget v4, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->A:I\n\n"
+        "    invoke-static {v1, v3, v5, v4}, Lapp/patches/downloader/DownloadSheetController;->logSeasonRenderState(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;I)V\n\n"
         "    sget-object v1, Lcom/transsion/baselib/report/launch/b;->a:Lcom/transsion/baselib/report/launch/b;\n\n"
         "    invoke-virtual {v1}, Lcom/transsion/baselib/report/launch/b;->b()Lcom/tencent/mmkv/MMKV;\n\n"
         '    move-result-object v1\n\n    const-string v4, "download_last_resolution"\n\n'
         "    const/4 v5, 0x0\n\n"
         "    invoke-virtual {v1, v4, v5}, Lcom/tencent/mmkv/MMKV;->getInt(Ljava/lang/String;I)I\n\n"
         "    move-result v1\n\n"
-        "    invoke-static {v11, v0, v1}, Lapp/patches/downloader/DownloadSheetController;->resolveInitialResolution(Lcom/transsion/moviedetailapi/bean/ResourcesSeason;II)I\n\n"
+        "    iget-object v4, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;\n\n"
+        "    if-eqz v4, :cond_r1_passed0\n\n"
+        "    invoke-virtual {v4}, Ljava/lang/Integer;->intValue()I\n\n"
+        "    move-result v4\n\n"
+        "    goto :goto_r1_res_pick\n\n"
+        "    :cond_r1_passed0\n"
+        "    const/4 v4, 0x0\n\n"
+        "    :goto_r1_res_pick\n"
+        "    invoke-static {v11, v4, v1}, Lapp/patches/downloader/DownloadSheetController;->resolveInitialResolution(Lcom/transsion/moviedetailapi/bean/ResourcesSeason;II)I\n\n"
         "    move-result v12\n\n"
         "    invoke-static {v12}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n\n"
         "    move-result-object v1\n\n"
@@ -829,7 +1121,17 @@ def _transform_main_fragment(s: str) -> str:
     s = _sub_regex(
         s,
         r"(:cond_15\s+invoke-virtual/range \{p0 \.\. p0\}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding\(\)Lg4/a;\s+move-result-object v0\s+check-cast v0, Lpy/a0;\s+if-eqz v0, :cond_14\s+iget-object v0, v0, Lpy/a0;->f:Lcom/noober/background/view/BLFrameLayout;\s+if-eqz v0, :cond_14\s+invoke-static \{v0\}, Ljg/c;->g\(Landroid/view/View;\)V)",
-        r":cond_15\n    invoke-virtual/range {p0 .. p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
+        r":cond_15\n    if-eqz p2, :cond_r1_empty_msg\n\n"
+        "    iget-object v0, v9, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->n:Lcom/transsion/moviedetailapi/bean/Subject;\n\n"
+        "    if-eqz v0, :cond_r1_empty_msg\n\n"
+        "    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/Subject;->isMovieType()Z\n\n"
+        "    move-result v0\n\n"
+        "    if-eqz v0, :cond_r1_empty_msg\n\n"
+        "    new-instance v8, Ljava/util/ArrayList;\n\n"
+        "    invoke-direct {v8}, Ljava/util/ArrayList;-><init>()V\n\n"
+        "    goto/16 :cond_11\n\n"
+        "    :cond_r1_empty_msg\n"
+        "    invoke-virtual/range {p0 .. p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
         "    move-result-object v0\n\n"
         "    check-cast v0, Lpy/a0;\n\n"
         "    sget-object v1, Lnh/m;->a:Lnh/m;\n\n"
@@ -854,11 +1156,7 @@ def _transform_main_fragment(s: str) -> str:
         "    move-result-object v1\n\n"
         "    iput-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;\n\n"
         "    iput p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G:I\n\n"
-        "    sget-object v1, Lcom/transsion/baselib/report/launch/b;->a:Lcom/transsion/baselib/report/launch/b;\n\n"
-        "    invoke-virtual {v1}, Lcom/transsion/baselib/report/launch/b;->b()Lcom/tencent/mmkv/MMKV;\n\n"
-        '    move-result-object v1\n\n    const-string v2, "download_last_resolution"\n\n'
-        "    invoke-virtual {v1, v2, v0}, Lcom/tencent/mmkv/MMKV;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;\n\n"
-        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->switchQualityInPlace(I)V\n\n"
+        "    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->onUserSelectedQuality(I)V\n\n"
         "    sget-object p0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
         "    return-object p0\n\n"
         "    :cond_h1_legacy\n    ",
@@ -875,21 +1173,6 @@ def _transform_main_fragment(s: str) -> str:
         r"    \g<2>" "\n\n"
         "    :cond_i1_skip_obs",
         label="MainFragment I1 guard duplicate season observer",
-    )
-
-    # 10. F1 (Range tab click 1-50, 51-100): scroll & reprioritize without rebuilding fragment!
-    s = _sub_regex(
-        s,
-        r"(\.method private static final F1\([^\)]+\)Lkotlin/Unit;[\s\S]*?invoke-direct \{p0, p1\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->Z1\(Ljava/lang/String;\)V\s+)",
-        r"\g<1>invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->isUnifiedSessionActive()Z\n\n"
-        "    move-result p1\n\n"
-        "    if-eqz p1, :cond_f1_legacy\n\n"
-        "    iput p2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->C:I\n\n"
-        "    invoke-static {p2}, Lapp/patches/downloader/DownloadSheetController;->scrollToEpisodeRangeAndPrioritize(I)V\n\n"
-        "    sget-object p0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
-        "    return-object p0\n\n"
-        "    :cond_f1_legacy\n    ",
-        label="MainFragment F1 scrollToEpisodeRangeAndPrioritize",
     )
 
     # 11. V1 (/resource observer): ignore when unified session active; for movies/null trigger H5 movie fallback + error+Retry!
@@ -980,13 +1263,23 @@ def apply_hook(decompiled_dir: str | Path, app_profile=None, verbose: bool = Fal
             "ViewModel job cancellation tracking",
         ),
         (
+            "com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1.smali",
+            _transform_vm_season_flow_outer,
+            "VM seasonInfo tag collector subject & gen",
+        ),
+        (
+            "com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1$a.smali",
+            _transform_vm_season_collector,
+            "VM seasonInfo collector late-drop guard",
+        ),
+        (
             "com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1$1.smali",
             _transform_vm_simple_flow_gen_guard("DownloadResourcesDetectorViewModel$getResourcesSeasonInfo$1$1", "SEASON"),
             "VM seasonInfo stale drop",
         ),
         (
             "com/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel$getResourceAllLangInfo$1$1.smali",
-            _transform_vm_simple_flow_gen_guard("DownloadResourcesDetectorViewModel$getResourceAllLangInfo$1$1", "DUB"),
+            _transform_vm_simple_flow_gen_guard("DownloadResourcesDetectorViewModel$getResourceAllLangInfo$1$1", "DUB", "getDubGeneration"),
             "VM dubInfo stale drop",
         ),
         (

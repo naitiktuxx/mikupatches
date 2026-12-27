@@ -2775,6 +2775,30 @@
 
     .line 115
     :cond_4
+    if-lez v3, :cond_not_trap
+
+    const-wide/32 v4, 0x16e360
+
+    cmp-long v1, p3, v4
+
+    if-ltz v1, :cond_trap_ret1
+
+    const-wide/16 v1, 0x3c
+
+    cmp-long v1, p1, v1
+
+    if-lez v1, :cond_not_trap
+
+    const-wide/32 v4, 0x4c4b40
+
+    cmp-long v1, p3, v4
+
+    if-gez v1, :cond_not_trap
+
+    :cond_trap_ret1
+    return v0
+
+    :cond_not_trap
     const/4 p0, 0x0
 
     return p0

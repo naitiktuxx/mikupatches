@@ -911,6 +911,10 @@
     :goto_1
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
+    const-string v1, "setAudioContentData"
+
+    invoke-static {v3, p1, p2, v1}, Lapp/patches/downloader/DownloadSheetController;->logDubSelectorState(ZLjava/util/List;ILjava/lang/String;)V
+
     if-ltz p2, :cond_2
 
     invoke-interface {p1}, Ljava/util/List;->size()I
@@ -1081,9 +1085,30 @@
 
     iput-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->m:Ljava/lang/Integer;
 
-    const/4 v0, 0x1
-
     const-string v1, "ivSeasons"
+
+    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->k:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    if-eqz v0, :cond_not_movie
+
+    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/Subject;->isMovieType()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_not_movie
+
+    iget-object p1, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->b:Lpy/y0;
+
+    iget-object p1, p1, Lpy/y0;->f:Lcom/noober/background/view/BLTextView;
+
+    invoke-static {p1, v1}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p1}, Ljg/c;->g(Landroid/view/View;)V
+
+    return-void
+
+    :cond_not_movie
+    const/4 v0, 0x1
 
     if-gt p1, v0, :cond_0
 
@@ -1155,6 +1180,8 @@
     iget-object v0, v0, Lpy/y0;->i:Lcom/noober/background/view/BLTextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-static {v0, p1}, Lapp/patches/downloader/DownloadSheetController;->logDubTrackUpdated(Landroid/view/View;Ljava/lang/String;)V
 
     return-void
 .end method

@@ -2745,6 +2745,11 @@
 
     move-result v1
 
+    if-gtz v1, :cond_v1_nonempty
+
+    goto/16 :goto_c
+
+    :cond_v1_nonempty
     const/4 v4, 0x1
 
     if-le v1, v4, :cond_e
@@ -2779,93 +2784,9 @@
 
     move-result v2
 
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-static {v0, v2, v1}, Lapp/patches/downloader/DownloadSheetController;->pickBestLegacyResolutionIndex(Ljava/util/List;II)I
 
-    move-result-object v5
-
-    move v7, v3
-
-    :goto_3
-    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v8
-
-    if-eqz v8, :cond_6
-
-    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v8
-
-    check-cast v8, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;
-
-    invoke-virtual {v8}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;->getResolution()I
-
-    move-result v8
-
-    if-ne v8, v2, :cond_5
-
-    goto :goto_4
-
-    :cond_5
-    add-int/lit8 v7, v7, 0x1
-
-    goto :goto_3
-
-    :cond_6
-    move v7, v6
-
-    :goto_4
-    if-gez v7, :cond_9
-
-    if-lez v1, :cond_9
-
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v2
-
-    move v5, v3
-
-    :goto_5
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_8
-
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v7
-
-    check-cast v7, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;
-
-    invoke-virtual {v7}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;->getResolution()I
-
-    move-result v7
-
-    if-ne v7, v1, :cond_7
-
-    move v6, v5
-
-    goto :goto_6
-
-    :cond_7
-    add-int/lit8 v5, v5, 0x1
-
-    goto :goto_5
-
-    :cond_8
-    :goto_6
-    move v7, v6
-
-    :cond_9
-    if-gez v7, :cond_a
-
-    move v2, v3
-
-    goto :goto_7
-
-    :cond_a
-    move v2, v7
+    move-result v2
 
     :goto_7
     move-object v1, v0
@@ -4192,14 +4113,6 @@
     move p1, v8
 
     :cond_b2_maxep_ok
-    add-int/lit8 p1, p1, 0x31
-
-    div-int/lit8 p1, p1, 0x32
-
-    const/4 v0, 0x1
-
-    if-gt p1, v0, :cond_c
-
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
 
     move-result-object p1
@@ -4208,6 +4121,25 @@
 
     if-eqz p1, :cond_b
 
+    iget-object v0, p1, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;
+
+    if-eqz v0, :cond_b2_hide_tab
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    if-eqz v1, :cond_b2_hide_tab
+
+    check-cast v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, 0x0
+
+    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    :cond_b2_hide_tab
     iget-object p1, p1, Lpy/a0;->z:Lcom/transsnet/downloader/widget/DownloadGridTabView;
 
     if-eqz p1, :cond_b
@@ -4215,168 +4147,6 @@
     invoke-static {p1}, Ljg/c;->g(Landroid/view/View;)V
 
     :cond_b
-    return-void
-
-    :cond_c
-    sget-object v2, Llg/a;->a:Llg/a$a;
-
-    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->getTAG()Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v4, "<get-TAG>(...)"
-
-    invoke-static {v3, v4}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iget v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I
-
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "setSeasonOrEpTitleTab, totalEpisode:"
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v4, ", titleCount:"
-
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    const/4 v6, 0x4
-
-    const/4 v7, 0x0
-
-    const/4 v5, 0x0
-
-    invoke-static/range {v2 .. v7}, Llg/a$a;->f(Llg/a$a;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)V
-
-    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
-
-    move-result-object v2
-
-    check-cast v2, Lpy/a0;
-
-    if-eqz v2, :cond_d
-
-    iget-object v2, v2, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;
-
-    if-eqz v2, :cond_d
-
-    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v2
-
-    goto :goto_4
-
-    :cond_d
-    move-object v2, v1
-
-    :goto_4
-    instance-of v3, v2, Landroid/widget/LinearLayout$LayoutParams;
-
-    if-eqz v3, :cond_e
-
-    move-object v1, v2
-
-    check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    :cond_e
-    if-eqz v1, :cond_f
-
-    const/high16 v2, 0x41400000    # 12.0f
-
-    invoke-static {v2}, Lcom/blankj/utilcode/util/a0;->a(F)I
-
-    move-result v2
-
-    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    :cond_f
-    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
-
-    move-result-object v1
-
-    check-cast v1, Lpy/a0;
-
-    if-eqz v1, :cond_10
-
-    iget-object v1, v1, Lpy/a0;->z:Lcom/transsnet/downloader/widget/DownloadGridTabView;
-
-    if-eqz v1, :cond_10
-
-    invoke-static {v1}, Ljg/c;->k(Landroid/view/View;)V
-
-    :cond_10
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    const/4 v2, 0x0
-
-    move v3, v2
-
-    :goto_5
-    if-ge v3, p1, :cond_12
-
-    mul-int/lit8 v4, v3, 0x32
-
-    add-int/lit8 v5, v4, 0x1
-
-    add-int/lit8 v4, v4, 0x32
-
-    iget v6, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I
-
-    invoke-static {v4, v6}, Lkotlin/ranges/RangesKt;->i(II)I
-
-    move-result v4
-
-    new-instance v6, Lcom/transsnet/downloader/widget/e;
-
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v5, "-"
-
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    if-nez v3, :cond_11
-
-    move v5, v0
-
-    goto :goto_6
-
-    :cond_11
-    move v5, v2
-
-    :goto_6
-    invoke-direct {v6, v4, v5}, Lcom/transsnet/downloader/widget/e;-><init>(Ljava/lang/String;Z)V
-
-    invoke-interface {v1, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_5
-
-    :cond_12
-    invoke-direct {p0, v1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E1(Ljava/util/List;)V
-
     return-void
 .end method
 
@@ -6948,6 +6718,144 @@
     .locals 0
 
     return-void
+.end method
+
+.method public final syncMovieResolutionTabs(Lcom/transsnet/downloader/bean/DownloadListBean;)I
+    .locals 7
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_sync_ret0
+
+    invoke-virtual {p1}, Lcom/transsnet/downloader/bean/DownloadListBean;->getResolutionList()Ljava/util/List;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sync_ret0
+
+    invoke-direct {p0, v1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->a2(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_sync_ret0
+
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_sync_ret0
+
+    iget-object v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;
+
+    if-eqz v2, :cond_sync_mmkv
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    if-lez v2, :cond_sync_mmkv
+
+    goto :goto_sync_def
+
+    :cond_sync_mmkv
+    sget-object v2, Lcom/transsion/baselib/report/launch/b;->a:Lcom/transsion/baselib/report/launch/b;
+
+    invoke-virtual {v2}, Lcom/transsion/baselib/report/launch/b;->b()Lcom/tencent/mmkv/MMKV;
+
+    move-result-object v2
+
+    const-string v3, "download_last_resolution"
+
+    const/4 v4, -0x1
+
+    invoke-virtual {v2, v3, v4}, Lcom/tencent/mmkv/MMKV;->getInt(Ljava/lang/String;I)I
+
+    move-result v2
+
+    :goto_sync_def
+    invoke-virtual {p1}, Lcom/transsnet/downloader/bean/DownloadListBean;->getResolution()Ljava/lang/Integer;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_sync_def0
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    goto :goto_sync_pick
+
+    :cond_sync_def0
+    move p1, v0
+
+    :goto_sync_pick
+    invoke-static {v1, v2, p1}, Lapp/patches/downloader/DownloadSheetController;->pickBestLegacyResolutionIndex(Ljava/util/List;II)I
+
+    move-result p1
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    move v3, v0
+
+    move v4, v0
+
+    :goto_sync_loop
+    if-ge v3, v2, :cond_sync_done
+
+    invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;
+
+    if-ne v3, p1, :cond_sync_uncheck
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;->setSelected(Z)V
+
+    invoke-virtual {v5}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;->getResolution()I
+
+    move-result v4
+
+    goto :goto_sync_next
+
+    :cond_sync_uncheck
+    invoke-virtual {v5, v0}, Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;->setSelected(Z)V
+
+    :goto_sync_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_sync_loop
+
+    :cond_sync_done
+    if-gtz v4, :cond_sync_apply
+
+    return v0
+
+    :cond_sync_apply
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    iput-object v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->F:Ljava/lang/Integer;
+
+    iput p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G:I
+
+    iput-boolean v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->I:Z
+
+    invoke-direct {p0, v4}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->b2(I)V
+
+    invoke-direct {p0, v1, p1}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G1(Ljava/util/List;I)V
+
+    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->I1()V
+
+    return v4
+
+    :cond_sync_ret0
+    return v0
 .end method
 
 .method public v0()V

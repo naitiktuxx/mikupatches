@@ -697,6 +697,81 @@
 
     if-eqz p0, :cond_res_pos_check
 
+    invoke-virtual {p1}, Lokhttp3/Request;->url()Lokhttp3/HttpUrl;
+
+    move-result-object p0
+
+    const-string v3, "pagerMode"
+
+    invoke-virtual {p0, v3}, Lokhttp3/HttpUrl;->queryParameter(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "perPage"
+
+    invoke-virtual {p0, v4}, Lokhttp3/HttpUrl;->queryParameter(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v4, "0"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_res_not_pm0
+
+    const-string v3, "20"
+
+    invoke-virtual {v3, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_res_not_pm0
+
+    invoke-virtual {p2}, Lokhttp3/Response;->isSuccessful()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_res_pm0_empty
+
+    :try_start_res_pm0
+    invoke-virtual {p2, v1, v2}, Lokhttp3/Response;->peekBody(J)Lokhttp3/ResponseBody;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lokhttp3/ResponseBody;->string()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/mymovie/playbackfix/H5StreamResolver;->harvestMetadata(Ljava/lang/String;)V
+    :try_end_res_pm0
+    .catchall {:try_start_res_pm0 .. :try_end_res_pm0} :catch_res_pm0
+
+    goto :goto_res_pm0_body
+
+    :catch_res_pm0
+    move-exception p0
+
+    const-string p0, ""
+
+    :goto_res_pm0_body
+    invoke-static {p1, p2, p0}, Lcom/mymovie/playbackfix/H5StreamResolver;->repairDownloadResponse(Lokhttp3/Request;Lokhttp3/Response;Ljava/lang/String;)Lokhttp3/Response;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_res_pm0_empty
+    const-string p0, ""
+
+    invoke-static {p1, p2, p0}, Lcom/mymovie/playbackfix/H5StreamResolver;->repairDownloadResponse(Lokhttp3/Request;Lokhttp3/Response;Ljava/lang/String;)Lokhttp3/Response;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_res_not_pm0
     invoke-virtual {p2}, Lokhttp3/Response;->isSuccessful()Z
 
     move-result p0

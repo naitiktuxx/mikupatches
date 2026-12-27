@@ -695,7 +695,7 @@
     return-object p0
 .end method
 
-.method private static hasTrapOrEmpty(Lcom/transsnet/downloader/bean/DownloadListBean;)Z
+.method public static hasTrapOrEmpty(Lcom/transsnet/downloader/bean/DownloadListBean;)Z
     .locals 10
 
     .line 79
@@ -864,9 +864,9 @@
 
     .line 191
     :cond_0
-    sget-object v0, Lvg/a;->a:Lvg/a$Companion;
+    sget-object v0, Lvg/a;->a:Lvg/a$a;
 
-    invoke-virtual {v0}, Lvg/a$Companion;->a()Ljava/lang/String;
+    invoke-virtual {v0}, Lvg/a$a;->a()Ljava/lang/String;
 
     move-result-object v4
 
