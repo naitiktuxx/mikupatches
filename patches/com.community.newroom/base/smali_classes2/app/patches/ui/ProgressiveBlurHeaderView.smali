@@ -959,6 +959,34 @@
 
     instance-of v4, v4, Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;
 
+    if-nez v4, :cond_3
+
+    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    instance-of v4, v4, Landroidx/coordinatorlayout/widget/CoordinatorLayout;
+
+    if-nez v4, :cond_3
+
+    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_2_next
+
+    invoke-virtual {v4}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v4
+
+    const-string v2, "miku_blur_target"
+
+    invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    const/4 v2, 0x0
+
     if-eqz v4, :cond_2_next
 
     :cond_3
@@ -1219,10 +1247,6 @@
 
     move-result-wide v1
 
-    iget-boolean v3, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->activeScroll:Z
-
-    if-nez v3, :cond_1
-
     iget v3, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->lastSig:I
 
     if-ne v0, v3, :cond_1
@@ -1231,7 +1255,7 @@
 
     sub-long v3, v1, v3
 
-    const-wide/16 v5, 0x96
+    const-wide/16 v5, 0x1f4
 
     cmp-long v3, v3, v5
 

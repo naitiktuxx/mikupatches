@@ -525,7 +525,7 @@ def _transform_downloading_tips_dialog(text: str) -> Optional[str]:
         updated = updated.replace(dim_old, dim_new, 1)
 
     height_old = "    invoke-direct {p0}, Lcom/transsnet/downloader/view/DownloadingTipsDialogFragment;->H0()I\n\n    move-result p1"
-    height_new = "    const/4 p1, -0x2"
+    height_new = "    const/4 p1, -0x1"
     if height_old in updated:
         updated = updated.replace(height_old, height_new, 1)
 
@@ -1164,6 +1164,12 @@ def _patch_styles_xml(styles_path: Path, *, verbose: bool) -> bool:
                 '<item name="android:windowFullscreen">true</item>',
                 '<item name="android:windowFullscreen">false</item>',
             ).replace(
+                '<item name="android:windowTranslucentStatus">true</item>',
+                '<item name="android:windowTranslucentStatus">false</item>',
+            ).replace(
+                '<item name="android:windowTranslucentNavigation">true</item>',
+                '<item name="android:windowTranslucentNavigation">false</item>',
+            ).replace(
                 '<item name="android:backgroundDimAmount">0.5</item>',
                 '<item name="android:backgroundDimAmount">0.28</item>',
             )
@@ -1183,8 +1189,9 @@ def apply_hook(decompiled_dir: str | Path, app_profile=None, verbose: bool = Fal
     patched = 0
 
     res_dir = root / "res"
-    if _patch_styles_xml(res_dir / "values" / "styles.xml", verbose=verbose):
-        patched += 1
+    for styles_rel in ("values/styles.xml", "values-v35/styles.xml"):
+        if _patch_styles_xml(res_dir / styles_rel, verbose=verbose):
+            patched += 1
     patched += _patch_strings_xml(res_dir, verbose=verbose)
     if _write_res_override(
         res_dir / "layout" / "dialog_download_more.xml",

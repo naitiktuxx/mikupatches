@@ -1080,10 +1080,12 @@
 
     .line 264
     :catchall_60
-    move-exception p0
+    move-exception v0
 
     .line 267
     :goto_61
+    invoke-static {p0, p1}, Lapp/patches/ui/OledModeHelper;->applyNavBarChrome(Landroid/view/Window;Z)V
+
     return-void
 .end method
 
@@ -1101,6 +1103,655 @@
 
     .line 229
     :cond_8
+    invoke-static {p0, p1, p2}, Lapp/patches/ui/OledModeHelper;->syncActivityNavBarScrim(Landroid/view/Window;Landroid/view/View;Z)V
+
+    return-void
+.end method
+
+.method private static findHostActivity(Landroid/content/Context;)Landroid/app/Activity;
+    .registers 3
+
+    const/4 v0, 0x0
+
+    :goto_0
+    if-eqz p0, :cond_2
+
+    const/16 v1, 0x8
+
+    if-ge v0, v1, :cond_2
+
+    instance-of v1, p0, Landroid/app/Activity;
+
+    if-eqz v1, :cond_0
+
+    check-cast p0, Landroid/app/Activity;
+
+    return-object p0
+
+    :cond_0
+    instance-of v1, p0, Landroid/content/ContextWrapper;
+
+    if-eqz v1, :cond_1
+
+    check-cast p0, Landroid/content/ContextWrapper;
+
+    invoke-virtual {p0}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    goto :goto_1
+
+    :cond_2
+    :goto_1
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method private static shouldSkipNavBarStyling(Landroid/view/Window;)Z
+    .registers 4
+
+    const/4 v0, 0x1
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1
+
+    iget v1, v1, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    and-int/lit16 v1, v1, 0x400
+
+    if-eqz v1, :cond_1
+
+    return v0
+
+    :cond_1
+    invoke-virtual {p0}, Landroid/view/Window;->peekDecorView()Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    invoke-virtual {v1}, Landroid/view/View;->getSystemUiVisibility()I
+
+    move-result v1
+
+    and-int/lit8 v1, v1, 0x2
+
+    if-eqz v1, :cond_2
+
+    return v0
+
+    :cond_2
+    invoke-virtual {p0}, Landroid/view/Window;->getContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lapp/patches/ui/OledModeHelper;->findHostActivity(Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_4
+
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x18
+
+    if-lt v1, v2, :cond_3
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isInPictureInPictureMode()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
+
+    return v0
+
+    :cond_3
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_4
+
+    const-string v1, "Player"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_skip
+
+    const-string v1, "Splash"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_skip
+
+    const-string v1, "Camera"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_skip
+
+    const-string v1, "Scan"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_skip
+
+    const-string v1, "MiniApp"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_4
+
+    :cond_skip
+    return v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    :cond_4
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method private static applyNavBarChrome(Landroid/view/Window;Z)V
+    .registers 5
+
+    if-eqz p0, :cond_4
+
+    invoke-static {p0}, Lapp/patches/ui/OledModeHelper;->shouldSkipNavBarStyling(Landroid/view/Window;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    if-eqz p1, :cond_1
+
+    const/high16 p1, -0x1000000
+
+    goto :goto_0
+
+    :cond_1
+    :try_start_0
+    sget-object p1, Lapp/patches/ui/OledModeHelper;->sOrigNavColors:Ljava/util/WeakHashMap;
+
+    invoke-virtual {p1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Integer;
+
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    goto :goto_0
+
+    :cond_2
+    const p1, -0xf4f4f1
+
+    :goto_0
+    const/high16 v0, -0x80000000
+
+    invoke-virtual {p0, v0}, Landroid/view/Window;->addFlags(I)V
+
+    const/high16 v0, 0x8000000
+
+    invoke-virtual {p0, v0}, Landroid/view/Window;->clearFlags(I)V
+
+    invoke-virtual {p0, p1}, Landroid/view/Window;->setNavigationBarColor(I)V
+
+    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v0, 0x1d
+
+    const/4 v1, 0x0
+
+    if-lt p1, v0, :cond_3
+
+    invoke-virtual {p0, v1}, Landroid/view/Window;->setNavigationBarContrastEnforced(Z)V
+
+    :cond_3
+    const/16 v0, 0x1e
+
+    if-lt p1, v0, :cond_legacy
+
+    invoke-virtual {p0}, Landroid/view/Window;->getInsetsController()Landroid/view/WindowInsetsController;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_4
+
+    const/16 v0, 0x10
+
+    invoke-interface {p1, v1, v0}, Landroid/view/WindowInsetsController;->setSystemBarsAppearance(II)V
+
+    goto :goto_1
+
+    :cond_legacy
+    invoke-virtual {p0}, Landroid/view/Window;->peekDecorView()Landroid/view/View;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_4
+
+    invoke-virtual {p0}, Landroid/view/View;->getSystemUiVisibility()I
+
+    move-result p1
+
+    and-int/lit8 p1, p1, -0x11
+
+    invoke-virtual {p0, p1}, Landroid/view/View;->setSystemUiVisibility(I)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    :cond_4
+    :goto_1
+    return-void
+.end method
+
+.method private static syncActivityNavBarScrim(Landroid/view/Window;Landroid/view/View;Z)V
+    .registers 8
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :cond_5
+
+    if-eqz p0, :cond_5
+
+    instance-of v0, p1, Landroid/widget/FrameLayout;
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/app/Dialog;
+
+    if-eqz v0, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {p0}, Landroid/view/Window;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lapp/patches/ui/OledModeHelper;->findHostActivity(Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v0
+
+    if-nez v0, :cond_2
+
+    return-void
+
+    :cond_2
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "MainActivity"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    return-void
+
+    :cond_3
+    const-string v0, "miku_oled_nav_scrim"
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-nez v1, :cond_4
+
+    new-instance v1, Landroid/view/View;
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setClickable(Z)V
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setFocusable(Z)V
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v3, -0x1
+
+    const/16 v4, 0x50
+
+    invoke-direct {v2, v3, v0, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    new-instance v2, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v2, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    new-instance v3, Lapp/patches/ui/OledModeHelper$3;
+
+    invoke-direct {v3, v0, v2}, Lapp/patches/ui/OledModeHelper$3;-><init>(Ljava/lang/ref/WeakReference;Ljava/lang/ref/WeakReference;)V
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
+
+    :cond_4
+    invoke-virtual {p1}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
+
+    move-result-object v0
+
+    invoke-static {p0, p1, v1, v0, p2}, Lapp/patches/ui/OledModeHelper;->applyActivityNavBarInsetsNow(Landroid/view/Window;Landroid/view/View;Landroid/view/View;Landroid/view/WindowInsets;Z)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    :cond_5
+    :goto_0
+    return-void
+.end method
+
+.method public static applyActivityNavBarInsetsNow(Landroid/view/Window;Landroid/view/View;Landroid/view/View;Landroid/view/WindowInsets;Z)V
+    .registers 11
+
+    if-eqz p0, :cond_9
+
+    if-eqz p1, :cond_9
+
+    if-nez p2, :cond_0
+
+    goto/16 :goto_3
+
+    :cond_0
+    :try_start_0
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-ge v0, v1, :cond_1
+
+    return-void
+
+    :cond_1
+    if-eqz p4, :cond_2
+
+    const/high16 p4, -0x1000000
+
+    goto :goto_0
+
+    :cond_2
+    const p4, -0xf4f4f1
+
+    :goto_0
+    invoke-virtual {p2, p4}, Landroid/view/View;->setBackgroundColor(I)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p4
+
+    invoke-virtual {p4}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p4
+
+    iget p4, p4, Landroid/content/res/Configuration;->orientation:I
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x0
+
+    if-eq p4, v0, :cond_4
+
+    invoke-static {p0}, Lapp/patches/ui/OledModeHelper;->shouldSkipNavBarStyling(Landroid/view/Window;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_4
+
+    if-eqz p3, :cond_4
+
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+
+    move-result p0
+
+    invoke-virtual {p3, p0}, Landroid/view/WindowInsets;->isVisible(I)Z
+
+    move-result p4
+
+    if-eqz p4, :cond_4
+
+    invoke-virtual {p3, p0}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_3
+
+    iget p0, p0, Landroid/graphics/Insets;->bottom:I
+
+    goto :goto_1
+
+    :cond_3
+    move p0, v1
+
+    goto :goto_1
+
+    :cond_4
+    move p0, v1
+
+    :goto_1
+    if-lez p0, :cond_6
+
+    invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p3
+
+    if-eqz p3, :cond_5
+
+    iget p4, p3, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq p4, p0, :cond_5
+
+    iput p0, p3, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {p2, p3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_5
+    invoke-virtual {p2}, Landroid/view/View;->getVisibility()I
+
+    move-result p3
+
+    if-eqz p3, :cond_7
+
+    invoke-virtual {p2, v1}, Landroid/view/View;->setVisibility(I)V
+
+    goto :goto_2
+
+    :cond_6
+    invoke-virtual {p2}, Landroid/view/View;->getVisibility()I
+
+    move-result p3
+
+    const/16 p4, 0x8
+
+    if-eq p3, p4, :cond_7
+
+    invoke-virtual {p2, p4}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_7
+    :goto_2
+    const p2, 0x1020002
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_9
+
+    const p2, 0x5f4d5223
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object p3
+
+    instance-of p4, p3, Ljava/lang/Boolean;
+
+    if-nez p4, :cond_8
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result p3
+
+    if-nez p3, :cond_check_child_pad
+
+    const/4 p4, 0x1
+
+    goto :goto_save_pad_flag
+
+    :cond_check_child_pad
+    move p4, v1
+
+    :goto_save_pad_flag
+    if-eqz p4, :cond_flag_ready
+
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_flag_ready
+
+    move-object v0, p1
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    if-lez v2, :cond_flag_ready
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_flag_ready
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v0
+
+    if-lez v0, :cond_flag_ready
+
+    if-lez p0, :cond_flag_ready
+
+    if-lt v0, p0, :cond_flag_ready
+
+    move p4, v1
+
+    :cond_flag_ready
+    invoke-static {p4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p3
+
+    invoke-virtual {p1, p2, p3}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    :cond_8
+    sget-object p2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {p2, p3}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_9
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result p2
+
+    if-eq p2, p0, :cond_9
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result p2
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingTop()I
+
+    move-result p3
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingRight()I
+
+    move-result p4
+
+    invoke-virtual {p1, p2, p3, p4, p0}, Landroid/view/View;->setPadding(IIII)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    :cond_9
+    :goto_3
     return-void
 .end method
 
@@ -1177,7 +1828,7 @@
 
     const/4 v0, 0x1
 
-    invoke-virtual {v1, v2, v0}, Landroidx/fragment/app/FragmentManager;->registerFragmentLifecycleCallbacks(Landroidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks;Z)V
+    invoke-virtual {v1, v2, v0}, Landroidx/fragment/app/FragmentManager;->p1(Landroidx/fragment/app/FragmentManager$k;Z)V
     :try_end_2e
     .catchall {:try_start_1f .. :try_end_2e} :catchall_2f
 

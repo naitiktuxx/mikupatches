@@ -52,6 +52,15 @@
     .locals 0
 
     .line 349
+    invoke-static {}, Lapp/patches/ui/DownloadsPerfHelper;->isScrolling()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    return-void
+
+    :cond_0
     iget-object p1, p0, Lapp/patches/ui/DownloadsUiHelper$3;->val$appBar:Landroid/view/View;
 
     iget-object p2, p0, Lapp/patches/ui/DownloadsUiHelper$3;->val$ctx:Landroid/content/Context;

@@ -1,5 +1,5 @@
 .class final Lapp/patches/ui/OledModeHelper$FragmentCallbacks;
-.super Landroidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks;
+.super Landroidx/fragment/app/FragmentManager$k;
 .source "OledModeHelper.java"
 
 
@@ -31,7 +31,7 @@
     .registers 2
 
     .line 491
-    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks;-><init>()V
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager$k;-><init>()V
 
     .line 492
     iput-object p1, p0, Lapp/patches/ui/OledModeHelper$FragmentCallbacks;->activity:Landroid/app/Activity;
@@ -91,6 +91,8 @@
 
     .line 525
     invoke-static {p1, p2, v0}, Lapp/patches/ui/OledModeHelper;->-$$Nest$smapplyToWindowAndTree(Landroid/view/Window;Landroid/view/View;Z)V
+
+    invoke-static {p1}, Lapp/patches/ui/DialogRedesignHelper;->applyIfBottomSheet(Landroid/view/Window;)V
 
     .line 526
     if-eqz p2, :cond_4a

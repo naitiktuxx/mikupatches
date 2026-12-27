@@ -42,11 +42,25 @@
 
 .field private static final KEY_SCROLL_OBSERVER:I = 0x5f4d4c33
 
+.field private static final KEY_APPBAR_LAYOUT_WATCHER:I = 0x5f4d4c39
+
+.field private static final KEY_PLAY_FWD_TAG:I = 0x5f4d4c3a
+
+.field private static final KEY_STICKY_AVAIL_RAW:I = 0x5f4d4c3b
+
+.field private static final KEY_DL_ITEM_STATE:I = 0x5f4d4c3c
+
+.field private static final KEY_EMPTY_SYNC_SIG:I = 0x5f4d4c3d
+
 .field private static final PRESS_DOWN_INTERP:Landroid/view/animation/DecelerateInterpolator;
 
 .field private static final PRESS_UP_INTERP:Landroid/view/animation/OvershootInterpolator;
 
 .field private static volatile sLastCompletionMs:J
+
+.field private static final sProgressTickMap:Ljava/util/HashMap;
+
+.field private static final sResCache:Ljava/util/concurrent/ConcurrentHashMap;
 
 
 # direct methods
@@ -89,7 +103,116 @@
 
     sput-object v0, Lapp/patches/ui/DownloadsUiHelper;->EASE_OUT_CUBIC:Landroid/view/animation/PathInterpolator;
 
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/DownloadsUiHelper;->sProgressTickMap:Ljava/util/HashMap;
+
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/DownloadsUiHelper;->sResCache:Ljava/util/concurrent/ConcurrentHashMap;
+
     return-void
+.end method
+
+.method public static shouldDispatchDownloadingUpdate(Ljava/lang/String;I)Z
+    .locals 7
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x1
+
+    if-eq p1, v0, :cond_0
+
+    return v1
+
+    :cond_0
+    invoke-static {}, Lapp/patches/ui/DownloadsPerfHelper;->isScrolling()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_miku_allow_scroll_tick
+
+    const/4 v2, 0x0
+
+    return v2
+
+    :cond_miku_allow_scroll_tick
+    if-nez p0, :cond_1
+
+    const-string p0, ""
+
+    :cond_1
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v2
+
+    sget-object p1, Lapp/patches/ui/DownloadsUiHelper;->sProgressTickMap:Ljava/util/HashMap;
+
+    monitor-enter p1
+
+    :try_start_0
+    invoke-virtual {p1, p0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Long;
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v4
+
+    sub-long v4, v2, v4
+
+    const-wide/16 v0, 0x1e0
+
+    cmp-long v0, v4, v0
+
+    if-gez v0, :cond_2
+
+    monitor-exit p1
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_2
+    invoke-virtual {p1}, Ljava/util/HashMap;->size()I
+
+    move-result v0
+
+    const/16 v4, 0x40
+
+    if-le v0, v4, :cond_3
+
+    invoke-virtual {p1}, Ljava/util/HashMap;->clear()V
+
+    :cond_3
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v0
+
+    invoke-virtual {p1, p0, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    monitor-exit p1
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :catchall_0
+    move-exception p0
+
+    monitor-exit p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p0
 .end method
 
 .method private constructor <init>()V
@@ -172,58 +295,60 @@
 .method private static applyAppBarTopPadding(Landroid/view/View;Landroid/content/Context;Z)V
     .locals 2
 
-    .line 362
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_check_done
+
+    instance-of v1, p0, Landroid/view/ViewGroup;
+
+    if-eqz v1, :cond_clip_done
+
+    move-object v1, p0
+
+    check-cast v1, Landroid/view/ViewGroup;
+
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    :cond_clip_done
     invoke-static {p0, p1}, Lapp/patches/ui/DownloadsUiHelper;->computeEffectiveStatusBarPx(Landroid/view/View;Landroid/content/Context;)I
 
     move-result v0
 
-    .line 363
-    if-eqz p2, :cond_0
-
-    const/4 p1, 0x0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p2, 0x2
-
-    invoke-static {p1, p2}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result p1
-
-    :goto_0
-    add-int/2addr v0, p1
-
-    .line 364
+    :cond_apply_pad
     invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
 
     move-result p1
 
-    if-eq p1, v0, :cond_1
+    if-lez p1, :cond_miku_appbar_pad_go
 
-    .line 365
-    nop
+    invoke-static {}, Lapp/patches/ui/DownloadsPerfHelper;->isScrolling()Z
 
-    .line 366
+    move-result v1
+
+    if-eqz v1, :cond_miku_appbar_pad_go
+
+    return-void
+
+    :cond_miku_appbar_pad_go
+    if-eq p1, v0, :cond_check_done
+
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
     move-result p1
 
-    .line 368
     invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
 
     move-result p2
 
-    .line 369
     invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
 
     move-result v1
 
-    .line 365
     invoke-virtual {p0, p1, v0, p2, v1}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 371
-    :cond_1
+    :cond_check_done
     return-void
 .end method
 
@@ -757,62 +882,104 @@
     return-object v0
 .end method
 
-.method private static computeEffectiveStatusBarPx(Landroid/view/View;Landroid/content/Context;)I
-    .locals 2
+.method public static computeEffectiveStatusBarPx(Landroid/view/View;Landroid/content/Context;)I
+    .locals 3
 
-    .line 186
     invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->getStatusBarHeightPx(Landroid/content/Context;)I
 
     move-result p1
 
-    .line 187
     if-nez p0, :cond_0
 
-    .line 188
     return p1
 
-    .line 191
     :cond_0
-    const/4 v0, 0x2
-
     :try_start_0
-    new-array v0, v0, [I
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    .line 192
-    invoke-virtual {p0, v0}, Landroid/view/View;->getLocationInWindow([I)V
+    const/16 v1, 0x17
 
-    .line 194
-    const/4 p0, 0x1
+    if-lt v0, v1, :cond_insets_done
 
-    aget v1, v0, p0
+    invoke-virtual {p0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
 
-    if-lez v1, :cond_1
+    move-result-object v1
 
-    .line 195
-    aget p0, v0, p0
+    if-eqz v1, :cond_insets_done
 
-    sub-int p0, p1, p0
+    const/16 v2, 0x1e
 
-    const/4 v0, 0x0
+    if-lt v0, v2, :cond_legacy_insets
 
-    invoke-static {v0, p0}, Ljava/lang/Math;->max(II)I
+    invoke-static {}, Landroid/view/WindowInsets$Type;->statusBars()I
 
-    move-result p0
+    move-result v0
+
+    invoke-static {}, Landroid/view/WindowInsets$Type;->displayCutout()I
+
+    move-result v2
+
+    or-int/2addr v0, v2
+
+    invoke-virtual {v1, v0}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/graphics/Insets;->top:I
+
+    goto :goto_check_max
+
+    :cond_legacy_insets
+    invoke-virtual {v1}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
+
+    move-result v0
+
+    :goto_check_max
+    if-le v0, p1, :cond_insets_done
+
+    move p1, v0
+
+    :cond_insets_done
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->findFileManagerScope(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Landroid/view/View;->isLaidOut()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const/4 v1, 0x2
+
+    new-array v1, v1, [I
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->getLocationInWindow([I)V
+
+    const/4 v0, 0x1
+
+    aget v0, v1, v0
+
+    if-lez v0, :cond_1
+
+    sub-int v0, p1, v0
+
+    const/4 v1, 0x0
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result p1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    return p0
+    return p1
 
-    .line 198
-    :cond_1
-    goto :goto_0
-
-    .line 197
     :catchall_0
     move-exception p0
 
-    .line 199
-    :goto_0
+    :cond_1
     return p1
 .end method
 
@@ -865,21 +1032,13 @@
 
     move-result v5
 
-    const/16 v6, 0x30
-
-    invoke-static {p0, v6}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result v6
+    const/4 v6, 0x0
 
     invoke-static {p0, v4}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v4
 
-    const/16 v7, 0x60
-
-    invoke-static {p0, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result v7
+    const/4 v7, 0x0
 
     invoke-virtual {v1, v5, v6, v4, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
@@ -1364,7 +1523,7 @@
     return-object p0
 .end method
 
-.method private static dp(Landroid/content/Context;I)I
+.method public static dp(Landroid/content/Context;I)I
     .locals 0
 
     .line 1312
@@ -1405,69 +1564,81 @@
     return p0
 .end method
 
-.method private static findFileManagerScope(Landroid/view/View;)Landroid/view/View;
-    .locals 4
+.method public static findFileManagerScope(Landroid/view/View;)Landroid/view/View;
+    .locals 5
 
     .line 557
-    nop
+    const/4 v0, 0x0
+
+    move-object v1, v0
 
     .line 558
     :goto_0
-    const/4 v0, 0x0
+    if-eqz p0, :cond_3
 
-    if-eqz p0, :cond_2
+    const-string v2, "miku_dl_sticky_host"
+
+    invoke-virtual {p0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_0
+
+    return-object p0
+
+    :cond_0
+    if-nez v1, :cond_1
 
     .line 559
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object v1
+    move-result-object v2
 
     .line 560
-    const-string v2, "flDownloadingContainer"
+    const-string v3, "flDownloadingContainer"
 
-    const-string v3, "id"
+    const-string v4, "id"
 
-    invoke-static {v1, v2, v3}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v2, v3, v4}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v1
+    move-result v2
 
     .line 561
-    if-eqz v1, :cond_0
+    if-eqz v2, :cond_1
 
-    invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    invoke-virtual {p0, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
-    move-result-object v1
+    move-result-object v2
 
-    if-eqz v1, :cond_0
+    if-eqz v2, :cond_1
 
     .line 562
-    return-object p0
+    move-object v1, p0
 
     .line 564
-    :cond_0
+    :cond_1
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object p0
 
     .line 565
-    instance-of v1, p0, Landroid/view/View;
+    instance-of v2, p0, Landroid/view/View;
 
-    if-eqz v1, :cond_1
+    if-eqz v2, :cond_2
 
     check-cast p0, Landroid/view/View;
 
-    goto :goto_1
+    goto :goto_0
 
-    :cond_1
+    :cond_2
     move-object p0, v0
 
     .line 566
-    :goto_1
     goto :goto_0
 
     .line 567
-    :cond_2
-    return-object v0
+    :cond_3
+    return-object v1
 .end method
 
 .method private static findTransitionSceneRoot(Landroid/view/View;)Landroid/view/ViewGroup;
@@ -1599,6 +1770,12 @@
 .end method
 
 .method public static hideDownloadingContainerAnimated(Landroid/view/View;)V
+    .locals 0
+
+    return-void
+.end method
+
+.method private static unused_hideDownloadingContainerAnimated(Landroid/view/View;)V
     .locals 7
 
     .line 473
@@ -1730,23 +1907,11 @@
     .line 210
     const/16 v2, 0x2c
 
-    const/4 v3, 0x6
-
-    if-eqz p2, :cond_0
-
     invoke-static {v0, v2}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v4
 
-    goto :goto_0
-
-    :cond_0
-    invoke-static {v0, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result v4
-
     .line 211
-    :goto_0
     add-int/2addr v4, v1
 
     const/16 v5, 0x14
@@ -1892,7 +2057,7 @@
     return-object v0
 .end method
 
-.method private static isDownloadPanelActivity(Landroid/app/Activity;)Z
+.method public static isDownloadPanelActivity(Landroid/app/Activity;)Z
     .locals 1
 
     .line 1174
@@ -2229,32 +2394,86 @@
     return-void
 .end method
 
-.method private static resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
-    .locals 1
+.method public static resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    .locals 3
 
-    .line 1293
-    if-nez p0, :cond_0
+    const/4 v0, 0x0
 
-    .line 1294
-    const/4 p0, 0x0
+    if-eqz p0, :cond_4
+
+    if-eqz p1, :cond_4
+
+    if-nez p2, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    sget-object v1, Lapp/patches/ui/DownloadsUiHelper;->sResCache:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/concurrent/ConcurrentHashMap;
+
+    if-nez v2, :cond_1
+
+    new-instance v2, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v2}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    invoke-virtual {v1, p2, v2}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/concurrent/ConcurrentHashMap;
+
+    if-eqz v1, :cond_1
+
+    move-object v2, v1
+
+    :cond_1
+    invoke-virtual {v2, p1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Integer;
+
+    if-eqz v1, :cond_2
+
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p0
 
     return p0
 
-    .line 1296
-    :cond_0
+    :cond_2
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    move-result-object v0
+    move-result-object v1
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-virtual {v0, p1, p2, p0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v1, p1, p2, p0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p0
 
+    if-eqz p0, :cond_3
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p2
+
+    invoke-virtual {v2, p1, p2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_3
     return p0
+
+    :cond_4
+    :goto_0
+    return v0
 .end method
 
 .method public static resolveCanvasBg(Landroid/content/Context;)I
@@ -2331,7 +2550,7 @@
     return p0
 .end method
 
-.method private static resolveFragmentActivity(Ljava/lang/Object;Landroid/content/Context;)Landroid/app/Activity;
+.method public static resolveFragmentActivity(Ljava/lang/Object;Landroid/content/Context;)Landroid/app/Activity;
     .locals 4
 
     .line 1272
@@ -2512,6 +2731,47 @@
 .end method
 
 .method public static setupFileManager(Ljava/lang/Object;Landroid/view/View;)V
+    .locals 3
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result p0
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v2
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, p0, v0, v1, v2}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0, p1}, Lapp/patches/ui/DownloadsUiHelper;->lockViewPagerSwipe(Landroid/content/Context;Landroid/view/View;)V
+
+    invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadsBlurAndPadding(Landroid/view/View;)V
+
+    invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->applyOledSurface(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private static unused_setupFileManager(Ljava/lang/Object;Landroid/view/View;)V
     .locals 5
 
     .line 326
@@ -2597,6 +2857,18 @@
     invoke-virtual {v1, v4}, Landroid/view/View;->setBackgroundColor(I)V
 
     invoke-static {v1, v0, p0}, Lapp/patches/ui/DownloadsUiHelper;->applyAppBarTopPadding(Landroid/view/View;Landroid/content/Context;Z)V
+
+    const v2, 0x5f4d4c39
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    if-nez v3, :cond_2
+
+    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v1, v2, v3}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
     new-instance v2, Lapp/patches/ui/DownloadsUiHelper$3;
 
@@ -2938,6 +3210,12 @@
 .end method
 
 .method public static showDownloadingContainerAnimated(Landroid/view/View;)V
+    .locals 0
+
+    return-void
+.end method
+
+.method private static unused_showDownloadingContainerAnimated(Landroid/view/View;)V
     .locals 6
 
     .line 445
@@ -3147,6 +3425,25 @@
 
     .line 741
     :cond_0
+    const v0, 0x5f4d4c3e
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v2, v1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_miku_first_style_dl
+
+    return-void
+
+    :cond_miku_first_style_dl
+    invoke-virtual {p1, v0, v2}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p0
@@ -3434,6 +3731,111 @@
 .method public static styleDownloadedRecycler(Ljava/lang/Object;Landroid/view/View;)V
     .locals 4
 
+    instance-of v0, p1, Landroid/view/ViewGroup;
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    const-string v0, "miku_dl_rv_target"
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->disableRecyclerWobble(Landroid/view/View;)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lapp/patches/ui/DownloadsUiHelper;->resolveFragmentActivity(Ljava/lang/Object;Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v3, "DownloadSeriesListActivity"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    move v1, v2
+
+    :goto_0
+    if-eqz v1, :cond_3
+
+    invoke-static {v0}, Lapp/patches/ui/DownloadsUiHelper;->getStatusBarHeightPx(Landroid/content/Context;)I
+
+    move-result p0
+
+    const/16 v1, 0x38
+
+    invoke-static {v0, v1}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    add-int/2addr p0, v1
+
+    const/16 v1, 0x1c
+
+    invoke-static {v0, v1}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    invoke-virtual {p1, v2, p0, v2, v0}, Landroid/view/View;->setPadding(IIII)V
+
+    move-object p0, p1
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object p0
+
+    instance-of p1, p0, Landroid/view/View;
+
+    if-eqz p1, :cond_2
+
+    check-cast p0, Landroid/view/View;
+
+    invoke-virtual {p0, v2}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :cond_2
+    return-void
+
+    :cond_3
+    invoke-static {p0, p1}, Lapp/patches/ui/DownloadsUnifiedHelper;->attachUnifiedRecycler(Ljava/lang/Object;Landroid/view/View;)V
+
+    invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadsBlurAndPadding(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private static unused_styleDownloadedRecycler(Ljava/lang/Object;Landroid/view/View;)V
+    .locals 4
+
     .line 804
     instance-of v0, p1, Landroid/view/ViewGroup;
 
@@ -3522,29 +3924,18 @@
 
     .line 819
     :cond_2
-    const/4 v2, 0x2
-
-    if-eqz p0, :cond_3
-
-    .line 820
-    invoke-static {v0, v2}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+    invoke-static {p1, v0}, Lapp/patches/ui/DownloadsUiHelper;->computeEffectiveStatusBarPx(Landroid/view/View;Landroid/content/Context;)I
 
     move-result p0
 
-    .line 821
-    invoke-static {v0, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+    const/16 v2, 0x5c
 
-    move-result v0
-
-    goto :goto_1
-
-    .line 823
-    :cond_3
     invoke-static {v0, v2}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
-    move-result p0
+    move-result v2
 
-    .line 824
+    add-int/2addr p0, v2
+
     const/16 v2, 0x60
 
     invoke-static {v0, v2}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
@@ -3562,6 +3953,25 @@
 
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    instance-of v2, p1, Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v2, :cond_miku_skip_fixed_dl
+
+    move-object v2, p1
+
+    check-cast v2, Landroidx/recyclerview/widget/RecyclerView;
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroidx/recyclerview/widget/RecyclerView;->setHasFixedSize(Z)V
+
+    const/16 v3, 0xc
+
+    invoke-virtual {v2, v3}, Landroidx/recyclerview/widget/RecyclerView;->setItemViewCacheSize(I)V
+
+    :cond_miku_skip_fixed_dl
     invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadsBlurAndPadding(Landroid/view/View;)V
 
     .line 828
@@ -3585,7 +3995,7 @@
 .end method
 
 .method public static styleDownloadingHeader(Landroid/view/View;)V
-    .locals 8
+    .locals 9
 
     .line 579
     if-nez p0, :cond_0
@@ -3595,6 +4005,8 @@
 
     .line 582
     :cond_0
+    move-object v8, p0
+
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -3606,7 +4018,7 @@
 
     move-result v2
 
-    const/4 v3, 0x4
+    const/4 v3, 0x6
 
     invoke-static {v0, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
@@ -3616,13 +4028,17 @@
 
     move-result v1
 
-    const/16 v4, 0xa
+    const/16 v4, 0x8
 
     invoke-static {v0, v4}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v5
 
     invoke-virtual {p0, v2, v3, v1, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setAlpha(F)V
 
     invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->disableParentRecyclerWobble(Landroid/view/View;)V
 
@@ -3803,6 +4219,8 @@
 
     .line 622
     :cond_3
+    invoke-static {v8}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyFromInlineView(Landroid/view/View;)V
+
     return-void
 .end method
 
@@ -3821,19 +4239,108 @@
 
     move-result-object v0
 
-    .line 629
-    const-string v1, "miku_dl_card"
-
     const-string v2, "id"
 
-    invoke-static {v0, v1, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    const/4 v4, 0x0
 
-    move-result v1
+    const/4 v5, 0x0
+
+    const/4 v1, 0x1
+
+    if-eq p1, v1, :cond_st_act
+
+    const/4 v6, 0x2
+
+    if-ne p1, v6, :cond_st_noact
+
+    :cond_st_act
+    if-nez p2, :cond_st_noact
+
+    move p2, v1
+
+    goto :goto_st_act
+
+    :cond_st_noact
+    move p2, v5
+
+    :goto_st_act
+    const/4 v6, 0x4
+
+    if-ne p1, v6, :cond_st_pau
+
+    move v6, v1
+
+    goto :goto_st_pau
+
+    :cond_st_pau
+    move v6, v5
+
+    :goto_st_pau
+    const/4 v7, 0x6
+
+    if-ne p1, v7, :cond_st_fai
+
+    goto :goto_st_key
+
+    :cond_st_fai
+    move v1, v5
+
+    :goto_st_key
+    const/4 v8, 0x0
+
+    if-eqz p2, :cond_key_p
+
+    or-int/lit8 v8, v8, 0x1
+
+    :cond_key_p
+    if-eqz v6, :cond_key_f
+
+    or-int/lit8 v8, v8, 0x2
+
+    :cond_key_f
+    if-eqz v1, :cond_key_done
+
+    or-int/lit8 v8, v8, 0x4
+
+    :cond_key_done
+    const-string v3, "drawable"
+
+    const v9, 0x5f4d4c3c
+
+    invoke-virtual {p0, v9}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v10
+
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v10}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_full_dl_style
+
+    move v8, v1
+
+    goto :cond_2
+
+    :cond_full_dl_style
+    invoke-virtual {p0, v9, v8}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    move v8, v1
+
+    .line 629
+    const-string p1, "miku_dl_card"
+
+    invoke-static {v0, p1, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p1
 
     .line 630
-    if-eqz v1, :cond_1
+    if-eqz p1, :cond_1
 
-    invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    invoke-virtual {p0, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
 
@@ -3844,121 +4351,64 @@
 
     .line 631
     :goto_0
-    const-string v3, "drawable"
-
     if-eqz v1, :cond_2
 
     .line 632
-    const-string v4, "bg_miku_media_card"
+    const-string v7, "bg_miku_media_card"
 
-    invoke-static {v0, v4, v3}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v0, v7, v3}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v4
+    move-result v7
 
     .line 633
-    if-eqz v4, :cond_2
+    if-eqz v7, :cond_2
 
     .line 634
-    invoke-virtual {v1, v4}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-virtual {v1, v7}, Landroid/view/View;->setBackgroundResource(I)V
 
-    .line 637
     :cond_2
-    const-string v1, "card_cover"
+    const-string p1, "card_cover"
 
-    invoke-static {v0, v1, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v0, p1, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v1
+    move-result p1
 
-    .line 638
-    const/4 v4, 0x0
+    if-eqz p1, :cond_3
 
-    if-eqz v1, :cond_3
+    invoke-virtual {p0, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
-    invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
+    move-result-object p1
 
     goto :goto_1
 
     :cond_3
-    move-object v1, v4
+    move-object p1, v4
 
-    .line 639
     :goto_1
-    const/4 v5, 0x0
+    if-eqz p1, :cond_4
 
-    if-eqz v1, :cond_4
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    .line 640
-    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    move-result-object v7
 
-    move-result-object v6
+    instance-of v9, v7, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 641
-    instance-of v7, v6, Landroid/view/ViewGroup$MarginLayoutParams;
+    if-eqz v9, :cond_4
 
-    if-eqz v7, :cond_4
+    check-cast v7, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 642
-    check-cast v6, Landroid/view/ViewGroup$MarginLayoutParams;
+    iget v9, v7, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 643
-    iget v7, v6, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+    if-eqz v9, :cond_4
 
-    if-eqz v7, :cond_4
+    iput v5, v7, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 644
-    iput v5, v6, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+    invoke-virtual {p1, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 645
-    invoke-virtual {v1, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 650
     :cond_4
-    const/4 v1, 0x1
-
-    if-eq p1, v1, :cond_5
-
-    const/4 v6, 0x2
-
-    if-ne p1, v6, :cond_6
-
-    :cond_5
-    if-nez p2, :cond_6
-
-    move p2, v1
-
-    goto :goto_2
-
-    :cond_6
-    move p2, v5
-
-    .line 651
-    :goto_2
-    const/4 v6, 0x4
-
-    if-ne p1, v6, :cond_7
-
-    move v6, v1
-
-    goto :goto_3
-
-    :cond_7
-    move v6, v5
-
-    .line 652
-    :goto_3
-    const/4 v7, 0x6
-
-    if-ne p1, v7, :cond_8
-
-    goto :goto_4
-
-    :cond_8
-    move v1, v5
+    move v1, v8
 
     .line 654
-    :goto_4
     const-string p1, "pb_download"
 
     invoke-static {v0, p1, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
@@ -3992,20 +4442,6 @@
     move-result v7
 
     .line 659
-    const v8, 0x5f4d4c32
-
-    invoke-virtual {p1, v8}, Landroid/widget/ProgressBar;->getTag(I)Ljava/lang/Object;
-
-    move-result-object v9
-
-    .line 660
-    invoke-virtual {p1}, Landroid/widget/ProgressBar;->getProgressDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v10
-
-    if-eq v10, v9, :cond_10
-
-    .line 661
     if-eqz p2, :cond_a
 
     const-string v9, "bg_miku_dl_progress_active"
@@ -4039,6 +4475,22 @@
 
     .line 665
     if-eqz v9, :cond_10
+
+    const v8, 0x5f4d4c32
+
+    invoke-virtual {p1, v8}, Landroid/widget/ProgressBar;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v10
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v11
+
+    invoke-virtual {v11, v10}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-nez v10, :cond_10
 
     .line 666
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -4075,6 +4527,10 @@
 
     .line 670
     :goto_7
+    invoke-virtual {p1}, Landroid/widget/ProgressBar;->getSecondaryProgress()I
+
+    move-result v4
+
     invoke-virtual {p1, v9}, Landroid/widget/ProgressBar;->setProgressDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 671
@@ -4082,22 +4538,31 @@
 
     invoke-virtual {v10}, Landroid/graphics/Rect;->isEmpty()Z
 
-    move-result v11
+    move-result v10
 
-    if-nez v11, :cond_e
+    if-nez v10, :cond_e
 
     .line 672
-    invoke-virtual {v9, v10}, Landroid/graphics/drawable/Drawable;->setBounds(Landroid/graphics/Rect;)V
+    invoke-virtual {p1}, Landroid/widget/ProgressBar;->getProgressDrawable()Landroid/graphics/drawable/Drawable;
 
-    .line 674
+    move-result-object v10
+
+    if-eqz v10, :cond_e
+
     :cond_e
     invoke-virtual {p1, v5}, Landroid/widget/ProgressBar;->setProgress(I)V
 
     .line 675
     invoke-virtual {p1, v7}, Landroid/widget/ProgressBar;->setProgress(I)V
 
+    invoke-virtual {p1, v5}, Landroid/widget/ProgressBar;->setSecondaryProgress(I)V
+
+    invoke-virtual {p1, v4}, Landroid/widget/ProgressBar;->setSecondaryProgress(I)V
+
+    const/4 v4, 0x0
+
     .line 676
-    invoke-virtual {p1, v8, v9}, Landroid/widget/ProgressBar;->setTag(ILjava/lang/Object;)V
+    invoke-virtual {p1, v8, v11}, Landroid/widget/ProgressBar;->setTag(ILjava/lang/Object;)V
 
     goto :goto_8
 
@@ -4227,7 +4692,7 @@
     .line 698
     if-eqz v6, :cond_14
 
-    const v1, -0x2f2f26
+    const v1, -0x4f4f46
 
     goto :goto_b
 
@@ -4366,6 +4831,117 @@
     invoke-static {v0, p0}, Lapp/patches/ui/DownloadsUiHelper;->styleMoreButton(Landroid/content/Context;Landroid/view/View;)V
 
     .line 731
+    return-void
+.end method
+
+.method private static syncDownloadingProgressText(Landroid/content/Context;Landroid/view/View;)V
+    .locals 5
+
+    if-eqz p0, :cond_3
+
+    if-nez p1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const-string v0, "id"
+
+    const-string v1, "pb_download"
+
+    invoke-static {p0, v1, v0}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {p1, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/widget/ProgressBar;
+
+    if-nez v2, :cond_2
+
+    return-void
+
+    :cond_2
+    check-cast v1, Landroid/widget/ProgressBar;
+
+    invoke-virtual {v1}, Landroid/widget/ProgressBar;->getProgress()I
+
+    move-result v1
+
+    if-lez v1, :cond_3
+
+    const/16 v2, 0x64
+
+    if-gt v1, v2, :cond_3
+
+    const-string v2, "tv_state_progress"
+
+    invoke-static {p0, v2, v0}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p1, p0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object p0
+
+    instance-of p1, p0, Landroid/widget/TextView;
+
+    if-eqz p1, :cond_3
+
+    check-cast p0, Landroid/widget/TextView;
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object p1
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v0, "%"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, " \u00b7 "
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_3
+    :goto_0
     return-void
 .end method
 
@@ -4636,6 +5212,8 @@
     :cond_9
     invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->syncPanelHeaderAlignment(Landroid/view/View;)V
 
+    invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyFromInlineView(Landroid/view/View;)V
+
     return-void
 .end method
 
@@ -4673,6 +5251,21 @@
 
     .line 1164
     check-cast p1, Landroid/widget/ImageView;
+
+    const v0, 0x5f4d4c3c
+
+    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_more_first_style
+
+    return-void
+
+    :cond_more_first_style
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {p1, v0, v1}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
 
     .line 1165
     const-string v1, "drawable"
@@ -4726,13 +5319,26 @@
 .end method
 
 .method private static forwardClickToParentAndBounce(Landroid/view/View;Landroid/view/View;)V
-    .locals 1
+    .locals 2
 
     if-nez p0, :cond_0
 
     return-void
 
     :cond_0
+    const v0, 0x5f4d4c3a
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-ne v1, p1, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {p0, v0, p1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setClickable(Z)V
@@ -4751,7 +5357,7 @@
 .end method
 
 .method public static syncDownloadingCountBadge(Landroid/view/View;)V
-    .locals 7
+    .locals 8
 
     if-nez p0, :cond_0
 
@@ -4908,13 +5514,13 @@
 
     invoke-virtual {v1, v6}, Ljava/lang/String;->charAt(I)C
 
-    move-result p0
+    move-result v7
 
-    invoke-static {p0}, Ljava/lang/Character;->isDigit(C)Z
+    invoke-static {v7}, Ljava/lang/Character;->isDigit(C)Z
 
-    move-result p0
+    move-result v7
 
-    if-eqz p0, :cond_no_match
+    if-eqz v7, :cond_no_match
 
     add-int/lit8 v6, v6, 0x1
 
@@ -4980,7 +5586,7 @@
 
     invoke-virtual {v3, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    return-void
+    goto :goto_badge_sync
 
     :cond_no_match
     instance-of v0, v3, Landroid/widget/TextView;
@@ -5015,6 +5621,9 @@
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
     :cond_return
+    :goto_badge_sync
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyFromInlineView(Landroid/view/View;)V
+
     return-void
 .end method
 
@@ -5217,21 +5826,17 @@
     goto :goto_apply_dl_hdr
 
     :cond_main_dl_hdr
-    const/4 v5, 0x0
+    const/16 v5, 0x2c
+
+    invoke-static {v0, v5}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v5
 
     move v6, v8
 
-    const/4 v7, 0x4
+    const/4 v7, 0x0
 
-    invoke-static {v0, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result v7
-
-    const/16 v9, 0xa
-
-    invoke-static {v0, v9}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result v9
+    const/4 v9, 0x0
 
     :goto_apply_dl_hdr
     invoke-static/range {v4 .. v9}, Lapp/patches/ui/DownloadsUiHelper;->applyHeaderBox(Landroid/view/View;IIIII)V
@@ -5292,17 +5897,17 @@
     goto :goto_apply_dls_row
 
     :cond_normal_dls_row
-    const/4 v5, 0x0
+    const/16 v5, 0x2c
+
+    invoke-static {v0, v5}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v5
 
     move v6, v8
 
-    const/4 v7, 0x6
+    const/4 v7, 0x0
 
-    invoke-static {v0, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
-
-    move-result v7
-
-    const/16 v9, 0x8
+    const/4 v9, 0x0
 
     invoke-static {v0, v9}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
@@ -5483,6 +6088,45 @@
 .end method
 
 .method private static syncEmptyStateForDownloading(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->findFileManagerScope(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object p0
+
+    if-nez p0, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadsBlurAndPadding(Landroid/view/View;)V
+
+    const-string v0, "miku_dl_empty_view"
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_2
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_2
+    return-void
+.end method
+
+.method private static unused_syncEmptyStateForDownloading(Landroid/view/View;)V
     .locals 5
 
     .line 519
@@ -5505,13 +6149,139 @@
 
     .line 526
     :cond_1
-    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->syncPanelHeaderAlignment(Landroid/view/View;)V
+    invoke-static {}, Lapp/patches/ui/DownloadsPerfHelper;->isScrolling()Z
 
-    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadsBlurAndPadding(Landroid/view/View;)V
+    move-result v0
 
+    if-eqz v0, :cond_miku_empty_sync_go
+
+    return-void
+
+    :cond_miku_empty_sync_go
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
+
+    const-string v1, "flDownloadingContainer"
+
+    const-string v2, "id"
+
+    invoke-static {v0, v1, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_sig_no_fl
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    goto :goto_sig_fl
+
+    :cond_sig_no_fl
+    const/4 v1, 0x0
+
+    :goto_sig_fl
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_sig_fl_vis_done
+
+    invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
+
+    move-result v3
+
+    if-nez v3, :cond_sig_fl_vis_done
+
+    const/4 v2, 0x1
+
+    :cond_sig_fl_vis_done
+    if-eqz v1, :cond_sig_fl_h_zero
+
+    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    goto :goto_sig_fl_h
+
+    :cond_sig_fl_h_zero
+    const/4 v1, 0x0
+
+    :goto_sig_fl_h
+    const/4 v3, 0x0
+
+    const-string v4, "miku_dl_rv_target"
+
+    invoke-virtual {p0, v4}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v4
+
+    instance-of v4, v4, Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v4, :cond_sig_rv_done
+
+    const-string v4, "miku_dl_rv_target"
+
+    invoke-virtual {p0, v4}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v4
+
+    check-cast v4, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-virtual {v4}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_sig_rv_done
+
+    invoke-virtual {v4}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
+
+    move-result v4
+
+    if-lez v4, :cond_sig_rv_done
+
+    const/4 v3, 0x1
+
+    :cond_sig_rv_done
+    shl-int/lit8 v2, v2, 0x1c
+
+    shl-int/lit8 v3, v3, 0x1b
+
+    xor-int/2addr v2, v3
+
+    shl-int/lit8 v1, v1, 0xc
+
+    xor-int/2addr v1, v2
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    xor-int/2addr v1, v2
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const v2, 0x5f4d4c3d
+
+    invoke-virtual {p0, v2}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_sig_changed
+
+    return-void
+
+    :cond_sig_changed
+    invoke-virtual {p0, v2, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->syncPanelHeaderAlignment(Landroid/view/View;)V
+
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadsBlurAndPadding(Landroid/view/View;)V
 
     .line 527
     const-string v1, "flDownloadingContainer"
@@ -5756,7 +6526,7 @@
 
     .line 317
     :cond_2
-    const-string p0, "52"
+    const-string p0, "24"
 
     invoke-virtual {p1, p0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
@@ -5778,6 +6548,12 @@
     :cond_3
     invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->syncEmptyStateForDownloading(Landroid/view/View;)V
 
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    invoke-static {p1, p0}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyHeaderBg(Landroid/view/View;Landroid/content/Context;)V
+
     .line 322
     invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->applyOledSurface(Landroid/view/View;)V
 
@@ -5796,16 +6572,10 @@
 
     .line 574
     :cond_0
-    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+    invoke-static {p2}, Lapp/patches/ui/DownloadsUnifiedHelper;->onAvailSizeUpdated(Ljava/lang/CharSequence;)V
 
-    move-result-object p0
+    invoke-static {p1, p2}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyAvailText(Landroid/view/View;Ljava/lang/CharSequence;)V
 
-    invoke-static {p0, p1}, Lapp/patches/ui/DownloadsUiHelper;->styleDownloadsHeaderRow(Landroid/content/Context;Landroid/view/View;)V
-
-    .line 575
-    invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->syncEmptyStateForDownloading(Landroid/view/View;)V
-
-    .line 576
     return-void
 .end method
 
@@ -5849,7 +6619,7 @@
     return-object p0
 .end method
 
-.method private static disableRecyclerWobble(Landroid/view/View;)V
+.method public static disableRecyclerWobble(Landroid/view/View;)V
     .locals 3
 
     instance-of v0, p0, Landroidx/recyclerview/widget/RecyclerView;
@@ -6034,8 +6804,8 @@
     return-void
 .end method
 
-.method private static syncDownloadsBlurAndPadding(Landroid/view/View;)V
-    .locals 13
+.method public static syncDownloadsBlurAndPadding(Landroid/view/View;)V
+    .locals 10
 
     if-nez p0, :cond_0
 
@@ -6060,6 +6830,256 @@
     return-void
 
     :cond_2
+    invoke-static {v1, v0}, Lapp/patches/ui/DownloadsUiHelper;->lockViewPagerSwipe(Landroid/content/Context;Landroid/view/View;)V
+
+    const-string v2, "view_pager"
+
+    const-string v3, "id"
+
+    invoke-static {v1, v2, v3}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_3
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v2
+
+    goto :goto_0
+
+    :cond_3
+    move-object v2, v3
+
+    :goto_0
+    invoke-static {v0, v1}, Lapp/patches/ui/DownloadsUiHelper;->computeEffectiveStatusBarPx(Landroid/view/View;Landroid/content/Context;)I
+
+    move-result v4
+
+    const/16 v5, 0x2c
+
+    invoke-static {v1, v5}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v5
+
+    add-int/2addr v5, v4
+
+    const-string v6, "24"
+
+    invoke-virtual {v0, v6}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v6
+
+    const/4 v7, 0x0
+
+    if-eqz v6, :cond_5
+
+    invoke-virtual {v6}, Landroid/view/View;->getVisibility()I
+
+    move-result v8
+
+    if-eqz v8, :cond_4
+
+    invoke-virtual {v6, v7}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_4
+    const/16 v8, 0xc
+
+    invoke-static {v1, v8}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    add-int/2addr v8, v5
+
+    invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_5
+
+    iget v9, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq v9, v8, :cond_5
+
+    iput v8, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v6, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_5
+    const-string v5, "miku_dl_sticky_host"
+
+    invoke-virtual {v0, v5}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_8
+
+    const-string v6, "miku_dl_sticky_box"
+
+    invoke-virtual {v5, v6}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v6
+
+    const-string v8, "miku_dl_sticky_manage"
+
+    invoke-virtual {v5, v8}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v5
+
+    invoke-static {v3, v1}, Lapp/patches/ui/DownloadsUiHelper;->resolveFragmentActivity(Ljava/lang/Object;Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lapp/patches/ui/DownloadsUiHelper;->isDownloadPanelActivity(Landroid/app/Activity;)Z
+
+    move-result v3
+
+    if-eqz v6, :cond_7
+
+    if-eqz v3, :cond_6
+
+    const/16 v3, 0x3a
+
+    goto :goto_1
+
+    :cond_6
+    const/16 v3, 0x10
+
+    :goto_1
+    invoke-static {v1, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    const/16 v8, 0x10
+
+    invoke-static {v1, v8}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    invoke-virtual {v6, v3, v4, v8, v7}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_7
+    if-eqz v5, :cond_8
+
+    const v3, 0x5f4d4c42
+
+    invoke-virtual {v5, v3}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    if-nez v6, :cond_8
+
+    new-instance v6, Lapp/patches/ui/DownloadsUiHelper$15;
+
+    invoke-direct {v6, v0}, Lapp/patches/ui/DownloadsUiHelper$15;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {v5, v6}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    sget-object v6, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v5, v3, v6}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    :cond_8
+    invoke-static {v0, v1}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyHeaderBg(Landroid/view/View;Landroid/content/Context;)V
+
+    if-eqz v2, :cond_9
+
+    const/16 v3, 0x3e
+
+    invoke-static {v1, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    add-int/2addr v3, v4
+
+    invoke-static {v2, v1}, Lapp/patches/ui/DownloadsUnifiedHelper;->computeDockOcclusionPx(Landroid/view/View;Landroid/content/Context;)I
+
+    move-result v4
+
+    const/4 v5, 0x2
+
+    invoke-static {v1, v5}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    add-int/2addr v4, v1
+
+    invoke-static {v2, v3, v4}, Lapp/patches/ui/DownloadsUiHelper;->syncEmptyViewportPadding(Landroid/view/View;II)V
+
+    :cond_9
+    const-string v1, "miku_dl_rv_target"
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v1, :cond_a
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-static {v0}, Lapp/patches/ui/DownloadsUnifiedHelper;->syncUnifiedRecyclerBounds(Landroidx/recyclerview/widget/RecyclerView;)V
+
+    invoke-static {v0}, Lapp/patches/ui/DownloadsUnifiedHelper;->syncStickyFromRv(Landroidx/recyclerview/widget/RecyclerView;)V
+
+    :cond_a
+    return-void
+.end method
+
+.method private static unused_syncDownloadsBlurAndPadding(Landroid/view/View;)V
+    .locals 14
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->findFileManagerScope(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    if-nez v1, :cond_2
+
+    return-void
+
+    :cond_2
+    invoke-static {}, Lapp/patches/ui/DownloadsPerfHelper;->isScrolling()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_miku_sync_blur_go
+
+    const-string v2, "miku_dl_rv_target"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_miku_sync_blur_go
+
+    const v3, 0x5f4d4c42
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_miku_sync_blur_go
+
+    return-void
+
+    :cond_miku_sync_blur_go
     const-string v7, "id"
 
     const-string v2, "cl_root"
@@ -6095,17 +7115,6 @@
     return-void
 
     :cond_5
-    const-string v4, "52"
-
-    invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
-
-    move-result-object v4
-
-    if-nez v4, :cond_6
-
-    return-void
-
-    :cond_6
     const-string v5, "view_pager"
 
     invoke-static {v1, v5, v7}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
@@ -6130,6 +7139,8 @@
 
     const/4 v8, 0x0
 
+    const/4 v12, 0x0
+
     const-string v9, "flDownloadingContainer"
 
     invoke-static {v1, v9, v7}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
@@ -6140,11 +7151,11 @@
 
     invoke-virtual {v0, v9}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
-    move-result-object v9
+    move-result-object v12
 
-    if-eqz v9, :cond_9
+    if-eqz v12, :cond_9
 
-    invoke-virtual {v9}, Landroid/view/View;->getVisibility()I
+    invoke-virtual {v12}, Landroid/view/View;->getVisibility()I
 
     move-result v9
 
@@ -6182,6 +7193,8 @@
 
     move-result v7
 
+    const/4 v4, 0x0
+
     const/4 v11, 0x0
 
     if-eqz v7, :cond_b
@@ -6196,29 +7209,23 @@
 
     move-result-object v7
 
-    instance-of v12, v7, Landroid/view/View;
+    instance-of v13, v7, Landroid/view/View;
 
-    if-eqz v12, :cond_b
+    if-eqz v13, :cond_b
 
-    check-cast v7, Landroid/view/View;
+    move-object v4, v7
 
-    invoke-virtual {v7}, Landroid/view/View;->getHeight()I
+    check-cast v4, Landroid/view/View;
+
+    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
 
     move-result v11
 
     :cond_b
     if-gtz v11, :cond_d
 
-    if-eqz v9, :cond_c
-
     const/16 v7, 0x2c
 
-    goto :goto_0
-
-    :cond_c
-    const/16 v7, 0x28
-
-    :goto_0
     invoke-static {v1, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v11
@@ -6226,58 +7233,57 @@
     :cond_d
     add-int/2addr v10, v11
 
-    if-nez v8, :cond_11
+    const-string v7, "52"
 
-    const/16 v7, 0x2e
+    invoke-virtual {v0, v7}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
-    invoke-static {v1, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+    move-result-object v7
+
+    if-eqz v7, :cond_blur_synced
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v7}, Landroid/view/View;->getVisibility()I
+
+    move-result v13
+
+    if-eqz v13, :cond_blur_vis_ok
+
+    invoke-virtual {v7, v11}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_blur_vis_ok
+    const/16 v11, 0x1c
+
+    invoke-static {v1, v11}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v11
 
     add-int/2addr v11, v10
 
-    invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {v7}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v7
+    move-result-object v13
 
-    if-eqz v7, :cond_e
+    if-eqz v13, :cond_blur_lp_ok
 
-    iget v12, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+    iget v5, v13, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    if-eq v12, v11, :cond_e
+    if-eq v5, v11, :cond_blur_lp_ok
 
-    iput v11, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+    iput v11, v13, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    invoke-virtual {v4, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v13}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_e
-    invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
+    :cond_blur_lp_ok
+    invoke-virtual {v7}, Landroid/view/View;->invalidate()V
 
-    move-result v7
+    :cond_blur_synced
+    invoke-static/range {v0 .. v4}, Lapp/patches/ui/DownloadsUiHelper;->setupStickyHeaderOverlay(Landroid/view/View;Landroid/content/Context;Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/View;)V
 
-    if-eqz v7, :cond_f
+    invoke-static {v0, v1}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyHeaderBg(Landroid/view/View;Landroid/content/Context;)V
 
-    const/4 v7, 0x0
+    if-nez v8, :cond_11
 
-    invoke-virtual {v4, v7}, Landroid/view/View;->setVisibility(I)V
-
-    :cond_f
-    instance-of v7, v4, Lapp/patches/ui/ProgressiveBlurHeaderView;
-
-    if-eqz v7, :cond_blur_inv
-
-    move-object v7, v4
-
-    check-cast v7, Lapp/patches/ui/ProgressiveBlurHeaderView;
-
-    invoke-virtual {v7}, Lapp/patches/ui/ProgressiveBlurHeaderView;->onScrollChanged()V
-
-    goto :goto_blur_done
-
-    :cond_blur_inv
-    invoke-virtual {v4}, Landroid/view/View;->invalidate()V
-
-    :goto_blur_done
     invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v7
@@ -6292,18 +7298,18 @@
 
     invoke-virtual {v11}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->f()Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;
 
-    move-result-object v12
+    move-result-object v13
 
-    if-eqz v12, :cond_10
+    if-eqz v13, :cond_10
 
-    const/4 v12, 0x0
+    const/4 v13, 0x0
 
-    invoke-virtual {v11, v12}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->o(Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;)V
+    invoke-virtual {v11, v13}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->o(Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;)V
 
     invoke-virtual {v6, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_10
-    const/16 v7, 0xa
+    const/16 v7, 0x30
 
     invoke-static {v1, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
@@ -6314,17 +7320,41 @@
     goto :goto_1
 
     :cond_11
-    invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
+    instance-of v7, v3, Lcom/google/android/material/appbar/AppBarLayout;
 
-    move-result v7
+    if-eqz v7, :cond_miku_ab_beh_done
 
-    const/16 v11, 0x8
+    invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    if-eq v7, v11, :cond_12
+    move-result-object v7
 
-    invoke-virtual {v4, v11}, Landroid/view/View;->setVisibility(I)V
+    instance-of v11, v7, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;
 
-    :cond_12
+    if-eqz v11, :cond_miku_ab_beh_done
+
+    move-object v11, v7
+
+    check-cast v11, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;
+
+    invoke-virtual {v11}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->f()Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;
+
+    move-result-object v13
+
+    instance-of v13, v13, Lapp/patches/ui/DownloadsAppBarBehavior;
+
+    if-nez v13, :cond_miku_ab_beh_done
+
+    new-instance v13, Lapp/patches/ui/DownloadsAppBarBehavior;
+
+    invoke-direct {v13}, Lapp/patches/ui/DownloadsAppBarBehavior;-><init>()V
+
+    invoke-virtual {v11, v13}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->o(Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;)V
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_miku_ab_beh_done
+    invoke-static {v0, v2, v12, v9, v10}, Lapp/patches/ui/DownloadsUiHelper;->syncDownloadingContainerBounds(Landroid/view/View;Landroid/view/ViewGroup;Landroid/view/View;ZI)V
+
     invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v7
@@ -6339,26 +7369,44 @@
 
     invoke-virtual {v11}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->f()Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;
 
-    move-result-object v12
+    move-result-object v13
 
-    instance-of v12, v12, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
+    const/16 v5, 0x1c
 
-    if-nez v12, :cond_13
+    invoke-static {v1, v5}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
-    new-instance v12, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
+    move-result v5
 
-    invoke-direct {v12}, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;-><init>()V
+    add-int/2addr v5, v10
 
-    invoke-virtual {v11, v12}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->o(Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;)V
+    instance-of v2, v13, Lapp/patches/ui/FullBleedScrollingBehavior;
+
+    if-eqz v2, :cond_miku_new_fb_beh
+
+    check-cast v13, Lapp/patches/ui/FullBleedScrollingBehavior;
+
+    invoke-virtual {v13, v5}, Lapp/patches/ui/FullBleedScrollingBehavior;->setOverlayPx(I)V
+
+    goto :goto_miku_fb_ok
+
+    :cond_miku_new_fb_beh
+    new-instance v13, Lapp/patches/ui/FullBleedScrollingBehavior;
+
+    invoke-direct {v13, v5}, Lapp/patches/ui/FullBleedScrollingBehavior;-><init>(I)V
+
+    invoke-virtual {v11, v13}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$f;->o(Landroidx/coordinatorlayout/widget/CoordinatorLayout$c;)V
 
     invoke-virtual {v6, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
+    :goto_miku_fb_ok
     :cond_13
-    const/4 v7, 0x2
+    const/16 v7, 0x30
 
     invoke-static {v1, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
 
     move-result v11
+
+    add-int/2addr v11, v10
 
     :goto_1
     const-string v7, "miku_dl_rv_target"
@@ -6367,6 +7415,22 @@
 
     move-result-object v0
 
+    if-eqz v9, :cond_16
+
+    const/16 v7, 0xc
+
+    goto :goto_2
+
+    :cond_16
+    const/16 v7, 0x4a
+
+    :goto_2
+    invoke-static {v1, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v12
+
+    invoke-static {v6, v11, v12}, Lapp/patches/ui/DownloadsUiHelper;->syncEmptyViewportPadding(Landroid/view/View;II)V
+
     if-nez v0, :cond_14
 
     return-void
@@ -6374,33 +7438,78 @@
     :cond_14
     invoke-static {v0}, Lapp/patches/ui/DownloadsUiHelper;->disableRecyclerWobble(Landroid/view/View;)V
 
-    invoke-virtual {v0, v5}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+    instance-of v1, v0, Landroidx/recyclerview/widget/RecyclerView;
 
-    move-result-object v7
+    if-eqz v1, :cond_miku_rv_unclip_done
 
-    if-nez v7, :cond_15
+    move-object v1, v0
 
-    invoke-static {v0, v4}, Lapp/patches/ui/DownloadsUiHelper;->attachBlurInvalidator(Landroid/view/View;Landroid/view/View;)V
+    check-cast v1, Landroidx/recyclerview/widget/RecyclerView;
 
-    sget-object v7, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    const/4 v2, 0x1
 
-    invoke-virtual {v0, v5, v7}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+    invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->setHasFixedSize(Z)V
 
-    :cond_15
-    if-eqz v9, :cond_16
+    const/16 v2, 0xc
 
-    const/16 v7, 0x1c
+    invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->setItemViewCacheSize(I)V
 
-    goto :goto_2
+    const/4 v2, 0x0
 
-    :cond_16
-    const/16 v7, 0x60
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    :goto_2
-    invoke-static {v1, v7}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    move-result v12
+    invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
+    move-result-object v5
+
+    instance-of v7, v5, Landroid/view/ViewGroup;
+
+    if-eqz v7, :cond_miku_p1_done
+
+    move-object v7, v5
+
+    check-cast v7, Landroid/view/ViewGroup;
+
+    invoke-virtual {v7, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    invoke-virtual {v7, v2}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    invoke-interface {v5}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v5
+
+    instance-of v7, v5, Landroid/view/ViewGroup;
+
+    if-eqz v7, :cond_miku_p1_done
+
+    check-cast v5, Landroid/view/ViewGroup;
+
+    invoke-virtual {v5, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    invoke-virtual {v5, v2}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    :cond_miku_p1_done
+    instance-of v5, v3, Lcom/google/android/material/appbar/AppBarLayout;
+
+    if-eqz v5, :cond_miku_no_ab_diag
+
+    check-cast v3, Lcom/google/android/material/appbar/AppBarLayout;
+
+    goto :goto_miku_ab_diag
+
+    :cond_miku_no_ab_diag
+    const/4 v3, 0x0
+
+    :goto_miku_ab_diag
+    const/4 v2, 0x1
+
+    const/4 v5, 0x0
+
+    invoke-static {v1, v2, v3, v5, v5}, Lapp/patches/ui/DownloadsPerfHelper;->attachFlingDiagnostics(Landroidx/recyclerview/widget/RecyclerView;ZLcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;Landroid/view/View;)V
+
+    :cond_miku_rv_unclip_done
     invoke-virtual {v0}, Landroid/view/View;->getPaddingTop()I
 
     move-result v7
@@ -6414,26 +7523,991 @@
     if-eq v7, v12, :cond_18
 
     :cond_17
-    const/4 v7, -0x1
-
-    invoke-virtual {v0, v7}, Landroid/view/View;->canScrollVertically(I)Z
-
-    move-result v7
-
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v11, v1, v12}, Landroid/view/View;->setPadding(IIII)V
 
-    if-nez v7, :cond_18
-
-    instance-of v2, v0, Landroidx/recyclerview/widget/RecyclerView;
-
-    if-eqz v2, :cond_18
-
-    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
-
-    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->scrollToPosition(I)V
-
     :cond_18
+    return-void
+.end method
+
+.method private static setupStickyHeaderOverlay(Landroid/view/View;Landroid/content/Context;Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/View;)V
+    .locals 12
+
+    if-eqz p0, :cond_ret
+
+    if-eqz p1, :cond_ret
+
+    if-eqz p3, :cond_ret
+
+    if-nez p4, :cond_have_args
+
+    :cond_ret
+    return-void
+
+    :cond_have_args
+    const-string v0, "miku_dl_sticky_host"
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_have_host
+
+    return-void
+
+    :cond_have_host
+    const-string v1, "miku_dl_sticky_box"
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v1
+
+    const-string v2, "miku_dl_sticky_downloading"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v6
+
+    const-string v2, "miku_dl_sticky_downloads"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v7
+
+    const-string v2, "miku_dl_sticky_manage"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v8
+
+    if-eqz v6, :cond_ret
+
+    if-nez v7, :cond_have_rows
+
+    return-void
+
+    :cond_have_rows
+    const/4 v2, 0x0
+
+    invoke-static {v2, p1}, Lapp/patches/ui/DownloadsUiHelper;->resolveFragmentActivity(Ljava/lang/Object;Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lapp/patches/ui/DownloadsUiHelper;->isDownloadPanelActivity(Landroid/app/Activity;)Z
+
+    move-result v2
+
+    if-eqz v1, :cond_box_pad_done
+
+    if-eqz v2, :cond_panel_false
+
+    const/16 v3, 0x3a
+
+    invoke-static {p1, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    goto :goto_got_box_pad
+
+    :cond_panel_false
+    const/16 v3, 0x10
+
+    invoke-static {p1, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    :goto_got_box_pad
+    invoke-virtual {p3}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v4
+
+    const/16 v5, 0x10
+
+    invoke-static {p1, v5}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v5
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v10
+
+    if-ne v10, v3, :cond_set_box_pad
+
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v10
+
+    if-ne v10, v4, :cond_set_box_pad
+
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v10
+
+    if-eq v10, v9, :cond_box_pad_done
+
+    :cond_set_box_pad
+    invoke-virtual {v1, v3, v4, v5, v9}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_box_pad_done
+    if-eqz v8, :cond_manage_click_done
+
+    const v1, 0x5f4d4c42
+
+    invoke-virtual {v8, v1}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    if-nez v3, :cond_manage_click_done
+
+    new-instance v3, Lapp/patches/ui/DownloadsUiHelper$15;
+
+    invoke-direct {v3, p0}, Lapp/patches/ui/DownloadsUiHelper$15;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {v8, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v8, v1, v3}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    :cond_manage_click_done
+    instance-of v1, p3, Lcom/google/android/material/appbar/AppBarLayout;
+
+    if-eqz v1, :cond_ret
+
+    move-object v3, p3
+
+    check-cast v3, Lcom/google/android/material/appbar/AppBarLayout;
+
+    const v1, 0x5f4d4c41
+
+    invoke-virtual {v3, v1}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    instance-of v5, v4, Lapp/patches/ui/DownloadsUiHelper$14;
+
+    if-nez v5, :cond_have_listener
+
+    const/4 v4, 0x0
+
+    const-string v5, "flDownloadingContainer"
+
+    const-string v9, "id"
+
+    invoke-static {p1, v5, v9}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v5
+
+    if-eqz v5, :cond_got_fl
+
+    invoke-virtual {p0, v5}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v4
+
+    :cond_got_fl
+    const/16 v2, 0x2c
+
+    invoke-static {p1, v2}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v9
+
+    const/16 v2, 0x8
+
+    invoke-static {p1, v2}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result p1
+
+    int-to-float v10, p1
+
+    new-instance v11, Lapp/patches/ui/DownloadsUiHelper$14;
+
+    move-object v2, v11
+
+    move-object/from16 v5, p4
+
+    invoke-direct/range {v2 .. v10}, Lapp/patches/ui/DownloadsUiHelper$14;-><init>(Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;IF)V
+
+    invoke-virtual {v3, v11}, Lcom/google/android/material/appbar/AppBarLayout;->addOnOffsetChangedListener(Lcom/google/android/material/appbar/AppBarLayout$g;)V
+
+    invoke-virtual {v3, v1, v11}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    move-object v4, v11
+
+    :cond_have_listener
+    check-cast v4, Lapp/patches/ui/DownloadsUiHelper$14;
+
+    invoke-virtual {v4}, Lapp/patches/ui/DownloadsUiHelper$14;->sync()V
+
+    return-void
+.end method
+
+.method public static syncStickyHeaderBg(Landroid/view/View;Landroid/content/Context;)V
+    .locals 7
+
+    if-eqz p0, :cond_ret
+
+    if-nez p1, :cond_have_args
+
+    :cond_ret
+    return-void
+
+    :cond_have_args
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->findFileManagerScope(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_have_scope
+
+    move-object v0, p0
+
+    :cond_have_scope
+    const-string v1, "miku_dl_sticky_host"
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-nez v1, :cond_have_host
+
+    return-void
+
+    :cond_have_host
+    const-string v2, "24"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_use_solid_bg
+
+    const-string v2, "miku_dl_sticky_box"
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_clear_feather
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :cond_clear_feather
+    const-string v2, "miku_dl_sticky_feather"
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_blur_bg_done
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_blur_bg_done
+    return-void
+
+    :cond_use_solid_bg
+    move-object v0, v1
+
+    invoke-static {p1}, Lapp/patches/ui/DownloadsUiHelper;->resolveCanvasBg(Landroid/content/Context;)I
+
+    move-result p1
+
+    const v1, 0x5f4d4c40
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_apply_bg
+
+    return-void
+
+    :cond_apply_bg
+    const-string v2, "miku_dl_sticky_box"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_feather
+
+    invoke-virtual {v2, p1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :cond_feather
+    const-string v2, "miku_dl_sticky_feather"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_save_tag
+
+    const v4, 0xffffff
+
+    and-int/2addr v4, p1
+
+    const/4 v5, 0x2
+
+    new-array v5, v5, [I
+
+    const/4 v6, 0x0
+
+    aput p1, v5, v6
+
+    const/4 p1, 0x1
+
+    aput v4, v5, p1
+
+    new-instance p1, Landroid/graphics/drawable/GradientDrawable;
+
+    sget-object v4, Landroid/graphics/drawable/GradientDrawable$Orientation;->TOP_BOTTOM:Landroid/graphics/drawable/GradientDrawable$Orientation;
+
+    invoke-direct {p1, v4, v5}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
+
+    invoke-virtual {v2, p1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_save_tag
+    invoke-virtual {v0, v1, v3}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    return-void
+.end method
+
+.method private static syncStickyAvailText(Landroid/view/View;Ljava/lang/CharSequence;)V
+    .locals 2
+
+    if-eqz p0, :cond_ret
+
+    if-nez p1, :cond_have_args
+
+    :cond_ret
+    return-void
+
+    :cond_have_args
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->findFileManagerScope(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_have_scope
+
+    move-object v0, p0
+
+    :cond_have_scope
+    const-string p0, "miku_dl_sticky_avail"
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object p0
+
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    if-eqz v0, :cond_ret
+
+    check-cast p0, Landroid/widget/TextView;
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_set
+
+    invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_ret
+
+    :cond_set
+    invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    return-void
+.end method
+
+.method private static syncStickyFromInlineView(Landroid/view/View;)V
+    .locals 6
+
+    if-nez p0, :cond_have_view
+
+    return-void
+
+    :cond_have_view
+    invoke-static {p0}, Lapp/patches/ui/DownloadsUiHelper;->findFileManagerScope(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_have_scope
+
+    return-void
+
+    :cond_have_scope
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    if-nez v1, :cond_have_ctx
+
+    return-void
+
+    :cond_have_ctx
+    const-string v2, "miku_dl_sticky_host"
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-nez v2, :cond_have_host
+
+    return-void
+
+    :cond_have_host
+    const-string v3, "miku_dl_count_badge"
+
+    invoke-virtual {v0, v3}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v3
+
+    const-string v4, "miku_dl_sticky_badge"
+
+    invoke-virtual {v2, v4}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v4
+
+    instance-of v5, v3, Landroid/widget/TextView;
+
+    if-eqz v5, :cond_skip_badge
+
+    instance-of v5, v4, Landroid/widget/TextView;
+
+    if-eqz v5, :cond_skip_badge
+
+    check-cast v3, Landroid/widget/TextView;
+
+    check-cast v4, Landroid/widget/TextView;
+
+    invoke-virtual {v3}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v3}, Landroid/view/View;->getVisibility()I
+
+    move-result v3
+
+    invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_skip_badge
+    const-string v3, "tv_available_size"
+
+    const-string v4, "id"
+
+    invoke-static {v1, v3, v4}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :cond_skip_avail
+
+    invoke-virtual {v0, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/widget/TextView;
+
+    if-eqz v4, :cond_skip_avail
+
+    check-cast v3, Landroid/widget/TextView;
+
+    invoke-virtual {v3}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_skip_avail
+
+    invoke-interface {v3}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    if-lez v4, :cond_skip_avail
+
+    invoke-static {v0, v3}, Lapp/patches/ui/DownloadsUiHelper;->syncStickyAvailText(Landroid/view/View;Ljava/lang/CharSequence;)V
+
+    :cond_skip_avail
+    invoke-static {}, Lapp/patches/ui/DownloadsUiHelper;->isHindi()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_skip_hindi
+
+    const-string v3, "miku_dl_sticky_dls_title"
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/widget/TextView;
+
+    if-eqz v4, :cond_skip_hindi
+
+    check-cast v3, Landroid/widget/TextView;
+
+    const-string v4, "\u0921\u093e\u0909\u0928\u0932\u094b\u0921"
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_skip_hindi
+    const-string v3, "cl_root"
+
+    const-string v4, "id"
+
+    invoke-static {v1, v3, v4}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_done
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/view/ViewGroup;
+
+    if-eqz v1, :cond_done
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-static {v0}, Lapp/patches/ui/DownloadsUiHelper;->findAppBarInGroup(Landroid/view/ViewGroup;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_done
+
+    const v1, 0x5f4d4c41
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lapp/patches/ui/DownloadsUiHelper$14;
+
+    if-eqz v1, :cond_done
+
+    check-cast v0, Lapp/patches/ui/DownloadsUiHelper$14;
+
+    invoke-virtual {v0}, Lapp/patches/ui/DownloadsUiHelper$14;->sync()V
+
+    :cond_done
+    return-void
+.end method
+
+.method public static getNavBarBottomPx(Landroid/view/View;Landroid/content/Context;)I
+    .locals 3
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :cond_0
+
+    if-eqz p0, :cond_0
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    iget p0, p0, Landroid/graphics/Insets;->bottom:I
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-ltz p0, :cond_0
+
+    return p0
+
+    :catchall_0
+    :cond_0
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    const-string v0, "dimen"
+
+    const-string v1, "android"
+
+    const-string v2, "navigation_bar_height"
+
+    invoke-virtual {p0, v2, v0, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    if-lez v0, :cond_1
+
+    invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result p0
+
+    return p0
+
+    :cond_1
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method private static syncDownloadingContainerBounds(Landroid/view/View;Landroid/view/ViewGroup;Landroid/view/View;ZI)V
+    .locals 6
+
+    if-eqz p0, :cond_a
+
+    if-eqz p1, :cond_a
+
+    if-nez p2, :cond_0
+
+    goto/16 :goto_4
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getHeight()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getWidth()I
+
+    move-result v2
+
+    if-lez v1, :cond_a
+
+    if-gtz v2, :cond_2
+
+    goto/16 :goto_4
+
+    :cond_2
+    sub-int/2addr v1, p4
+
+    const/16 v3, 0x78
+
+    invoke-static {v0, v3}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    if-gt v1, v3, :cond_4
+
+    return-void
+
+    :cond_4
+    const-string v3, "recycler_view"
+
+    const-string v5, "id"
+
+    invoke-static {v0, v3, v5}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v3
+
+    if-eqz v3, :cond_7
+
+    invoke-virtual {p2, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v5, v3, Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v5, :cond_7
+
+    check-cast v3, Landroidx/recyclerview/widget/RecyclerView;
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v3, v5}, Landroidx/recyclerview/widget/RecyclerView;->setHasFixedSize(Z)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v3, v5}, Landroidx/recyclerview/widget/RecyclerView;->setNestedScrollingEnabled(Z)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->setClipChildren(Z)V
+
+    invoke-static {v3}, Lapp/patches/ui/DownloadsUiHelper;->disableRecyclerWobble(Landroid/view/View;)V
+
+    invoke-static {v3, v4, v4, v4, v4}, Lapp/patches/ui/DownloadsPerfHelper;->attachFlingDiagnostics(Landroidx/recyclerview/widget/RecyclerView;ZLcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;Landroid/view/View;)V
+
+    const/16 p4, 0x30
+
+    invoke-static {v0, p4}, Lapp/patches/ui/DownloadsUiHelper;->dp(Landroid/content/Context;I)I
+
+    move-result p4
+
+    const/4 p1, 0x0
+
+    invoke-virtual {v3}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v5
+
+    if-ne v5, p1, :cond_set_dl_pad
+
+    invoke-virtual {v3}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v5
+
+    if-eq v5, p4, :cond_7
+
+    :cond_set_dl_pad
+    invoke-virtual {v3}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v5
+
+    invoke-virtual {v3}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v4
+
+    invoke-virtual {v3, v5, p4, v4, p1}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_7
+    const/4 v1, -0x2
+    invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_a
+
+    iget p1, p0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq p1, v1, :cond_a
+
+    iput v1, p0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {p2, p0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_a
+    :goto_4
+    return-void
+.end method
+
+.method private static syncEmptyViewportPadding(Landroid/view/View;II)V
+    .locals 4
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    const-string v1, "sv_empty_root"
+
+    const-string v2, "id"
+
+    invoke-static {v0, v1, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    const-string v3, "fl_empty_root"
+
+    invoke-static {v0, v3, v2}, Lapp/patches/ui/DownloadsUiHelper;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-static {p0, v1, v0, p1, p2}, Lapp/patches/ui/DownloadsUiHelper;->applyEmptyViewportPaddingRec(Landroid/view/View;IIII)V
+
+    return-void
+.end method
+
+.method private static applyEmptyViewportPaddingRec(Landroid/view/View;IIII)V
+    .locals 5
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+
+    move-result v0
+
+    if-ne v0, p1, :cond_2
+
+    instance-of v0, p0, Landroidx/core/widget/NestedScrollView;
+
+    if-eqz v0, :cond_2
+
+    move-object v0, p0
+
+    check-cast v0, Landroidx/core/widget/NestedScrollView;
+
+    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->isFillViewport()Z
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-nez v1, :cond_1
+
+    invoke-virtual {v0, v2}, Landroidx/core/widget/NestedScrollView;->setFillViewport(Z)V
+
+    :cond_1
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v1
+
+    if-ne v1, p3, :cond_3
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v1
+
+    if-eq v1, p4, :cond_2
+
+    goto :goto_0
+
+    :cond_3
+    :goto_0
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v1
+
+    invoke-virtual {v0}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, p3, v2, p4}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_2
+    if-eqz p2, :cond_5
+
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+
+    move-result v0
+
+    if-ne v0, p2, :cond_5
+
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    if-eqz v1, :cond_5
+
+    move-object v1, v0
+
+    check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    iget v2, v1, Landroid/widget/LinearLayout$LayoutParams;->width:I
+
+    const/4 v3, -0x1
+
+    const/4 v4, -0x2
+
+    if-ne v2, v3, :cond_4
+
+    iget v2, v1, Landroid/widget/LinearLayout$LayoutParams;->height:I
+
+    if-ne v2, v4, :cond_4
+
+    iget v2, v1, Landroid/widget/LinearLayout$LayoutParams;->weight:F
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    cmpl-float v2, v2, v3
+
+    if-eqz v2, :cond_5
+
+    :cond_4
+    const/4 v2, -0x1
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->width:I
+
+    iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->height:I
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->weight:F
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_5
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_6
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    :goto_1
+    if-ge v1, v0, :cond_6
+
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-static {v2, p1, p2, p3, p4}, Lapp/patches/ui/DownloadsUiHelper;->applyEmptyViewportPaddingRec(Landroid/view/View;IIII)V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1
+
+    :cond_6
     return-void
 .end method

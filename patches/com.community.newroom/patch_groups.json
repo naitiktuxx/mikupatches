@@ -1404,6 +1404,7 @@
       "smali_classes2/app/patches/ui/OledModeHelper-IA.smali": "Java synthetic nestmate helper for OledModeHelper",
       "smali_classes2/app/patches/ui/OledModeHelper$1.smali": "Main-thread runnable refreshing all active activities on OLED toggle",
       "smali_classes2/app/patches/ui/OledModeHelper$2.smali": "Activity DecorView OnGlobalLayoutListener keeping dynamically added views OLED black",
+      "smali_classes2/app/patches/ui/OledModeHelper$3.smali": "Activity WindowInsets listener maintaining pure OLED navigation bar scrim and bottom inset clearance on API 30+",
       "smali_classes2/app/patches/ui/OledModeHelper$LifecycleCallbacks.smali": "Application ActivityLifecycleCallbacks attaching live OLED theming",
       "smali_classes2/app/patches/ui/OledModeHelper$FragmentCallbacks.smali": "FragmentLifecycleCallbacks theming Fragments and DialogFragment windows",
       "smali_classes2/app/patches/ui/OledModeHelper$FragmentCallbacks$1.smali": "Dialog DecorView OnGlobalLayoutListener for live OLED updates"
@@ -1473,7 +1474,12 @@
       "res/layout/item_download_res_path_sdcard.xml": "Selectable frosted glass SD card destination card for Save-to bottom sheet",
       "res/layout/dialog_download_res_path_save_allow_access.xml": "Redesigned OLED storage permission prompt inside Save-to sheet with crimson CTA pill",
       "smali_classes8/app/patches/ui/DialogRedesignHelper.smali": "Shared runtime helper styling active language selection checkmarks, action icons, edge-to-edge OLED sheet chrome, and spring press-bounce",
-      "smali_classes8/app/patches/ui/DialogRedesignHelper$1.smali": "Touch listener applying scale-down and spring overshoot press-bounce to dialog pills and sheet rows"
+      "smali_classes8/app/patches/ui/DialogRedesignHelper$1.smali": "Touch listener applying scale-down and spring overshoot press-bounce to dialog pills and sheet rows",
+      "smali_classes8/app/patches/ui/DialogRedesignHelper$2.smali": "WindowInsets listener extending bottom-sheet surface padding smoothly behind the gesture navigation bar",
+      "smali_classes8/app/patches/ui/DialogRedesignHelper$3.smali": "Outside-backdrop dismiss listener for full-height bottom-sheet dialogs without BottomSheetDialog coordinator",
+      "smali_classes8/app/patches/ui/DialogRedesignHelper$4.smali": "Container WindowInsets listener clearing fitsSystemWindows bottom padding so bottom sheets extend behind navigation bars",
+      "smali_classes8/app/patches/ui/DialogRedesignHelper$5.smali": "WindowInsets listener applying navigation bar bottom padding and height to floating download action bar",
+      "smali_classes8/app/patches/ui/DialogRedesignHelper$6.smali": "Attach-state listener requesting initial WindowInsets on floating download action bar"
     },
     "hooks": [
       "patch_dialogs_redesign.py"
@@ -1773,7 +1779,28 @@
       "smali_classes8/app/patches/ui/DownloadsUiHelper$11.smali": "Standalone button spring press-bounce touch listener",
       "smali_classes8/app/patches/ui/DownloadsUiHelper$12.smali": "Header back button press feedback listener",
       "smali_classes8/app/patches/ui/DownloadsUiHelper$13.smali": "Play circle click bridge forwarding to card itemView",
-      "smali_classes8/app/patches/ui/DownloadsUiHelper$BackChevronView.smali": "Crisp custom vector back chevron matching Settings and Watchlist headers"
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$14.smali": "AppBarLayout offset observer driving non-overlapping two-phase sticky Downloading/Downloads header morph",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$15.smali": "Sticky Manage button click bridge forwarding to Downloading Manage control",
+      "smali_classes8/app/patches/ui/DownloadsUiHelper$BackChevronView.smali": "Crisp custom vector back chevron matching Settings and Watchlist headers",
+      "smali_classes8/app/patches/ui/FullBleedScrollingBehavior.smali": "CoordinatorLayout behavior keeping ViewPager2 full-bleed behind the progressive blur header",
+      "smali_classes8/app/patches/ui/DownloadsAppBarBehavior.smali": "AppBarLayout behavior with fling continuation handoff and layout-jump diagnostics",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper.smali": "Background metadata precomputation, cached cover loading, and bind/fling diagnostic logging",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$ItemMeta.smali": "Precomputed downloaded item metadata holder",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$ViewRefs.smali": "ViewHolder view and text cache preventing redundant findViewById and relayouts",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$PrecomputeRunnable.smali": "Background precomputation runnable for Downloads metadata",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$SubmitRunnable.smali": "Main-thread list submission runnable after metadata precomputation",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$AssetRunnable.smali": "Off-thread asset bitmap decoder for built-in cover fallback",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$AssetUiRunnable.smali": "Main-thread ImageView binder for cached asset cover bitmaps",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$RvDiagListener.smali": "RecyclerView scroll state tracker and fling diagnostic logger",
+      "smali_classes8/app/patches/ui/DownloadsPerfHelper$AppBarDiagListener.smali": "AppBarLayout offset tracker and smooth fling handoff listener",
+      "smali_classes8/app/patches/ui/InlineDownloadsProvider.smali": "Adapter item provider for the inline Downloads section header inside the unified RecyclerView",
+      "smali_classes8/app/patches/ui/DownloadsUnifiedHelper.smali": "Unifies Downloading tasks, inline Downloads header, and Downloaded library into one RecyclerView with 1:1 finger-tracked morph and dock-clamped bounds",
+      "smali_classes8/app/patches/ui/DownloadsUnifiedHelper$DownloadObserver.smali": "Observes DownloadViewModel.Q() inside DownloadedListFragment for live unified list updates",
+      "smali_classes8/app/patches/ui/DownloadsUnifiedHelper$CommitRunnable.smali": "Triggers post-diff scroll bounds clamping and sticky morph sync after list commits",
+      "smali_classes8/app/patches/ui/DownloadsUnifiedHelper$ClampRunnable.smali": "Clamps scroll offset back into valid bounds when the list shrinks while scrolled",
+      "smali_classes8/app/patches/ui/DownloadsUnifiedHelper$BoundsListener.smali": "Updates RecyclerView top/bottom dock clearance when layout bounds or dock size change outside scroll",
+      "smali_classes8/app/patches/ui/DownloadsUnifiedHelper$ScrollMorphListener.smali": "Observes RecyclerView scroll position purely to drive sticky header alpha and translationY",
+      "res/layout/miku_inline_downloads_header.xml": "Inline Downloads section header item layout for unified Downloads RecyclerView"
     },
     "hooks": [
       "patch_downloads_redesign.py"
@@ -1791,6 +1818,16 @@
       "patch_battery_saver_and_haptics.py"
     ],
     "desc": "Adds ordered Battery Saver and Haptics toggles in Settings directly under OLED Mode. Battery Saver disables all header/dock/card blur and heavy UI effects while automatically graying out Haptics; Haptics delivers crisp mechanical tak-tak feedback across the Dock, Home tabs/search/All buttons, Watchlist, History, Downloads, Me, and Settings while strictly excluding video player controls."
+  },
+  {
+    "id": "downloader_parallel_and_speed",
+    "name": "Parallel Video Downloads & Full Speed",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "patch_downloader_performance.py"
+    ],
+    "desc": "Removes the artificial 0.3x download speed limit and sleep throttling, raises OkHttp CDN host concurrency and DownloadExecutor thread pool size, and enables 3 simultaneous video downloads instead of 1-at-a-time."
   },
   {
     "id": "harden_security_hygiene",

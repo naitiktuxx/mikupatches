@@ -6,6 +6,14 @@
             <corners android:radius="999.0dp" />
         </shape>
     </item>
+    <item android:id="@android:id/secondaryProgress">
+        <clip>
+            <shape>
+                <solid android:color="#ffff453a" />
+                <corners android:radius="999.0dp" />
+            </shape>
+        </clip>
+    </item>
     <item android:id="@android:id/progress">
         <clip>
             <shape>

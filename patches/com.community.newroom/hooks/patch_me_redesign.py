@@ -144,6 +144,21 @@ def _transform_history_provider(text: str) -> Optional[str]:
     body = m.group(3)
 
     save_holder_anchor = "    :cond_1\n    iget-object v3, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;"
+    setup_rv_anchor = (
+        "    new-instance v1, Landroidx/recyclerview/widget/LinearLayoutManager;\n\n"
+        "    invoke-virtual {p0}, Lcom/chad/library/adapter/base/provider/BaseItemProvider;->k()Landroid/content/Context;\n\n"
+        "    move-result-object v3\n\n"
+        "    const/4 v4, 0x0\n\n"
+        "    invoke-direct {v1, v3, v4, v4}, Landroidx/recyclerview/widget/LinearLayoutManager;-><init>(Landroid/content/Context;IZ)V\n\n"
+        "    invoke-virtual {p2, v1}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$m;)V\n\n"
+        "    invoke-direct {p0}, Lcom/transsion/usercenter/me/adapter/HistoryMineItemProvider;->E()Lcom/transsion/usercenter/me/adapter/p;\n\n"
+        "    move-result-object v1\n\n"
+        "    invoke-virtual {p2, v1}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V"
+    )
+    save_list_anchor_full = (
+        "    check-cast v3, Ljava/util/Collection;\n\n"
+        "    invoke-virtual {v1, v3}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V"
+    )
     save_list_anchor = "    invoke-virtual {v1, v3}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V"
     end_anchor = "    :cond_6\n    return-void"
 
@@ -156,11 +171,28 @@ def _transform_history_provider(text: str) -> Optional[str]:
         "    :cond_1\n    move-object v10, p1\n\n    iget-object v3, p1, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;",
         1,
     )
-    patched_body = patched_body.replace(
-        save_list_anchor,
-        save_list_anchor + "\n\n    move-object v9, v3",
-        1,
+    if setup_rv_anchor in patched_body:
+        patched_body = patched_body.replace(
+            setup_rv_anchor,
+            "    const/4 v4, 0x0\n\n"
+            "    invoke-virtual {p0}, Lcom/chad/library/adapter/base/provider/BaseItemProvider;->k()Landroid/content/Context;\n\n"
+            "    move-result-object v3\n\n"
+            "    invoke-direct {p0}, Lcom/transsion/usercenter/me/adapter/HistoryMineItemProvider;->E()Lcom/transsion/usercenter/me/adapter/p;\n\n"
+            "    move-result-object v1\n\n"
+            "    invoke-static {p2, v3, v1}, Lapp/patches/ui/MeUiHelper;->ensureHistoryRecyclerSetup(Landroidx/recyclerview/widget/RecyclerView;Landroid/content/Context;Landroidx/recyclerview/widget/RecyclerView$Adapter;)V",
+            1,
+        )
+    dedupe_replace = (
+        "    check-cast v3, Ljava/util/List;\n\n"
+        "    invoke-static {v3}, Lapp/patches/ui/MeUiHelper;->dedupeContinueWatchingList(Ljava/util/List;)Ljava/util/List;\n\n"
+        "    move-result-object v3\n\n"
+        "    invoke-static {v1, v3}, Lapp/patches/ui/MeUiHelper;->submitHistoryAdapterIfChanged(Lcom/chad/library/adapter/base/BaseQuickAdapter;Ljava/util/List;)V\n\n"
+        "    move-object v9, v3"
     )
+    if save_list_anchor_full in patched_body:
+        patched_body = patched_body.replace(save_list_anchor_full, dedupe_replace, 1)
+    else:
+        patched_body = patched_body.replace(save_list_anchor, dedupe_replace, 1)
     inject_end = (
         "    :cond_6\n"
         "    iget-object v0, v10, Landroidx/recyclerview/widget/RecyclerView$b0;->itemView:Landroid/view/View;\n\n"
@@ -180,7 +212,13 @@ def _transform_history_provider(text: str) -> Optional[str]:
     patched_body = patched_body.replace(end_anchor, inject_end, 1)
 
     new_method = m.group(1) + new_locals + patched_body
-    return text[: m.start()] + new_method + text[m.end() :]
+    updated = text[: m.start()] + new_method + text[m.end() :]
+    updated = re.sub(
+        r"    invoke-static \{v0, v[12], v[12], v3\}, Lcom/transsnet/downloader/adapter/DownloadedHolderKt;->a\(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;\)V\n+",
+        "",
+        updated,
+    )
+    return updated
 
 
 def _transform_history_card_adapter(text: str) -> Optional[str]:
@@ -216,7 +254,13 @@ def _transform_history_card_adapter(text: str) -> Optional[str]:
     )
     patched_body = body.replace(end_anchor, inject_end, 1)
     new_method = m.group(1) + new_locals + patched_body
-    return text[: m.start()] + new_method + text[m.end() :]
+    updated = text[: m.start()] + new_method + text[m.end() :]
+    updated = re.sub(
+        r"    invoke-static \{v0, v[12], v[12], v3\}, Lcom/transsnet/downloader/adapter/DownloadedHolderKt;->a\(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;\)V\n+",
+        "",
+        updated,
+    )
+    return updated
 
 
 def _transform_icon_item_provider(text: str) -> Optional[str]:
@@ -256,7 +300,13 @@ def _transform_icon_item_provider(text: str) -> Optional[str]:
     patched_body = patched_body.replace(end_anchor, inject_end, 1)
 
     new_method = m.group(1) + new_locals + patched_body
-    return text[: m.start()] + new_method + text[m.end() :]
+    updated = text[: m.start()] + new_method + text[m.end() :]
+    updated = re.sub(
+        r"    invoke-static \{v0, v[12], v[12], v3\}, Lcom/transsnet/downloader/adapter/DownloadedHolderKt;->a\(Landroid/content/Context;Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;\)V\n+",
+        "",
+        updated,
+    )
+    return updated
 
 
 def _transform_me_viewmodel(text: str) -> Optional[str]:

@@ -2705,6 +2705,13 @@ def _patch_download_ui_redesign(root: Path, verbose: bool = False) -> int:
                 r"\g<1>iget v2, v1, Landroid/view/WindowManager$LayoutParams;->flags:I\n\n    or-int/lit8 v2, v2, 0x20\n\n    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->flags:I\n\n    \g<2>\n    const/4 v1, 0x0\n\n    invoke-virtual {p1, v1}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V",
                 label="DownloadReDetectorMainDialog keep open and pass through video player taps",
             )
+        if "applySheetWindowChrome" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method public onCreateDialog\(Landroid/os/Bundle;\)Landroid/app/Dialog;[\s\S]*?invoke-virtual \{v0, v1\}, Landroid/view/Window;->setAttributes\(Landroid/view/WindowManager\$LayoutParams;\)V\s+)(\s*:cond_2)",
+                r"\g<1>\n    invoke-static {v0}, Lapp/patches/ui/DialogRedesignHelper;->applySheetWindowChrome(Landroid/view/Window;)V\n\g<2>",
+                label="DownloadReDetectorMainDialog apply sheet window chrome",
+            )
         if ":cond_overlay_check" not in s and "invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->t0()V" in s:
             s = _sub_regex(
                 s,

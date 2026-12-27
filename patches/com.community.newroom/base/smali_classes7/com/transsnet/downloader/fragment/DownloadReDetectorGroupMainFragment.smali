@@ -5387,6 +5387,19 @@
 
     check-cast v0, Lpy/a0;
 
+    if-eqz v0, :cond_bottom_insets
+
+    iget-object v0, v0, Lpy/a0;->x:Landroid/widget/LinearLayout;
+
+    invoke-static {v0}, Lapp/patches/ui/DialogRedesignHelper;->applyBottomBarInsets(Landroid/view/View;)V
+
+    :cond_bottom_insets
+    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
+
+    move-result-object v0
+
+    check-cast v0, Lpy/a0;
+
     if-eqz v0, :cond_2
 
     iget-object v0, v0, Lpy/a0;->k:Landroid/widget/ImageView;

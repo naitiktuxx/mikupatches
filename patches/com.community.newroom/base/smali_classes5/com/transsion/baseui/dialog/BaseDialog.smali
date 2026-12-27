@@ -535,6 +535,29 @@
 
     invoke-super {p0}, Landroidx/fragment/app/DialogFragment;->onStart()V
 
+    invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->getDialog()Landroid/app/Dialog;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_check_v
+
+    invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_check_v
+
+    invoke-static {v0}, Lapp/patches/ui/DialogRedesignHelper;->isManagedSheetWindow(Landroid/view/Window;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_check_v
+
+    invoke-static {v0}, Lapp/patches/ui/DialogRedesignHelper;->applySheetWindowChrome(Landroid/view/Window;)V
+
+    return-void
+
+    :cond_check_v
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x23

@@ -48,6 +48,15 @@
     .locals 0
 
     .line 255
+    invoke-static {}, Lapp/patches/ui/DownloadsPerfHelper;->isScrolling()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    return-void
+
+    :cond_0
     iget-object p1, p0, Lapp/patches/ui/DownloadsUiHelper$2;->val$rootGroup:Landroid/view/ViewGroup;
 
     iget-boolean p2, p0, Lapp/patches/ui/DownloadsUiHelper$2;->val$isPanelActivity:Z
