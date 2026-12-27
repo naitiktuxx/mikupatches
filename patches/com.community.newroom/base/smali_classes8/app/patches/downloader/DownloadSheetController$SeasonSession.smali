@@ -53,11 +53,17 @@
 
 .field final languageKey:Ljava/lang/String;
 
+.field volatile allVisibleReadyLogged:Z
+
+.field volatile firstReadyLogged:Z
+
 .field volatile lastApi:Lqy/a;
 
 .field volatile metaInflightGen:J
 
 .field final se:I
+
+.field volatile sessionStartMs:J
 
 .field final seasonInfoResolutions:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
@@ -133,6 +139,14 @@
     iput-wide v1, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->metaInflightGen:J
 
     .line 280
+    iput-wide v1, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->sessionStartMs:J
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->firstReadyLogged:Z
+
+    iput-boolean v1, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->allVisibleReadyLogged:Z
+
     iput-object v0, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->lastApi:Lqy/a;
 
     .line 281

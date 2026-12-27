@@ -3383,6 +3383,7 @@
     invoke-virtual {p2, v2}, Landroid/view/View;->setSelected(Z)V
 
     :cond_c
+    iput-boolean v2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->u:Z
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
 
     move-result-object p2
@@ -3469,6 +3470,7 @@
     invoke-virtual {v0, p2}, Landroid/view/View;->setSelected(Z)V
 
     :cond_10
+    iput-boolean p2, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->u:Z
     iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->y:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;
 
     if-eqz v0, :cond_11
@@ -5191,38 +5193,19 @@
 
     if-eqz v0, :cond_3
 
-    iget-object v0, v0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+    iget-object v1, v0, Lpy/a0;->g:Landroid/widget/FrameLayout;
 
-    if-eqz v0, :cond_3
+    if-eqz v1, :cond_3
 
-    new-instance v1, Lcom/transsnet/downloader/fragment/q2;
+    new-instance v2, Lcom/transsnet/downloader/fragment/q2;
 
-    invoke-direct {v1, p0}, Lcom/transsnet/downloader/fragment/q2;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)V
+    invoke-direct {v2, p0}, Lcom/transsnet/downloader/fragment/q2;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)V
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     :cond_3
     invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->f2()V
 
-    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
-
-    move-result-object v0
-
-    check-cast v0, Lpy/a0;
-
-    if-eqz v0, :cond_4
-
-    iget-object v0, v0, Lpy/a0;->j:Landroidx/appcompat/widget/AppCompatImageView;
-
-    if-eqz v0, :cond_4
-
-    new-instance v1, Lcom/transsnet/downloader/fragment/r2;
-
-    invoke-direct {v1, p0}, Lcom/transsnet/downloader/fragment/r2;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)V
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    :cond_4
     const-class v0, Lcom/transsion/memberapi/IPremiumApi;
 
     const/4 v1, 0x0
@@ -5329,6 +5312,16 @@
     invoke-virtual {v0, v1}, Lcom/transsion/wrapperad/view/DownloadMovieAdView;->loadAd(Ljava/lang/String;)V
 
     :cond_a
+    invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
+
+    move-result-object v0
+
+    check-cast v0, Lpy/a0;
+
+    iget-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-static {v0, v1}, Lapp/patches/downloader/DownloadSheetController;->updateDownloadButtonState(Lpy/a0;Ljava/util/List;)V
+
     return-void
 .end method
 

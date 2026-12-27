@@ -58,6 +58,8 @@
 
 .field volatile lastHttpCode:I
 
+.field volatile offlineFailed:Z
+
 .field final resourceQualities:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -150,6 +152,8 @@
     iput v0, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastHttpCode:I
 
     .line 256
+    iput-boolean v0, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->offlineFailed:Z
+
     const/4 v0, 0x0
 
     iput-object v0, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->lastError:Ljava/lang/String;

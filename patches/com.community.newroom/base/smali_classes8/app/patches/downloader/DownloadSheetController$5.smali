@@ -47,7 +47,7 @@
 
     iget-wide v0, p0, Lapp/patches/downloader/DownloadSheetController$5;->val$gen:J
 
-    invoke-static {p1, p2, v0, v1}, Lapp/patches/downloader/DownloadSheetController;->access$400(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/String;J)V
+    invoke-static {p1, p2, v0, v1}, Lapp/patches/downloader/DownloadSheetController;->forcePrioritizeFromRecyclerView(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/String;J)V
 
     .line 943
     :cond_0

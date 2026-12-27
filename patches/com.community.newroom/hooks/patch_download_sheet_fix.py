@@ -702,6 +702,7 @@ def _transform_main_fragment(s: str) -> str:
         "    iput v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->G:I\n\n"
         "    iput v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->C:I\n\n"
         "    iput v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->D:I\n\n"
+        "    iput-boolean v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->u:Z\n\n"
         "    invoke-direct {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->clearChildFragments()V\n\n"
         "    if-eqz v2, :cond_ods_fetch\n\n"
         "    if-eqz v1, :cond_ods_vm_q\n\n"
@@ -731,18 +732,7 @@ def _transform_main_fragment(s: str) -> str:
         label="MainFragment add showOrAttachUnifiedFragment",
     )
 
-    # 2. Wire M1 (tv_retry click listener q2) -> retryLoadData() instead of X1()
-    s = _replace_method(
-        s,
-        ".method private static final M1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;Landroid/view/View;)V",
-        ".method private static final M1(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;Landroid/view/View;)V\n"
-        "    .locals 0\n\n"
-        "    invoke-virtual {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->retryLoadData()V\n\n"
-        "    return-void\n"
-        ".end method",
-    )
-
-    # 3. Implement retryLoadData() cleanly
+    # 3. Implement retryLoadData() cleanly (M1 / q2 remains Select All X1())
     s = _replace_method(
         s,
         ".method public retryLoadData()V",
@@ -999,8 +989,8 @@ def _transform_main_fragment(s: str) -> str:
         "    sget-object v3, Lnh/m;->a:Lnh/m;\n\n"
         "    invoke-virtual {v3}, Lnh/m;->e()Z\n\n"
         "    move-result v3\n\n"
-        "    new-instance v4, Lcom/transsnet/downloader/fragment/q2;\n\n"
-        "    invoke-direct {v4, v9}, Lcom/transsnet/downloader/fragment/q2;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)V\n\n"
+        "    invoke-static {v9}, Lapp/patches/downloader/DownloadSheetController;->createMainRetryListener(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)Landroid/view/View$OnClickListener;\n\n"
+        "    move-result-object v4\n\n"
         "    invoke-static {v1, v2, v2, v3, v4}, Lapp/patches/downloader/DownloadSheetController;->handleEmptySeasonList(Lpy/a0;Lpy/z;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;ZLandroid/view/View$OnClickListener;)V\n\n"
         "    sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
         "    return-object v0\n\n"
@@ -1137,8 +1127,8 @@ def _transform_main_fragment(s: str) -> str:
         "    sget-object v1, Lnh/m;->a:Lnh/m;\n\n"
         "    invoke-virtual {v1}, Lnh/m;->e()Z\n\n"
         "    move-result v1\n\n"
-        "    new-instance v2, Lcom/transsnet/downloader/fragment/q2;\n\n"
-        "    invoke-direct {v2, v9}, Lcom/transsnet/downloader/fragment/q2;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)V\n\n"
+        "    invoke-static {v9}, Lapp/patches/downloader/DownloadSheetController;->createMainRetryListener(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)Landroid/view/View$OnClickListener;\n\n"
+        "    move-result-object v2\n\n"
         "    move-object/from16 v3, p2\n\n"
         "    const/4 v4, 0x0\n\n"
         "    invoke-static {v0, v4, v3, v1, v2}, Lapp/patches/downloader/DownloadSheetController;->handleEmptySeasonList(Lpy/a0;Lpy/z;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;ZLandroid/view/View$OnClickListener;)V",
@@ -1198,8 +1188,8 @@ def _transform_main_fragment(s: str) -> str:
         "    move-result-object v3\n\n"
         "    invoke-virtual {v3}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->s()Landroidx/lifecycle/b0;\n\n"
         "    move-result-object v4\n\n"
-        "    new-instance v5, Lcom/transsnet/downloader/fragment/q2;\n\n"
-        "    invoke-direct {v5, v9}, Lcom/transsnet/downloader/fragment/q2;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)V\n\n"
+        "    invoke-static {v9}, Lapp/patches/downloader/DownloadSheetController;->createMainRetryListener(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;)Landroid/view/View$OnClickListener;\n\n"
+        "    move-result-object v5\n\n"
         "    const/4 v3, 0x0\n\n"
         "    invoke-static/range {v0 .. v5}, Lapp/patches/downloader/DownloadSheetController;->resolveMovieFallbackIfEmpty(Ljava/lang/String;Lcom/transsion/moviedetailapi/bean/Subject;Lpy/a0;Lpy/z;Landroidx/lifecycle/b0;Landroid/view/View$OnClickListener;)V",
         label="MainFragment V1 movie H5 fallback + Retry",

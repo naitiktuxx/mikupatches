@@ -378,6 +378,17 @@
 
     .line 1529
     :cond_b
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->isNetworkOnline()Z
+
+    move-result v13
+
+    if-nez v13, :cond_net_ok_page
+
+    move/from16 v28, v6
+
+    goto/16 :goto_offline_mark_all
+
+    :cond_net_ok_page
     iget-object v13, v1, Lapp/patches/downloader/DownloadSheetController$8;->val$session:Lapp/patches/downloader/DownloadSheetController$SeasonSession;
 
     iget-object v13, v13, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
@@ -905,6 +916,59 @@
     const/16 v5, 0x32
 
     goto/16 :goto_1
+
+    :goto_offline_mark_all
+    const/4 v10, 0x0
+
+    :goto_offline_ep_loop
+    if-ge v10, v4, :cond_1d
+
+    iget-object v0, v1, Lapp/patches/downloader/DownloadSheetController$8;->val$session:Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodeNumbers:Ljava/util/List;
+
+    invoke-interface {v0, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    iget-object v5, v1, Lapp/patches/downloader/DownloadSheetController$8;->val$session:Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    iget-object v5, v5, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    if-eqz v5, :cond_offline_next_ep
+
+    const/4 v6, 0x1
+
+    iput-boolean v6, v5, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->resourceResolved:Z
+
+    iget-wide v11, v1, Lapp/patches/downloader/DownloadSheetController$8;->val$gen:J
+
+    iget-object v5, v1, Lapp/patches/downloader/DownloadSheetController$8;->val$session:Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    iget-object v5, v5, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->key:Ljava/lang/String;
+
+    invoke-static {v11, v12, v5, v0}, Lapp/patches/downloader/DownloadSheetController;->access$700(JLjava/lang/String;I)V
+
+    :cond_offline_next_ep
+    add-int/lit8 v10, v10, 0x1
+
+    goto :goto_offline_ep_loop
 
     .line 1567
     :cond_1d
