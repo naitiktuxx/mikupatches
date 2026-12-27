@@ -5113,6 +5113,103 @@ OFFLINE_DEVICE_99      offline
             g_out = (work / "smali_classes7/com/transsion/usercenter/setting/adapter/g.smali").read_text(encoding="utf-8")
             self.assertIn("MikuSwitchView", g_out)
 
+    def test_episode_skeleton_loading_and_batch_loader(self):
+        profile = AppManager.find_app_profile("com.community.newroom")
+        self.assertIsNotNone(profile)
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.join(repo_root, "patches", "com.community.newroom", "base")
+
+        redesign_group = profile.get_patch_group("modern_video_player_redesign")
+        self.assertIsNotNone(redesign_group)
+        self.assertIn("smali_classes2/app/patches/ui/PlayerV2FixesHelper$AllEpisodesObserver.smali", redesign_group.files)
+
+        # Verify base skeleton layouts & helper symbols
+        for rel in (
+            "res/layout/default_movie_detail_skeleton_drawing_layout.xml",
+            "res/layout/default_movie_detail_skeleton_drawing_layout_2.xml",
+            "res/layout/fragment_episode.xml",
+            "res/layout/fragment_resource_detector_layout.xml",
+        ):
+            with open(os.path.join(base_dir, rel), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn('android:tag="miku_episode_skeleton"', txt)
+            self.assertIn("ShimmerLinearLayout", txt)
+
+        with open(os.path.join(base_dir, "res/layout/fragment_all_episodes.xml"), "r", encoding="utf-8") as f:
+            self.assertIn('android:tag="miku_all_ep_skeleton"', f.read())
+
+        with open(os.path.join(base_dir, "smali_classes2/app/patches/ui/PlayerV2FixesHelper.smali"), "r", encoding="utf-8") as f:
+            p2 = f.read()
+        for sym in (
+            ".method public static buildEpisodeMediaList(",
+            ".method public static buildEpisodeTabMap(",
+            ".method public static sizeEpisodeSkeletonPills(",
+            ".method public static syncPendingEpisodeSkeleton(",
+            ".method public static removePendingEpisodeSkeleton(",
+            ".method public static syncEpisodeFragmentSkeleton(",
+            ".method public static syncAllEpisodesLoading(",
+            "PlayerV2FixesHelper$AllEpisodesObserver",
+        ):
+            self.assertIn(sym, p2)
+
+        # Verify hook transforms on StreamDetailFragment, VideoEpisodeFragment, ResourceDetectorFragment, and VideoDetailViewModel
+        dir_ep = os.path.join(self.temp_dir, "episode_skeleton_test")
+        for rel in (
+            "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali",
+            "smali_classes7/com/transsion/videodetail/VideoEpisodeFragment.smali",
+            "smali_classes6/com/transsion/moviedetail/fragment/ResourceDetectorFragment.smali",
+            "res/layout/fragment_episode.xml",
+            "res/layout/fragment_resource_detector_layout.xml",
+        ):
+            dst = os.path.join(dir_ep, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(os.path.join(base_dir, rel), dst)
+
+        vm_rel = "smali_classes7/com/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1.smali"
+        vm_dst = os.path.join(dir_ep, vm_rel)
+        os.makedirs(os.path.dirname(vm_dst), exist_ok=True)
+        with open(vm_dst, "w", encoding="utf-8") as f:
+            f.write(
+                ".class final Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;\n"
+                ".super Lkotlin/coroutines/jvm/internal/SuspendLambda;\n\n"
+                ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;\n"
+                "    .locals 2\n"
+                "    sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;\n"
+                "    return-object p1\n"
+                ".end method\n"
+            )
+
+        import importlib.util
+        hook_path = os.path.join(repo_root, "patches", "com.community.newroom", "hooks", "patch_video_player_redesign.py")
+        spec = importlib.util.spec_from_file_location("patch_video_player_redesign_ep_test", hook_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.apply_hook(dir_ep, None, verbose=False)
+
+        with open(os.path.join(dir_ep, "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali"), "r", encoding="utf-8") as f:
+            sd = f.read()
+        self.assertEqual(sd.count("PlayerV2FixesHelper;->syncPendingEpisodeSkeleton("), 2)
+        self.assertEqual(sd.count("PlayerV2FixesHelper;->removePendingEpisodeSkeleton("), 1)
+
+        with open(os.path.join(dir_ep, "smali_classes7/com/transsion/videodetail/VideoEpisodeFragment.smali"), "r", encoding="utf-8") as f:
+            ve = f.read()
+        self.assertEqual(ve.count("PlayerV2FixesHelper;->syncEpisodeFragmentSkeleton("), 3)
+
+        with open(os.path.join(dir_ep, "smali_classes6/com/transsion/moviedetail/fragment/ResourceDetectorFragment.smali"), "r", encoding="utf-8") as f:
+            rd = f.read()
+        self.assertEqual(rd.count("PlayerV2FixesHelper;->sizeEpisodeSkeletonPills("), 1)
+
+        with open(vm_dst, "r", encoding="utf-8") as f:
+            vm = f.read()
+        self.assertIn("Lcom/transsnet/downloader/manager/g;->f(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", vm)
+        self.assertIn("PlayerV2FixesHelper;->buildEpisodeMediaList(", vm)
+        self.assertIn("PlayerV2FixesHelper;->buildEpisodeTabMap(", vm)
+
+        with open(os.path.join(dir_ep, "res/layout/fragment_episode.xml"), "r", encoding="utf-8") as f:
+            fe = f.read()
+        self.assertIn('android:tag="miku_episode_skeleton"', fe)
+        self.assertIn("ShimmerLinearLayout", fe)
+
 
 if __name__ == "__main__":
     unittest.main()

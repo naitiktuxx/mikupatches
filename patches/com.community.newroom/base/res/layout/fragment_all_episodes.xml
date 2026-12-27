@@ -112,6 +112,30 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/divider" />
 
+    <com.transsion.baseui.widget.shimmer.ShimmerLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_marginTop="43.0dp"
+        android:background="@color/bg_01"
+        android:orientation="vertical"
+        android:paddingLeft="16.0dp"
+        android:paddingTop="16.0dp"
+        android:paddingRight="16.0dp"
+        android:tag="miku_all_ep_skeleton"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:shimmer_auto_start="true"
+        app:shimmer_base_alpha="1.0"
+        app:shimmer_duration="700"
+        app:shimmer_highlight_alpha="0.35"
+        app:shimmer_highlight_color="@color/bg_01"
+        app:shimmer_repeat_count="-1"
+        app:shimmer_repeat_delay="500"
+        app:shimmer_width_ratio="0.3" />
+
     <FrameLayout
         android:id="@id/fl_season_container"
         android:layout_width="0.0dp"

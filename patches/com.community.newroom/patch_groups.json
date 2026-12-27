@@ -1293,6 +1293,7 @@
       "smali_classes2/app/patches/ui/PlayerV2FixesHelper$13.smali": "Post-layout runnable neutralizing description click & setting Downloaded label on local header",
       "smali_classes2/app/patches/ui/PlayerV2FixesHelper$14.smali": "Fade-out end runnable hiding control dim overlay after hide animation",
       "smali_classes2/app/patches/ui/PlayerV2FixesHelper$15.smali": "Fade-out end runnable hiding local skip arrow and syncing center container after skip",
+      "smali_classes2/app/patches/ui/PlayerV2FixesHelper$AllEpisodesObserver.smali": "Lifecycle observer refreshing All Episodes sheet when episode list finishes loading",
       "smali_classes2/app/patches/ui/PlayerV2FixesHelper$SeasonTabClickListener.smali": "Click listener switching season in Language-style All Episodes tab bar",
       "smali_classes2/app/patches/ui/PlayerControlsSyncHelper.smali": "Unified loading seek-button isolation and 3s auto-hide coordinator across online and local portrait/landscape players",
       "smali_classes2/app/patches/ui/PlayerControlsSyncHelper$AutoHideRunnable.smali": "Auto-hide timer runnable for synchronized player control hiding",

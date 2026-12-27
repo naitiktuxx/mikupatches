@@ -238,6 +238,14 @@ FRAGMENT_EPISODE_XML = """<?xml version="1.0" encoding="utf-8"?>
     <androidx.appcompat.widget.AppCompatImageView android:visibility="gone" android:id="@id/innerIcon" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <com.noober.background.view.BLTextView android:id="@id/tv_more" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <androidx.recyclerview.widget.RecyclerView android:id="@id/resourceRv" android:layout_width="0.0dp" android:layout_height="44.0dp" android:layout_marginTop="0.0dp" android:layout_marginStart="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <com.transsion.baseui.widget.shimmer.ShimmerLinearLayout android:tag="miku_episode_skeleton" android:background="@color/bg_01" android:orientation="horizontal" android:visibility="visible" android:layout_width="0.0dp" android:layout_height="44.0dp" android:layout_marginStart="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/resourceRv" app:shimmer_auto_start="true" app:shimmer_base_alpha="1.0" app:shimmer_duration="700" app:shimmer_highlight_alpha="0.35" app:shimmer_highlight_color="@color/bg_01" app:shimmer_repeat_count="-1" app:shimmer_repeat_delay="500" app:shimmer_width_ratio="0.3">
+        <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+        <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+        <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+        <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+        <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+        <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+    </com.transsion.baseui.widget.shimmer.ShimmerLinearLayout>
     <LinearLayout android:orientation="horizontal" android:id="@id/llLanguage" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/resourceRv">
         <com.noober.background.view.BLTextView android:id="@id/tvLanguage" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
         <com.noober.background.view.BLTextView android:id="@id/iv_seasons" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
@@ -260,7 +268,15 @@ FRAGMENT_RESOURCE_DETECTOR_XML = """<?xml version="1.0" encoding="utf-8"?>
     </LinearLayout>
     <com.transsion.moviedetail.view.WatchModeTipsView android:id="@id/modeTipsLayout" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/llLanguage" />
     <FrameLayout android:id="@id/lf_loading" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/resourceRv" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/resourceRv">
-        <ProgressBar android:layout_gravity="center" android:id="@id/load_view" android:layout_width="24.0dp" android:layout_height="24.0dp" android:indeterminateTint="@color/brand" />
+        <ProgressBar android:layout_gravity="center" android:id="@id/load_view" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:indeterminateTint="@color/brand" />
+        <com.transsion.baseui.widget.shimmer.ShimmerLinearLayout android:tag="miku_episode_skeleton" android:background="@color/bg_01" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="44.0dp" android:layout_marginStart="12.0dp" app:shimmer_auto_start="true" app:shimmer_base_alpha="1.0" app:shimmer_duration="700" app:shimmer_highlight_alpha="0.35" app:shimmer_highlight_color="@color/bg_01" app:shimmer_repeat_count="-1" app:shimmer_repeat_delay="500" app:shimmer_width_ratio="0.3">
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+        </com.transsion.baseui.widget.shimmer.ShimmerLinearLayout>
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
 """
@@ -1719,6 +1735,7 @@ def _patch_episode_strip(root: Path, verbose: bool) -> int:
             count += 1
 
     # Hide tv_more & tvLanguage from episode bar in VideoEpisodeFragment (triggered from All & Language bar icons)
+    # and keep episode skeleton pills visible until episodes populate
     def _transform_video_ep(s: str) -> str:
         s = _sub_regex(
             s,
@@ -1732,6 +1749,25 @@ def _patch_episode_strip(root: Path, verbose: bool) -> int:
             r"\g<1>const/16 p2, 0x8\n\n    invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V",
             label="VideoEpisodeFragment hide tvLanguage strip",
         )
+        if "syncEpisodeFragmentSkeleton" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method public initView\(Landroid/view/View;Landroid/os/Bundle;\)V[\s\S]*?:cond_b\s+:goto_0\s+)(return-void)",
+                r"\g<1>invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;\n\n    move-result-object v0\n\n    iget-object v1, p0, Lcom/transsion/videodetail/VideoEpisodeFragment;->d:Lcom/transsion/moviedetailapi/bean/Subject;\n\n    invoke-direct {p0}, Lcom/transsion/videodetail/VideoEpisodeFragment;->s0()Lcom/transsion/videodetail/VideoDetailViewModel;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Lcom/transsion/videodetail/VideoDetailViewModel;->z()Landroidx/lifecycle/LiveData;\n\n    move-result-object v3\n\n    invoke-virtual {v3}, Landroidx/lifecycle/LiveData;->f()Ljava/lang/Object;\n\n    move-result-object v3\n\n    invoke-virtual {v2}, Lcom/transsion/videodetail/VideoDetailViewModel;->s()Landroidx/lifecycle/LiveData;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Landroidx/lifecycle/LiveData;->f()Ljava/lang/Object;\n\n    move-result-object v2\n\n    invoke-static {v0, v1, v3, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->syncEpisodeFragmentSkeleton(Landroid/view/View;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V\n\n    \g<2>",
+                label="VideoEpisodeFragment initView syncEpisodeFragmentSkeleton",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private static final v0\(Lcom/transsion/videodetail/VideoEpisodeFragment;Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\)Lkotlin/Unit;\s+\.locals )1(\s+[\s\S]*?invoke-direct \{p0, v0\}, Lcom/transsion/videodetail/VideoEpisodeFragment;->C0\(Z\)V\s+)(sget-object p0, Lkotlin/Unit;->a:Lkotlin/Unit;)",
+                r"\g<1>4\g<2>invoke-direct {p0}, Lcom/transsion/videodetail/VideoEpisodeFragment;->s0()Lcom/transsion/videodetail/VideoDetailViewModel;\n\n    move-result-object v0\n\n    invoke-virtual {v0}, Lcom/transsion/videodetail/VideoDetailViewModel;->s()Landroidx/lifecycle/LiveData;\n\n    move-result-object v0\n\n    invoke-virtual {v0}, Landroidx/lifecycle/LiveData;->f()Ljava/lang/Object;\n\n    move-result-object v0\n\n    check-cast v0, Ljava/util/List;\n\n    if-eqz v0, :cond_ep_skel_sync\n\n    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z\n\n    move-result v1\n\n    if-nez v1, :cond_ep_skel_sync\n\n    iget-object v1, p0, Lcom/transsion/videodetail/VideoEpisodeFragment;->c:Lcom/transsion/videodetail/adapter/b;\n\n    if-eqz v1, :cond_ep_skel_sync\n\n    invoke-virtual {v1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->getItemCount()I\n\n    move-result v1\n\n    if-nez v1, :cond_ep_skel_sync\n\n    invoke-direct {p0, v0}, Lcom/transsion/videodetail/VideoEpisodeFragment;->S0(Ljava/util/List;)V\n\n    :cond_ep_skel_sync\n    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;\n\n    move-result-object v1\n\n    iget-object v2, p0, Lcom/transsion/videodetail/VideoEpisodeFragment;->d:Lcom/transsion/moviedetailapi/bean/Subject;\n\n    invoke-static {v1, v2, p1, v0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncEpisodeFragmentSkeleton(Landroid/view/View;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V\n\n    \g<3>",
+                label="VideoEpisodeFragment v0 syncEpisodeFragmentSkeleton",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private final S0\(Ljava/util/List;\)V[\s\S]*?:goto_6\s+)(return-void)",
+                r"\g<1>invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;\n\n    move-result-object v0\n\n    iget-object v1, p0, Lcom/transsion/videodetail/VideoEpisodeFragment;->d:Lcom/transsion/moviedetailapi/bean/Subject;\n\n    invoke-direct {p0}, Lcom/transsion/videodetail/VideoEpisodeFragment;->s0()Lcom/transsion/videodetail/VideoDetailViewModel;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Lcom/transsion/videodetail/VideoDetailViewModel;->z()Landroidx/lifecycle/LiveData;\n\n    move-result-object v3\n\n    invoke-virtual {v3}, Landroidx/lifecycle/LiveData;->f()Ljava/lang/Object;\n\n    move-result-object v3\n\n    invoke-virtual {v2}, Lcom/transsion/videodetail/VideoDetailViewModel;->s()Landroidx/lifecycle/LiveData;\n\n    move-result-object v2\n\n    invoke-virtual {v2}, Landroidx/lifecycle/LiveData;->f()Ljava/lang/Object;\n\n    move-result-object v2\n\n    invoke-static {v0, v1, v3, v2}, Lapp/patches/ui/PlayerV2FixesHelper;->syncEpisodeFragmentSkeleton(Landroid/view/View;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V\n\n    \g<2>",
+                label="VideoEpisodeFragment S0 syncEpisodeFragmentSkeleton",
+            )
         return s
 
     if _patch_file(
@@ -1777,6 +1813,13 @@ def _patch_episode_strip(root: Path, verbose: bool) -> int:
             r"\g<1>const/16 v1, 0x8\n\n    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V",
             label="ResourceDetectorFragment hide tvLanguage strip",
         )
+        if "sizeEpisodeSkeletonPills" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method private final showLoading\(\)V[\s\S]*?invoke-static \{v0\}, Ljg/c;->k\(Landroid/view/View;\)V\s+)",
+                r"\g<1>invoke-static {v0}, Lapp/patches/ui/PlayerV2FixesHelper;->sizeEpisodeSkeletonPills(Landroid/view/View;)V\n\n    ",
+                label="ResourceDetectorFragment showLoading sizeEpisodeSkeletonPills",
+            )
         return s
 
     if _patch_file(
@@ -1823,6 +1866,25 @@ def _patch_episode_strip(root: Path, verbose: bool) -> int:
             r"\g<1>invoke-static {p0, p1}, Lapp/patches/ui/JioPlayerUiV2Helper;->syncBackForChildCallback(Landroidx/fragment/app/Fragment;Ljava/lang/Object;)V\n\n    \g<2>",
             label="StreamDetailFragment R syncBackForChildCallback",
         )
+        if "syncPendingEpisodeSkeleton" not in s:
+            s = _sub_regex(
+                s,
+                r"(\.method private final u2\(\)V[\s\S]*?check-cast v2, Lcom/transsion/moviedetailapi/bean/ResourcesSeasonList;\s+)if-eqz v2, :cond_5(\s+iget-object v3, p0, Lcom/transsion/videodetail/StreamDetailFragment;->c:Lcom/transsion/moviedetailapi/bean/Subject;\s+if-nez v3, :cond_0\s+goto/16 :goto_1\s+:cond_0\s+)",
+                r"\g<1>if-eqz v2, :cond_pending_ep_skel\g<2>invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;\n\n    move-result-object v4\n\n    invoke-static {v4}, Lapp/patches/ui/PlayerV2FixesHelper;->removePendingEpisodeSkeleton(Landroid/view/View;)V\n\n    ",
+                label="StreamDetailFragment u2 pending skeleton remove",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private final u2\(\)V[\s\S]*?)(:cond_5\s+:goto_1\s+return-void)",
+                r"\g<1>:cond_pending_ep_skel\n    iget-object v3, p0, Lcom/transsion/videodetail/StreamDetailFragment;->c:Lcom/transsion/moviedetailapi/bean/Subject;\n\n    if-eqz v3, :cond_5\n\n    invoke-static {p0, v3}, Lapp/patches/ui/PlayerV2FixesHelper;->syncPendingEpisodeSkeleton(Landroidx/fragment/app/Fragment;Ljava/lang/Object;)V\n\n    \g<2>",
+                label="StreamDetailFragment u2 pending skeleton show",
+            )
+            s = _sub_regex(
+                s,
+                r"(\.method private static final I1\(Lcom/transsion/videodetail/StreamDetailFragment;Lcom/transsion/moviedetailapi/bean/DubsInfo;\)Lkotlin/Unit;[\s\S]*?const/4 p1, 0x0\s+)(iput-object p1, p0, Lcom/transsion/videodetail/StreamDetailFragment;->c:Lcom/transsion/moviedetailapi/bean/Subject;)",
+                r"\g<1>iget-object v0, p0, Lcom/transsion/videodetail/StreamDetailFragment;->c:Lcom/transsion/moviedetailapi/bean/Subject;\n\n    if-eqz v0, :cond_no_dub_ep_skel\n\n    invoke-static {p0, v0}, Lapp/patches/ui/PlayerV2FixesHelper;->syncPendingEpisodeSkeleton(Landroidx/fragment/app/Fragment;Ljava/lang/Object;)V\n\n    :cond_no_dub_ep_skel\n    \g<2>",
+                label="StreamDetailFragment I1 dub switch episode skeleton",
+            )
         return s
 
     if _patch_file(
@@ -1831,6 +1893,81 @@ def _patch_episode_strip(root: Path, verbose: bool) -> int:
         _transform_stream_detail_v2,
         verbose=verbose,
         tag="StreamDetailFragment episode/watchlist/back",
+    ):
+        count += 1
+
+    # Batch Room DB download lookup in VideoDetailViewModel$fetchEpisodeMediaList$1
+    # so episodes populate immediately instead of waiting on N sequential SQLite queries.
+    def _transform_fetch_episode_media_list(s: str) -> str:
+        if "PlayerV2FixesHelper;->buildEpisodeMediaList" in s:
+            return s
+        return _replace_method(
+            s,
+            ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+            ".method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;\n"
+            "    .locals 5\n\n"
+            "    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->f()Ljava/lang/Object;\n\n"
+            "    move-result-object v0\n\n"
+            "    iget v1, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->label:I\n\n"
+            "    const/4 v2, 0x1\n\n"
+            "    if-eqz v1, :cond_1\n\n"
+            "    if-ne v1, v2, :cond_0\n\n"
+            "    invoke-static {p1}, Lkotlin/ResultKt;->b(Ljava/lang/Object;)V\n\n"
+            "    goto :goto_0\n\n"
+            "    :cond_0\n"
+            "    new-instance p1, Ljava/lang/IllegalStateException;\n\n"
+            '    const-string v0, "call to \'resume\' before \'invoke\' with coroutine"\n\n'
+            "    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V\n\n"
+            "    throw p1\n\n"
+            "    :cond_1\n"
+            "    invoke-static {p1}, Lkotlin/ResultKt;->b(Ljava/lang/Object;)V\n\n"
+            "    iget-object p1, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->$seasons:Ljava/util/List;\n\n"
+            "    if-eqz p1, :cond_2\n\n"
+            "    sget-object p1, Lcom/transsnet/downloader/manager/p;->a:Lcom/transsnet/downloader/manager/p$a;\n\n"
+            "    invoke-static {}, Lcom/blankj/utilcode/util/Utils;->a()Landroid/app/Application;\n\n"
+            "    move-result-object v1\n\n"
+            "    invoke-virtual {p1, v1}, Lcom/transsnet/downloader/manager/p$a;->a(Landroid/content/Context;)Lcom/transsnet/downloader/manager/g;\n\n"
+            "    move-result-object p1\n\n"
+            "    iget-object v1, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->$subjectId:Ljava/lang/String;\n\n"
+            "    iput v2, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->label:I\n\n"
+            "    invoke-interface {p1, v1, p0}, Lcom/transsnet/downloader/manager/g;->f(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;\n\n"
+            "    move-result-object p1\n\n"
+            "    if-ne p1, v0, :cond_3\n\n"
+            "    return-object v0\n\n"
+            "    :cond_2\n"
+            "    const/4 p1, 0x0\n\n"
+            "    :goto_0\n"
+            "    :cond_3\n"
+            "    check-cast p1, Ljava/util/List;\n\n"
+            "    iget-object v0, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->$seasons:Ljava/util/List;\n\n"
+            "    const/4 v1, 0x0\n\n"
+            "    if-eqz v0, :cond_4\n\n"
+            "    iget-object v2, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->$subjectId:Ljava/lang/String;\n\n"
+            "    invoke-static {v2, v0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->buildEpisodeMediaList(Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Ljava/util/List;\n\n"
+            "    move-result-object v1\n\n"
+            "    invoke-static {v0, v1}, Lapp/patches/ui/PlayerV2FixesHelper;->buildEpisodeTabMap(Ljava/util/List;Ljava/util/List;)Ljava/util/Map;\n\n"
+            "    move-result-object v2\n\n"
+            "    if-eqz v2, :cond_4\n\n"
+            "    iget-object v3, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->this$0:Lcom/transsion/videodetail/VideoDetailViewModel;\n\n"
+            "    invoke-static {v3}, Lcom/transsion/videodetail/VideoDetailViewModel;->g(Lcom/transsion/videodetail/VideoDetailViewModel;)Landroidx/lifecycle/b0;\n\n"
+            "    move-result-object v3\n\n"
+            "    invoke-virtual {v3, v2}, Landroidx/lifecycle/b0;->q(Ljava/lang/Object;)V\n\n"
+            "    :cond_4\n"
+            "    iget-object v2, p0, Lcom/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1;->this$0:Lcom/transsion/videodetail/VideoDetailViewModel;\n\n"
+            "    invoke-static {v2}, Lcom/transsion/videodetail/VideoDetailViewModel;->f(Lcom/transsion/videodetail/VideoDetailViewModel;)Landroidx/lifecycle/b0;\n\n"
+            "    move-result-object v2\n\n"
+            "    invoke-virtual {v2, v1}, Landroidx/lifecycle/b0;->q(Ljava/lang/Object;)V\n\n"
+            "    sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;\n\n"
+            "    return-object p1\n"
+            ".end method",
+        )
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsion/videodetail/VideoDetailViewModel$fetchEpisodeMediaList$1.smali",
+        _transform_fetch_episode_media_list,
+        verbose=verbose,
+        tag="VideoDetailViewModel batch download lookup",
     ):
         count += 1
 

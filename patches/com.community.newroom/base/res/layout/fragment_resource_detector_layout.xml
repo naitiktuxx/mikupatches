@@ -13,6 +13,14 @@
     </LinearLayout>
     <com.transsion.moviedetail.view.WatchModeTipsView android:id="@id/modeTipsLayout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginTop="10.0dp" android:layout_marginRight="12.0dp" android:layout_marginHorizontal="12.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/llLanguage" />
     <FrameLayout android:id="@id/lf_loading" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/resourceRv" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/resourceRv">
-        <ProgressBar android:layout_gravity="center" android:id="@id/load_view" android:layout_width="28.0dp" android:layout_height="28.0dp" android:layout_centerInParent="true" android:indeterminateTint="@color/brand" />
+        <ProgressBar android:layout_gravity="center" android:id="@id/load_view" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:indeterminateTint="@color/brand" />
+        <com.transsion.baseui.widget.shimmer.ShimmerLinearLayout android:tag="miku_episode_skeleton" android:background="@color/bg_01" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="44.0dp" android:layout_marginStart="12.0dp" app:shimmer_auto_start="true" app:shimmer_base_alpha="1.0" app:shimmer_duration="700" app:shimmer_highlight_alpha="0.35" app:shimmer_highlight_color="@color/bg_01" app:shimmer_repeat_count="-1" app:shimmer_repeat_delay="500" app:shimmer_width_ratio="0.3">
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+            <com.noober.background.view.BLView android:layout_width="50.0dp" android:layout_height="44.0dp" android:layout_marginEnd="8.0dp" app:bl_corners_radius="10.0dp" app:bl_solid_color="#FF1C1C24" />
+        </com.transsion.baseui.widget.shimmer.ShimmerLinearLayout>
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
