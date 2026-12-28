@@ -3762,14 +3762,147 @@
     const v6, 0x3ee66666    # 0.45f
 
     :goto_2
-    invoke-virtual {p0, v6}, Landroid/view/View;->setAlpha(F)V
+    const/high16 v3, 0x3f800000    # 1.0f
 
-    .line 1163
+    invoke-virtual {p0, v3}, Landroid/view/View;->setAlpha(F)V
+
+    const-string v3, "tvTitle"
+
+    invoke-static {p0, v0, v1, v3}, Lapp/patches/ui/PermissionsHelper;->findById(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_miku_alpha_title_done
+
+    invoke-virtual {v3, v6}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v4
+
+    instance-of v5, v4, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v5, :cond_miku_alpha_title_done
+
+    check-cast v4, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v2, :cond_miku_indent_title_std
+
+    const/16 v5, 0x30
+
+    goto :goto_miku_indent_title
+
+    :cond_miku_indent_title_std
+    const/16 v5, 0x20
+
+    :goto_miku_indent_title
+    int-to-float v5, v5
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v3
+
+    iget v3, v3, Landroid/util/DisplayMetrics;->density:F
+
+    mul-float/2addr v5, v3
+
+    invoke-static {v5}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginStart(I)V
+
+    :cond_miku_alpha_title_done
+    const-string v3, "switchBtn"
+
+    invoke-static {p0, v0, v1, v3}, Lapp/patches/ui/PermissionsHelper;->findById(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_miku_alpha_sw_done
+
+    invoke-virtual {v3, v6}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_miku_alpha_sw_done
+    const-string v3, "tvNew"
+
+    invoke-static {p0, v0, v1, v3}, Lapp/patches/ui/PermissionsHelper;->findById(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_miku_alpha_new_done
+
+    invoke-virtual {v3, v6}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_miku_alpha_new_done
+    move v3, v6
+
     const-string v6, "tvDes"
 
     invoke-static {p0, v0, v1, v6}, Lapp/patches/ui/PermissionsHelper;->findTextById(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object p0
+
+    if-eqz p0, :cond_miku_des_alpha_done
+
+    invoke-virtual {p0, v3}, Landroid/view/View;->setAlpha(F)V
+
+    if-eqz v2, :cond_miku_indent_des_std
+
+    const/16 v3, 0x30
+
+    goto :goto_miku_indent_des
+
+    :cond_miku_indent_des_std
+    const/16 v3, 0x20
+
+    :goto_miku_indent_des
+    int-to-float v3, v3
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v4
+
+    iget v4, v4, Landroid/util/DisplayMetrics;->density:F
+
+    mul-float/2addr v3, v4
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v4
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingEnd()I
+
+    move-result v6
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v5
+
+    invoke-virtual {p0, v3, v4, v6, v5}, Landroid/view/View;->setPaddingRelative(IIII)V
+
+    :cond_miku_des_alpha_done
+    const/4 v5, 0x0
+
+    invoke-static {p1}, Lapp/patches/ui/PermissionsHelper;->isBatterySaverTitle(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
+    invoke-static {p1}, Lapp/patches/ui/PermissionsHelper;->isHapticsTitle(Ljava/lang/CharSequence;)Z
+
+    move-result v3
 
     .line 1164
     if-eqz p0, :cond_b
@@ -4494,12 +4627,12 @@
 
     if-eqz v1, :cond_miku_app_sub_en
 
-    const-string p0, "\u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0935\u0930\u094d\u091c\u093c\u0928 \u2022 \u0930\u093f\u0932\u0940\u091c\u093c \u092a\u0947\u091c \u0926\u0947\u0916\u0947\u0902"
+    const-string p0, "\u0930\u093f\u0932\u0940\u091c\u093c \u092a\u0947\u091c \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u0948\u092a \u0915\u0930\u0947\u0902"
 
     return-object p0
 
     :cond_miku_app_sub_en
-    const-string p0, "Installed version \u2022 Tap for release page"
+    const-string p0, "Tap to view release page"
 
     return-object p0
 
@@ -4539,7 +4672,7 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p2, "\u0928\u092f\u093e \u0935\u0930\u094d\u091c\u093c\u0928 v"
+    const-string p2, "\u0935\u0930\u094d\u091c\u093c\u0928 "
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4549,7 +4682,7 @@
 
     move-result-object p0
 
-    const-string p1, " \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948"
+    const-string p1, " \u0924\u0948\u092f\u093e\u0930 \u0939\u0948"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4567,7 +4700,7 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p2, "Version v"
+    const-string p2, "Version "
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4577,7 +4710,7 @@
 
     move-result-object p0
 
-    const-string p1, " is ready to download"
+    const-string p1, " is ready"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4932,6 +5065,35 @@
 
     .line 1409
     :cond_1a
+    const-string p0, "notification"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_notif_sub
+
+    const-string p0, "\u0938\u0942\u091a\u0928\u093e"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_not_notif_sub
+
+    :cond_notif_sub
+    if-eqz v1, :cond_notif_sub_en
+
+    const-string p0, "\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0905\u0932\u0930\u094d\u091f \u0914\u0930 \u0930\u093f\u092e\u093e\u0907\u0902\u0921\u0930"
+
+    return-object p0
+
+    :cond_notif_sub_en
+    const-string p0, "Download alerts and reminders"
+
+    return-object p0
+
+    :cond_not_notif_sub
     return-object p2
 
     .line 1405
@@ -4946,7 +5108,7 @@
 
     .line 1407
     :cond_1c
-    const-string p0, "Free up space by clearing temporary files"
+    const-string p0, "Remove temporary files"
 
     .line 1405
     :goto_c
@@ -4964,7 +5126,7 @@
 
     .line 1402
     :cond_1e
-    const-string p0, "Keep playing videos in a small floating window"
+    const-string p0, "Play videos in a floating window"
 
     .line 1400
     :goto_e
@@ -5000,7 +5162,7 @@
 
     .line 1382
     :cond_22
-    const-string p0, "Manage app access and notification alerts"
+    const-string p0, "Background, storage and Picture-in-Picture access"
 
     .line 1380
     :goto_12
@@ -5494,11 +5656,59 @@
 
     invoke-static {v7}, Lapp/patches/ui/PermissionsHelper;->isMikuAppTitle(Ljava/lang/CharSequence;)Z
 
+    move-result v8
+
+    invoke-static {v7}, Lapp/patches/ui/PermissionsHelper;->isOfficialWebsiteTitle(Ljava/lang/CharSequence;)Z
+
     move-result v7
+
+    if-nez v8, :cond_miku_logo_show
 
     if-eqz v7, :cond_miku_logo_hide
 
+    :cond_miku_logo_show
     invoke-virtual {v3, v6}, Landroid/view/View;->setVisibility(I)V
+
+    const-string v7, "miku_row_app_icon"
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_miku_app_ic_done
+
+    if-eqz v8, :cond_miku_app_ic_hide
+
+    move v9, v6
+
+    goto :goto_miku_app_ic
+
+    :cond_miku_app_ic_hide
+    const/16 v9, 0x8
+
+    :goto_miku_app_ic
+    invoke-virtual {v7, v9}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_miku_app_ic_done
+    const-string v7, "miku_row_upd_icon"
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_miku_logo_done
+
+    if-eqz v8, :cond_miku_upd_ic_show
+
+    const/16 v9, 0x8
+
+    goto :goto_miku_upd_ic
+
+    :cond_miku_upd_ic_show
+    move v9, v6
+
+    :goto_miku_upd_ic
+    invoke-virtual {v7, v9}, Landroid/view/View;->setVisibility(I)V
 
     goto :cond_miku_logo_done
 
@@ -5874,12 +6084,12 @@
 
     if-eqz v4, :cond_c
 
-    const-string v4, "\u0905\u092a\u0921\u0947\u091f \u0909\u092a\u0932\u092c\u094d\u0927"
+    const-string v4, "\u0905\u092a\u0921\u0947\u091f"
 
     goto :goto_6
 
     :cond_c
-    const-string v4, "Update Available"
+    const-string v4, "Update"
 
     :goto_6
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V

@@ -970,9 +970,10 @@
     "name": "Official Website & GitHub Release Update Checker",
     "default": true,
     "files": {
-      "smali_classes8/app/patches/ui/MikuUpdateHelper.smali": "Checks GitHub releases on naitiktuxx/miku-release against installed APK versionName/versionCode with ETag caching",
-      "smali_classes8/app/patches/ui/MikuUpdateHelper$1.smali": "Background GitHub release API fetch & ETag conditional check runnable",
-      "smali_classes8/app/patches/ui/MikuUpdateHelper$1$1.smali": "Main-thread UI callback refreshing Me red dots and Settings update pill"
+      "smali_classes8/app/patches/ui/MikuUpdateHelper.smali": "Checks GitHub releases on naitiktuxx/miku-release against installed APK versionName/versionCode with strict numeric comparison, prerelease/draft skipping, and Logcat logging",
+      "smali_classes8/app/patches/ui/MikuUpdateHelper$1.smali": "Background release check across redirect, metadata, and API picking highest published version",
+      "smali_classes8/app/patches/ui/MikuUpdateHelper$1$1.smali": "Main-thread UI callback refreshing Me red dots and Settings update card",
+      "smali_classes8/app/patches/ui/MikuUpdateHelper$FetchResult.smali": "Immutable release fetch result container for MikuUpdateHelper"
     },
     "hooks": [
       "patch_me_website_redirect.py"
@@ -1514,13 +1515,13 @@
   },
   {
     "id": "set_local_app_version",
-    "name": "Set Local APK Version to 2.0",
+    "name": "Sync Local APK Version",
     "default": true,
     "files": {},
     "hooks": [
       "patch_local_app_version.py"
     ],
-    "desc": "Changes only the local APK and Android PackageManager app metadata (apktool.yml / AndroidManifest.xml attributes if present) to versionName 2.0 and versionCode 90020130 without modifying the app versions reported to MovieBox servers"
+    "desc": "Sets local APK and Android PackageManager versionName/versionCode from the highest valid published miku-release version (or MIKU_VERSION_NAME for release builds), caching last synced version for offline fallback without silent hardcoded defaults"
   },
   {
     "id": "modern_ranking_blur_header",
@@ -1626,7 +1627,19 @@
     "files": {
       "res/layout/user_activity_setting.xml": "Settings screen container matching Permissions hub spacing and dark canvas",
       "res/layout/user_item_title_setting.xml": "Settings section header matching Permissions hub typography",
-      "res/layout/user_item_setting.xml": "Redesigned Settings arrow card row with subtitle, status pill badge, and 16dp card alignment",
+      "res/layout/user_item_setting.xml": "Redesigned Settings arrow card row with shared 36dp icon circle (Miku logo / Update download icon), subtitle, pill badge, and aligned chevron",
+      "res/drawable/ic_miku_update_download.xml": "Crisp white download vector icon for Update Available row circle",
+      "smali_classes8/app/patches/ui/NotificationsActivity.smali": "Dedicated Notifications settings screen with 5 animated toggles and system-off banner",
+      "smali_classes8/app/patches/ui/NotificationsActivity$1.smali": "NotificationsActivity back button click listener",
+      "smali_classes8/app/patches/ui/NotificationsActivity$2.smali": "NotificationsActivity system notification banner click listener",
+      "smali_classes8/app/patches/ui/NotificationsActivity$3.smali": "Allow app notifications toggle click listener",
+      "smali_classes8/app/patches/ui/NotificationsActivity$4.smali": "Downloading video notification toggle click listener",
+      "smali_classes8/app/patches/ui/NotificationsActivity$5.smali": "Download finished & status notification toggle click listener",
+      "smali_classes8/app/patches/ui/NotificationsActivity$6.smali": "Suggestions & reminders notification toggle click listener",
+      "smali_classes8/app/patches/ui/NotificationsActivity$7.smali": "Show notification widget toggle click listener",
+      "smali_classes8/app/patches/ui/NotificationsActivity$BackChevronView.smali": "Custom drawn back chevron for NotificationsActivity",
+      "smali_classes8/app/patches/ui/NotificationsActivity$SwitchRow.smali": "Row view holder for NotificationsActivity switch rows",
+      "smali_classes8/app/patches/ui/SettingsLayoutHelper.smali": "Groups Settings into App & Updates, Display, Playback, Content, App access, and Device & storage cards",
       "res/layout/user_item_switch_setting.xml": "Redesigned Settings switch card row with subtitle and Miku crimson pill switches",
       "smali_classes8/app/patches/ui/MikuSwitchView.smali": "Shared animated crimson pill switch view used on both Settings and Permissions screens",
       "smali_classes8/app/patches/ui/MikuSwitchView$1.smali": "Switch thumb and track animation listener",
@@ -1841,7 +1854,8 @@
       "smali_classes8/app/patches/ui/MikuFxHelper.smali": "Centralized Battery Saver gate (disables GPU/CPU blur, heavy spring animations, and forces Haptics OFF) plus crisp CLOCK_TICK tak-tak haptic engine for non-player UI"
     },
     "hooks": [
-      "patch_battery_saver_and_haptics.py"
+      "patch_battery_saver_and_haptics.py",
+      "patch_settings_cards.py"
     ],
     "desc": "Adds ordered Battery Saver and Haptics toggles in Settings directly under OLED Mode. Battery Saver disables all header/dock/card blur and heavy UI effects while automatically graying out Haptics; Haptics delivers crisp mechanical tak-tak feedback across the Dock, Home tabs/search/All buttons, Watchlist, History, Downloads, Me, and Settings while strictly excluding video player controls."
   },

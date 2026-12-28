@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 315
+    .line 384
     iput-object p1, p0, Lapp/patches/ui/MikuUpdateHelper$1$1;->this$0:Lapp/patches/ui/MikuUpdateHelper$1;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,13 +46,13 @@
 .method public run()V
     .locals 1
 
-    .line 318
+    .line 387
     iget-object v0, p0, Lapp/patches/ui/MikuUpdateHelper$1$1;->this$0:Lapp/patches/ui/MikuUpdateHelper$1;
 
     iget-object v0, v0, Lapp/patches/ui/MikuUpdateHelper$1;->val$appCtx:Landroid/content/Context;
 
     invoke-static {v0}, Lapp/patches/ui/MikuUpdateHelper;->-$$Nest$smnotifyUi(Landroid/content/Context;)V
 
-    .line 319
+    .line 388
     return-void
 .end method
