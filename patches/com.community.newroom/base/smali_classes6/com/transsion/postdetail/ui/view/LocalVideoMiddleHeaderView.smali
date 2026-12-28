@@ -1439,13 +1439,13 @@
 
     move-result v1
 
-    new-instance v2, Lcom/transsion/postdetail/ui/view/UnscrollableHorizontalLayoutManager;
+    new-instance v2, Lcom/tn/lib/view/layoutmanager/NpaLinearLayoutManager;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v3
 
-    invoke-direct {v2, v3, v4, v4}, Lcom/transsion/postdetail/ui/view/UnscrollableHorizontalLayoutManager;-><init>(Landroid/content/Context;IZ)V
+    invoke-direct {v2, v3, v4, v4}, Lcom/tn/lib/view/layoutmanager/NpaLinearLayoutManager;-><init>(Landroid/content/Context;IZ)V
 
     const/4 v3, 0x2
 

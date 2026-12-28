@@ -631,10 +631,23 @@ MODERN_DOWNLOAD_TASK_CONTROL_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
             android:id="@id/tvDownloadXXSizeAtOnce"
             style="@style/style_medium_text"
             android:layout_width="0.0dp"
-            android:layout_height="0.0dp"
-            android:text="@string/download_xx_size_at_once"
-            android:textColor="@color/text_01"
-            android:visibility="gone"
+            android:layout_height="48.0dp"
+            android:layout_marginStart="16.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:background="@drawable/bg_modern_sheet_option_card"
+            android:clickable="true"
+            android:drawablePadding="12.0dp"
+            android:focusable="true"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical|start"
+            android:includeFontPadding="false"
+            android:paddingStart="18.0dp"
+            android:paddingEnd="18.0dp"
+            android:text="@string/download_pause_all"
+            android:textColor="#fff2f2f7"
+            android:textSize="15.0sp"
+            app:drawableStartCompat="@drawable/ic_sheet_dl_pause"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/viewLine1" />
 
@@ -668,16 +681,17 @@ MODERN_DOWNLOAD_TASK_CONTROL_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
         <View
             android:id="@id/viewLine2"
             android:layout_width="0.0dp"
-            android:layout_height="0.0dp"
-            android:visibility="gone"
+            android:layout_height="8.0dp"
+            android:background="@android:color/transparent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/viewLine1" />
+            app:layout_constraintTop_toBottomOf="@id/tvDownloadXXSizeAtOnce" />
 
         <androidx.constraintlayout.widget.Group
             android:id="@id/groupPremium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:constraint_referenced_ids="tvResumeAll,viewLine1" />
+            app:constraint_referenced_ids="tvResumeAll,viewLine1,tvDownloadXXSizeAtOnce,viewLine2" />
 
         <TextView
             android:id="@id/tvBatteryPermission"
@@ -701,7 +715,7 @@ MODERN_DOWNLOAD_TASK_CONTROL_LAYOUT = """<?xml version="1.0" encoding="utf-8"?>
             app:drawableStartCompat="@drawable/ic_sheet_dl_background"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/viewLine1"
+            app:layout_constraintTop_toBottomOf="@id/viewLine2"
             app:layout_goneMarginTop="14.0dp" />
 
         <View
@@ -888,6 +902,8 @@ def _transform_download_task_control_manager_dialog(text: str) -> Optional[str]:
             "    iget-object v1, v0, Lpy/l;->f:Landroid/widget/TextView;\n\n"
             "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
             "    iget-object v1, v0, Lpy/l;->g:Landroid/widget/TextView;\n\n"
+            '    const-string v2, "ic_sheet_dl_pause"\n\n'
+            "    invoke-static {v1, v2}, Lapp/patches/ui/DialogRedesignHelper;->bindSheetActionIcon(Landroid/widget/TextView;Ljava/lang/String;)V\n\n"
             "    invoke-static {v1}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V\n\n"
             "    :cond_miku_ctrl_bounce\n"
         )

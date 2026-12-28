@@ -111,14 +111,6 @@
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
     :cond_0
-    iget-object v3, v0, Lpy/l;->g:Landroid/widget/TextView;
-
-    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v3, v0, Lpy/l;->j:Landroid/view/View;
-
-    invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
-
     iget-object v3, v0, Lpy/l;->d:Landroidx/appcompat/widget/AppCompatImageView;
 
     invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
@@ -127,9 +119,17 @@
 
     invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v3, v0, Lpy/l;->l:Landroid/view/View;
+    iget-object v3, v0, Lpy/l;->j:Landroid/view/View;
 
     invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v3, v0, Lpy/l;->g:Landroid/widget/TextView;
+
+    invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v3, v0, Lpy/l;->l:Landroid/view/View;
+
+    invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
     :cond_1
     iget-object v0, p0, Lcom/transsnet/downloader/dialog/DownloadTaskControlManagerDialog;->e:Lpy/l;
@@ -229,34 +229,12 @@
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    sget-object v4, Lcom/transsnet/downloader/manager/p;->a:Lcom/transsnet/downloader/manager/p$a;
-
-    invoke-static {v4, v3, v1, v3}, Lcom/transsnet/downloader/manager/p$a;->b(Lcom/transsnet/downloader/manager/p$a;Landroid/content/Context;ILjava/lang/Object;)Lcom/transsnet/downloader/manager/g;
-
-    move-result-object v4
-
-    invoke-interface {v4}, Lcom/transsnet/downloader/manager/g;->i()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_1
-
-    sget v4, Lcom/transsnet/downloader/R$string;->download_pause_all:I
-
-    invoke-virtual {p0, v4}, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
-
-    move-result-object v4
-
-    goto :goto_0
-
-    :cond_1
     sget v4, Lcom/transsnet/downloader/R$string;->download_resume_all:I
 
     invoke-virtual {p0, v4}, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
 
     move-result-object v4
 
-    :goto_0
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     :cond_2
@@ -268,11 +246,21 @@
 
     if-eqz v2, :cond_4
 
-    const/16 v0, 0x8
-
     invoke-virtual {v2, v0}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v2, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    sget v4, Lcom/transsnet/downloader/R$string;->download_pause_all:I
+
+    invoke-virtual {p0, v4}, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    new-instance v4, Lcom/transsnet/downloader/dialog/b0;
+
+    invoke-direct {v4, p0}, Lcom/transsnet/downloader/dialog/b0;-><init>(Lcom/transsnet/downloader/dialog/DownloadTaskControlManagerDialog;)V
+
+    invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     :cond_4
     iget-object v0, p0, Lcom/transsnet/downloader/dialog/DownloadTaskControlManagerDialog;->e:Lpy/l;
@@ -302,7 +290,7 @@
 .end method
 
 .method private static final v0(Lcom/transsnet/downloader/dialog/DownloadTaskControlManagerDialog;Landroid/view/View;)V
-    .locals 5
+    .locals 4
 
     sget-object p1, Lcom/transsnet/downloader/manager/p;->a:Lcom/transsnet/downloader/manager/p$a;
 
@@ -312,73 +300,77 @@
 
     invoke-static {p1, v0, v1, v0}, Lcom/transsnet/downloader/manager/p$a;->b(Lcom/transsnet/downloader/manager/p$a;Landroid/content/Context;ILjava/lang/Object;)Lcom/transsnet/downloader/manager/g;
 
-    move-result-object v2
-
-    invoke-interface {v2}, Lcom/transsnet/downloader/manager/g;->i()Z
-
-    move-result v2
-
-    const-class v3, Lcom/transsion/commercializationapi/IInterceptReportApi;
-
-    const/4 v4, 0x0
-
-    if-eqz v2, :cond_0
-
-    invoke-static {p1, v0, v1, v0}, Lcom/transsnet/downloader/manager/p$a;->b(Lcom/transsnet/downloader/manager/p$a;Landroid/content/Context;ILjava/lang/Object;)Lcom/transsnet/downloader/manager/g;
-
-    move-result-object p1
-
-    invoke-interface {p1}, Lcom/transsnet/downloader/manager/g;->m()V
-
-    new-array p1, v4, [Ljava/lang/Object;
-
-    invoke-static {v3, p1}, Lcom/therouter/TheRouter;->d(Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Lcom/transsion/commercializationapi/IInterceptReportApi;
-
-    if-eqz p1, :cond_4
-
-    invoke-interface {p1}, Lcom/transsion/commercializationapi/IInterceptReportApi;->f()V
-
-    goto :goto_0
-
-    :cond_0
-    invoke-static {p1, v0, v1, v0}, Lcom/transsnet/downloader/manager/p$a;->b(Lcom/transsnet/downloader/manager/p$a;Landroid/content/Context;ILjava/lang/Object;)Lcom/transsnet/downloader/manager/g;
-
     move-result-object p1
 
     invoke-interface {p1}, Lcom/transsnet/downloader/manager/g;->w()V
 
-    new-array p1, v4, [Ljava/lang/Object;
+    const-class p1, Lcom/transsion/commercializationapi/IInterceptReportApi;
 
-    invoke-static {v3, p1}, Lcom/therouter/TheRouter;->d(Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+    const/4 v0, 0x0
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    invoke-static {p1, v0}, Lcom/therouter/TheRouter;->d(Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
 
     check-cast p1, Lcom/transsion/commercializationapi/IInterceptReportApi;
 
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_0
 
     invoke-interface {p1}, Lcom/transsion/commercializationapi/IInterceptReportApi;->e()V
 
-    :cond_1
+    :cond_0
     sget-object p1, Luh/b;->a:Luh/b$a;
 
     sget v0, Lcom/transsnet/downloader/R$string;->download_task_control_manager_start:I
 
     invoke-virtual {p1, v0}, Luh/b$a;->d(I)V
 
-    :cond_4
-    :goto_0
     invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->dismissAllowingStateLoss()V
 
     return-void
 .end method
 
 .method private static final w0(Lcom/transsnet/downloader/dialog/DownloadTaskControlManagerDialog;Landroid/view/View;)V
-    .locals 0
+    .locals 4
+
+    sget-object p1, Lcom/transsnet/downloader/manager/p;->a:Lcom/transsnet/downloader/manager/p$a;
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x1
+
+    invoke-static {p1, v0, v1, v0}, Lcom/transsnet/downloader/manager/p$a;->b(Lcom/transsnet/downloader/manager/p$a;Landroid/content/Context;ILjava/lang/Object;)Lcom/transsnet/downloader/manager/g;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Lcom/transsnet/downloader/manager/g;->i()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p1}, Lcom/transsnet/downloader/manager/g;->m()V
+
+    const-class p1, Lcom/transsion/commercializationapi/IInterceptReportApi;
+
+    const/4 v0, 0x0
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    invoke-static {p1, v0}, Lcom/therouter/TheRouter;->d(Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/transsion/commercializationapi/IInterceptReportApi;
+
+    if-eqz p1, :cond_0
+
+    invoke-interface {p1}, Lcom/transsion/commercializationapi/IInterceptReportApi;->f()V
+
+    :cond_0
+    invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->dismissAllowingStateLoss()V
 
     return-void
 .end method

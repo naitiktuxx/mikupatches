@@ -326,7 +326,7 @@
     <string name="download_listened">%d%% सुना गया</string>
     <string name="download_more">और डाउनलोड करें</string>
     <string name="download_move_failed">स्थानांतरित करना विफल</string>
-    <string name="download_move_successful">सफलतापूर्वक स्थानांतरित</string>
+    <string name="download_move_successful">गैलरी में सफलतापूर्वक ले जाया गया</string>
     <string name="download_move_to">यहां ले जाएं</string>
     <string name="download_movie">डाउनलोड करें</string>
     <string name="download_moving">ले जाया जा रहा है…</string>
@@ -369,7 +369,7 @@
     <string name="download_save_failed">सहेजना विफल</string>
     <string name="download_save_ing">ट्रांसफर हो रहा है…</string>
     <string name="download_save_subtitle_tips">सबटाइटल केवल Miku पर उपलब्ध हैं</string>
-    <string name="download_save_successful">सफलतापूर्वक सहेजा गया</string>
+    <string name="download_save_successful">गैलरी में सफलतापूर्वक सहेजा गया</string>
     <string name="download_save_to">यहाँ सहेजें</string>
     <string name="download_save_to_dot">यहाँ सहेजें…</string>
     <string name="download_save_to_my_phone">मेरे फ़ोन में सहेजें</string>

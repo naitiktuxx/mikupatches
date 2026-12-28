@@ -137,7 +137,9 @@
       "smali_classes7/com/transsnet/downloader/viewmodel/LocalFileViewModel.smali": "Neutralize getOutsideLocalVideoList scanning for local videos",
       "smali_classes7/com/transsnet/downloader/viewmodel/HistoricalPlayRecordViewModel.smali": "Neutralize getOutsideLocalFileList and getTransferReceivedVideoDataList queries",
       "smali_classes7/com/transsnet/downloader/activity/TransferActivity.smali": "Auto-finish TransferActivity on launch",
-      "smali_classes7/com/transsnet/downloader/popup/PopupManager.smali": "Remove Help button from downloading and downloaded video more/delete menu and route click directly to delete",
+      "smali_classes7/com/transsnet/downloader/popup/PopupManager.smali": "Remove Help button from downloading and downloaded video more/delete menu, route click directly to delete, and show single-line gallery save/move toast without subtitle disclaimer",
+      "smali_classes7/com/transsnet/downloader/popup/PopupManager$handleTransferFile$1$3$1.smali": "Position series save/move success toast at bottom center (64dp offset)",
+      "smali_classes7/com/transsnet/downloader/popup/PopupManager$handleTransferFile$1$5$1.smali": "Position single-file save/move success toast at bottom center (64dp offset)",
       "res/layout/fragment_download_main.xml": "Hide top Downloads title header and top bar divider line",
       "res/layout/fragment_file_manager.xml": "Pin Downloads and available storage header, remove scroll flags so header never scrolls, hide Miku badge MagicIndicator",
       "res/layout/view_download_top_tab.xml": "Hide Miku badge tab view and dot",
@@ -146,11 +148,25 @@
       "smali_classes7/com/transsnet/downloader/adapter/r.smali": "Hide VIP badge in resolution buttons to center 720p and 1080p text",
       "res/layout/item_download_re_resolution.xml": "Center resolution text and remove VIP icon spacer in download resolution buttons",
       "res/layout/view_download_movie_ad_layout.xml": "Hide bottom ad placeholder in download dialog",
-      "res/layout/dialog_download_task_control_manager_layout.xml": "Remove 'Download 50 videos at once' and Pro badge from Downloads Manage dialog",
-      "smali_classes7/com/transsnet/downloader/dialog/DownloadTaskControlManagerDialog.smali": "Keep Pause/Resume All always visible and neutralize multi-download Pro upsell logic",
+      "res/layout/dialog_download_task_control_manager_layout.xml": "Remove 'Download 50 videos at once' and Pro badge from Downloads Manage dialog and show dedicated Pause all row with pause icon",
+      "smali_classes7/com/transsnet/downloader/dialog/DownloadTaskControlManagerDialog.smali": "Show separate Resume all and Pause all buttons with icons in Manage sheet and neutralize multi-download Pro upsell logic",
       "smali_classes7/com/transsnet/downloader/fragment/DownloadingListFragment.smali": "Show Downloads Manage button deterministically without Pro member checks",
       "smali_classes7/com/transsnet/downloader/adapter/DownTitleHolder.smali": "Show Downloading header Manage button deterministically without Pro member checks"
     },
+    "regex_rules": [
+      {
+        "target_file": "res/values/strings.xml",
+        "pattern": "<string name=\"download_save_successful\">Successfully Saved</string>",
+        "replacement": "<string name=\"download_save_successful\">Successfully saved to gallery</string>",
+        "desc": "Update download save toast text to single-line gallery confirmation"
+      },
+      {
+        "target_file": "res/values/strings.xml",
+        "pattern": "<string name=\"download_move_successful\">Successfully Moved</string>",
+        "replacement": "<string name=\"download_move_successful\">Successfully moved to gallery</string>",
+        "desc": "Update download move toast text to single-line gallery confirmation"
+      }
+    ],
     "desc": "Removes transfer/share options, local files player access/scanning, For You recommendations, 'Download 50 at once' Pro upsell, and Win Big Prizes button from Downloads tab"
   },
   {
@@ -204,7 +220,7 @@
       "res/layout/fragment_local_video.xml": "Match downloaded video fragment background to dark UI theme",
       "res/layout/long_vod_layout_top_tool.xml": "Permanently remove Help and Setting buttons in online video player top toolbar",
       "smali_classes6/com/transsion/postdetail/layer/local/LocalVideoMiddleLayer.smali": "Remove For You and Comments tab setup in downloaded video player",
-      "smali_classes6/com/transsion/postdetail/ui/view/LocalVideoMiddleHeaderView.smali": "Remove Details/Download More button handling and hide Resources line in downloaded video header",
+      "smali_classes6/com/transsion/postdetail/ui/view/LocalVideoMiddleHeaderView.smali": "Remove Details/Download More button handling, hide Resources line, and enable horizontal episode strip scrolling in downloaded video header",
       "smali_classes6/com/transsion/postdetail/ui/view/UnscrollableHorizontalLayoutManager.smali": "Disable episode strip scrolling in downloaded video vertical mode",
       "smali_classes7/so/c0.smali": "Hide Resources title, uploader name, info icon in downloaded video header view binding"
     },
@@ -939,6 +955,12 @@
         "pattern": "<string name=\"base_app_name\">MovieBox</string>",
         "replacement": "<string name=\"base_app_name\">Miku</string>",
         "desc": "Rename base_app_name from MovieBox to Miku"
+      },
+      {
+        "target_file": "res/values/strings.xml",
+        "pattern": "<string name=\"download_save_subtitle_tips\">Subtitles are only available on MovieBox</string>",
+        "replacement": "<string name=\"download_save_subtitle_tips\">Subtitles are only available on Miku</string>",
+        "desc": "Rename MovieBox to Miku in download_save_subtitle_tips"
       }
     ],
     "desc": "Removes all hardcoded MovieBox / movibox references in update dialog layouts and base app name resources, renaming them to Miku"
@@ -1858,6 +1880,11 @@
       "smali_classes8/app/patches/downloader/DownloadSheetController$SafeNotifyRunnable.smali": "Deferred notifyItemChanged runnable when RecyclerView is mid-layout",
       "smali_classes8/app/patches/downloader/DownloadSheetController$BottomHeightRunnable.smali": "Synchronizes Select All and Download pill heights when font scaling wraps text",
       "smali_classes8/app/patches/downloader/DownloadSheetController$MainRetryClickListener.smali": "Dedicated Retry click listener for DownloadReDetectorGroupMainFragment empty/error state",
+      "smali_classes8/app/patches/downloader/DownloadSheetController$SelectAllBatchRunnable.smali": "Step 5 background batch loader runnable for Select All across full season",
+      "smali_classes8/app/patches/downloader/DownloadSheetController$SelectAllProgressRunnable.smali": "Step 5 main-thread Select All Loading X/Y progress runnable",
+      "smali_classes8/app/patches/downloader/DownloadSheetController$SelectAllFinalizeRunnable.smali": "Step 5 main-thread Select All finalization & failure count runnable",
+      "smali_classes8/app/patches/downloader/DownloadSheetController$SelectAllCancelUiRunnable.smali": "Step 5 main-thread UI refresh runnable on background Select All cancel",
+      "smali_classes8/app/patches/downloader/DownloadSheetController$SelectAllRetryClickListener.smali": "Step 5 summary Retry click listener for partial Select All failures",
       "smali_classes8/app/patches/downloader/DownloadSheetController$EpisodeEntry.smali": "Per-episode dual-source state & variants holder",
       "smali_classes8/app/patches/downloader/DownloadSheetController$FetchResult.smali": "HTTP code, rate-limit flag, error, and JSON bundle container",
       "smali_classes8/app/patches/downloader/DownloadSheetController$FetchTask.smali": "Prioritized H5 worker task",

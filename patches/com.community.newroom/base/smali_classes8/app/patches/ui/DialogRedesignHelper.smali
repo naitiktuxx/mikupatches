@@ -2272,7 +2272,7 @@
     return-void
 .end method
 
-.method private static bindSheetActionIcon(Landroid/widget/TextView;Ljava/lang/String;)V
+.method public static bindSheetActionIcon(Landroid/widget/TextView;Ljava/lang/String;)V
     .locals 4
 
     if-nez p0, :cond_0

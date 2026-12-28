@@ -3009,6 +3009,21 @@
 .method private final X1()V
     .locals 3
 
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->isUnifiedSessionActive()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_x1_legacy
+
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->handleSelectAllTap()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_x1_legacy
+
+    return-void
+
+    :cond_x1_legacy
     iget-boolean v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->u:Z
 
     if-nez v0, :cond_1
