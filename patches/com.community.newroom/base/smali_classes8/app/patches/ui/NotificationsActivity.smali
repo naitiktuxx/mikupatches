@@ -85,26 +85,26 @@
 .method private applyCardBg(Landroid/view/View;)V
     .locals 3
 
-    .line 212
+    .line 214
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 213
+    .line 215
     invoke-direct {p0}, Lapp/patches/ui/NotificationsActivity;->resolveCardBg()I
 
     move-result v1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 214
+    .line 216
     const/4 v1, 0x1
 
     const v2, 0x16ffffff
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 215
+    .line 217
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-direct {p0, v1}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
@@ -115,77 +115,77 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 216
+    .line 218
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 217
+    .line 219
     return-void
 .end method
 
 .method private buildUi()V
     .locals 16
 
-    .line 220
-    move-object/from16 v0, p0
+    .line 222
+    move-object/from16 v1, p0
 
     invoke-static {}, Lapp/patches/ui/NotificationsActivity;->isHindi()Z
 
-    move-result v1
-
-    .line 221
-    new-instance v2, Landroid/widget/FrameLayout;
-
-    invoke-direct {v2, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
-
-    .line 222
-    invoke-direct {v0}, Lapp/patches/ui/NotificationsActivity;->resolveCanvasBg()I
-
-    move-result v3
-
-    invoke-virtual {v2, v3}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
+    move-result v2
 
     .line 223
-    iput-object v2, v0, Lapp/patches/ui/NotificationsActivity;->mRootView:Landroid/view/View;
+    new-instance v3, Landroid/widget/FrameLayout;
+
+    invoke-direct {v3, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    .line 224
+    invoke-direct {v1}, Lapp/patches/ui/NotificationsActivity;->resolveCanvasBg()I
+
+    move-result v0
+
+    invoke-virtual {v3, v0}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
     .line 225
-    new-instance v3, Landroid/widget/LinearLayout;
+    iput-object v3, v1, Lapp/patches/ui/NotificationsActivity;->mRootView:Landroid/view/View;
 
-    invoke-direct {v3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    .line 227
+    new-instance v4, Landroid/widget/LinearLayout;
 
-    .line 226
-    const/4 v4, 0x1
+    invoke-direct {v4, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 228
+    const/4 v5, 0x1
 
-    .line 229
-    new-instance v5, Landroid/widget/LinearLayout;
-
-    invoke-direct {v5, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 230
-    const/4 v6, 0x0
-
-    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 231
-    const/16 v7, 0x10
+    new-instance v6, Landroid/widget/LinearLayout;
 
-    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-direct {v6, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 232
-    const/high16 v8, 0x41000000    # 8.0f
+    const/4 v7, 0x0
 
-    invoke-direct {v0, v8}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    move-result v9
+    .line 233
+    const/16 v8, 0x10
 
-    invoke-direct {v0}, Lapp/patches/ui/NotificationsActivity;->getStatusBarHeightPx()I
+    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 234
+    const/high16 v9, 0x41000000    # 8.0f
+
+    invoke-direct {v1, v9}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v0
+
+    invoke-direct {v1}, Lapp/patches/ui/NotificationsActivity;->getStatusBarHeightPx()I
 
     move-result v10
 
     const/high16 v11, 0x40800000    # 4.0f
 
-    invoke-direct {v0, v11}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v11}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v12
 
@@ -193,576 +193,621 @@
 
     const/high16 v12, 0x41800000    # 16.0f
 
-    invoke-direct {v0, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v13
 
-    invoke-direct {v0, v8}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v9}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v14
 
-    invoke-virtual {v5, v9, v10, v13, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v6, v0, v10, v13, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 234
-    new-instance v9, Landroid/widget/FrameLayout;
+    .line 236
+    new-instance v10, Landroid/widget/FrameLayout;
 
-    invoke-direct {v9, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v10, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 235
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+    .line 237
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v13, 0x42300000    # 44.0f
 
-    invoke-direct {v0, v13}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v13}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v14
 
-    invoke-direct {v0, v13}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v13}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v13
 
-    invoke-direct {v10, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 236
-    invoke-virtual {v9, v10}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 237
-    new-instance v10, Lapp/patches/ui/NotificationsActivity$BackChevronView;
-
-    invoke-direct {v10, v0}, Lapp/patches/ui/NotificationsActivity$BackChevronView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 238
+    invoke-virtual {v10, v0}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 239
+    new-instance v0, Lapp/patches/ui/NotificationsActivity$BackChevronView;
+
+    invoke-direct {v0, v1}, Lapp/patches/ui/NotificationsActivity$BackChevronView;-><init>(Landroid/content/Context;)V
+
+    .line 240
     new-instance v13, Landroid/widget/FrameLayout$LayoutParams;
 
     const/high16 v14, 0x41c00000    # 24.0f
 
-    invoke-direct {v0, v14}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v14}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v15
 
-    invoke-direct {v0, v14}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v14}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v14
 
-    const/16 v7, 0x11
+    const/16 v8, 0x11
 
-    invoke-direct {v13, v15, v14, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v13, v15, v14, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    invoke-virtual {v9, v10, v13}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v10, v0, v13}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 239
-    new-instance v7, Lapp/patches/ui/NotificationsActivity$1;
+    .line 241
+    invoke-virtual {v10, v5}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
-    invoke-direct {v7, v0}, Lapp/patches/ui/NotificationsActivity$1;-><init>(Lapp/patches/ui/NotificationsActivity;)V
+    .line 242
+    invoke-virtual {v10, v5}, Landroid/widget/FrameLayout;->setFocusable(Z)V
 
-    invoke-virtual {v9, v7}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    .line 244
+    :try_start_0
+    const-string v0, "app.patches.ui.PermissionsHelper"
 
-    .line 246
-    invoke-virtual {v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    .line 248
-    new-instance v7, Landroid/widget/TextView;
+    move-result-object v0
 
-    invoke-direct {v7, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v8, "attachBackPressEffect"
 
-    .line 249
-    if-eqz v1, :cond_0
+    new-array v13, v5, [Ljava/lang/Class;
 
-    const-string v9, "\u0938\u0942\u091a\u0928\u093e\u090f\u0902"
+    const-class v14, Landroid/view/View;
 
+    aput-object v14, v13, v7
+
+    .line 245
+    invoke-virtual {v0, v8, v13}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    new-array v8, v5, [Ljava/lang/Object;
+
+    aput-object v10, v8, v7
+
+    const/4 v13, 0x0
+
+    invoke-virtual {v0, v13, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 247
     goto :goto_0
 
-    :cond_0
-    const-string v9, "Notifications"
+    .line 246
+    :catchall_0
+    move-exception v0
 
+    .line 248
     :goto_0
-    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v0, Lapp/patches/ui/NotificationsActivity$1;
 
-    .line 250
-    const v9, -0xa0a09
+    invoke-direct {v0, v1}, Lapp/patches/ui/NotificationsActivity$1;-><init>(Lapp/patches/ui/NotificationsActivity;)V
 
-    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v10, v0}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 251
-    const/high16 v9, 0x41980000    # 19.0f
+    .line 255
+    invoke-virtual {v6, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 257
+    new-instance v0, Landroid/widget/TextView;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 258
+    if-eqz v2, :cond_0
+
+    const-string v8, "\u0938\u0942\u091a\u0928\u093e\u090f\u0902"
+
+    goto :goto_1
+
+    :cond_0
+    const-string v8, "Notifications"
+
+    :goto_1
+    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 259
+    const v8, -0xa0a09
+
+    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 260
+    const/high16 v8, 0x41980000    # 19.0f
 
     const/4 v10, 0x2
 
-    invoke-virtual {v7, v10, v9}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v0, v10, v8}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 252
-    const-string v9, "sans-serif-medium"
+    .line 261
+    const-string v8, "sans-serif-medium"
 
-    invoke-static {v9, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v8, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v13
 
-    invoke-virtual {v7, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 253
-    invoke-virtual {v7, v6}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+    .line 262
+    invoke-virtual {v0, v7}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 254
+    .line 263
     new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v14, -0x2
 
     const/high16 v15, 0x3f800000    # 1.0f
 
-    invoke-direct {v13, v6, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v13, v7, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 256
-    invoke-direct {v0, v11}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    .line 265
+    invoke-direct {v1, v11}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v11
 
     invoke-virtual {v13, v11}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    .line 257
-    invoke-virtual {v5, v7, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 266
+    invoke-virtual {v6, v0, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 258
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    .line 267
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v11, -0x1
 
-    invoke-direct {v7, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v3, v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 261
-    new-instance v5, Landroid/widget/ScrollView;
+    .line 270
+    new-instance v0, Landroid/widget/ScrollView;
 
-    invoke-direct {v5, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 262
-    invoke-virtual {v5, v10}, Landroid/widget/ScrollView;->setOverScrollMode(I)V
+    .line 271
+    invoke-virtual {v0, v10}, Landroid/widget/ScrollView;->setOverScrollMode(I)V
 
-    .line 263
-    invoke-virtual {v5, v6}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
+    .line 272
+    invoke-virtual {v0, v7}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 265
-    new-instance v7, Landroid/widget/LinearLayout;
+    .line 274
+    new-instance v6, Landroid/widget/LinearLayout;
 
-    invoke-direct {v7, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 266
-    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 275
+    invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 267
-    invoke-direct {v0, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    .line 276
+    invoke-direct {v1, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v13
 
-    invoke-direct {v0, v8}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v9}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    move-result v8
+    move-result v9
 
-    invoke-direct {v0, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v12
 
     const/high16 v15, 0x42100000    # 36.0f
 
-    invoke-direct {v0, v15}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v15}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v15
 
-    invoke-virtual {v7, v13, v8, v12, v15}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v6, v13, v9, v12, v15}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 270
-    new-instance v8, Landroid/widget/TextView;
+    .line 279
+    new-instance v9, Landroid/widget/TextView;
 
-    invoke-direct {v8, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v9, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 271
-    if-eqz v1, :cond_1
+    .line 280
+    if-eqz v2, :cond_1
 
-    .line 272
+    .line 281
     const-string v12, "\u0938\u093f\u0938\u094d\u091f\u092e \u0938\u0942\u091a\u0928\u093e\u090f\u0902 \u092c\u0902\u0926 \u0939\u0948\u0902 \u00b7 \u091a\u093e\u0932\u0942 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u0948\u092a \u0915\u0930\u0947\u0902"
 
-    goto :goto_1
+    goto :goto_2
 
-    .line 273
+    .line 282
     :cond_1
     const-string v12, "System notifications are off \u00b7 Tap to enable"
 
-    .line 271
-    :goto_1
-    invoke-virtual {v8, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 280
+    :goto_2
+    invoke-virtual {v9, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 274
+    .line 283
     const v12, -0xbac6
 
-    invoke-virtual {v8, v12}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v9, v12}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 275
+    .line 284
     const/high16 v12, 0x41480000    # 12.5f
 
-    invoke-virtual {v8, v10, v12}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v9, v10, v12}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 276
-    invoke-static {v9, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    .line 285
+    invoke-static {v8, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    move-result-object v9
+    move-result-object v8
 
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 277
-    const/16 v9, 0x10
+    .line 286
+    const/16 v8, 0x10
 
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 278
-    const/high16 v9, 0x41600000    # 14.0f
+    .line 287
+    const/high16 v8, 0x41600000    # 14.0f
 
-    invoke-direct {v0, v9}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v8}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v10
 
     const/high16 v12, 0x41200000    # 10.0f
 
-    invoke-direct {v0, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v13
 
-    invoke-direct {v0, v9}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v8}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v15
 
-    invoke-direct {v0, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    move-result v6
+    move-result v7
 
-    invoke-virtual {v8, v10, v13, v15, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v9, v10, v13, v15, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 279
-    new-instance v6, Landroid/graphics/drawable/GradientDrawable;
+    .line 288
+    new-instance v7, Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    invoke-direct {v7}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 280
+    .line 289
     const v10, 0x26e50914
 
-    invoke-virtual {v6, v10}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 281
-    invoke-direct {v0, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    .line 290
+    invoke-direct {v1, v12}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v10
 
     int-to-float v10, v10
 
-    invoke-virtual {v6, v10}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-virtual {v7, v10}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 282
-    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 283
-    new-instance v6, Lapp/patches/ui/NotificationsActivity$2;
-
-    invoke-direct {v6, v0}, Lapp/patches/ui/NotificationsActivity$2;-><init>(Lapp/patches/ui/NotificationsActivity;)V
-
-    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 290
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v6, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    .line 291
+    invoke-virtual {v9, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 292
-    invoke-direct {v0, v9}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    new-instance v7, Lapp/patches/ui/NotificationsActivity$2;
 
-    move-result v9
+    invoke-direct {v7, v1}, Lapp/patches/ui/NotificationsActivity$2;-><init>(Lapp/patches/ui/NotificationsActivity;)V
 
-    iput v9, v6, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    .line 293
-    const/16 v9, 0x8
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 294
-    iput-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mSystemOffBanner:Landroid/view/View;
-
-    .line 295
-    invoke-virtual {v7, v8, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 297
-    new-instance v6, Landroid/widget/LinearLayout;
-
-    invoke-direct {v6, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 298
-    invoke-virtual {v6, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v9, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 299
-    invoke-direct {v0, v6}, Lapp/patches/ui/NotificationsActivity;->applyCardBg(Landroid/view/View;)V
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 300
-    iput-object v6, v0, Lapp/patches/ui/NotificationsActivity;->mCardContainer:Landroid/widget/LinearLayout;
+    invoke-direct {v7, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 301
+    invoke-direct {v1, v8}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v8
+
+    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 302
-    nop
+    const/16 v8, 0x8
+
+    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setVisibility(I)V
 
     .line 303
-    if-eqz v1, :cond_2
+    iput-object v9, v1, Lapp/patches/ui/NotificationsActivity;->mSystemOffBanner:Landroid/view/View;
+
+    .line 304
+    invoke-virtual {v6, v9, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 306
+    new-instance v7, Landroid/widget/LinearLayout;
+
+    invoke-direct {v7, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 307
+    invoke-virtual {v7, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 308
+    invoke-direct {v1, v7}, Lapp/patches/ui/NotificationsActivity;->applyCardBg(Landroid/view/View;)V
+
+    .line 309
+    iput-object v7, v1, Lapp/patches/ui/NotificationsActivity;->mCardContainer:Landroid/widget/LinearLayout;
+
+    .line 311
+    nop
+
+    .line 312
+    if-eqz v2, :cond_2
 
     const-string v8, "\u0910\u092a \u0938\u0942\u091a\u0928\u093e\u090f\u0902 \u0938\u0915\u094d\u0937\u092e \u0915\u0930\u0947\u0902"
 
-    goto :goto_2
+    goto :goto_3
 
     :cond_2
     const-string v8, "Allow app notifications"
 
-    .line 304
-    :goto_2
-    if-eqz v1, :cond_3
+    .line 313
+    :goto_3
+    if-eqz v2, :cond_3
 
     const-string v9, "\u0910\u092a \u0915\u0940 \u0938\u092d\u0940 \u0938\u0942\u091a\u0928\u093e\u090f\u0902 \u091a\u093e\u0932\u0942 \u092f\u093e \u092c\u0902\u0926 \u0915\u0930\u0947\u0902"
 
-    goto :goto_3
+    goto :goto_4
 
-    .line 305
+    .line 314
     :cond_3
     const-string v9, "Turn OFF to block all Miku notifications even if allowed in System UI"
 
-    :goto_3
+    :goto_4
     new-instance v10, Lapp/patches/ui/NotificationsActivity$3;
 
-    invoke-direct {v10, v0}, Lapp/patches/ui/NotificationsActivity$3;-><init>(Lapp/patches/ui/NotificationsActivity;)V
+    invoke-direct {v10, v1}, Lapp/patches/ui/NotificationsActivity$3;-><init>(Lapp/patches/ui/NotificationsActivity;)V
 
-    .line 302
+    .line 311
     const/4 v12, 0x0
 
-    invoke-direct {v0, v8, v9, v12, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    invoke-direct {v1, v8, v9, v12, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     move-result-object v8
 
-    iput-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mMasterRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    iput-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mMasterRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    .line 317
-    iget-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mMasterRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 326
+    iget-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mMasterRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v8, v8, Lapp/patches/ui/NotificationsActivity$SwitchRow;->root:Landroid/view/View;
 
-    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 319
+    .line 328
     nop
 
-    .line 320
-    if-eqz v1, :cond_4
+    .line 329
+    if-eqz v2, :cond_4
 
     const-string v8, "\u0935\u0940\u0921\u093f\u092f\u094b \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u092a\u094d\u0930\u0917\u0924\u093f"
 
-    goto :goto_4
+    goto :goto_5
 
     :cond_4
     const-string v8, "Downloading video"
 
-    .line 321
-    :goto_4
-    if-eqz v1, :cond_5
+    .line 330
+    :goto_5
+    if-eqz v2, :cond_5
 
     const-string v9, "\u091a\u0932 \u0930\u0939\u0947 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0947 \u0932\u093f\u090f \u0932\u093e\u0907\u0935 \u092a\u094d\u0930\u0917\u0924\u093f \u0914\u0930 \u092c\u0948\u0915\u0917\u094d\u0930\u093e\u0909\u0902\u0921 \u0938\u0942\u091a\u0928\u093e"
 
-    goto :goto_5
+    goto :goto_6
 
-    .line 322
+    .line 331
     :cond_5
     const-string v9, "Live download progress bar and background download guard"
 
-    :goto_5
+    :goto_6
     new-instance v10, Lapp/patches/ui/NotificationsActivity$4;
 
-    invoke-direct {v10, v0}, Lapp/patches/ui/NotificationsActivity$4;-><init>(Lapp/patches/ui/NotificationsActivity;)V
+    invoke-direct {v10, v1}, Lapp/patches/ui/NotificationsActivity$4;-><init>(Lapp/patches/ui/NotificationsActivity;)V
 
-    .line 319
-    invoke-direct {v0, v8, v9, v4, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 328
+    invoke-direct {v1, v8, v9, v5, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     move-result-object v8
 
-    iput-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mProgressRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    iput-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mProgressRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    .line 335
-    iget-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mProgressRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 344
+    iget-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mProgressRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v8, v8, Lapp/patches/ui/NotificationsActivity$SwitchRow;->root:Landroid/view/View;
 
-    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 337
+    .line 346
     nop
 
-    .line 338
-    if-eqz v1, :cond_6
+    .line 347
+    if-eqz v2, :cond_6
 
     const-string v8, "\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u092a\u0942\u0930\u094d\u0923 \u0914\u0930 \u0938\u094d\u0925\u093f\u0924\u093f"
 
-    goto :goto_6
+    goto :goto_7
 
     :cond_6
     const-string v8, "Download finished & status"
 
-    .line 339
-    :goto_6
-    if-eqz v1, :cond_7
+    .line 348
+    :goto_7
+    if-eqz v2, :cond_7
 
     const-string v9, "\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u092a\u0942\u0930\u093e \u0939\u094b\u0928\u0947 \u092f\u093e \u0935\u093f\u092b\u0932 \u0939\u094b\u0928\u0947 \u092a\u0930 \u0938\u0942\u091a\u0928\u093e"
 
-    goto :goto_7
+    goto :goto_8
 
-    .line 340
+    .line 349
     :cond_7
     const-string v9, "Alerts when a video finishes downloading or fails"
 
-    :goto_7
+    :goto_8
     new-instance v10, Lapp/patches/ui/NotificationsActivity$5;
 
-    invoke-direct {v10, v0}, Lapp/patches/ui/NotificationsActivity$5;-><init>(Lapp/patches/ui/NotificationsActivity;)V
+    invoke-direct {v10, v1}, Lapp/patches/ui/NotificationsActivity$5;-><init>(Lapp/patches/ui/NotificationsActivity;)V
 
-    .line 337
-    invoke-direct {v0, v8, v9, v4, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 346
+    invoke-direct {v1, v8, v9, v5, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     move-result-object v8
 
-    iput-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mCompleteRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    iput-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mCompleteRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    .line 353
-    iget-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mCompleteRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 362
+    iget-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mCompleteRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v8, v8, Lapp/patches/ui/NotificationsActivity$SwitchRow;->root:Landroid/view/View;
 
-    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 355
+    .line 364
     nop
 
-    .line 356
-    if-eqz v1, :cond_8
+    .line 365
+    if-eqz v2, :cond_8
 
     const-string v8, "\u0938\u0941\u091d\u093e\u0935 \u0914\u0930 \u0930\u093f\u092e\u093e\u0907\u0902\u0921\u0930"
 
-    goto :goto_8
+    goto :goto_9
 
     :cond_8
     const-string v8, "Suggestions & reminders"
 
-    .line 357
-    :goto_8
-    if-eqz v1, :cond_9
+    .line 366
+    :goto_9
+    if-eqz v2, :cond_9
 
     const-string v9, "\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u093f\u090f \u0917\u090f \u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0930\u093f\u092e\u093e\u0907\u0902\u0921\u0930 \u0914\u0930 \u0938\u0941\u091d\u093e\u0935 \u0938\u0942\u091a\u0928\u093e\u090f\u0902"
 
-    goto :goto_9
+    goto :goto_a
 
-    .line 358
+    .line 367
     :cond_9
     const-string v9, "Evening watch reminders and recommended content alerts"
 
-    :goto_9
+    :goto_a
     new-instance v10, Lapp/patches/ui/NotificationsActivity$6;
 
-    invoke-direct {v10, v0}, Lapp/patches/ui/NotificationsActivity$6;-><init>(Lapp/patches/ui/NotificationsActivity;)V
+    invoke-direct {v10, v1}, Lapp/patches/ui/NotificationsActivity$6;-><init>(Lapp/patches/ui/NotificationsActivity;)V
 
-    .line 355
-    invoke-direct {v0, v8, v9, v4, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 364
+    invoke-direct {v1, v8, v9, v5, v10}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     move-result-object v8
 
-    iput-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mSuggestionRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    iput-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mSuggestionRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    .line 371
-    iget-object v8, v0, Lapp/patches/ui/NotificationsActivity;->mSuggestionRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 380
+    iget-object v8, v1, Lapp/patches/ui/NotificationsActivity;->mSuggestionRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v8, v8, Lapp/patches/ui/NotificationsActivity$SwitchRow;->root:Landroid/view/View;
 
-    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 373
+    .line 382
     nop
 
-    .line 374
-    if-eqz v1, :cond_a
+    .line 383
+    if-eqz v2, :cond_a
 
     const-string v8, "\u0938\u0942\u091a\u0928\u093e \u0935\u093f\u091c\u0947\u091f \u0926\u093f\u0916\u093e\u090f\u0902"
 
-    goto :goto_a
+    goto :goto_b
 
     :cond_a
     const-string v8, "Show notification widget"
 
-    .line 375
-    :goto_a
-    if-eqz v1, :cond_b
-
-    const-string v1, "\u0938\u0915\u094d\u0937\u092e \u0939\u094b\u0928\u0947 \u092a\u0930, \u0906\u092a\u0915\u0940 \u0938\u093f\u0938\u094d\u091f\u092e \u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0938\u0942\u091a\u0928\u093e \u0935\u093f\u091c\u0947\u091f \u091a\u093e\u0932\u0942/\u092c\u0902\u0926 \u0939\u094b\u0924\u093e \u0939\u0948\u0964"
-
-    goto :goto_b
-
-    .line 376
-    :cond_b
-    const-string v1, "When enabled, notification widget matches your system settings"
-
+    .line 384
     :goto_b
+    if-eqz v2, :cond_b
+
+    const-string v2, "\u0938\u0915\u094d\u0937\u092e \u0939\u094b\u0928\u0947 \u092a\u0930, \u0906\u092a\u0915\u0940 \u0938\u093f\u0938\u094d\u091f\u092e \u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0938\u0942\u091a\u0928\u093e \u0935\u093f\u091c\u0947\u091f \u091a\u093e\u0932\u0942/\u092c\u0902\u0926 \u0939\u094b\u0924\u093e \u0939\u0948\u0964"
+
+    goto :goto_c
+
+    .line 385
+    :cond_b
+    const-string v2, "When enabled, notification widget matches your system settings"
+
+    :goto_c
     new-instance v9, Lapp/patches/ui/NotificationsActivity$7;
 
-    invoke-direct {v9, v0}, Lapp/patches/ui/NotificationsActivity$7;-><init>(Lapp/patches/ui/NotificationsActivity;)V
+    invoke-direct {v9, v1}, Lapp/patches/ui/NotificationsActivity$7;-><init>(Lapp/patches/ui/NotificationsActivity;)V
 
-    .line 373
-    invoke-direct {v0, v8, v1, v4, v9}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 382
+    invoke-direct {v1, v8, v2, v5, v9}, Lapp/patches/ui/NotificationsActivity;->createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    move-result-object v1
+    move-result-object v2
 
-    iput-object v1, v0, Lapp/patches/ui/NotificationsActivity;->mWidgetRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    iput-object v2, v1, Lapp/patches/ui/NotificationsActivity;->mWidgetRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    .line 389
-    iget-object v1, v0, Lapp/patches/ui/NotificationsActivity;->mWidgetRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    .line 398
+    iget-object v2, v1, Lapp/patches/ui/NotificationsActivity;->mWidgetRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    iget-object v1, v1, Lapp/patches/ui/NotificationsActivity$SwitchRow;->root:Landroid/view/View;
+    iget-object v2, v2, Lapp/patches/ui/NotificationsActivity$SwitchRow;->root:Landroid/view/View;
 
-    invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 391
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    .line 400
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v1, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v7, v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 393
-    invoke-virtual {v5, v7}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+    .line 402
+    invoke-virtual {v0, v6}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 394
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    .line 403
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v4, 0x3f800000    # 1.0f
+    const/high16 v5, 0x3f800000    # 1.0f
 
     const/4 v12, 0x0
 
-    invoke-direct {v1, v11, v12, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v2, v11, v12, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v3, v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 396
-    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+    .line 405
+    new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v1, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v2, v3, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v4, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 398
-    invoke-virtual {v0, v2}, Lapp/patches/ui/NotificationsActivity;->setContentView(Landroid/view/View;)V
+    .line 407
+    invoke-virtual {v1, v3}, Lapp/patches/ui/NotificationsActivity;->setContentView(Landroid/view/View;)V
 
-    .line 399
+    .line 408
     return-void
 .end method
 
 .method private callPermBool(Ljava/lang/String;Z)Z
     .locals 5
 
-    .line 93
+    .line 95
     :try_start_0
     const-string v0, "app.patches.ui.PermissionsHelper"
 
@@ -780,7 +825,7 @@
 
     aput-object v3, v2, v4
 
-    .line 94
+    .line 96
     invoke-virtual {v0, p1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object p1
@@ -795,7 +840,7 @@
 
     move-result-object p1
 
-    .line 95
+    .line 97
     instance-of v0, p1, Ljava/lang/Boolean;
 
     if-eqz v0, :cond_0
@@ -811,18 +856,18 @@
     :cond_0
     return p2
 
-    .line 96
+    .line 98
     :catchall_0
     move-exception p1
 
-    .line 97
+    .line 99
     return p2
 .end method
 
 .method private callPermSetBool(Ljava/lang/String;Z)V
     .locals 6
 
-    .line 103
+    .line 105
     :try_start_0
     const-string v0, "app.patches.ui.PermissionsHelper"
 
@@ -846,7 +891,7 @@
 
     aput-object v3, v2, v5
 
-    .line 104
+    .line 106
     invoke-virtual {v0, p1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object p1
@@ -867,281 +912,404 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 106
+    .line 108
     goto :goto_0
 
-    .line 105
+    .line 107
     :catchall_0
     move-exception p1
 
-    .line 107
+    .line 109
     :goto_0
     return-void
 .end method
 
 .method private createSwitchRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/NotificationsActivity$SwitchRow;
-    .locals 8
+    .locals 17
 
-    .line 402
-    new-instance v0, Landroid/widget/LinearLayout;
+    .line 411
+    move-object/from16 v1, p0
 
-    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    move-object/from16 v2, p1
 
-    .line 403
-    const/4 v1, 0x1
+    move-object/from16 v3, p2
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    new-instance v4, Landroid/widget/LinearLayout;
 
-    .line 405
-    const/4 v2, -0x1
+    invoke-direct {v4, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    const/high16 v3, 0x41800000    # 16.0f
+    .line 412
+    const/4 v5, 0x1
+
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 414
+    const/4 v6, -0x1
+
+    const/high16 v0, 0x41800000    # 16.0f
 
     if-eqz p3, :cond_0
 
-    .line 406
-    new-instance p3, Landroid/view/View;
-
-    invoke-direct {p3, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    .line 407
-    const v4, 0x14ffffff
-
-    invoke-virtual {p3, v4}, Landroid/view/View;->setBackgroundColor(I)V
-
-    .line 408
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v4, v2, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 409
-    invoke-direct {p0, v3}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
-
-    move-result v5
-
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
-
-    .line 410
-    invoke-direct {p0, v3}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
-
-    move-result v5
-
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
-
-    .line 411
-    invoke-virtual {v0, p3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 414
-    :cond_0
-    new-instance p3, Landroid/widget/LinearLayout;
-
-    invoke-direct {p3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
     .line 415
-    const/4 v4, 0x0
+    new-instance v7, Landroid/view/View;
 
-    invoke-virtual {p3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-direct {v7, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     .line 416
-    const/16 v5, 0x10
+    const v8, 0x14ffffff
 
-    invoke-virtual {p3, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v7, v8}, Landroid/view/View;->setBackgroundColor(I)V
 
     .line 417
-    const/high16 v5, 0x42600000    # 56.0f
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {p0, v5}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
-
-    move-result v5
-
-    invoke-virtual {p3, v5}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+    invoke-direct {v8, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 418
-    invoke-direct {p0, v3}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v0}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    move-result v5
+    move-result v9
 
-    const/high16 v6, 0x41600000    # 14.0f
+    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    invoke-direct {p0, v6}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    .line 419
+    invoke-direct {v1, v0}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    move-result v7
+    move-result v9
 
-    invoke-direct {p0, v3}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
+
+    .line 420
+    invoke-virtual {v4, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 423
+    :cond_0
+    new-instance v7, Landroid/widget/LinearLayout;
+
+    invoke-direct {v7, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 424
+    const/4 v8, 0x0
+
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 425
+    const/16 v9, 0x10
+
+    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 426
+    const/high16 v9, 0x42600000    # 56.0f
+
+    invoke-direct {v1, v9}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v9
+
+    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+
+    .line 427
+    invoke-direct {v1, v0}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v9
+
+    const/high16 v10, 0x41600000    # 14.0f
+
+    invoke-direct {v1, v10}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {v1, v0}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v0
+
+    invoke-direct {v1, v10}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v10
+
+    invoke-virtual {v7, v9, v11, v0, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 428
+    invoke-virtual {v7, v5}, Landroid/widget/LinearLayout;->setClickable(Z)V
+
+    .line 429
+    invoke-virtual {v7, v5}, Landroid/widget/LinearLayout;->setFocusable(Z)V
+
+    .line 430
+    move-object/from16 v0, p4
+
+    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 432
+    new-instance v9, Landroid/widget/FrameLayout;
+
+    invoke-direct {v9, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    .line 433
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v0, 0x42100000    # 36.0f
+
+    invoke-direct {v1, v0}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {v1, v0}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v0
+
+    invoke-direct {v10, v11, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 434
+    const/high16 v11, 0x41400000    # 12.0f
+
+    invoke-direct {v1, v11}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v0
+
+    invoke-virtual {v10, v0}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
+
+    .line 435
+    new-instance v12, Landroid/widget/ImageView;
+
+    invoke-direct {v12, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 436
+    sget-object v0, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v12, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    .line 438
+    const/4 v13, 0x2
+
+    :try_start_0
+    const-string v0, "app.patches.ui.SettingsIconHelper"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    .line 439
+    const-string v14, "applyToImageView"
+
+    new-array v15, v13, [Ljava/lang/Class;
+
+    const-class v16, Landroid/widget/ImageView;
+
+    aput-object v16, v15, v8
+
+    const-class v16, Ljava/lang/CharSequence;
+
+    aput-object v16, v15, v5
+
+    invoke-virtual {v0, v14, v15}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    new-array v14, v13, [Ljava/lang/Object;
+
+    aput-object v12, v14, v8
+
+    aput-object v2, v14, v5
+
+    .line 440
+    const/4 v15, 0x0
+
+    invoke-virtual {v0, v15, v14}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 442
+    goto :goto_0
+
+    .line 441
+    :catchall_0
+    move-exception v0
+
+    .line 443
+    :goto_0
+    new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/high16 v14, 0x41b00000    # 22.0f
+
+    invoke-direct {v1, v14}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v15
+
+    invoke-direct {v1, v14}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+
+    move-result v14
+
+    const/16 v6, 0x11
+
+    invoke-direct {v0, v15, v14, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    invoke-virtual {v9, v12, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 444
+    invoke-virtual {v7, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 446
+    new-instance v6, Landroid/widget/LinearLayout;
+
+    invoke-direct {v6, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 447
+    invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 448
+    new-instance v0, Landroid/widget/TextView;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 449
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 450
+    const v2, -0xa0a09
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 451
+    const/high16 v2, 0x41680000    # 14.5f
+
+    invoke-virtual {v0, v13, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 452
+    const-string v2, "sans-serif-medium"
+
+    invoke-static {v2, v8}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 453
+    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    .line 454
+    invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 456
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    if-eqz v3, :cond_1
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    .line 457
+    new-instance v2, Landroid/widget/TextView;
+
+    invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 458
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 459
+    const v3, -0x67675e
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 460
+    invoke-virtual {v2, v13, v11}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 461
+    const/high16 v3, 0x3fc00000    # 1.5f
+
+    invoke-direct {v1, v3}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
     move-result v3
 
-    invoke-direct {p0, v6}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    int-to-float v3, v3
 
-    move-result v6
+    invoke-virtual {v2, v3, v0}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    invoke-virtual {p3, v5, v7, v3, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    .line 462
+    const/high16 v3, 0x40400000    # 3.0f
 
-    .line 419
-    invoke-virtual {p3, v1}, Landroid/widget/LinearLayout;->setClickable(Z)V
+    invoke-direct {v1, v3}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    .line 420
-    invoke-virtual {p3, v1}, Landroid/widget/LinearLayout;->setFocusable(Z)V
+    move-result v3
 
-    .line 421
-    invoke-virtual {p3, p4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v8, v3, v8, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 423
-    new-instance p4, Landroid/widget/LinearLayout;
+    .line 463
+    invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-direct {p4, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 424
-    invoke-virtual {p4, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 425
-    new-instance v1, Landroid/widget/TextView;
-
-    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 426
-    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 427
-    const p1, -0xa0a09
-
-    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 428
-    const/high16 p1, 0x41680000    # 14.5f
-
-    const/4 v3, 0x2
-
-    invoke-virtual {v1, v3, p1}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    .line 429
-    const-string p1, "sans-serif-medium"
-
-    invoke-static {p1, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object p1
-
-    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 430
-    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-
-    .line 431
-    invoke-virtual {p4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 433
-    const/high16 p1, 0x41400000    # 12.0f
-
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    if-eqz p2, :cond_1
-
-    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v5
-
-    if-nez v5, :cond_1
-
-    .line 434
-    new-instance v5, Landroid/widget/TextView;
-
-    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 435
-    invoke-virtual {v5, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 436
-    const p2, -0x67675e
-
-    invoke-virtual {v5, p2}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 437
-    invoke-virtual {v5, v3, p1}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    .line 438
-    const/high16 p2, 0x3fc00000    # 1.5f
-
-    invoke-direct {p0, p2}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
-
-    move-result p2
-
-    int-to-float p2, p2
-
-    invoke-virtual {v5, p2, v1}, Landroid/widget/TextView;->setLineSpacing(FF)V
-
-    .line 439
-    const/high16 p2, 0x40400000    # 3.0f
-
-    invoke-direct {p0, p2}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
-
-    move-result p2
-
-    invoke-virtual {v5, v4, p2, v4, v4}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 440
-    invoke-virtual {p4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 443
+    .line 466
     :cond_1
-    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x2
 
-    invoke-direct {p2, v4, v3, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v2, v8, v3, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 444
-    invoke-direct {p0, p1}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    .line 467
+    invoke-direct {v1, v11}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    move-result p1
+    move-result v0
 
-    invoke-virtual {p2, p1}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
 
-    .line 445
-    invoke-virtual {p3, p4, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 468
+    invoke-virtual {v7, v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 447
-    invoke-direct {p0}, Lapp/patches/ui/NotificationsActivity;->createSwitchView()Landroid/view/View;
+    .line 470
+    invoke-direct {v1}, Lapp/patches/ui/NotificationsActivity;->createSwitchView()Landroid/view/View;
 
-    move-result-object p1
+    move-result-object v0
 
-    .line 448
-    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
+    .line 471
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v1, 0x42300000    # 44.0f
+    const/high16 v5, 0x42300000    # 44.0f
 
-    invoke-direct {p0, v1}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v5}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    move-result v1
+    move-result v5
 
-    const/high16 v4, 0x41c80000    # 25.0f
+    const/high16 v8, 0x41c80000    # 25.0f
 
-    invoke-direct {p0, v4}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
+    invoke-direct {v1, v8}, Lapp/patches/ui/NotificationsActivity;->dp(F)I
 
-    move-result v4
+    move-result v8
 
-    invoke-direct {p2, v1, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v5, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {p3, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 450
-    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
+    .line 473
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {p2, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v5, -0x1
 
-    invoke-virtual {v0, p3, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v2, v5, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 452
-    new-instance p2, Lapp/patches/ui/NotificationsActivity$SwitchRow;
+    invoke-virtual {v4, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {p2, v0, p3, p4, p1}, Lapp/patches/ui/NotificationsActivity$SwitchRow;-><init>(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
+    .line 475
+    new-instance v2, Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
-    return-object p2
+    move-object v3, v4
+
+    move-object v4, v7
+
+    move-object v5, v9
+
+    move-object v7, v0
+
+    invoke-direct/range {v2 .. v7}, Lapp/patches/ui/NotificationsActivity$SwitchRow;-><init>(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
+
+    return-object v2
 .end method
 
 .method private createSwitchView()Landroid/view/View;
     .locals 5
 
-    .line 139
+    .line 141
     :try_start_0
     const-string v0, "app.patches.ui.MikuSwitchView"
 
@@ -1149,7 +1317,7 @@
 
     move-result-object v0
 
-    .line 140
+    .line 142
     const/4 v1, 0x1
 
     new-array v2, v1, [Ljava/lang/Class;
@@ -1174,22 +1342,22 @@
 
     check-cast v0, Landroid/view/View;
 
-    .line 141
+    .line 143
     invoke-virtual {v0, v4}, Landroid/view/View;->setClickable(Z)V
 
-    .line 142
+    .line 144
     invoke-virtual {v0, v4}, Landroid/view/View;->setFocusable(Z)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 143
+    .line 145
     return-object v0
 
-    .line 144
+    .line 146
     :catchall_0
     move-exception v0
 
-    .line 145
+    .line 147
     new-instance v0, Landroid/view/View;
 
     invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -1200,7 +1368,7 @@
 .method private dp(F)I
     .locals 1
 
-    .line 79
+    .line 81
     invoke-virtual {p0}, Lapp/patches/ui/NotificationsActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1223,7 +1391,7 @@
 .method private getStatusBarHeightPx()I
     .locals 4
 
-    .line 168
+    .line 170
     invoke-virtual {p0}, Lapp/patches/ui/NotificationsActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1238,10 +1406,10 @@
 
     move-result v0
 
-    .line 169
+    .line 171
     if-lez v0, :cond_0
 
-    .line 170
+    .line 172
     invoke-virtual {p0}, Lapp/patches/ui/NotificationsActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -1252,7 +1420,7 @@
 
     return v0
 
-    .line 172
+    .line 174
     :cond_0
     const/high16 v0, 0x41c00000    # 24.0f
 
@@ -1266,7 +1434,7 @@
 .method private static isHindi()Z
     .locals 5
 
-    .line 84
+    .line 86
     const/4 v0, 0x0
 
     :try_start_0
@@ -1282,7 +1450,7 @@
 
     new-array v4, v0, [Ljava/lang/Class;
 
-    .line 85
+    .line 87
     invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v2
@@ -1295,7 +1463,7 @@
 
     move-result-object v2
 
-    .line 84
+    .line 86
     invoke-virtual {v1, v2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1304,18 +1472,18 @@
 
     return v0
 
-    .line 86
+    .line 88
     :catchall_0
     move-exception v1
 
-    .line 87
+    .line 89
     return v0
 .end method
 
 .method private openSystemNotifSettings()V
     .locals 6
 
-    .line 111
+    .line 113
     :try_start_0
     const-string v0, "app.patches.ui.PermissionsHelper"
 
@@ -1335,7 +1503,7 @@
 
     aput-object v4, v3, v5
 
-    .line 112
+    .line 114
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -1350,14 +1518,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 114
+    .line 116
     goto :goto_0
 
-    .line 113
+    .line 115
     :catchall_0
     move-exception v0
 
-    .line 115
+    .line 117
     :goto_0
     return-void
 .end method
@@ -1365,7 +1533,7 @@
 .method private refreshAllStates(Z)V
     .locals 10
 
-    .line 466
+    .line 490
     const-string v0, "isSystemNotificationsEnabled"
 
     const/4 v1, 0x1
@@ -1374,49 +1542,49 @@
 
     move-result v0
 
-    .line 467
+    .line 491
     const-string v2, "isMasterNotificationsEnabled"
 
     invoke-direct {p0, v2, v1}, Lapp/patches/ui/NotificationsActivity;->callPermBool(Ljava/lang/String;Z)Z
 
     move-result v2
 
-    .line 468
+    .line 492
     const-string v3, "isDownloadProgressEnabled"
 
     invoke-direct {p0, v3, v1}, Lapp/patches/ui/NotificationsActivity;->callPermBool(Ljava/lang/String;Z)Z
 
     move-result v3
 
-    .line 469
+    .line 493
     const-string v4, "isDownloadCompleteEnabled"
 
     invoke-direct {p0, v4, v1}, Lapp/patches/ui/NotificationsActivity;->callPermBool(Ljava/lang/String;Z)Z
 
     move-result v4
 
-    .line 470
+    .line 494
     const-string v5, "isSuggestionsEnabled"
 
     invoke-direct {p0, v5, v1}, Lapp/patches/ui/NotificationsActivity;->callPermBool(Ljava/lang/String;Z)Z
 
     move-result v5
 
-    .line 471
+    .line 495
     const-string v6, "isNotificationWidgetEnabled"
 
     invoke-direct {p0, v6, v1}, Lapp/patches/ui/NotificationsActivity;->callPermBool(Ljava/lang/String;Z)Z
 
     move-result v6
 
-    .line 473
+    .line 497
     iget-object v7, p0, Lapp/patches/ui/NotificationsActivity;->mSystemOffBanner:Landroid/view/View;
 
     const/4 v8, 0x0
 
     if-eqz v7, :cond_1
 
-    .line 474
+    .line 498
     iget-object v7, p0, Lapp/patches/ui/NotificationsActivity;->mSystemOffBanner:Landroid/view/View;
 
     if-eqz v0, :cond_0
@@ -1431,7 +1599,7 @@
     :goto_0
     invoke-virtual {v7, v9}, Landroid/view/View;->setVisibility(I)V
 
-    .line 477
+    .line 501
     :cond_1
     iget-object v7, p0, Lapp/patches/ui/NotificationsActivity;->mMasterRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
@@ -1439,40 +1607,40 @@
 
     invoke-direct {p0, v7, v2, p1}, Lapp/patches/ui/NotificationsActivity;->setSwitchChecked(Landroid/view/View;ZZ)V
 
-    .line 478
+    .line 502
     iget-object v7, p0, Lapp/patches/ui/NotificationsActivity;->mProgressRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v7, v7, Lapp/patches/ui/NotificationsActivity$SwitchRow;->toggle:Landroid/view/View;
 
     invoke-direct {p0, v7, v3, p1}, Lapp/patches/ui/NotificationsActivity;->setSwitchChecked(Landroid/view/View;ZZ)V
 
-    .line 479
+    .line 503
     iget-object v3, p0, Lapp/patches/ui/NotificationsActivity;->mCompleteRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v3, v3, Lapp/patches/ui/NotificationsActivity$SwitchRow;->toggle:Landroid/view/View;
 
     invoke-direct {p0, v3, v4, p1}, Lapp/patches/ui/NotificationsActivity;->setSwitchChecked(Landroid/view/View;ZZ)V
 
-    .line 480
+    .line 504
     iget-object v3, p0, Lapp/patches/ui/NotificationsActivity;->mSuggestionRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v3, v3, Lapp/patches/ui/NotificationsActivity$SwitchRow;->toggle:Landroid/view/View;
 
     invoke-direct {p0, v3, v5, p1}, Lapp/patches/ui/NotificationsActivity;->setSwitchChecked(Landroid/view/View;ZZ)V
 
-    .line 481
+    .line 505
     iget-object v3, p0, Lapp/patches/ui/NotificationsActivity;->mWidgetRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     iget-object v3, v3, Lapp/patches/ui/NotificationsActivity$SwitchRow;->toggle:Landroid/view/View;
 
     invoke-direct {p0, v3, v6, p1}, Lapp/patches/ui/NotificationsActivity;->setSwitchChecked(Landroid/view/View;ZZ)V
 
-    .line 483
+    .line 507
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity;->mMasterRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     invoke-direct {p0, p1, v0}, Lapp/patches/ui/NotificationsActivity;->setRowForegroundState(Lapp/patches/ui/NotificationsActivity$SwitchRow;Z)V
 
-    .line 484
+    .line 508
     if-eqz v0, :cond_2
 
     if-eqz v2, :cond_2
@@ -1482,35 +1650,35 @@
     :cond_2
     move v1, v8
 
-    .line 485
+    .line 509
     :goto_1
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity;->mProgressRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     invoke-direct {p0, p1, v1}, Lapp/patches/ui/NotificationsActivity;->setRowForegroundState(Lapp/patches/ui/NotificationsActivity$SwitchRow;Z)V
 
-    .line 486
+    .line 510
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity;->mCompleteRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     invoke-direct {p0, p1, v1}, Lapp/patches/ui/NotificationsActivity;->setRowForegroundState(Lapp/patches/ui/NotificationsActivity$SwitchRow;Z)V
 
-    .line 487
+    .line 511
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity;->mSuggestionRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     invoke-direct {p0, p1, v1}, Lapp/patches/ui/NotificationsActivity;->setRowForegroundState(Lapp/patches/ui/NotificationsActivity$SwitchRow;Z)V
 
-    .line 488
+    .line 512
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity;->mWidgetRow:Lapp/patches/ui/NotificationsActivity$SwitchRow;
 
     invoke-direct {p0, p1, v1}, Lapp/patches/ui/NotificationsActivity;->setRowForegroundState(Lapp/patches/ui/NotificationsActivity$SwitchRow;Z)V
 
-    .line 489
+    .line 513
     return-void
 .end method
 
 .method private resolveCanvasBg()I
     .locals 6
 
-    .line 119
+    .line 121
     :try_start_0
     const-string v0, "app.patches.ui.OledModeHelper"
 
@@ -1530,7 +1698,7 @@
 
     aput-object v4, v3, v5
 
-    .line 120
+    .line 122
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -1545,7 +1713,7 @@
 
     move-result-object v0
 
-    .line 121
+    .line 123
     instance-of v1, v0, Ljava/lang/Integer;
 
     if-eqz v1, :cond_0
@@ -1560,15 +1728,15 @@
 
     return v0
 
-    .line 123
+    .line 125
     :cond_0
     goto :goto_0
 
-    .line 122
+    .line 124
     :catchall_0
     move-exception v0
 
-    .line 124
+    .line 126
     :goto_0
     const v0, -0xf5f5f3
 
@@ -1578,7 +1746,7 @@
 .method private resolveCardBg()I
     .locals 6
 
-    .line 129
+    .line 131
     :try_start_0
     const-string v0, "app.patches.ui.OledModeHelper"
 
@@ -1598,7 +1766,7 @@
 
     aput-object v4, v3, v5
 
-    .line 130
+    .line 132
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -1613,7 +1781,7 @@
 
     move-result-object v0
 
-    .line 131
+    .line 133
     instance-of v1, v0, Ljava/lang/Integer;
 
     if-eqz v1, :cond_0
@@ -1628,15 +1796,15 @@
 
     return v0
 
-    .line 133
+    .line 135
     :cond_0
     goto :goto_0
 
-    .line 132
+    .line 134
     :catchall_0
     move-exception v0
 
-    .line 134
+    .line 136
     :goto_0
     const v0, -0xebebe8
 
@@ -1646,12 +1814,12 @@
 .method private setRowForegroundState(Lapp/patches/ui/NotificationsActivity$SwitchRow;Z)V
     .locals 3
 
-    .line 456
+    .line 479
     if-nez p1, :cond_0
 
     return-void
 
-    .line 458
+    .line 481
     :cond_0
     const/high16 v0, 0x3f800000    # 1.0f
 
@@ -1664,40 +1832,50 @@
     :cond_1
     const v1, 0x3ee66666    # 0.45f
 
-    .line 459
+    .line 482
     :goto_0
     iget-object v2, p1, Lapp/patches/ui/NotificationsActivity$SwitchRow;->root:Landroid/view/View;
 
     invoke-virtual {v2, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 460
+    .line 483
     iget-object v0, p1, Lapp/patches/ui/NotificationsActivity$SwitchRow;->clickRow:Landroid/view/View;
 
     invoke-virtual {v0, p2}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 461
+    .line 484
+    iget-object p2, p1, Lapp/patches/ui/NotificationsActivity$SwitchRow;->iconView:Landroid/view/View;
+
+    if-eqz p2, :cond_2
+
+    iget-object p2, p1, Lapp/patches/ui/NotificationsActivity$SwitchRow;->iconView:Landroid/view/View;
+
+    invoke-virtual {p2, v1}, Landroid/view/View;->setAlpha(F)V
+
+    .line 485
+    :cond_2
     iget-object p2, p1, Lapp/patches/ui/NotificationsActivity$SwitchRow;->textColumn:Landroid/view/View;
 
     invoke-virtual {p2, v1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 462
+    .line 486
     iget-object p1, p1, Lapp/patches/ui/NotificationsActivity$SwitchRow;->toggle:Landroid/view/View;
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 463
+    .line 487
     return-void
 .end method
 
 .method private setSwitchChecked(Landroid/view/View;ZZ)V
     .locals 5
 
-    .line 150
+    .line 152
     if-nez p1, :cond_0
 
     return-void
 
-    .line 152
+    .line 154
     :cond_0
     if-eqz p3, :cond_1
 
@@ -1709,7 +1887,7 @@
     :cond_1
     const-string p3, "setCheckedInstant"
 
-    .line 153
+    .line 155
     :goto_0
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1741,14 +1919,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 155
+    .line 157
     goto :goto_1
 
-    .line 154
+    .line 156
     :catchall_0
     move-exception p1
 
-    .line 156
+    .line 158
     :goto_1
     return-void
 .end method
@@ -1756,74 +1934,74 @@
 .method private setupWindowChrome()V
     .locals 4
 
-    .line 177
+    .line 179
     :try_start_0
     invoke-virtual {p0}, Lapp/patches/ui/NotificationsActivity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 178
+    .line 180
     if-nez v0, :cond_0
 
     return-void
 
-    .line 179
+    .line 181
     :cond_0
     const/high16 v1, 0x4000000
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
-    .line 180
+    .line 182
     const/high16 v1, -0x80000000
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->addFlags(I)V
 
-    .line 181
+    .line 183
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
 
-    .line 182
+    .line 184
     invoke-direct {p0}, Lapp/patches/ui/NotificationsActivity;->resolveCanvasBg()I
 
     move-result v2
 
     invoke-virtual {v0, v2}, Landroid/view/Window;->setNavigationBarColor(I)V
 
-    .line 183
+    .line 185
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
     move-result-object v2
 
-    .line 184
+    .line 186
     nop
 
-    .line 185
+    .line 187
     const/16 v3, 0x500
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setSystemUiVisibility(I)V
 
-    .line 186
+    .line 188
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1d
 
     if-lt v2, v3, :cond_1
 
-    .line 187
+    .line 189
     invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarContrastEnforced(Z)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 190
+    .line 192
     :cond_1
     goto :goto_0
 
-    .line 189
+    .line 191
     :catchall_0
     move-exception v0
 
-    .line 191
+    .line 193
     :goto_0
     return-void
 .end method
@@ -1831,7 +2009,7 @@
 .method private triggerHaptic(Landroid/view/View;)V
     .locals 6
 
-    .line 160
+    .line 162
     :try_start_0
     const-string v0, "app.patches.ui.MikuFxHelper"
 
@@ -1839,7 +2017,7 @@
 
     move-result-object v0
 
-    const-string v1, "performClickHaptic"
+    const-string v1, "performTak"
 
     const/4 v2, 0x1
 
@@ -1851,12 +2029,12 @@
 
     aput-object v4, v3, v5
 
-    .line 161
+    .line 163
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    .line 162
+    .line 164
     new-array v1, v2, [Ljava/lang/Object;
 
     aput-object p1, v1, v5
@@ -1867,14 +2045,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 164
+    .line 166
     goto :goto_0
 
-    .line 163
+    .line 165
     :catchall_0
     move-exception p1
 
-    .line 165
+    .line 167
     :goto_0
     return-void
 .end method
@@ -1884,36 +2062,36 @@
 .method protected onCreate(Landroid/os/Bundle;)V
     .locals 0
 
-    .line 195
+    .line 197
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 196
+    .line 198
     invoke-direct {p0}, Lapp/patches/ui/NotificationsActivity;->setupWindowChrome()V
 
-    .line 197
+    .line 199
     invoke-direct {p0}, Lapp/patches/ui/NotificationsActivity;->buildUi()V
 
-    .line 198
+    .line 200
     const/4 p1, 0x0
 
     invoke-direct {p0, p1}, Lapp/patches/ui/NotificationsActivity;->refreshAllStates(Z)V
 
-    .line 199
+    .line 201
     return-void
 .end method
 
 .method protected onResume()V
     .locals 2
 
-    .line 203
+    .line 205
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
-    .line 204
+    .line 206
     invoke-direct {p0}, Lapp/patches/ui/NotificationsActivity;->resolveCanvasBg()I
 
     move-result v0
 
-    .line 205
+    .line 207
     iget-object v1, p0, Lapp/patches/ui/NotificationsActivity;->mRootView:Landroid/view/View;
 
     if-eqz v1, :cond_0
@@ -1922,7 +2100,7 @@
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 206
+    .line 208
     :cond_0
     iget-object v0, p0, Lapp/patches/ui/NotificationsActivity;->mCardContainer:Landroid/widget/LinearLayout;
 
@@ -1932,15 +2110,15 @@
 
     invoke-direct {p0, v0}, Lapp/patches/ui/NotificationsActivity;->applyCardBg(Landroid/view/View;)V
 
-    .line 207
+    .line 209
     :cond_1
     invoke-direct {p0}, Lapp/patches/ui/NotificationsActivity;->setupWindowChrome()V
 
-    .line 208
+    .line 210
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lapp/patches/ui/NotificationsActivity;->refreshAllStates(Z)V
 
-    .line 209
+    .line 211
     return-void
 .end method

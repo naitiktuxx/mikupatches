@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 283
+    .line 292
     iput-object p1, p0, Lapp/patches/ui/NotificationsActivity$2;->this$0:Lapp/patches/ui/NotificationsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,16 +46,16 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 286
+    .line 295
     iget-object v0, p0, Lapp/patches/ui/NotificationsActivity$2;->this$0:Lapp/patches/ui/NotificationsActivity;
 
     invoke-static {v0, p1}, Lapp/patches/ui/NotificationsActivity;->-$$Nest$mtriggerHaptic(Lapp/patches/ui/NotificationsActivity;Landroid/view/View;)V
 
-    .line 287
+    .line 296
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity$2;->this$0:Lapp/patches/ui/NotificationsActivity;
 
     invoke-static {p1}, Lapp/patches/ui/NotificationsActivity;->-$$Nest$mopenSystemNotifSettings(Lapp/patches/ui/NotificationsActivity;)V
 
-    .line 288
+    .line 297
     return-void
 .end method

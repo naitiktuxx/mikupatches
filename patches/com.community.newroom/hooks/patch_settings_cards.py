@@ -75,14 +75,18 @@ def _patch_setting_activity(root: Path, verbose: bool = False) -> bool:
 
     updated = text
 
-    # 1. Add notificationsItem field
+    # 1. Add notificationsItem & Support card fields
     if ".field private notificationsItem:Lvw/b;" not in updated:
         field_anchor = ".field private final s:Lkotlin/Lazy;"
         if field_anchor not in updated:
             raise RuntimeError("Field anchor not found in SettingActivity.smali")
         updated = updated.replace(
             field_anchor,
-            field_anchor + "\n\n.field private notificationsItem:Lvw/b;",
+            field_anchor
+            + "\n\n.field private notificationsItem:Lvw/b;"
+            + "\n\n.field private reportIssueItem:Lvw/b;"
+            + "\n\n.field private communityItem:Lvw/b;"
+            + "\n\n.field private supportGroupItem:Lvw/b;",
             1,
         )
 
@@ -101,7 +105,7 @@ def _patch_setting_activity(root: Path, verbose: bool = False) -> bool:
         + updated[m_init.end() :]
     )
 
-    # 3. Handle notificationsItem clicks in g1()
+    # 3. Handle notificationsItem & Support card clicks in g1()
     click_anchor = "    :cond_0\n    check-cast p1, Lvw/b;"
     if click_anchor not in updated:
         raise RuntimeError("Click anchor not found in SettingActivity.g1")
@@ -112,7 +116,24 @@ def _patch_setting_activity(root: Path, verbose: bool = False) -> bool:
         "    if-ne p1, v0, :cond_miku_notif_act_skip\n\n"
         "    invoke-static {p0}, Lapp/patches/ui/SettingsLayoutHelper;->openNotificationsActivity(Landroid/content/Context;)V\n\n"
         "    return-void\n\n"
-        "    :cond_miku_notif_act_skip"
+        "    :cond_miku_notif_act_skip\n"
+        "    iget-object v0, p0, Lcom/transsion/usercenter/setting/SettingActivity;->reportIssueItem:Lvw/b;\n\n"
+        "    if-ne p1, v0, :cond_miku_rep_skip\n\n"
+        "    invoke-static {p0}, Lapp/patches/ui/SettingsLayoutHelper;->openReportIssue(Landroid/content/Context;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_miku_rep_skip\n"
+        "    iget-object v0, p0, Lcom/transsion/usercenter/setting/SettingActivity;->communityItem:Lvw/b;\n\n"
+        "    if-ne p1, v0, :cond_miku_com_skip\n\n"
+        '    const-string v0, "https://t.me/mikupatches"\n\n'
+        "    invoke-static {p0, v0}, Lapp/patches/ui/SettingsLayoutHelper;->openTelegramUrl(Landroid/content/Context;Ljava/lang/String;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_miku_com_skip\n"
+        "    iget-object v0, p0, Lcom/transsion/usercenter/setting/SettingActivity;->supportGroupItem:Lvw/b;\n\n"
+        "    if-ne p1, v0, :cond_miku_sup_skip\n\n"
+        '    const-string v0, "https://t.me/mikupublic"\n\n'
+        "    invoke-static {p0, v0}, Lapp/patches/ui/SettingsLayoutHelper;->openTelegramUrl(Landroid/content/Context;Ljava/lang/String;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_miku_sup_skip"
     )
     updated = updated.replace(click_anchor, notif_click, 1)
 

@@ -3774,7 +3774,7 @@
 
     if-eqz v3, :cond_miku_alpha_title_done
 
-    invoke-virtual {v3, v6}, Landroid/view/View;->setAlpha(F)V
+    invoke-static {v3, v6}, Lapp/patches/ui/SettingsIconHelper;->applyAlpha(Landroid/view/View;F)V
 
     invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -3786,16 +3786,8 @@
 
     check-cast v4, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    if-eqz v2, :cond_miku_indent_title_std
+    const/16 v5, 0x50
 
-    const/16 v5, 0x30
-
-    goto :goto_miku_indent_title
-
-    :cond_miku_indent_title_std
-    const/16 v5, 0x20
-
-    :goto_miku_indent_title
     int-to-float v5, v5
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -3825,7 +3817,7 @@
 
     if-eqz v3, :cond_miku_alpha_sw_done
 
-    invoke-virtual {v3, v6}, Landroid/view/View;->setAlpha(F)V
+    invoke-static {v3, v6}, Lapp/patches/ui/SettingsIconHelper;->applyAlpha(Landroid/view/View;F)V
 
     :cond_miku_alpha_sw_done
     const-string v3, "tvNew"
@@ -3836,10 +3828,12 @@
 
     if-eqz v3, :cond_miku_alpha_new_done
 
-    invoke-virtual {v3, v6}, Landroid/view/View;->setAlpha(F)V
+    invoke-static {v3, v6}, Lapp/patches/ui/SettingsIconHelper;->applyAlpha(Landroid/view/View;F)V
 
     :cond_miku_alpha_new_done
     move v3, v6
+
+    invoke-static {p0, p1, v3}, Lapp/patches/ui/SettingsIconHelper;->applySwitchIcon(Landroid/view/View;Ljava/lang/CharSequence;F)V
 
     const-string v6, "tvDes"
 
@@ -3849,18 +3843,10 @@
 
     if-eqz p0, :cond_miku_des_alpha_done
 
-    invoke-virtual {p0, v3}, Landroid/view/View;->setAlpha(F)V
+    invoke-static {p0, v3}, Lapp/patches/ui/SettingsIconHelper;->applyAlpha(Landroid/view/View;F)V
 
-    if-eqz v2, :cond_miku_indent_des_std
+    const/16 v3, 0x50
 
-    const/16 v3, 0x30
-
-    goto :goto_miku_indent_des
-
-    :cond_miku_indent_des_std
-    const/16 v3, 0x20
-
-    :goto_miku_indent_des
     int-to-float v3, v3
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -4774,13 +4760,13 @@
     if-eqz v1, :cond_7
 
     .line 1352
-    const-string p0, "\u092c\u094d\u0932\u0930, \u0939\u0948\u092a\u094d\u091f\u093f\u0915\u094d\u0938 \u0914\u0930 \u092d\u093e\u0930\u0940 \u0907\u092b\u093c\u0947\u0915\u094d\u091f \u092c\u0902\u0926 \u0939\u0948\u0902"
+    const-string p0, "\u092c\u094d\u0932\u0930 \u0914\u0930 \u092d\u093e\u0930\u0940 \u0907\u092b\u093c\u0947\u0915\u094d\u091f \u0915\u092e \u0915\u0930\u0947\u0902"
 
     goto :goto_3
 
     .line 1353
     :cond_7
-    const-string p0, "Blur, haptics & heavy effects disabled"
+    const-string p0, "Reduce blur and heavy effects"
 
     .line 1351
     :goto_3
@@ -4791,13 +4777,13 @@
     if-eqz v1, :cond_9
 
     .line 1356
-    const-string p0, "\u092c\u0948\u091f\u0930\u0940 \u092c\u091a\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092c\u094d\u0932\u0930 \u0914\u0930 \u092d\u093e\u0930\u0940 \u0907\u092b\u093c\u0947\u0915\u094d\u091f \u0915\u092e \u0915\u0930\u0947\u0902"
+    const-string p0, "\u092c\u094d\u0932\u0930 \u0914\u0930 \u092d\u093e\u0930\u0940 \u0907\u092b\u093c\u0947\u0915\u094d\u091f \u0915\u092e \u0915\u0930\u0947\u0902"
 
     goto :goto_4
 
     .line 1357
     :cond_9
-    const-string p0, "Reduce blur & heavy effects to save battery"
+    const-string p0, "Reduce blur and heavy effects"
 
     .line 1355
     :goto_4
@@ -4822,13 +4808,13 @@
     if-eqz v1, :cond_b
 
     .line 1362
-    const-string p0, "\u0939\u0948\u092a\u094d\u091f\u093f\u0915\u094d\u0938 \u0915\u0947 \u0932\u093f\u090f \u092c\u0948\u091f\u0930\u0940 \u0938\u0947\u0935\u0930 \u092c\u0902\u0926 \u0915\u0930\u0947\u0902"
+    const-string p0, "\u091f\u0948\u092a \u0914\u0930 \u0938\u094d\u0935\u093f\u091a \u092a\u0930 \u0939\u0948\u092a\u094d\u091f\u093f\u0915 \u092b\u093c\u0940\u0921\u092c\u0948\u0915"
 
     goto :goto_5
 
     .line 1363
     :cond_b
-    const-string p0, "Turn off Battery Saver to use Haptics"
+    const-string p0, "Tactile feedback on taps and switches"
 
     .line 1361
     :goto_5
@@ -4839,13 +4825,13 @@
     if-eqz v1, :cond_d
 
     .line 1366
-    const-string p0, "\u091f\u0948\u092a \u0914\u0930 \u0938\u094d\u0935\u093f\u091a \u092a\u0930 \u0915\u094d\u0930\u093f\u0938\u094d\u092a \u0939\u0948\u092a\u094d\u091f\u093f\u0915 \u092b\u093c\u0940\u0921\u092c\u0948\u0915"
+    const-string p0, "\u091f\u0948\u092a \u0914\u0930 \u0938\u094d\u0935\u093f\u091a \u092a\u0930 \u0939\u0948\u092a\u094d\u091f\u093f\u0915 \u092b\u093c\u0940\u0921\u092c\u0948\u0915"
 
     goto :goto_6
 
     .line 1367
     :cond_d
-    const-string p0, "Crisp tactile feedback on taps & switches"
+    const-string p0, "Tactile feedback on taps and switches"
 
     .line 1365
     :goto_6
@@ -4876,7 +4862,7 @@
 
     .line 1373
     :cond_f
-    const-string p0, "Turn on Picture-in-Picture to use Control Center controls"
+    const-string p0, "Needs Picture-in-Picture"
 
     .line 1371
     :goto_7
@@ -4893,7 +4879,7 @@
 
     .line 1377
     :cond_11
-    const-string p0, "Show playback controls in notification & Control Center"
+    const-string p0, "Controls in notification shade"
 
     .line 1375
     :goto_8
@@ -5094,6 +5080,93 @@
     return-object p0
 
     :cond_not_notif_sub
+    const-string p0, "report an issue"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_rep_sub
+
+    const-string p0, "\u0938\u092e\u0938\u094d\u092f\u093e"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_not_rep_sub
+
+    :cond_rep_sub
+    if-eqz v1, :cond_rep_sub_en
+
+    const-string p0, "GitHub \u092a\u0930 \u092c\u0917 \u0915\u0940 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902"
+
+    return-object p0
+
+    :cond_rep_sub_en
+    const-string p0, "Report bugs on GitHub"
+
+    return-object p0
+
+    :cond_not_rep_sub
+    const-string p0, "support group"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_sup_sub
+
+    const-string p0, "\u0938\u092a\u094b\u0930\u094d\u091f"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_not_sup_sub
+
+    :cond_sup_sub
+    if-eqz v1, :cond_sup_sub_en
+
+    const-string p0, "\u0938\u0935\u093e\u0932 \u092a\u0942\u091b\u0947\u0902 \u0914\u0930 \u092e\u0926\u0926 \u092a\u093e\u090f\u0902"
+
+    return-object p0
+
+    :cond_sup_sub_en
+    const-string p0, "Ask questions and get help"
+
+    return-object p0
+
+    :cond_not_sup_sub
+    const-string p0, "community"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_com_sub
+
+    const-string p0, "\u0938\u092e\u0941\u0926\u093e\u092f"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_not_com_sub
+
+    :cond_com_sub
+    if-eqz v1, :cond_com_sub_en
+
+    const-string p0, "\u0930\u093f\u0932\u0940\u091c\u093c \u0914\u0930 \u0918\u094b\u0937\u0923\u093e\u090f\u0902"
+
+    return-object p0
+
+    :cond_com_sub_en
+    const-string p0, "Releases and announcements"
+
+    return-object p0
+
+    :cond_not_com_sub
     return-object p2
 
     .line 1405
@@ -5667,7 +5740,11 @@
     if-eqz v7, :cond_miku_logo_hide
 
     :cond_miku_logo_show
-    invoke-virtual {v3, v6}, Landroid/view/View;->setVisibility(I)V
+    move-object/from16 v7, p1
+
+    const/4 v9, 0x1
+
+    invoke-static {v3, v7, v9}, Lapp/patches/ui/SettingsIconHelper;->applyArrowRowIcon(Landroid/view/View;Ljava/lang/CharSequence;Z)V
 
     const-string v7, "miku_row_app_icon"
 
@@ -5713,9 +5790,33 @@
     goto :cond_miku_logo_done
 
     :cond_miku_logo_hide
-    const/16 v7, 0x8
+    const/16 v8, 0x8
 
-    invoke-virtual {v3, v7}, Landroid/view/View;->setVisibility(I)V
+    const-string v7, "miku_row_app_icon"
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_miku_hide_app_done
+
+    invoke-virtual {v7, v8}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_miku_hide_app_done
+    const-string v7, "miku_row_upd_icon"
+
+    invoke-virtual {v3, v7}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_miku_hide_upd_done
+
+    invoke-virtual {v7, v8}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_miku_hide_upd_done
+    move-object/from16 v7, p1
+
+    invoke-static {v3, v7, v6}, Lapp/patches/ui/SettingsIconHelper;->applyArrowRowIcon(Landroid/view/View;Ljava/lang/CharSequence;Z)V
 
     :cond_miku_logo_done
     const-string v3, "miku_sub"

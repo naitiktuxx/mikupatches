@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 378
+    .line 387
     iput-object p1, p0, Lapp/patches/ui/NotificationsActivity$7;->this$0:Lapp/patches/ui/NotificationsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,12 +46,12 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 381
+    .line 390
     iget-object v0, p0, Lapp/patches/ui/NotificationsActivity$7;->this$0:Lapp/patches/ui/NotificationsActivity;
 
     invoke-static {v0, p1}, Lapp/patches/ui/NotificationsActivity;->-$$Nest$mtriggerHaptic(Lapp/patches/ui/NotificationsActivity;Landroid/view/View;)V
 
-    .line 382
+    .line 391
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity$7;->this$0:Lapp/patches/ui/NotificationsActivity;
 
     const-string v0, "isMasterNotificationsEnabled"
@@ -66,7 +66,7 @@
 
     return-void
 
-    .line 383
+    .line 392
     :cond_0
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity$7;->this$0:Lapp/patches/ui/NotificationsActivity;
 
@@ -76,7 +76,7 @@
 
     move-result p1
 
-    .line 384
+    .line 393
     xor-int/2addr p1, v1
 
     iget-object v0, p0, Lapp/patches/ui/NotificationsActivity$7;->this$0:Lapp/patches/ui/NotificationsActivity;
@@ -85,11 +85,11 @@
 
     invoke-static {v0, v2, p1}, Lapp/patches/ui/NotificationsActivity;->-$$Nest$mcallPermSetBool(Lapp/patches/ui/NotificationsActivity;Ljava/lang/String;Z)V
 
-    .line 385
+    .line 394
     iget-object p1, p0, Lapp/patches/ui/NotificationsActivity$7;->this$0:Lapp/patches/ui/NotificationsActivity;
 
     invoke-static {p1, v1}, Lapp/patches/ui/NotificationsActivity;->-$$Nest$mrefreshAllStates(Lapp/patches/ui/NotificationsActivity;Z)V
 
-    .line 386
+    .line 395
     return-void
 .end method

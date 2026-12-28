@@ -668,6 +668,75 @@
     .line 266
     invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    .line 323
+    if-eqz v2, :cond_9
+
+    const-string v4, "\u0938\u0942\u091a\u0928\u093e\u090f\u0902"
+
+    goto :goto_9
+
+    :cond_9
+    const-string v4, "Notifications"
+
+    :goto_9
+    invoke-direct {v1, v4}, Lapp/patches/ui/PermissionsActivity;->createSectionHeader(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 325
+    invoke-direct {v1}, Lapp/patches/ui/PermissionsActivity;->createCardContainer()Landroid/widget/LinearLayout;
+
+    move-result-object v4
+
+    .line 328
+    nop
+
+    .line 329
+    if-eqz v2, :cond_a
+
+    const-string v7, "\u0938\u093f\u0938\u094d\u091f\u092e \u0938\u0942\u091a\u0928\u093e \u0905\u0928\u0941\u092e\u0924\u093f"
+
+    goto :goto_a
+
+    :cond_a
+    const-string v7, "System notification permission"
+
+    .line 330
+    :goto_a
+    if-eqz v2, :cond_b
+
+    const-string v8, "\u0915\u093f\u0938\u0940 \u092d\u0940 \u0938\u0942\u091a\u0928\u093e \u0915\u094b \u0926\u093f\u0916\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f Android \u0938\u093f\u0938\u094d\u091f\u092e \u0905\u0928\u0941\u092e\u0924\u093f"
+
+    goto :goto_b
+
+    .line 331
+    :cond_b
+    const-string v8, "Android system permission required to display notifications"
+
+    :goto_b
+    new-instance v9, Lapp/patches/ui/PermissionsActivity$5;
+
+    invoke-direct {v9, v1}, Lapp/patches/ui/PermissionsActivity$5;-><init>(Lapp/patches/ui/PermissionsActivity;)V
+
+    .line 328
+    invoke-direct {v1, v7, v8, v5, v9}, Lapp/patches/ui/PermissionsActivity;->createStatusRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/PermissionsActivity$StatusRow;
+
+    move-result-object v7
+
+    .line 339
+    iget-object v8, v7, Lapp/patches/ui/PermissionsActivity$StatusRow;->badge:Landroid/widget/TextView;
+
+    iput-object v8, v1, Lapp/patches/ui/PermissionsActivity;->mNotifSysBadge:Landroid/widget/TextView;
+
+    .line 340
+    iget-object v7, v7, Lapp/patches/ui/PermissionsActivity$StatusRow;->root:Landroid/view/View;
+
+    invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     .line 269
     if-eqz v2, :cond_1
 
@@ -836,75 +905,6 @@
     :cond_8
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 323
-    if-eqz v2, :cond_9
-
-    const-string v4, "\u0938\u0942\u091a\u0928\u093e\u090f\u0902"
-
-    goto :goto_9
-
-    :cond_9
-    const-string v4, "Notifications"
-
-    :goto_9
-    invoke-direct {v1, v4}, Lapp/patches/ui/PermissionsActivity;->createSectionHeader(Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 325
-    invoke-direct {v1}, Lapp/patches/ui/PermissionsActivity;->createCardContainer()Landroid/widget/LinearLayout;
-
-    move-result-object v4
-
-    .line 328
-    nop
-
-    .line 329
-    if-eqz v2, :cond_a
-
-    const-string v7, "\u0938\u093f\u0938\u094d\u091f\u092e \u0938\u0942\u091a\u0928\u093e \u0905\u0928\u0941\u092e\u0924\u093f"
-
-    goto :goto_a
-
-    :cond_a
-    const-string v7, "System notification permission"
-
-    .line 330
-    :goto_a
-    if-eqz v2, :cond_b
-
-    const-string v8, "\u0915\u093f\u0938\u0940 \u092d\u0940 \u0938\u0942\u091a\u0928\u093e \u0915\u094b \u0926\u093f\u0916\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f Android \u0938\u093f\u0938\u094d\u091f\u092e \u0905\u0928\u0941\u092e\u0924\u093f"
-
-    goto :goto_b
-
-    .line 331
-    :cond_b
-    const-string v8, "Android system permission required to display notifications"
-
-    :goto_b
-    new-instance v9, Lapp/patches/ui/PermissionsActivity$5;
-
-    invoke-direct {v9, v1}, Lapp/patches/ui/PermissionsActivity$5;-><init>(Lapp/patches/ui/PermissionsActivity;)V
-
-    .line 328
-    invoke-direct {v1, v7, v8, v5, v9}, Lapp/patches/ui/PermissionsActivity;->createStatusRow(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Lapp/patches/ui/PermissionsActivity$StatusRow;
-
-    move-result-object v7
-
-    .line 339
-    iget-object v8, v7, Lapp/patches/ui/PermissionsActivity$StatusRow;->badge:Landroid/widget/TextView;
-
-    iput-object v8, v1, Lapp/patches/ui/PermissionsActivity;->mNotifSysBadge:Landroid/widget/TextView;
-
-    .line 340
-    iget-object v7, v7, Lapp/patches/ui/PermissionsActivity$StatusRow;->root:Landroid/view/View;
-
-    invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
     .line 437
     new-instance v4, Landroid/widget/TextView;
 
@@ -1002,6 +1002,8 @@
 
     .line 450
     invoke-virtual {v4, v6}, Landroid/widget/TextView;->setFocusable(Z)V
+
+    invoke-static {v4}, Lapp/patches/ui/DialogRedesignHelper;->attachPressBounce(Landroid/view/View;)V
 
     .line 451
     new-instance v8, Lapp/patches/ui/PermissionsActivity$11;
@@ -1709,6 +1711,8 @@
     move-result v4
 
     invoke-virtual {p3, v3, v5, v6, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    invoke-static {p3, p1}, Lapp/patches/ui/SettingsIconHelper;->addLeadingIconView(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;)V
 
     .line 727
     invoke-direct {p0, p1, p2}, Lapp/patches/ui/PermissionsActivity;->createRowTextColumn(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;

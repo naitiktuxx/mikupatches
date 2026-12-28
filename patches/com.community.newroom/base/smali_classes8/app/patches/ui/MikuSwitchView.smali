@@ -469,18 +469,6 @@
     :cond_3
     if-eqz p2, :cond_5
 
-    invoke-virtual {p0}, Lapp/patches/ui/MikuSwitchView;->getContext()Landroid/content/Context;
-
-    move-result-object p1
-
-    invoke-static {p1}, Lapp/patches/ui/MikuFxHelper;->isBatterySaverEnabled(Landroid/content/Context;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_4
-
-    goto :goto_2
-
     .line 87
     :cond_4
     iget p1, p0, Lapp/patches/ui/MikuSwitchView;->mProgress:F
