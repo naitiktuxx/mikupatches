@@ -68,7 +68,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 5
+    .locals 9
 
     .line 2246
     iget-object v0, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->this$0:Lapp/patches/downloader/DownloadSheetController$11;
@@ -91,6 +91,79 @@
 
     .line 2248
     :cond_0
+    iget-object v0, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$readyList:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    const-wide/16 v5, 0x0
+
+    iget-object v0, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$readyList:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_rloop
+    :goto_size
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_rdone
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    if-eqz v1, :cond_rloop
+
+    invoke-virtual {v1}, Lcom/transsion/baselib/db/download/DownloadBean;->getSize()Ljava/lang/Long;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_rloop
+
+    invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v7
+
+    add-long/2addr v5, v7
+
+    goto :goto_size
+
+    :cond_rdone
+    iget-object v0, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->this$0:Lapp/patches/downloader/DownloadSheetController$11;
+
+    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$11;->val$ctx:Landroid/content/Context;
+
+    invoke-static {v0, v5, v6}, Lapp/patches/downloader/DownloadSheetController;->formatByteSize(Landroid/content/Context;J)Ljava/lang/String;
+
+    move-result-object v5
+
+    const/4 v0, 0x0
+
+    if-lez v4, :cond_nofirst
+
+    iget-object v1, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$readyList:Ljava/util/List;
+
+    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    goto :goto_first_ok
+
+    :cond_nofirst
+    const/4 v0, 0x0
+
+    :goto_first_ok
+    move-object v6, v0
+
     iget-object v0, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$readyList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -203,14 +276,7 @@
 
     move-result-object v2
 
-    iget-object v3, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$readyList:Ljava/util/List;
-
-    .line 2263
-    invoke-interface {v3}, Ljava/util/List;->size()I
-
-    move-result v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -236,9 +302,9 @@
 
     move-result-object v2
 
-    iget-wide v3, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$resolveMs:J
+    iget-wide v7, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$resolveMs:J
 
-    invoke-virtual {v2, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v7, v8}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -256,49 +322,37 @@
 
     iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$11;->val$mainBinding:Lpy/a0;
 
-    iget-object v1, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$readyList:Ljava/util/List;
-
-    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_5
-
-    iget-object v1, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->this$0:Lapp/patches/downloader/DownloadSheetController$11;
-
-    iget-object v1, v1, Lapp/patches/downloader/DownloadSheetController$11;->val$trackAndFinishCallback:Ljava/lang/Runnable;
-
-    goto :goto_1
-
-    :cond_5
     const/4 v1, 0x0
 
-    :goto_1
     invoke-static {v0, v1}, Lapp/patches/downloader/DownloadSheetController;->access$1900(Lpy/a0;Ljava/lang/Runnable;)V
+
+    invoke-static {v4, v5, v6}, Lapp/patches/downloader/DownloadSheetController;->finishBatchFetchingToTips(ILjava/lang/String;Lcom/transsion/baselib/db/download/DownloadBean;)V
 
     .line 2268
     iget-object v0, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$failureReasons:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
-    move-result v0
-
-    if-nez v0, :cond_6
-
-    .line 2269
-    iget-object v0, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->this$0:Lapp/patches/downloader/DownloadSheetController$11;
-
-    iget-object v0, v0, Lapp/patches/downloader/DownloadSheetController$11;->val$ctx:Landroid/content/Context;
-
-    iget-object v1, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$readyList:Ljava/util/List;
-
-    invoke-interface {v1}, Ljava/util/List;->size()I
-
     move-result v1
 
-    iget-object v2, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->val$failureReasons:Ljava/util/List;
+    if-eqz v1, :cond_fail_dlg
 
-    invoke-static {v0, v1, v2}, Lapp/patches/downloader/DownloadSheetController;->access$2000(Landroid/content/Context;ILjava/util/List;)V
+    if-nez v4, :cond_6
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    const-string v1, "Could not fetch download links."
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_fail_dlg
+    iget-object v1, p0, Lapp/patches/downloader/DownloadSheetController$11$1;->this$0:Lapp/patches/downloader/DownloadSheetController$11;
+
+    iget-object v1, v1, Lapp/patches/downloader/DownloadSheetController$11;->val$ctx:Landroid/content/Context;
+
+    invoke-static {v1, v4, v0}, Lapp/patches/downloader/DownloadSheetController;->access$2000(Landroid/content/Context;ILjava/util/List;)V
 
     .line 2271
     :cond_6

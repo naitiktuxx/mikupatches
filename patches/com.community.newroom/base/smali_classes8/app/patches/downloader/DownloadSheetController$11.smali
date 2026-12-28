@@ -72,7 +72,7 @@
 
 
 # virtual methods
-.method public run()V
+.method private runInner()V
     .locals 20
 
     .line 2169
@@ -774,6 +774,47 @@
 
     invoke-virtual {v6, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 2273
+    return-void
+.end method
+
+.method public run()V
+    .locals 7
+
+    :try_start_outer
+    invoke-direct {p0}, Lapp/patches/downloader/DownloadSheetController$11;->runInner()V
+    :try_end_outer
+    .catchall {:try_start_outer .. :try_end_outer} :catchall_outer
+
+    return-void
+
+    :catchall_outer
+    move-exception v0
+
+    move-object v1, p0
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    const-string v0, "Could not fetch download links."
+
+    invoke-interface {v3, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->access$1100()Landroid/os/Handler;
+
+    move-result-object v6
+
+    const-wide/16 v4, 0x0
+
+    new-instance v0, Lapp/patches/downloader/DownloadSheetController$11$1;
+
+    invoke-direct/range {v0 .. v5}, Lapp/patches/downloader/DownloadSheetController$11$1;-><init>(Lapp/patches/downloader/DownloadSheetController$11;Ljava/util/List;Ljava/util/List;J)V
+
+    invoke-virtual {v6, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
     return-void
 .end method

@@ -1212,6 +1212,17 @@ def _transform_main_fragment(s: str) -> str:
     # 12. T1 (Download tap): resolve any missing/unloaded/expired checked links before queueing, report failures!
     s = _sub_regex(
         s,
+        r"(    :cond_1\s+iget-object p1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E:Ljava/util/concurrent/CopyOnWriteArrayList;)",
+        r"\g<1>\n\n"
+        "    invoke-static {p1}, Lapp/patches/downloader/DownloadSheetController;->shouldAllowDownloadTap(Ljava/util/List;)Z\n\n"
+        "    move-result v0\n\n"
+        "    if-nez v0, :cond_miku_tap_ok\n\n"
+        "    return-void\n\n"
+        "    :cond_miku_tap_ok",
+        label="MainFragment O1 double-tap guard",
+    )
+    s = _sub_regex(
+        s,
         r"(invoke-virtual \{p0\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->p0\(\)Lcom/transsnet/downloader/manager/g;\s+"
         r"move-result-object v0\s+"
         r"iget-object v1, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E:Ljava/util/concurrent/CopyOnWriteArrayList;\s+"
@@ -1240,6 +1251,75 @@ def _transform_main_fragment(s: str) -> str:
         r"(    invoke-virtual \{v3, v4, v1, v2\}, Landroid/view/View;->postDelayed\(Ljava/lang/Runnable;J\)Z\s+:cond_8)",
         "    :cond_8",
         label="MainFragment T1 remove premature postDelayed(h2)",
+    )
+
+
+def _transform_main_dialog(s: str) -> str:
+    s = _sub_regex(
+        s,
+        r"(    invoke-virtual \{p0, v2\}, Landroidx/fragment/app/DialogFragment;->setCancelable\(Z\)V)",
+        r"\g<1>\n\n"
+        "    invoke-static {p0, p1}, Lapp/patches/downloader/DownloadSheetController;->syncBatchFetchingDialogCancelable(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;I)V",
+        label="MainDialog B0 cancelable during batch Fetching",
+    )
+    s = _sub_regex(
+        s,
+        r"(    :cond_0\s+iget p3, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;->d:I)",
+        r"\g<1>",
+        label="MainDialog y0 sanity",
+    )
+    s = _sub_regex(
+        s,
+        r"(    if-ne p1, p3, :cond_0\s+)"
+        r"(sget-object v0, Llg/a;->a:Llg/a\$a;\s+const/4 v4, 0x4\s+const/4 v5, 0x0\s+const-string v1, \"DownloadReDetectorMainDialog\"\s+const-string v2, \"back click~  anima do nothing\")",
+        r"\g<1>invoke-static {p0}, Lapp/patches/downloader/DownloadSheetController;->handleFetchingBackKey(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;)Z\n\n"
+        "    move-result v0\n\n"
+        "    if-eqz v0, :cond_miku_back_keep\n\n"
+        "    return p2\n\n"
+        "    :cond_miku_back_keep\n"
+        r"    \g<2>",
+        label="MainDialog y0 allow Back to close Fetching",
+    )
+    return _sub_regex(
+        s,
+        r"(    invoke-super \{p0, p1\}, Lcom/transsion/baseui/dialog/BaseDialog;->onDismiss\(Landroid/content/DialogInterface;\)V)",
+        r"\g<1>\n\n"
+        "    invoke-static {p0}, Lapp/patches/downloader/DownloadSheetController;->onBatchFetchingDismissed(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;)V",
+        label="MainDialog onDismiss cancel pending batch Fetching",
+    )
+
+
+def _transform_analysing_runnable(s: str) -> str:
+    return _sub_regex(
+        s,
+        r"(    add-int/lit8 v1, v1, 0x1\s+)"
+        r"(invoke-static \{v0, v1\}, Lcom/transsnet/downloader/fragment/DownloadReDetectorAnalysingFragment;->Y0\(Lcom/transsnet/downloader/fragment/DownloadReDetectorAnalysingFragment;I\)V)",
+        r"\g<1>invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->isBatchResolveActive()Z\n\n"
+        "    move-result v2\n\n"
+        "    if-eqz v2, :cond_miku_legacy_cap\n\n"
+        "    const/16 v2, 0x5a\n\n"
+        "    if-le v1, v2, :cond_miku_legacy_cap\n\n"
+        "    move v1, v2\n\n"
+        "    :cond_miku_legacy_cap\n"
+        r"    \g<2>",
+        label="AnalysingFragment runnable hold progress below 100 while resolving",
+    )
+
+
+def _transform_download_manager_api(s: str) -> str:
+    return _sub_regex(
+        s,
+        r"(\.method private static final E0\(Lcom/transsion/baselib/db/download/DownloadBean;Ljava/lang/String;ILandroidx/fragment/app/FragmentActivity;\)V\s+)"
+        r"\.locals 0",
+        r"\g<1>.locals 1\n\n"
+        "    invoke-static {p3}, Lapp/patches/downloader/DownloadSheetController;->canShowTipsHost(Landroidx/fragment/app/FragmentActivity;)Z\n\n"
+        "    move-result v0\n\n"
+        "    if-eqz v0, :cond_miku_skip_tips\n\n"
+        "    goto :cond_miku_show_tips\n\n"
+        "    :cond_miku_skip_tips\n"
+        "    return-void\n\n"
+        "    :cond_miku_show_tips",
+        label="DownloadManagerApi E0 foreground activity guard",
     )
 
 
@@ -1296,6 +1376,21 @@ def apply_hook(decompiled_dir: str | Path, app_profile=None, verbose: bool = Fal
             "com/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment.smali",
             _transform_main_fragment,
             "MainFragment instant season list, dynamic quality tabs, in-place switch & Download count",
+        ),
+        (
+            "com/transsnet/downloader/fragment/DownloadReDetectorMainDialog.smali",
+            _transform_main_dialog,
+            "MainDialog cancelable & dismiss cancellation for batch Fetching",
+        ),
+        (
+            "com/transsnet/downloader/fragment/DownloadReDetectorAnalysingFragment$runnable$1.smali",
+            _transform_analysing_runnable,
+            "AnalysingFragment hold progress below 100 while resolving",
+        ),
+        (
+            "com/transsnet/downloader/DownloadManagerApi.smali",
+            _transform_download_manager_api,
+            "DownloadManagerApi foreground activity guard before DownloadingTipsDialogFragment",
         ),
     ]
     for rel, fn, tag in targets:

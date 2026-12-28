@@ -3428,27 +3428,9 @@
 
     if-eqz v0, :cond_f
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    sget v3, Lcom/transsnet/downloader/R$string;->str_download:I
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    sget v4, Lcom/transsnet/downloader/R$string;->str_download:I
-
-    invoke-virtual {p0, v4}, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v4, " \u00b7 "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v4, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->w:Ljava/lang/String;
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0, v3}, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
 
     move-result-object v3
 
@@ -5312,6 +5294,10 @@
     invoke-virtual {v0, v1}, Lcom/transsion/wrapperad/view/DownloadMovieAdView;->loadAd(Ljava/lang/String;)V
 
     :cond_a
+    iget-object v0, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->n:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->setActiveSubject(Lcom/transsion/moviedetailapi/bean/Subject;)V
+
     invoke-virtual {p0}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;
 
     move-result-object v0

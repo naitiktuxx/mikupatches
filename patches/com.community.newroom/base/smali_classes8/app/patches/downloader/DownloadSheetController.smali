@@ -216,6 +216,10 @@
 
 .field private static volatile activeSubjectId:Ljava/lang/String;
 
+.field private static volatile lastCheckedListRef:Ljava/util/List;
+
+.field private static volatile lastFirstBeanRef:Lcom/transsion/baselib/db/download/DownloadBean;
+
 .field private static volatile expectedSeasonSubjectId:Ljava/lang/String;
 
 .field private static volatile lastRenderedTabResolutions:Ljava/util/List;
@@ -243,6 +247,30 @@
 .end field
 
 .field private static volatile pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
+
+.field private static volatile batchResolveActive:Z
+
+.field private static volatile lastDownloadTapMs:J
+
+.field private static volatile batchMainDialogRef:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference<",
+            "Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static volatile batchMainFragRef:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference<",
+            "Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field private static volatile uiUpdateScheduled:Z
 
@@ -1535,6 +1563,8 @@
     move-object/from16 v1, p2
 
     if-eqz v0, :cond_21
+
+    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->cleanCardTitleView(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;)V
 
     if-nez v1, :cond_0
 
@@ -11841,6 +11871,12 @@
 
     invoke-direct/range {v1 .. v11}, Lapp/patches/downloader/DownloadSheetController$11;-><init>(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Ljava/util/List;IJLcom/transsnet/downloader/manager/g;Lcom/transsnet/downloader/manager/StartDownloadHelper;Lpy/a0;Ljava/lang/Runnable;Landroid/content/Context;)V
 
+    invoke-static {v2, v3, v4}, Lapp/patches/downloader/DownloadSheetController;->hasAnyMissingOrExpired(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Ljava/util/List;I)Z
+
+    move-result v0
+
+    invoke-static {v10, v0}, Lapp/patches/downloader/DownloadSheetController;->beginBatchFetchingUi(Ljava/lang/Runnable;Z)V
+
     invoke-interface {p2, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     .line 2275
@@ -11855,6 +11891,563 @@
 
     .line 2149
     return-void
+.end method
+
+.method public static isBatchResolveActive()Z
+    .locals 1
+
+    sget-boolean v0, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    return v0
+.end method
+
+.method public static shouldAllowDownloadTap(Ljava/util/List;)Z
+    .locals 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;)Z"
+        }
+    .end annotation
+
+    sget-boolean v0, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    return v1
+
+    :cond_0
+    if-eqz p0, :cond_3
+
+    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v2
+
+    sget-wide v4, Lapp/patches/downloader/DownloadSheetController;->lastDownloadTapMs:J
+
+    sub-long v4, v2, v4
+
+    const-wide/16 v0, 0x384
+
+    cmp-long p0, v4, v0
+
+    if-gez p0, :cond_2
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_2
+    sput-wide v2, Lapp/patches/downloader/DownloadSheetController;->lastDownloadTapMs:J
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_3
+    :goto_0
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method private static getMainDialogViewModel(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;)Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    new-instance v0, Landroidx/lifecycle/v0;
+
+    invoke-direct {v0, p0}, Landroidx/lifecycle/v0;-><init>(Landroidx/lifecycle/y0;)V
+
+    const-class p0, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
+
+    invoke-virtual {v0, p0}, Landroidx/lifecycle/v0;->a(Ljava/lang/Class;)Landroidx/lifecycle/t0;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
+
+    return-object p0
+.end method
+
+.method private static hasAnyMissingOrExpired(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Ljava/util/List;I)Z
+    .locals 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lapp/patches/downloader/DownloadSheetController$SeasonSession;",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;I)Z"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_6
+
+    if-nez p1, :cond_0
+
+    goto :goto_2
+
+    :cond_0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :cond_1
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_6
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    if-eqz v3, :cond_1
+
+    invoke-virtual {v3}, Lcom/transsion/baselib/db/download/DownloadBean;->isUnable()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    invoke-virtual {v3}, Lcom/transsion/baselib/db/download/DownloadBean;->getResolution()I
+
+    move-result v4
+
+    if-lez v4, :cond_3
+
+    goto :goto_1
+
+    :cond_3
+    move v4, p2
+
+    :goto_1
+    iget-object v5, p0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v3}, Lcom/transsion/baselib/db/download/DownloadBean;->getEp()I
+
+    move-result v3
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v5, v3}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    if-eqz v3, :cond_1
+
+    iget-object v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v5, v4}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    if-eqz v4, :cond_4
+
+    invoke-virtual {v4, v1, v2}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    :cond_4
+    iget-boolean v3, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
+
+    if-eqz v3, :cond_5
+
+    if-eqz v4, :cond_1
+
+    :cond_5
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_6
+    :goto_2
+    return v0
+.end method
+
+.method private static beginBatchFetchingUi(Ljava/lang/Runnable;Z)V
+    .locals 2
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    const/4 v0, 0x0
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->batchMainDialogRef:Ljava/lang/ref/WeakReference;
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->batchMainFragRef:Ljava/lang/ref/WeakReference;
+
+    instance-of v0, p0, Lcom/transsnet/downloader/fragment/h2;
+
+    if-eqz v0, :cond_1
+
+    check-cast p0, Lcom/transsnet/downloader/fragment/h2;
+
+    iget-object p0, p0, Lcom/transsnet/downloader/fragment/h2;->a:Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;
+
+    if-eqz p0, :cond_1
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lapp/patches/downloader/DownloadSheetController;->batchMainFragRef:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getParentFragment()Landroidx/fragment/app/Fragment;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;
+
+    if-eqz v1, :cond_1
+
+    check-cast v0, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;
+
+    new-instance p0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {p0, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object p0, Lapp/patches/downloader/DownloadSheetController;->batchMainDialogRef:Ljava/lang/ref/WeakReference;
+
+    if-eqz p1, :cond_1
+
+    invoke-static {v0}, Lapp/patches/downloader/DownloadSheetController;->getMainDialogViewModel(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;)Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    invoke-virtual {p0}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->p()Landroidx/lifecycle/b0;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    const/4 p1, 0x3
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroidx/lifecycle/b0;->q(Ljava/lang/Object;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public static finishBatchFetchingToTips(ILjava/lang/String;Lcom/transsion/baselib/db/download/DownloadBean;)V
+    .locals 5
+
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    sget-object v1, Lapp/patches/downloader/DownloadSheetController;->batchMainDialogRef:Ljava/lang/ref/WeakReference;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v1, v2
+
+    :goto_0
+    sput-object v2, Lapp/patches/downloader/DownloadSheetController;->batchMainDialogRef:Ljava/lang/ref/WeakReference;
+
+    sput-object v2, Lapp/patches/downloader/DownloadSheetController;->batchMainFragRef:Ljava/lang/ref/WeakReference;
+
+    if-eqz v1, :cond_5
+
+    invoke-virtual {v1}, Landroidx/fragment/app/Fragment;->isAdded()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    invoke-virtual {v1}, Landroidx/fragment/app/Fragment;->isDetached()Z
+
+    move-result v2
+
+    if-nez v2, :cond_5
+
+    if-lez p0, :cond_4
+
+    if-eqz p2, :cond_4
+
+    invoke-static {v1}, Lapp/patches/downloader/DownloadSheetController;->getMainDialogViewModel(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;)Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_4
+
+    invoke-virtual {v2}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->i()Landroidx/lifecycle/b0;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_3
+
+    if-nez p1, :cond_2
+
+    const-string p1, "0 B"
+
+    :cond_2
+    new-instance v4, Lcom/transsnet/downloader/viewmodel/b;
+
+    invoke-direct {v4, p0, p1, p2, v0}, Lcom/transsnet/downloader/viewmodel/b;-><init>(ILjava/lang/String;Lcom/transsion/baselib/db/download/DownloadBean;Z)V
+
+    invoke-virtual {v3, v4}, Landroidx/lifecycle/b0;->q(Ljava/lang/Object;)V
+
+    :cond_3
+    invoke-virtual {v2}, Lcom/transsnet/downloader/viewmodel/DownloadResourcesDetectorViewModel;->m()Landroidx/lifecycle/b0;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_4
+
+    sget-object p1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {p0, p1}, Landroidx/lifecycle/b0;->q(Ljava/lang/Object;)V
+
+    :cond_4
+    invoke-virtual {v1}, Landroidx/fragment/app/DialogFragment;->dismissAllowingStateLoss()V
+
+    :cond_5
+    return-void
+.end method
+
+.method public static syncBatchFetchingDialogCancelable(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;I)V
+    .locals 1
+
+    if-eqz p0, :cond_0
+
+    const/4 v0, 0x3
+
+    if-ne p1, v0, :cond_0
+
+    sget-boolean p1, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    invoke-virtual {p0, p1}, Landroidx/fragment/app/DialogFragment;->setCancelable(Z)V
+
+    invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->getDialog()Landroid/app/Dialog;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public static handleFetchingBackKey(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;)Z
+    .locals 1
+
+    sget-boolean v0, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    if-eqz v0, :cond_0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->dismissAllowingStateLoss()V
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static onBatchFetchingDismissed(Lcom/transsnet/downloader/fragment/DownloadReDetectorMainDialog;)V
+    .locals 1
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->batchMainDialogRef:Ljava/lang/ref/WeakReference;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-ne v0, p0, :cond_0
+
+    const/4 p0, 0x0
+
+    sput-object p0, Lapp/patches/downloader/DownloadSheetController;->batchMainDialogRef:Ljava/lang/ref/WeakReference;
+
+    sput-object p0, Lapp/patches/downloader/DownloadSheetController;->batchMainFragRef:Ljava/lang/ref/WeakReference;
+
+    sget-boolean p0, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x0
+
+    sput-boolean p0, Lapp/patches/downloader/DownloadSheetController;->batchResolveActive:Z
+
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+
+    :cond_0
+    return-void
+.end method
+
+.method public static canShowTipsHost(Landroidx/fragment/app/FragmentActivity;)Z
+    .locals 3
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Landroidx/activity/ComponentActivity;->getLifecycle()Landroidx/lifecycle/Lifecycle;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroidx/lifecycle/Lifecycle;->b()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v1
+
+    sget-object v2, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
+
+    invoke-virtual {v1, v2}, Landroidx/lifecycle/Lifecycle$State;->isAtLeast(Landroidx/lifecycle/Lifecycle$State;)Z
+
+    move-result v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-nez v1, :cond_1
+
+    return v0
+
+    :catchall_0
+    move-exception v1
+
+    :cond_1
+    invoke-static {}, Lcom/blankj/utilcode/util/a;->b()Landroid/app/Activity;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    if-eq v1, p0, :cond_2
+
+    return v0
+
+    :cond_2
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_3
+    :goto_0
+    return v0
+.end method
+
+.method public static formatByteSize(Landroid/content/Context;J)Ljava/lang/String;
+    .locals 2
+
+    const-wide/16 v0, 0x0
+
+    cmp-long v0, p1, v0
+
+    if-lez v0, :cond_0
+
+    if-eqz p0, :cond_0
+
+    :try_start_0
+    invoke-static {p0, p1, p2}, Landroid/text/format/Formatter;->formatShortFileSize(Landroid/content/Context;J)Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    :catchall_0
+    move-exception p0
+
+    :cond_0
+    const-string p0, "0 B"
+
+    return-object p0
 .end method
 
 .method private static resolveDetailPathCoalesced(Lapp/patches/downloader/DownloadSheetController$SeasonSession;J)Ljava/lang/String;
@@ -14765,102 +15358,587 @@
 
     .line 1123
     :cond_4
+    sput-object p1, Lapp/patches/downloader/DownloadSheetController;->lastCheckedListRef:Ljava/util/List;
+
+    if-eqz p1, :cond_first_b0
+
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v8
+
+    if-nez v8, :cond_first_b0
+
+    invoke-interface {p1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Lcom/transsion/baselib/db/download/DownloadBean;
+
+    goto :goto_first_b
+
+    :cond_first_b0
+    const/4 v8, 0x0
+
+    :goto_first_b
+    sput-object v8, Lapp/patches/downloader/DownloadSheetController;->lastFirstBeanRef:Lcom/transsion/baselib/db/download/DownloadBean;
+
     iget-object p1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
 
     const/4 v0, 0x1
 
     if-eqz p1, :cond_7
 
-    .line 1124
-    if-gtz v5, :cond_5
-
-    .line 1125
-    nop
-
     .line 1127
     :try_start_0
-    iget-object p1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
-
     invoke-virtual {p1}, Landroidx/appcompat/widget/AppCompatTextView;->getContext()Landroid/content/Context;
 
-    move-result-object p1
+    move-result-object v0
 
     sget v1, Lcom/transsnet/downloader/R$string;->str_download:I
 
-    invoke-virtual {p1, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1128
     goto :goto_2
 
     :catchall_0
-    move-exception p1
+    move-exception v0
 
-    const-string p1, "Download"
+    const-string v0, "Download"
 
-    .line 1129
     :goto_2
-    iget-object v1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
-
-    invoke-virtual {v1, p1}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 1130
-    goto :goto_3
-
-    .line 1131
-    :cond_5
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    const-string v4, "Download ("
-
-    invoke-direct {p1, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p1, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const/16 v4, 0x29
-
-    invoke-virtual {p1, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    .line 1132
-    cmp-long v1, v6, v1
-
-    if-lez v1, :cond_6
-
-    .line 1133
-    const-string v1, " \u00b7 "
-
-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-static {v6, v7, v0}, Loh/b;->a(JI)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 1135
-    :cond_6
-    iget-object v1, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v1, p1}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/AppCompatTextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1138
     :cond_7
     :goto_3
+    sget-object p1, Lapp/patches/downloader/DownloadSheetController;->lastCheckedListRef:Ljava/util/List;
+
+    invoke-static {p0, v5, v6, v7, p1}, Lapp/patches/downloader/DownloadSheetController;->updateSelectionSummaryUi(Lpy/a0;IJLjava/util/List;)V
+
     invoke-static {p0, v5}, Lapp/patches/downloader/DownloadSheetController;->updateBottomButtonsStyle(Lpy/a0;I)V
 
+    return-void
+.end method
+
+.method public static setActiveSubject(Lcom/transsion/moviedetailapi/bean/Subject;)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    sput-object p0, Lapp/patches/downloader/DownloadSheetController;->activeSubject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    :cond_0
+    return-void
+.end method
+
+.method private static formatSpacedSize(J)Ljava/lang/String;
+    .locals 5
+
+    const-wide/16 v0, 0x0
+
+    cmp-long v0, p0, v0
+
+    if-gtz v0, :cond_0
+
+    const-string p0, ""
+
+    return-object p0
+
+    :cond_0
+    const/4 v0, 0x1
+
+    invoke-static {p0, p1, v0}, Loh/b;->a(JI)Ljava/lang/String;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_5
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result p1
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, p1, :cond_4
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Character;->isLetter(C)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    if-lez v1, :cond_4
+
+    add-int/lit8 v2, v1, -0x1
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
+
+    move-result v2
+
+    const/16 v3, 0x20
+
+    if-eq v2, v3, :cond_4
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    :cond_2
+    return-object p0
+
+    :cond_3
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    return-object p0
+
+    :cond_5
+    :goto_1
+    const-string p0, ""
+
+    return-object p0
+.end method
+
+.method private static updateSelectionSummaryUi(Lpy/a0;IJLjava/util/List;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lpy/a0;",
+            "IJ",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/DownloadBean;",
+            ">;)V"
+        }
+    .end annotation
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object p0, p0, Lpy/a0;->x:Landroid/widget/LinearLayout;
+
+    if-nez p0, :cond_1
+
+    return-void
+
+    :cond_1
+    const-string v0, "miku_selection_summary"
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object p0
+
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    if-nez v0, :cond_2
+
+    return-void
+
+    :cond_2
+    check-cast p0, Landroid/widget/TextView;
+
+    const v0, -0x5c5c5d
+
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const-string v0, "0"
+
+    const/4 v1, 0x4
+
+    if-gtz p1, :cond_3
+
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    return-void
+
+    :cond_3
+    invoke-static {p2, p3}, Lapp/patches/downloader/DownloadSheetController;->formatSpacedSize(J)Ljava/lang/String;
+
+    move-result-object p2
+
+    sget-object p3, Lapp/patches/downloader/DownloadSheetController;->activeSubject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    const/4 v2, 0x0
+
+    if-eqz p3, :cond_4
+
+    invoke-virtual {p3}, Lcom/transsion/moviedetailapi/bean/Subject;->isMovieType()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_4
+
+    const/4 p3, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->isUnifiedSessionActive()Z
+
+    move-result p3
+
+    if-nez p3, :cond_5
+
+    if-eqz p4, :cond_5
+
+    invoke-interface {p4}, Ljava/util/List;->size()I
+
+    move-result p3
+
+    const/4 p4, 0x1
+
+    if-ne p3, p4, :cond_5
+
+    sget-object p3, Lapp/patches/downloader/DownloadSheetController;->lastFirstBeanRef:Lcom/transsion/baselib/db/download/DownloadBean;
+
+    if-eqz p3, :cond_5
+
+    invoke-virtual {p3}, Lcom/transsion/baselib/db/download/DownloadBean;->getSe()I
+
+    move-result p4
+
+    if-gtz p4, :cond_5
+
+    invoke-virtual {p3}, Lcom/transsion/baselib/db/download/DownloadBean;->getEp()I
+
+    move-result p3
+
+    if-gtz p3, :cond_5
+
+    const/4 p3, 0x1
+
+    goto :goto_0
+
+    :cond_5
+    move p3, v2
+
+    :goto_0
+    if-eqz p3, :cond_7
+
+    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_6
+
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    return-void
+
+    :cond_6
+    invoke-virtual {p0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {p0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    return-void
+
+    :cond_7
+    new-instance p3, Ljava/lang/StringBuilder;
+
+    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 p4, 0x1
+
+    if-ne p1, p4, :cond_8
+
+    const-string p1, "1 episode"
+
+    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :cond_8
+    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, " episodes"
+
+    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :goto_1
+    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_9
+
+    const-string p1, " \u00b7 "
+
+    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_9
+    invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {p0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    return-void
+.end method
+
+.method public static fitBottomButtonTextSizes(Lpy/a0;)V
+    .locals 7
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lpy/a0;->g:Landroid/widget/FrameLayout;
+
+    iget-object v1, p0, Lpy/a0;->u:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz v0, :cond_3
+
+    if-eqz v1, :cond_3
+
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    if-lez v2, :cond_3
+
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    const/high16 v4, 0x42380000    # 46.0f
+
+    invoke-static {v3, v4}, Lapp/patches/downloader/DownloadSheetController;->dpToPx(Landroid/content/Context;F)I
+
+    move-result v4
+
+    sub-int/2addr v2, v4
+
+    if-lez v2, :cond_3
+
+    invoke-virtual {v3}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v4
+
+    const/4 v5, 0x2
+
+    const/high16 v6, 0x41580000    # 13.5f
+
+    invoke-static {v5, v6, v4}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
+
+    move-result v4
+
+    new-instance v5, Landroid/graphics/Paint;
+
+    invoke-virtual {v1}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+
+    move-result-object v6
+
+    invoke-direct {v5, v6}, Landroid/graphics/Paint;-><init>(Landroid/graphics/Paint;)V
+
+    invoke-virtual {v5, v4}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    const-string v6, "Deselect All"
+
+    invoke-virtual {v5, v6}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+
+    move-result v5
+
+    int-to-float v2, v2
+
+    cmpl-float v6, v5, v2
+
+    if-lez v6, :cond_2
+
+    div-float/2addr v2, v5
+
+    mul-float/2addr v4, v2
+
+    const/high16 v2, 0x41180000    # 9.5f
+
+    invoke-static {v3, v2}, Lapp/patches/downloader/DownloadSheetController;->dpToPx(Landroid/content/Context;F)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    cmpg-float v3, v4, v2
+
+    if-gez v3, :cond_1
+
+    move v4, v2
+
+    :cond_1
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2, v4}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2, v4}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    :cond_3
+    :goto_0
+    iget-object v0, p0, Lpy/a0;->b:Landroidx/appcompat/widget/LinearLayoutCompat;
+
+    iget-object p0, p0, Lpy/a0;->q:Landroidx/appcompat/widget/AppCompatTextView;
+
+    if-eqz v0, :cond_6
+
+    if-eqz p0, :cond_6
+
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v1
+
+    if-lez v1, :cond_6
+
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    const/high16 v3, 0x42380000    # 46.0f
+
+    invoke-static {v2, v3}, Lapp/patches/downloader/DownloadSheetController;->dpToPx(Landroid/content/Context;F)I
+
+    move-result v3
+
+    sub-int/2addr v1, v3
+
+    if-lez v1, :cond_6
+
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v3
+
+    const/4 v4, 0x2
+
+    const/high16 v5, 0x41580000    # 13.5f
+
+    invoke-static {v4, v5, v3}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
+
+    move-result v3
+
+    new-instance v4, Landroid/graphics/Paint;
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+
+    move-result-object v5
+
+    invoke-direct {v4, v5}, Landroid/graphics/Paint;-><init>(Landroid/graphics/Paint;)V
+
+    invoke-virtual {v4, v3}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_4
+
+    invoke-interface {v5}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    goto :goto_1
+
+    :cond_4
+    const-string v5, "Download"
+
+    :goto_1
+    invoke-virtual {v4, v5}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+
+    move-result v4
+
+    int-to-float v1, v1
+
+    cmpl-float v5, v4, v1
+
+    if-lez v5, :cond_5
+
+    div-float/2addr v1, v4
+
+    mul-float/2addr v3, v1
+
+    const/high16 v1, 0x41180000    # 9.5f
+
+    invoke-static {v2, v1}, Lapp/patches/downloader/DownloadSheetController;->dpToPx(Landroid/content/Context;F)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    cmpg-float v2, v3, v1
+
+    if-gez v2, :cond_5
+
+    move v3, v1
+
+    :cond_5
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1, v3}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    :cond_6
     return-void
 .end method
 
@@ -14949,30 +16027,19 @@
     invoke-virtual {v4, v5}, Landroid/view/View;->setBackgroundColor(I)V
 
     :cond_4
-    const/high16 v4, 0x42300000    # 44.0f
-
-    invoke-static {v2, v4}, Lapp/patches/downloader/DownloadSheetController;->dpToPx(Landroid/content/Context;F)I
-
-    move-result v4
-
     const/4 v5, 0x0
 
     if-eqz v1, :cond_5
 
-    invoke-virtual {v1, v4}, Landroid/view/View;->setMinimumHeight(I)V
+    invoke-virtual {v1}, Landroid/view/View;->getWidth()I
 
-    invoke-virtual {v1, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result v4
 
-    move-result-object v6
+    if-lez v4, :cond_5
 
-    if-eqz v6, :cond_5
-
-    invoke-virtual {v6, v4}, Landroid/view/View;->setMinimumHeight(I)V
+    invoke-static {p0}, Lapp/patches/downloader/DownloadSheetController;->fitBottomButtonTextSizes(Lpy/a0;)V
 
     :cond_5
-    if-eqz v0, :cond_6
-
-    invoke-virtual {v0, v4}, Landroid/view/View;->setMinimumHeight(I)V
 
     :cond_6
     sget-object v4, Lapp/patches/downloader/DownloadSheetController;->activeAdapter:Lcom/transsnet/downloader/adapter/g;
@@ -17028,6 +18095,10 @@
     if-eqz v1, :cond_ret_empty
 
     :goto_raw_ready
+    invoke-static {v1}, Lapp/patches/downloader/DownloadSheetController;->stripDubTagsForDisplay(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     sget-object p0, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
 
     if-eqz p0, :cond_ret_raw
@@ -17054,30 +18125,6 @@
 
     :cond_parse_lang
     const-string p1, " ["
-
-    invoke-virtual {v1, p1}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
-
-    move-result v0
-
-    if-lez v0, :cond_base_done
-
-    const-string v2, "]"
-
-    invoke-virtual {v1, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_base_done
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v1, v2, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v1
 
     :cond_base_done
     const/16 v0, 0x3a
@@ -18320,4 +19367,422 @@
     invoke-virtual {p0, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     return-void
+.end method
+
+.method public static cleanCardTitleView(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;)V
+    .locals 3
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    sget v0, Lcom/transsnet/downloader/R$id;->tv_title:I
+
+    invoke-virtual {p0, v0}, Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;->getViewOrNull(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/widget/TextView;
+
+    if-nez v1, :cond_1
+
+    return-void
+
+    :cond_1
+    check-cast v0, Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    if-nez v1, :cond_2
+
+    return-void
+
+    :cond_2
+    invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lapp/patches/downloader/DownloadSheetController;->stripDubTagsForDisplay(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_3
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_3
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_3
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_3
+    return-void
+.end method
+
+.method public static stripDubTagsForDisplay(Ljava/lang/String;)Ljava/lang/String;
+    .locals 8
+
+    if-eqz p0, :cond_ret
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_check_bracket
+
+    :cond_ret
+    return-object p0
+
+    :cond_check_bracket
+    const/16 v0, 0x5b
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v0
+
+    if-gez v0, :cond_build
+
+    return-object p0
+
+    :cond_build
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    :goto_loop
+    if-ge v1, v2, :cond_loop_end
+
+    const/16 v3, 0x5b
+
+    invoke-virtual {p0, v3, v1}, Ljava/lang/String;->indexOf(II)I
+
+    move-result v3
+
+    if-gez v3, :cond_found_open
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :cond_loop_end
+
+    :cond_found_open
+    const/16 v4, 0x5d
+
+    add-int/lit8 v5, v3, 0x1
+
+    invoke-virtual {p0, v4, v5}, Ljava/lang/String;->indexOf(II)I
+
+    move-result v4
+
+    if-gez v4, :cond_found_close
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :cond_loop_end
+
+    :cond_found_close
+    invoke-virtual {p0, v1, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, v5, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {p0, v5, v3, v4}, Lapp/patches/downloader/DownloadSheetController;->isDubTagContent(Ljava/lang/String;Ljava/lang/String;II)Z
+
+    move-result v6
+
+    if-nez v6, :cond_skip_tag
+
+    add-int/lit8 v7, v4, 0x1
+
+    invoke-virtual {p0, v3, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_skip_tag
+    add-int/lit8 v1, v4, 0x1
+
+    goto :goto_loop
+
+    :cond_loop_end
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_spaces
+    const-string v1, "  "
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_spaces_done
+
+    const-string v2, " "
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_spaces
+
+    :cond_spaces_done
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, " \u00b7"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_check_empty
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    if-le v1, v2, :cond_check_empty
+
+    const/4 v3, 0x0
+
+    sub-int/2addr v1, v2
+
+    invoke-virtual {v0, v3, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_check_empty
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_return_clean
+
+    return-object p0
+
+    :cond_return_clean
+    return-object v0
+.end method
+
+.method private static isDubTagContent(Ljava/lang/String;Ljava/lang/String;II)Z
+    .locals 5
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    return v0
+
+    :cond_0
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    return v0
+
+    :cond_1
+    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v3, "dub"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    const/4 v4, 0x1
+
+    if-nez v3, :cond_true
+
+    const-string v3, "audio"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_true
+
+    const-string v3, "original"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_true
+
+    const-string v3, "sub"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_true
+
+    const-string v3, "subbed"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_true
+
+    const-string v3, "subtitled"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_true
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p1, "|"
+
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string p1, "|hindi|english|tamil|telugu|malayalam|kannada|bengali|punjabi|marathi|gujarati|urdu|japanese|korean|chinese|mandarin|cantonese|spanish|french|german|italian|portuguese|russian|arabic|turkish|indonesian|thai|vietnamese|tagalog|filipino|malay|persian|farsi|khmer|burmese|sinhala|nepali|swahili|eng|hi|jpn|kor|sub|"
+
+    invoke-virtual {p1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_check_active
+
+    :cond_true
+    return v4
+
+    :cond_check_active
+    sget-object v3, Lapp/patches/downloader/DownloadSheetController;->activeLanguageKey:Ljava/lang/String;
+
+    if-eqz v3, :cond_check_dup
+
+    const/16 p1, 0x3a
+
+    invoke-virtual {v3, p1}, Ljava/lang/String;->indexOf(I)I
+
+    move-result p1
+
+    if-ltz p1, :cond_act_raw
+
+    add-int/lit8 p1, p1, 0x1
+
+    invoke-virtual {v3, p1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    :cond_act_raw
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_check_dup
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_check_dup
+
+    return v4
+
+    :cond_check_dup
+    if-eqz p0, :cond_ret_false
+
+    add-int/lit8 v2, p3, 0x1
+
+    invoke-virtual {p0, p2, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p0, v2, p3}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
+
+    move-result v3
+
+    if-ltz v3, :cond_check_prev
+
+    return v4
+
+    :cond_check_prev
+    if-lez p2, :cond_ret_false
+
+    add-int/lit8 p2, p2, -0x1
+
+    invoke-virtual {p0, v2, p2}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;I)I
+
+    move-result p0
+
+    if-ltz p0, :cond_ret_false
+
+    return v4
+
+    :cond_ret_false
+    return v0
 .end method
