@@ -17009,6 +17009,8 @@
 
     move-result-object p3
 
+    invoke-static {v1, v2, p3}, Lapp/patches/downloader/DownloadSheetController;->registerDubHintWithActiveSubject(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
     invoke-static {v0, p3}, Lapp/patches/downloader/DownloadSheetController;->setActiveLanguageKey(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-static {v1}, Lapp/patches/downloader/DownloadSheetController;->setExpectedSeasonSubjectId(Ljava/lang/String;)V
@@ -17285,7 +17287,7 @@
 .end method
 
 .method public static logDubListState(Ljava/lang/String;Ljava/util/List;I)V
-    .locals 7
+    .locals 8
 
     sget-object v0, Lapp/patches/downloader/DownloadSheetController;->CURRENT_GEN:Ljava/util/concurrent/atomic/AtomicLong;
 
@@ -17363,6 +17365,8 @@
 
     move-result-object v6
 
+    move-object v7, v6
+
     invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v6, ":"
@@ -17385,6 +17389,8 @@
 
     invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    invoke-static {v7, p0, v5}, Lapp/patches/downloader/DownloadSheetController;->registerDubHintWithActiveSubject(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
     add-int/lit8 v4, v4, 0x1
 
     :cond_next_skip
@@ -17403,6 +17409,63 @@
 
     invoke-static {v3, v0, v1, v2}, Lapp/patches/downloader/DownloadDiagLog;->logSheetEvent(Ljava/lang/String;JLjava/lang/String;)V
 
+    return-void
+.end method
+
+.method private static registerDubHintWithActiveSubject(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 2
+
+    if-eqz p0, :cond_4
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->activeSubject:Lcom/transsion/moviedetailapi/bean/Subject;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Lcom/transsion/moviedetailapi/bean/Subject;->getTitle()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v0, 0x0
+
+    :goto_0
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
+
+    :cond_2
+    invoke-static {p1}, Lcom/mymovie/playbackfix/H5StreamResolver;->getCachedSubjectTitle(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_3
+    if-eqz v0, :cond_4
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_4
+
+    invoke-static {p0, v0, p2}, Lcom/mymovie/playbackfix/H5StreamResolver;->registerDubTitleHint(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_4
+    :goto_1
     return-void
 .end method
 
