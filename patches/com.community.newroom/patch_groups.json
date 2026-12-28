@@ -1863,7 +1863,13 @@
       "smali_classes8/app/patches/downloader/DownloadSheetController$FetchTask.smali": "Prioritized H5 worker task",
       "smali_classes8/app/patches/downloader/DownloadSheetController$PendingSeasonPayload.smali": "Initial season payload handoff for unified GroupFragment",
       "smali_classes8/app/patches/downloader/DownloadSheetController$SeasonSession.smali": "Per-(show, season, language) cached session state",
-      "smali_classes8/app/patches/downloader/DownloadSheetController$VariantData.smali": "Quality variant with URL expiry metadata"
+      "smali_classes8/app/patches/downloader/DownloadSheetController$VariantData.smali": "Quality variant with URL expiry metadata",
+      "smali_classes8/app/patches/downloader/DownloadSelectorUiHelper.smali": "Unified neutral OLED selector pills, full-width quality segmented pill, and picker sheet drag/theme helper",
+      "smali_classes8/app/patches/downloader/DownloadSelectorUiHelper$PickerDragController.smali": "Smooth drag-to-dismiss controller for Dub and Season picker sheets with scroll-first list handling",
+      "smali_classes8/app/patches/downloader/DownloadSelectorUiHelper$SegmentFitListener.smali": "Auto-fits quality segment text including 2160P across large font scales",
+      "res/drawable/ic_selector_dub.xml": "Crisp 16dp globe icon for Dub selector pill",
+      "res/drawable/ic_selector_season.xml": "Crisp 16dp layers icon for Season selector pill",
+      "res/drawable/ic_selector_chevron_down.xml": "Crisp 14dp downward chevron for Dub and Season pills"
     },
     "hooks": [
       "patch_downloader_performance.py",
@@ -1871,6 +1877,34 @@
       "patch_download_diag_logs.py"
     ],
     "desc": "Removes the artificial 0.3x download speed limit and sleep throttling, raises OkHttp CDN host concurrency and DownloadExecutor thread pool size, and enables 3 simultaneous video downloads instead of 1-at-a-time."
+  },
+  {
+    "id": "modern_skeleton_loading",
+    "name": "Real-UI Skeleton Loading & Smooth Slide-Fade Reveals",
+    "default": true,
+    "files": {
+      "res/layout/fragment_sub_tab.xml": "Show Home sub-tab skeleton from frame 1 anchored top-to-bottom cleanly behind the real top header",
+      "res/layout/layout_post_list_default.xml": "Keep legacy ViewBinding IDs hidden while hosting the real-layout synced Home shimmer skeleton",
+      "res/layout/default_movie_detail_skeleton_drawing_layout.xml": "Unified theme-colored detail skeleton matching real player, title, actions, episodes (series), and recommendation cards under one synced shimmer",
+      "res/layout/default_movie_detail_skeleton_drawing_layout_2.xml": "Unified theme-colored movie detail skeleton without episode strip under one synced shimmer",
+      "res/drawable/bg_episode_pill_selector.xml": "Use neutral app theme module_04 fill for episode pills instead of bluish tint",
+      "res/drawable/bg_episode_all_pill.xml": "Use neutral app theme module_04 fill for All Episodes pills instead of bluish tint",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper.smali": "Unified Home & Detail skeleton system: shared theme/OLED colors, Kids/Anime/Movie/TV layout matching, MMKV cache hydration, incremental RecyclerView diff updates, synced shimmer, hardware-layered slide-fade reveals, grayscale Miku logo placeholder, and episode skeleton strip lifecycle guard",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$1.smali": "Slide-fade reveal posted runnable for Home RecyclerView",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$1$1.smali": "Slide-fade reveal Home RecyclerView animation end runnable",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$1$2.smali": "Slide-fade reveal Home skeleton fade-out end runnable",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$2.smali": "Detail fade-out runnable for non-skeleton PageStatus loading overlays",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$3.smali": "Detail slide-fade reveal posted runnable",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$3$1.smali": "Detail slide-fade content animation end runnable",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$3$2.smali": "Detail slide-fade skeleton fade-out end runnable",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$4.smali": "Filter loading fade-out end runnable",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$5.smali": "Episode skeleton fade-out end runnable",
+      "smali_classes8/app/patches/ui/HomeSkeletonHelper$MikuGrayscalePlaceholderDrawable.smali": "Theme/OLED dark card placeholder drawable with centered desaturated grayscale Miku logo"
+    },
+    "hooks": [
+      "patch_skeleton_loading.py"
+    ],
+    "desc": "Replaces generic grids and mismatched skeletons across Home and Detail with real-layout, unified-theme, OLED-aware skeletons, zero-flash cached startup, incremental updates without banner resets, single-placeholder image fades, and smooth 220ms slide-fade transitions respecting reduced motion."
   },
   {
     "id": "harden_security_hygiene",

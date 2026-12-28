@@ -16027,6 +16027,13 @@
     invoke-virtual {v4, v5}, Landroid/view/View;->setBackgroundColor(I)V
 
     :cond_4
+    iget-object v4, p0, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;
+
+    if-eqz v4, :cond_sync_tab_done
+
+    invoke-static {v4}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V
+
+    :cond_sync_tab_done
     const/4 v5, 0x0
 
     if-eqz v1, :cond_5
@@ -16176,7 +16183,7 @@
     goto :goto_6
 
     :cond_f
-    const v5, -0xecece6
+    const v5, -0xececed
 
     const v6, 0x18ffffff
 
@@ -16211,7 +16218,7 @@
     goto :goto_7
 
     :cond_11
-    const v5, -0xd7d7cc
+    const v5, -0xd9d9da
 
     const v6, 0x66ffffff
 
@@ -16244,7 +16251,7 @@
     goto :goto_8
 
     :cond_13
-    const v5, -0xe5e5dc
+    const v5, -0xe5e5e6
 
     const v6, 0x33ffffff
 
@@ -16276,7 +16283,9 @@
     const v5, -0xa0a0f
 
     :goto_9
-    invoke-virtual {v1, v9}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const/high16 v6, 0x40000000    # 2.0f
+
+    invoke-static {v1, v9, v6}, Lapp/patches/downloader/DownloadSelectorUiHelper;->setInsetBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;F)V
 
     invoke-virtual {v1, v4}, Landroid/view/View;->setEnabled(Z)V
 
@@ -16405,7 +16414,9 @@
 
     invoke-virtual {v6, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    invoke-virtual {v0, v6}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const/high16 v5, 0x40000000    # 2.0f
+
+    invoke-static {v0, v6, v5}, Lapp/patches/downloader/DownloadSelectorUiHelper;->setInsetBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;F)V
 
     iget-object v3, p0, Lpy/a0;->i:Landroidx/appcompat/widget/AppCompatImageView;
 
@@ -16461,7 +16472,9 @@
 
     invoke-virtual {v6, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    invoke-virtual {v0, v6}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const/high16 v5, 0x40000000    # 2.0f
+
+    invoke-static {v0, v6, v5}, Lapp/patches/downloader/DownloadSelectorUiHelper;->setInsetBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;F)V
 
     iget-object v3, p0, Lpy/a0;->i:Landroidx/appcompat/widget/AppCompatImageView;
 
@@ -18040,7 +18053,7 @@
 
     invoke-direct {v7, p0}, Lcom/transsnet/downloader/fragment/x1;-><init>(Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupFragment;)V
 
-    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->DOWNLOAD_EXECUTOR:Ljava/util/concurrent/ExecutorService;
+    sget-object p0, Lapp/patches/downloader/DownloadSheetController;->DOWNLOAD_RESOLVE_EXEC:Ljava/util/concurrent/ExecutorService;
 
     new-instance p3, Lapp/patches/downloader/DownloadSheetController$12;
 

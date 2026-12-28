@@ -57,54 +57,207 @@ def _replace_method(text: str, method_sig_prefix: str, replacement: str) -> str:
     return text[:start] + replacement + text[end:]
 
 
+def _hook_method_void_returns(
+    text: str,
+    sig_prefix: str,
+    extra_locals: int,
+    entry_code_fn: Callable[[int], str],
+    return_code_fn: Callable[[int], str],
+) -> str:
+    start = text.find(sig_prefix)
+    if start < 0:
+        raise RuntimeError(f"Method not found: {sig_prefix}")
+    end = text.find(".end method", start)
+    if end < 0:
+        raise RuntimeError(f"Missing .end method for: {sig_prefix}")
+    body = text[start:end]
+    m_loc = re.search(r"(\n    \.locals )(\d+)", body)
+    if not m_loc:
+        raise RuntimeError(f".locals not found in: {sig_prefix}")
+    old_locals = int(m_loc.group(2))
+    new_locals = old_locals + extra_locals
+    body = body[: m_loc.start()] + f"\n    .locals {new_locals}" + body[m_loc.end() :]
+    if extra_locals > 0:
+        m_ins = re.search(
+            r"\n    \.locals \d+(?:\n    \.annotation[\s\S]*?\.end annotation)?\n",
+            body,
+        )
+        if not m_ins:
+            raise RuntimeError(f"Entry insertion point not found in: {sig_prefix}")
+        entry_code = entry_code_fn(old_locals)
+        if entry_code:
+            body = body[: m_ins.end()] + "\n" + entry_code + "\n" + body[m_ins.end() :]
+    ret_code = return_code_fn(old_locals)
+    body = body.replace("    return-void", ret_code + "\n\n    return-void")
+    return text[:start] + body + text[end:]
+
+
 def _transform_resolution_tab_view(s: str) -> str:
-    if "setResolutionTabsSilent" in s:
+    if "setResolutionTabsSilent" not in s:
+        silent_method = (
+            ".method public final setResolutionTabsSilent(Ljava/util/List;I)V\n"
+            "    .locals 2\n"
+            "    .annotation system Ldalvik/annotation/Signature;\n"
+            "        value = {\n"
+            '            "(",\n'
+            '            "Ljava/util/List<",\n'
+            '            "Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;",\n'
+            '            ">;I)V"\n'
+            "        }\n"
+            "    .end annotation\n\n"
+            '    const-string v0, "data"\n\n'
+            "    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+            "    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->b:Lpy/y0;\n\n"
+            "    iget-object v0, v0, Lpy/y0;->h:Landroidx/recyclerview/widget/RecyclerView;\n\n"
+            '    const-string v1, "qualityRecyclerView"\n\n'
+            "    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+            "    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z\n\n"
+            "    move-result v1\n\n"
+            "    if-eqz v1, :cond_silent_show\n\n"
+            "    invoke-static {v0}, Ljg/c;->g(Landroid/view/View;)V\n\n"
+            "    goto :goto_silent_line\n\n"
+            "    :cond_silent_show\n"
+            "    invoke-static {v0}, Ljg/c;->k(Landroid/view/View;)V\n\n"
+            "    :goto_silent_line\n"
+            "    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->b:Lpy/y0;\n\n"
+            "    iget-object v0, v0, Lpy/y0;->k:Landroid/view/View;\n\n"
+            '    const-string v1, "vLine"\n\n'
+            "    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+            "    invoke-static {v0}, Ljg/c;->g(Landroid/view/View;)V\n\n"
+            "    iput p2, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->i:I\n\n"
+            "    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->d:Lcom/transsnet/downloader/adapter/r;\n\n"
+            "    if-eqz v0, :cond_silent_done\n\n"
+            "    invoke-static {p0, p1}, Lapp/patches/downloader/DownloadSelectorUiHelper;->onResolutionDataApplied(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;Ljava/util/List;)V\n\n"
+            "    check-cast p1, Ljava/util/Collection;\n\n"
+            "    invoke-virtual {v0, p1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V\n\n"
+            "    :cond_silent_done\n"
+            "    invoke-static {p0}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V\n\n"
+            "    return-void\n"
+            ".end method\n\n"
+        )
+        s = _sub_regex(
+            s,
+            r"(\.method public final setResolutionContentData\(Ljava/util/List;I\)V)",
+            silent_method + r"\g<1>",
+            label="DownloadResolutionTabView add setResolutionTabsSilent",
+        )
+    if "DownloadSelectorUiHelper" not in s:
+        if "onResolutionDataApplied" not in s:
+            s = _sub_regex(
+                s,
+                r"(:cond_silent_done\s+)(return-void)",
+                r"\g<1>invoke-static {p0, p1}, Lapp/patches/downloader/DownloadSelectorUiHelper;->onResolutionDataApplied(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;Ljava/util/List;)V\n\n    \g<2>",
+                label="DownloadResolutionTabView silent sync UI hook",
+            )
+        s = _hook_method_void_returns(
+            s,
+            ".method private final l()V",
+            1,
+            lambda n: f"    move-object/from16 v{n}, p0",
+            lambda n: f"    invoke-static {{v{n}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V",
+        )
+        s = _hook_method_void_returns(
+            s,
+            ".method private final o(Lcom/chad/library/adapter/base/BaseQuickAdapter;I)V",
+            1,
+            lambda n: f"    move-object/from16 v{n}, p0",
+            lambda n: f"    invoke-static {{v{n}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V",
+        )
+        s = _hook_method_void_returns(
+            s,
+            ".method private final t(I)V",
+            1,
+            lambda n: f"    move-object/from16 v{n}, p0",
+            lambda n: f"    invoke-static {{v{n}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V",
+        )
+        s = _hook_method_void_returns(
+            s,
+            ".method public final setSeason(I)V",
+            1,
+            lambda n: f"    move-object/from16 v{n}, p0",
+            lambda n: f"    invoke-static {{v{n}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V",
+        )
+        s = _hook_method_void_returns(
+            s,
+            ".method public final updateAudioTrack(Ljava/lang/String;)V",
+            1,
+            lambda n: f"    move-object/from16 v{n}, p0",
+            lambda n: f"    invoke-static {{v{n}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V",
+        )
+        s = _hook_method_void_returns(
+            s,
+            ".method public final setSeasons(I)V",
+            2,
+            lambda n: f"    move-object/from16 v{n}, p0\n\n    move/from16 v{n + 1}, p1",
+            lambda n: f"    invoke-static {{v{n}, v{n + 1}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->onSeasonsCountApplied(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;I)V",
+        )
+        s = _hook_method_void_returns(
+            s,
+            ".method public final setAudioContentData(Ljava/util/List;I)V",
+            2,
+            lambda n: f"    move-object/from16 v{n}, p0\n\n    move-object/from16 v{n + 1}, p1",
+            lambda n: f"    invoke-static {{v{n}, v{n + 1}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->onAudioDataApplied(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;Ljava/util/List;)V",
+        )
+        s = _hook_method_void_returns(
+            s,
+            ".method public final setResolutionContentData(Ljava/util/List;I)V",
+            2,
+            lambda n: f"    move-object/from16 v{n}, p0\n\n    move-object/from16 v{n + 1}, p1",
+            lambda n: f"    invoke-static {{v{n}, v{n + 1}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->onResolutionDataApplied(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;Ljava/util/List;)V",
+        )
+    return s
+
+
+def _transform_resolution_adapter(s: str) -> str:
+    if "DownloadSelectorUiHelper;->bindResolutionSegment" in s:
         return s
-    silent_method = (
-        ".method public final setResolutionTabsSilent(Ljava/util/List;I)V\n"
-        "    .locals 2\n"
-        "    .annotation system Ldalvik/annotation/Signature;\n"
-        "        value = {\n"
-        '            "(",\n'
-        '            "Ljava/util/List<",\n'
-        '            "Lcom/transsion/moviedetailapi/bean/DownloadResolutionItem;",\n'
-        '            ">;I)V"\n'
-        "        }\n"
-        "    .end annotation\n\n"
-        '    const-string v0, "data"\n\n'
-        "    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->h(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
-        "    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->b:Lpy/y0;\n\n"
-        "    iget-object v0, v0, Lpy/y0;->h:Landroidx/recyclerview/widget/RecyclerView;\n\n"
-        '    const-string v1, "qualityRecyclerView"\n\n'
-        "    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
-        "    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z\n\n"
-        "    move-result v1\n\n"
-        "    if-eqz v1, :cond_silent_show\n\n"
-        "    invoke-static {v0}, Ljg/c;->g(Landroid/view/View;)V\n\n"
-        "    goto :goto_silent_line\n\n"
-        "    :cond_silent_show\n"
-        "    invoke-static {v0}, Ljg/c;->k(Landroid/view/View;)V\n\n"
-        "    :goto_silent_line\n"
-        "    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->b:Lpy/y0;\n\n"
-        "    iget-object v0, v0, Lpy/y0;->k:Landroid/view/View;\n\n"
-        '    const-string v1, "vLine"\n\n'
-        "    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->g(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
-        "    invoke-static {v0}, Ljg/c;->g(Landroid/view/View;)V\n\n"
-        "    iput p2, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->i:I\n\n"
-        "    iget-object v0, p0, Lcom/transsnet/downloader/widget/DownloadResolutionTabView;->d:Lcom/transsnet/downloader/adapter/r;\n\n"
-        "    if-eqz v0, :cond_silent_done\n\n"
-        "    check-cast p1, Ljava/util/Collection;\n\n"
-        "    invoke-virtual {v0, p1}, Lcom/chad/library/adapter/base/BaseQuickAdapter;->n1(Ljava/util/Collection;)V\n\n"
-        "    :cond_silent_done\n"
-        "    return-void\n"
-        ".end method\n\n"
-    )
-    return _sub_regex(
+    return _hook_method_void_returns(
         s,
-        r"(\.method public final setResolutionContentData\(Ljava/util/List;I\)V)",
-        silent_method + r"\g<1>",
-        label="DownloadResolutionTabView add setResolutionTabsSilent",
+        ".method private final D1(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;ZLcom/transsion/moviedetailapi/bean/DownloadResolutionItem;)V",
+        2,
+        lambda n: f"    move-object/from16 v{n}, p1\n\n    move/from16 v{n + 1}, p2",
+        lambda n: f"    invoke-static {{v{n}, v{n + 1}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->bindResolutionSegment(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z)V",
     )
+
+
+def _transform_picker_option_adapter(s: str) -> str:
+    if "DownloadSelectorUiHelper;->bindPickerOptionCard" in s:
+        return s
+    return _hook_method_void_returns(
+        s,
+        ".method private final D1(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z)V",
+        2,
+        lambda n: f"    move-object/from16 v{n}, p1\n\n    move/from16 v{n + 1}, p2",
+        lambda n: f"    invoke-static {{v{n}, v{n + 1}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->bindPickerOptionCard(Lcom/chad/library/adapter/base/viewholder/BaseViewHolder;Z)V",
+    )
+
+
+def _transform_picker_fragment(s: str) -> str:
+    if "DownloadSelectorUiHelper;->setupPickerFromRoot" not in s:
+        s = _hook_method_void_returns(
+            s,
+            ".method public initViewData()V",
+            2,
+            lambda n: f"    move-object/from16 v{n}, p0",
+            lambda n: (
+                f"    invoke-virtual {{v{n}}}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;\n\n"
+                f"    move-result-object v{n + 1}\n\n"
+                f"    invoke-static {{v{n}, v{n + 1}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->setupPickerFromRoot(Landroidx/fragment/app/Fragment;Landroid/view/View;)V"
+            ),
+        )
+    if ".method public onResume()V" not in s:
+        resume_method = (
+            "\n.method public onResume()V\n"
+            "    .locals 1\n\n"
+            "    invoke-super {p0}, Lcom/transsnet/downloader/fragment/DownloadReDetectorBaseFragment;->onResume()V\n\n"
+            "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;\n\n"
+            "    move-result-object v0\n\n"
+            "    invoke-static {p0, v0}, Lapp/patches/downloader/DownloadSelectorUiHelper;->setupPickerFromRoot(Landroidx/fragment/app/Fragment;Landroid/view/View;)V\n\n"
+            "    return-void\n"
+            ".end method\n"
+        )
+        s = s.replace(".method public retryLoadData()V", resume_method + "\n.method public retryLoadData()V", 1)
+    return s
 
 
 def _transform_vm(s: str) -> str:
@@ -1246,11 +1399,28 @@ def _transform_main_fragment(s: str) -> str:
         "    invoke-static/range {v0 .. v5}, Lapp/patches/downloader/DownloadSheetController;->resolveCheckedAndDownload(Landroid/content/Context;Lpy/a0;Ljava/util/concurrent/CopyOnWriteArrayList;Lcom/transsnet/downloader/manager/g;Lcom/transsnet/downloader/manager/StartDownloadHelper;Ljava/lang/Runnable;)V",
         label="MainFragment T1 resolveCheckedAndDownload",
     )
-    return _sub_regex(
+    s = _sub_regex(
         s,
         r"(    invoke-virtual \{v3, v4, v1, v2\}, Landroid/view/View;->postDelayed\(Ljava/lang/Runnable;J\)Z\s+:cond_8)",
         "    :cond_8",
         label="MainFragment T1 remove premature postDelayed(h2)",
+    )
+    return _hook_method_void_returns(
+        s,
+        ".method public onResume()V",
+        2,
+        lambda n: "",
+        lambda n: (
+            f"    invoke-virtual {{p0}}, Lcom/transsion/baseui/fragment/PageStatusFragment;->getMViewBinding()Lg4/a;\n\n"
+            f"    move-result-object v{n}\n\n"
+            f"    check-cast v{n}, Lpy/a0;\n\n"
+            f"    if-eqz v{n}, :cond_res_oled_done\n\n"
+            f"    iget-object v{n + 1}, p0, Lcom/transsnet/downloader/fragment/DownloadReDetectorGroupMainFragment;->E:Ljava/util/concurrent/CopyOnWriteArrayList;\n\n"
+            f"    invoke-static {{v{n}, v{n + 1}}}, Lapp/patches/downloader/DownloadSheetController;->updateDownloadButtonState(Lpy/a0;Ljava/util/List;)V\n\n"
+            f"    iget-object v{n}, v{n}, Lpy/a0;->A:Lcom/transsnet/downloader/widget/DownloadResolutionTabView;\n\n"
+            f"    invoke-static {{v{n}}}, Lapp/patches/downloader/DownloadSelectorUiHelper;->syncTabView(Lcom/transsnet/downloader/widget/DownloadResolutionTabView;)V\n\n"
+            f"    :cond_res_oled_done"
+        ),
     )
 
 
@@ -1360,7 +1530,32 @@ def apply_hook(decompiled_dir: str | Path, app_profile=None, verbose: bool = Fal
         (
             "com/transsnet/downloader/widget/DownloadResolutionTabView.smali",
             _transform_resolution_tab_view,
-            "DownloadResolutionTabView silent tab sync",
+            "DownloadResolutionTabView silent tab sync & segmented/pill UI",
+        ),
+        (
+            "com/transsnet/downloader/adapter/r.smali",
+            _transform_resolution_adapter,
+            "Quality segmented pill adapter item UI",
+        ),
+        (
+            "com/transsnet/downloader/adapter/e.smali",
+            _transform_picker_option_adapter,
+            "Dub picker option card neutral OLED styling",
+        ),
+        (
+            "com/transsnet/downloader/adapter/s.smali",
+            _transform_picker_option_adapter,
+            "Season picker option card neutral OLED styling",
+        ),
+        (
+            "com/transsnet/downloader/dialog/DownloadAudioTrackSelectDialog.smali",
+            _transform_picker_fragment,
+            "Dub picker drag-to-dismiss & neutral OLED theme",
+        ),
+        (
+            "com/transsnet/downloader/dialog/DownloadSeasonsSelectFragment.smali",
+            _transform_picker_fragment,
+            "Season picker drag-to-dismiss & neutral OLED theme",
         ),
         (
             "com/transsnet/downloader/adapter/g.smali",

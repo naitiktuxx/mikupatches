@@ -3,7 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:gravity="center"
     android:layout_width="match_parent"
-    android:layout_height="28.0dp">
+    android:layout_height="wrap_content"
+    android:minHeight="48.0dp"
+    android:paddingStart="4.0dp"
+    android:paddingEnd="4.0dp"
+    android:paddingTop="10.0dp"
+    android:paddingBottom="10.0dp">
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@id/iv_resolution"
@@ -14,8 +19,8 @@
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@id/tv_resolution"
         android:fontFamily="sans-serif"
-        android:textSize="12.0sp"
-        android:textColor="#8CFFFFFF"
+        android:textSize="13.5sp"
+        android:textColor="#FFABABAB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
@@ -24,11 +29,13 @@
 
     <com.transsion.baseui.widget.GradientTextView
         android:id="@id/tv_resolution_selected"
-        android:fontFamily="sans-serif"
-        android:textSize="12.0sp"
-        android:layout_width="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:textSize="13.5sp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
+        android:maxLines="1"
+        android:singleLine="true"
         android:includeFontPadding="false"
         app:gradientTvCenterColor="@color/white"
         app:gradientTvEndColor="@color/white"

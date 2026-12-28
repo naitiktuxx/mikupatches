@@ -13288,7 +13288,11 @@
 
     goto :goto_1
 
+    return-void
+
     :cond_6
+    invoke-static {p0}, Lapp/patches/ui/HomeSkeletonHelper;->syncSkeletonThemeColors(Landroid/view/View;)V
+
     return-void
 .end method
 
@@ -13303,7 +13307,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
 
-    const v1, -0xf4f4f1
+    invoke-static {p0}, Lapp/patches/ui/HomeSkeletonHelper;->resolveCanvasColor(Landroid/content/Context;)I
+
+    move-result v1
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
@@ -13335,65 +13341,8 @@
 
     invoke-virtual {v1, v2}, Lcom/transsion/baseui/widget/shimmer/ShimmerLinearLayout;->setOrientation(I)V
 
-    :try_start_0
-    new-instance v4, Lcom/transsion/baseui/widget/shimmer/a$a;
+    invoke-static {v1}, Lapp/patches/ui/HomeSkeletonHelper;->configureShimmerLinear(Lcom/transsion/baseui/widget/shimmer/ShimmerLinearLayout;)V
 
-    invoke-direct {v4}, Lcom/transsion/baseui/widget/shimmer/a$a;-><init>()V
-
-    const/4 v5, 0x1
-
-    invoke-virtual {v4, v5}, Lcom/transsion/baseui/widget/shimmer/a$b;->e(Z)Lcom/transsion/baseui/widget/shimmer/a$b;
-
-    move-result-object v4
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    invoke-virtual {v4, v5}, Lcom/transsion/baseui/widget/shimmer/a$b;->f(F)Lcom/transsion/baseui/widget/shimmer/a$b;
-
-    move-result-object v4
-
-    const v5, 0x3eb33333    # 0.35f
-
-    invoke-virtual {v4, v5}, Lcom/transsion/baseui/widget/shimmer/a$b;->n(F)Lcom/transsion/baseui/widget/shimmer/a$b;
-
-    move-result-object v4
-
-    const-wide/16 v5, 0x2bc
-
-    invoke-virtual {v4, v5, v6}, Lcom/transsion/baseui/widget/shimmer/a$b;->j(J)Lcom/transsion/baseui/widget/shimmer/a$b;
-
-    move-result-object v4
-
-    const-wide/16 v5, 0x1f4
-
-    invoke-virtual {v4, v5, v6}, Lcom/transsion/baseui/widget/shimmer/a$b;->q(J)Lcom/transsion/baseui/widget/shimmer/a$b;
-
-    move-result-object v4
-
-    const v5, 0x3e99999a    # 0.3f
-
-    invoke-virtual {v4, v5}, Lcom/transsion/baseui/widget/shimmer/a$b;->u(F)Lcom/transsion/baseui/widget/shimmer/a$b;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v3}, Lcom/transsion/baseui/widget/shimmer/a$b;->p(I)Lcom/transsion/baseui/widget/shimmer/a$b;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Lcom/transsion/baseui/widget/shimmer/a$b;->a()Lcom/transsion/baseui/widget/shimmer/a;
-
-    move-result-object v4
-
-    invoke-virtual {v1, v4}, Lcom/transsion/baseui/widget/shimmer/ShimmerLinearLayout;->setShimmer(Lcom/transsion/baseui/widget/shimmer/a;)Lcom/transsion/baseui/widget/shimmer/ShimmerLinearLayout;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v4
-
-    :goto_0
     invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->computeEpisodePillWidth(Landroid/content/Context;)I
 
     move-result v4
@@ -13427,11 +13376,17 @@
 
     invoke-direct {v8, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
+    const-string v3, "miku_skel_episode|10"
+
+    invoke-virtual {v8, v3}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
     new-instance v9, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v9}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    const v3, -0xe3e3dc
+    invoke-static {p0}, Lapp/patches/ui/HomeSkeletonHelper;->getEpisodePillColor(Landroid/content/Context;)I
+
+    move-result v3
 
     invoke-virtual {v9, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
@@ -13534,6 +13489,12 @@
 
     :cond_4
     if-eqz v1, :cond_6
+
+    invoke-static {v0}, Lapp/patches/ui/HomeSkeletonHelper;->shouldSkipPendingEpisodeSkeleton(Landroid/view/ViewGroup;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_6
 
     const/4 p1, 0x0
 
@@ -13642,17 +13603,6 @@
     return-void
 
     :cond_0
-    const-string v0, "miku_episode_skeleton"
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
-
-    move-result-object p0
-
-    if-nez p0, :cond_1
-
-    return-void
-
-    :cond_1
     const/4 v0, 0x1
 
     instance-of v1, p3, Ljava/util/List;
@@ -13735,7 +13685,19 @@
 
     :cond_6
     :goto_0
+    invoke-static {p0, v0}, Lapp/patches/ui/HomeSkeletonHelper;->syncEpisodeFragmentSkeletonState(Landroid/view/View;Z)Z
+
+    move-result v0
+
     if-eqz v0, :cond_7
+
+    const-string v1, "miku_episode_skeleton"
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_7
 
     invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->sizeEpisodeSkeletonPills(Landroid/view/View;)V
 
@@ -13743,14 +13705,7 @@
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_1
-
     :cond_7
-    const/16 p1, 0x8
-
-    invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
-
-    :goto_1
     return-void
 .end method
 
@@ -13826,9 +13781,15 @@
 
     invoke-direct {v10}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    const v11, -0xe3e3dc
+    invoke-static {v0}, Lapp/patches/ui/HomeSkeletonHelper;->getEpisodePillColor(Landroid/content/Context;)I
+
+    move-result v11
 
     invoke-virtual {v10, v11}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const-string v11, "miku_skel_episode|10"
+
+    invoke-virtual {v9, v11}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     invoke-virtual {v10, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
