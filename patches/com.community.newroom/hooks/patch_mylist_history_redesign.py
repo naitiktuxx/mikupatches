@@ -403,6 +403,25 @@ def _transform_history_adapter(text: str) -> Optional[str]:
     return text.replace(anchor, replacement, 1)
 
 
+def _transform_history_date_formatter(text: str) -> Optional[str]:
+    m = re.search(
+        r"(\.method public final z\(J\)Ljava/lang/String;[\s\S]*?\.end method)",
+        text,
+    )
+    if not m:
+        return None
+    body = m.group(1)
+    updated_body, n = re.subn(
+        r'(const-string ([vp]\d+), )"\."',
+        r'\1" "',
+        body,
+        count=1,
+    )
+    if n == 0:
+        return None
+    return text[: m.start()] + updated_body + text[m.end() :]
+
+
 def apply_hook(decompiled_dir: str | Path, app_profile=None, verbose: bool = False) -> bool:
     root = Path(decompiled_dir)
     patched = 0
@@ -416,6 +435,7 @@ def apply_hook(decompiled_dir: str | Path, app_profile=None, verbose: bool = Fal
         ("com/transsnet/downloader/activity/AllHistoricalPlayRecordActivity.smali", _transform_history_activity, "Watch History edge-to-edge ImmersionBar for notification blur"),
         ("com/transsnet/downloader/fragment/AllHistoricalPlayRecordFragment.smali", _transform_history_fragment, "Watch History progressive blur header, single Clear pill & empty state"),
         ("com/transsnet/downloader/adapter/a.smali", _transform_history_adapter, "Watch History Cross/Play button bounce, time pill & recycled margin guard"),
+        ("com/transsnet/downloader/viewmodel/a0.smali", _transform_history_date_formatter, "Watch History date header separator dot -> space"),
     ]
 
     for rel_path, fn, tag in targets:

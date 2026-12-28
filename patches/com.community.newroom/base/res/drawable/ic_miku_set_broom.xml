@@ -4,23 +4,34 @@
     android:height="24.0dp"
     android:viewportWidth="24.0"
     android:viewportHeight="24.0">
+    <!-- Handle -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M19.2,4.2L11.6,11.8"
+        android:pathData="M12.0,3.2V10.5"
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="1.75" />
+    <!-- Collar / ferrule -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M8.8,10.2L13.8,15.2L11.6,17.8C9.8,19.8 6.8,20.2 4.2,19.2C5.2,16.8 6.4,13.6 8.8,10.2Z"
+        android:pathData="M8.5,10.5H15.5C16.3,10.5 17.0,11.2 17.0,12.0V13.4H7.0V12.0C7.0,11.2 7.7,10.5 8.5,10.5Z"
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="1.75" />
+    <!-- Bristles outline -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M7.6,15.6L9.2,17.2"
+        android:pathData="M7.0,13.4L5.1,19.7C4.9,20.3 5.4,20.8 6.0,20.8H18.0C18.6,20.8 19.1,20.3 18.9,19.7L17.0,13.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.75" />
+    <!-- Bristle lines -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M9.6,16.8L9.2,20.6M12.0,16.6V20.6M14.4,16.8L14.8,20.6"
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
