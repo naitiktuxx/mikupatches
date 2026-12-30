@@ -1114,6 +1114,15 @@
 
     .line 502
     :cond_6
+    invoke-virtual {v7, v8}, Lcom/transsion/home/bean/OperateItem;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_miku_diff_json
+
+    goto :cond_8
+
+    :cond_miku_diff_json
     sget-object v9, Lapp/patches/ui/HomeSkeletonHelper;->sGson:Lcom/google/gson/Gson;
 
     invoke-virtual {v9, v7}, Lcom/google/gson/Gson;->toJson(Ljava/lang/Object;)Ljava/lang/String;
@@ -1710,6 +1719,23 @@
 
     .line 358
     :goto_3
+    :try_start_ds
+    sget-object v0, Lcom/bumptech/glide/load/resource/bitmap/DownsampleStrategy;->AT_MOST:Lcom/bumptech/glide/load/resource/bitmap/DownsampleStrategy;
+
+    invoke-virtual {p0, v0}, Lcom/bumptech/glide/request/BaseRequestOptions;->downsample(Lcom/bumptech/glide/load/resource/bitmap/DownsampleStrategy;)Lcom/bumptech/glide/request/BaseRequestOptions;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/bumptech/glide/request/RequestOptions;
+
+    if-eqz v0, :cond_ds_done
+
+    move-object p0, v0
+    :try_end_ds
+    .catchall {:try_start_ds .. :try_end_ds} :catchall_ds
+
+    :catchall_ds
+    :cond_ds_done
     return-object p0
 .end method
 

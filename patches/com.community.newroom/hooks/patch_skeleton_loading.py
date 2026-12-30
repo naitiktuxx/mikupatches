@@ -126,6 +126,13 @@ def _patch_sub_tab_fragment(root: Path, verbose: bool) -> int:
         # 3. lazyLoadData: if cached items already shown, silently refresh in background once
         s = _sub_regex(
             s,
+            r"(invoke-virtual \{v1, v0\}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager\(Landroidx/recyclerview/widget/RecyclerView\$m;\)V\s+const/4 v2, 0x6\s+invoke-virtual \{v0, v2\}, Landroidx/recyclerview/widget/LinearLayoutManager;->setInitialPrefetchItemCount\(I\)V)",
+            r"invoke-virtual {v1, v0}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$m;)V\n\n    const/4 v2, 0x1\n\n    invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->setHasFixedSize(Z)V\n\n    const/4 v2, 0x6\n\n    invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->setItemViewCacheSize(I)V\n\n    invoke-virtual {v0, v2}, Landroidx/recyclerview/widget/LinearLayoutManager;->setInitialPrefetchItemCount(I)V",
+            label="SubTabFragment RecyclerView fixed size + cache size",
+        )
+
+        s = _sub_regex(
+            s,
             r"(if-gtz v0, :cond_2\s+invoke-direct \{p0\}, Lcom/transsion/home/fragment/tab/SubTabFragment;->t1\(\)V\s+:cond_2\s+)(return-void)",
             r"if-gtz v0, :cond_miku_check_bg\n\n"
             r"    invoke-direct {p0}, Lcom/transsion/home/fragment/tab/SubTabFragment;->t1()V\n\n"

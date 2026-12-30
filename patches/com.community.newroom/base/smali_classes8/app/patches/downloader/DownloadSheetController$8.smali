@@ -744,14 +744,18 @@
     :catchall_0
     move-exception v0
 
-    goto :goto_5
+    goto/16 :goto_offline_mark_all
 
     :catchall_1
     move-exception v0
 
     move/from16 v28, v6
 
+    goto/16 :goto_offline_mark_all
+
     :cond_16
+    goto/16 :goto_offline_mark_all
+
     :goto_5
     nop
 

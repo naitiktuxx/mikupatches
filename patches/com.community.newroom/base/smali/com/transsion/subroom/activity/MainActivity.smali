@@ -3212,43 +3212,13 @@
 
     invoke-virtual {v0, v3, v1, v2}, Llg/a$a;->c(Ljava/lang/String;Ljava/lang/String;Z)V
 
-    invoke-virtual {p0}, Landroidx/fragment/app/FragmentActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->p()Landroidx/fragment/app/w;
-
-    move-result-object v0
-
     iget-object v1, p0, Lcom/transsion/subroom/activity/MainActivity;->d:Landroidx/fragment/app/Fragment;
 
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v0, v1}, Landroidx/fragment/app/w;->p(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;
-
-    :cond_0
     iput-object p1, p0, Lcom/transsion/subroom/activity/MainActivity;->d:Landroidx/fragment/app/Fragment;
 
-    invoke-virtual {p1}, Landroidx/fragment/app/Fragment;->isAdded()Z
+    sget v2, Lcom/transsion/subroom/R$id;->container:I
 
-    move-result v1
-
-    if-nez v1, :cond_1
-
-    sget v1, Lcom/transsion/subroom/R$id;->container:I
-
-    invoke-virtual {v0, v1, p1, p2}, Landroidx/fragment/app/w;->c(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/w;
-
-    invoke-virtual {v0, p1}, Landroidx/fragment/app/w;->y(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;
-
-    invoke-virtual {v0}, Landroidx/fragment/app/w;->l()V
-
-    goto :goto_0
-
-    :cond_1
-    invoke-virtual {v0, p1}, Landroidx/fragment/app/w;->y(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/w;
-
-    invoke-virtual {v0}, Landroidx/fragment/app/w;->l()V
+    invoke-static {p0, v1, p1, p2, v2}, Lapp/patches/ui/BottomTabAnimator;->switchTab(Landroidx/fragment/app/FragmentActivity;Landroidx/fragment/app/Fragment;Landroidx/fragment/app/Fragment;Ljava/lang/String;I)V
 
     :cond_2
     :goto_0

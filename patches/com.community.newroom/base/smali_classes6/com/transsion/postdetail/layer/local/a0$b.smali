@@ -509,7 +509,7 @@
 .end method
 
 .method public onDoubleTap(Landroid/view/MotionEvent;)V
-    .locals 2
+    .locals 1
 
     const-string v0, "e"
 
@@ -517,26 +517,7 @@
 
     iget-object v0, p0, Lcom/transsion/postdetail/layer/local/a0$b;->h:Lcom/transsion/postdetail/layer/local/a0;
 
-    invoke-virtual {v0}, Lcom/transsion/postdetail/layer/local/a0;->b1()Landroid/view/View;
-
-    move-result-object v0
-
-    const/4 v1, 0x1
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Landroid/view/View;->isSelected()Z
-
-    move-result v0
-
-    if-ne v0, v1, :cond_0
-
-    return-void
-
-    :cond_0
-    iget-object v0, p0, Lcom/transsion/postdetail/layer/local/a0$b;->h:Lcom/transsion/postdetail/layer/local/a0;
-
-    invoke-virtual {v0, p1, v1}, Lcom/transsion/postdetail/layer/local/a0;->d2(Landroid/view/MotionEvent;Z)V
+    invoke-static {v0, p1}, Lapp/patches/ui/PlayerV2FixesHelper;->handleLocalDoubleTap(Ljava/lang/Object;Landroid/view/MotionEvent;)V
 
     return-void
 .end method

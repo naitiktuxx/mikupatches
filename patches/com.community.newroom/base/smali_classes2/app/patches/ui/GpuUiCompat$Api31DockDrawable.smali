@@ -15,6 +15,16 @@
 
 
 # instance fields
+.field private backdropRef:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference<",
+            "Landroid/view/View;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private bh:I
 
 .field private blurNode:Landroid/graphics/RenderNode;
@@ -313,9 +323,63 @@
     if-eqz v0, :cond_17d
 
     .line 258
+    iget-object v0, p0, Lapp/patches/ui/GpuUiCompat$Api31DockDrawable;->backdropRef:Ljava/lang/ref/WeakReference;
+
+    if-eqz v0, :cond_bd_scan
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    if-eqz v0, :cond_bd_scan
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v7
+
+    invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v8
+
+    if-ne v7, v8, :cond_bd_scan
+
+    invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
+
+    move-result v7
+
+    if-nez v7, :cond_bd_scan
+
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v7
+
+    if-lez v7, :cond_bd_scan
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v7
+
+    if-lez v7, :cond_bd_scan
+
+    goto :goto_bd_ok
+
+    :cond_bd_scan
     invoke-static {v1}, Lapp/patches/ui/GpuUiCompat;->findDockBackdropSibling(Landroid/view/View;)Landroid/view/View;
 
     move-result-object v0
+
+    if-eqz v0, :cond_bd_ok
+
+    new-instance v7, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v7, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object v7, p0, Lapp/patches/ui/GpuUiCompat$Api31DockDrawable;->backdropRef:Ljava/lang/ref/WeakReference;
+
+    :cond_bd_ok
+    :goto_bd_ok
 
     .line 259
     nop

@@ -61,7 +61,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 5
+    .locals 6
 
     .line 33
     new-instance v0, Lokhttp3/OkHttpClient$Builder;
@@ -71,7 +71,7 @@
     sget-object v1, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
     .line 34
-    const-wide/16 v2, 0x8
+    const-wide/16 v2, 0xc
 
     invoke-virtual {v0, v2, v3, v1}, Lokhttp3/OkHttpClient$Builder;->connectTimeout(JLjava/util/concurrent/TimeUnit;)Lokhttp3/OkHttpClient$Builder;
 
@@ -80,7 +80,7 @@
     sget-object v1, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
     .line 35
-    const-wide/16 v2, 0xc
+    const-wide/16 v2, 0x19
 
     invoke-virtual {v0, v2, v3, v1}, Lokhttp3/OkHttpClient$Builder;->readTimeout(JLjava/util/concurrent/TimeUnit;)Lokhttp3/OkHttpClient$Builder;
 
@@ -90,6 +90,40 @@
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lokhttp3/OkHttpClient$Builder;->followRedirects(Z)Lokhttp3/OkHttpClient$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Lokhttp3/OkHttpClient$Builder;->retryOnConnectionFailure(Z)Lokhttp3/OkHttpClient$Builder;
+
+    move-result-object v0
+
+    new-instance v2, Lokhttp3/Dispatcher;
+
+    invoke-direct {v2}, Lokhttp3/Dispatcher;-><init>()V
+
+    const/16 v3, 0x40
+
+    invoke-virtual {v2, v3}, Lokhttp3/Dispatcher;->setMaxRequests(I)V
+
+    const/16 v3, 0x10
+
+    invoke-virtual {v2, v3}, Lokhttp3/Dispatcher;->setMaxRequestsPerHost(I)V
+
+    invoke-virtual {v0, v2}, Lokhttp3/OkHttpClient$Builder;->dispatcher(Lokhttp3/Dispatcher;)Lokhttp3/OkHttpClient$Builder;
+
+    move-result-object v0
+
+    new-instance v2, Lokhttp3/ConnectionPool;
+
+    const/16 v3, 0x10
+
+    const-wide/16 v4, 0x5
+
+    sget-object v1, Ljava/util/concurrent/TimeUnit;->MINUTES:Ljava/util/concurrent/TimeUnit;
+
+    invoke-direct {v2, v3, v4, v5, v1}, Lokhttp3/ConnectionPool;-><init>(IJLjava/util/concurrent/TimeUnit;)V
+
+    invoke-virtual {v0, v2}, Lokhttp3/OkHttpClient$Builder;->connectionPool(Lokhttp3/ConnectionPool;)Lokhttp3/OkHttpClient$Builder;
 
     move-result-object v0
 
@@ -108,7 +142,7 @@
     sget-object v2, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
     .line 40
-    const-wide/16 v3, 0xf
+    const-wide/16 v3, 0x14
 
     invoke-virtual {v0, v3, v4, v2}, Lokhttp3/OkHttpClient$Builder;->connectTimeout(JLjava/util/concurrent/TimeUnit;)Lokhttp3/OkHttpClient$Builder;
 
@@ -117,14 +151,58 @@
     sget-object v2, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
     .line 41
-    const-wide/16 v3, 0x2d
+    const-wide/16 v3, 0x3c
 
     invoke-virtual {v0, v3, v4, v2}, Lokhttp3/OkHttpClient$Builder;->readTimeout(JLjava/util/concurrent/TimeUnit;)Lokhttp3/OkHttpClient$Builder;
 
     move-result-object v0
 
+    sget-object v2, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    const-wide/16 v3, 0x1e
+
+    invoke-virtual {v0, v3, v4, v2}, Lokhttp3/OkHttpClient$Builder;->writeTimeout(JLjava/util/concurrent/TimeUnit;)Lokhttp3/OkHttpClient$Builder;
+
+    move-result-object v0
+
     .line 42
+    const/4 v1, 0x1
+
     invoke-virtual {v0, v1}, Lokhttp3/OkHttpClient$Builder;->followRedirects(Z)Lokhttp3/OkHttpClient$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Lokhttp3/OkHttpClient$Builder;->retryOnConnectionFailure(Z)Lokhttp3/OkHttpClient$Builder;
+
+    move-result-object v0
+
+    new-instance v2, Lokhttp3/Dispatcher;
+
+    invoke-direct {v2}, Lokhttp3/Dispatcher;-><init>()V
+
+    const/16 v3, 0x40
+
+    invoke-virtual {v2, v3}, Lokhttp3/Dispatcher;->setMaxRequests(I)V
+
+    const/16 v3, 0x18
+
+    invoke-virtual {v2, v3}, Lokhttp3/Dispatcher;->setMaxRequestsPerHost(I)V
+
+    invoke-virtual {v0, v2}, Lokhttp3/OkHttpClient$Builder;->dispatcher(Lokhttp3/Dispatcher;)Lokhttp3/OkHttpClient$Builder;
+
+    move-result-object v0
+
+    new-instance v2, Lokhttp3/ConnectionPool;
+
+    const/16 v3, 0x20
+
+    const-wide/16 v4, 0x5
+
+    sget-object v1, Ljava/util/concurrent/TimeUnit;->MINUTES:Ljava/util/concurrent/TimeUnit;
+
+    invoke-direct {v2, v3, v4, v5, v1}, Lokhttp3/ConnectionPool;-><init>(IJLjava/util/concurrent/TimeUnit;)V
+
+    invoke-virtual {v0, v2}, Lokhttp3/OkHttpClient$Builder;->connectionPool(Lokhttp3/ConnectionPool;)Lokhttp3/OkHttpClient$Builder;
 
     move-result-object v0
 
@@ -712,7 +790,7 @@
 .end method
 
 .method public static declared-synchronized ensureProxyStarted()I
-    .locals 5
+    .locals 6
 
     const-class v0, Lcom/mymovie/playbackfix/H5StreamResolver;
 
@@ -747,14 +825,48 @@
 
     .line 73
     :cond_0
-    :try_start_1
-    new-instance v1, Ljava/net/ServerSocket;
+    const/4 v1, 0x0
 
+    :try_start_1
     const-string v2, "127.0.0.1"
 
     invoke-static {v2}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
 
     move-result-object v2
+
+    const/16 v3, 0x494d
+
+    const/16 v4, 0x4957
+
+    :goto_bind_try
+    if-gt v3, v4, :cond_bind_fallback
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :try_start_bind
+    new-instance v5, Ljava/net/ServerSocket;
+
+    const/16 v1, 0x40
+
+    invoke-direct {v5, v3, v1, v2}, Ljava/net/ServerSocket;-><init>(IILjava/net/InetAddress;)V
+    :try_end_bind
+    .catch Ljava/io/IOException; {:try_start_bind .. :try_end_bind} :catch_bind_next
+    .catchall {:try_start_bind .. :try_end_bind} :catchall_0
+
+    move-object v1, v5
+
+    goto :goto_bind_ok
+
+    :catch_bind_next
+    const/4 v1, 0x0
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_bind_try
+
+    :cond_bind_fallback
+    :try_start_2
+    new-instance v1, Ljava/net/ServerSocket;
 
     const/4 v3, 0x0
 
@@ -762,7 +874,7 @@
 
     invoke-direct {v1, v3, v4, v2}, Ljava/net/ServerSocket;-><init>(IILjava/net/InetAddress;)V
 
-    .line 74
+    :goto_bind_ok
     sput-object v1, Lcom/mymovie/playbackfix/H5StreamResolver;->proxySocket:Ljava/net/ServerSocket;
 
     .line 75
@@ -790,8 +902,8 @@
 
     .line 78
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
     .line 80
     goto :goto_0
@@ -802,10 +914,10 @@
 
     .line 81
     :goto_0
-    :try_start_2
+    :try_start_3
     sget v1, Lcom/mymovie/playbackfix/H5StreamResolver;->proxyPort:I
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
     monitor-exit v0
 
@@ -1112,7 +1224,9 @@
     move-result-object p0
 
     .line 822
-    invoke-static {p0, p4}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5Json(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const/4 v0, 0x1
+
+    invoke-static {p0, p4, v0}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5JsonWithRetry(Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object p0
 
@@ -1846,7 +1960,7 @@
     if-ge v0, p2, :cond_2
 
     .line 845
-    const-wide/16 v2, 0xc8
+    const-wide/16 v2, 0x64
 
     int-to-long v4, v0
 
@@ -1963,7 +2077,7 @@
     move-result-object p0
 
     .line 711
-    const/4 p1, 0x3
+    const/4 p1, 0x2
 
     invoke-static {p0, p4, p1}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5JsonWithRetry(Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
 
@@ -2029,7 +2143,7 @@
     return-object p0
 .end method
 
-.method private static fetchH5PlayDataWithFallback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+.method public static fetchH5PlayDataWithFallback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
     .locals 3
 
     .line 691
@@ -2157,7 +2271,7 @@
     .line 587
     const-string v2, "https://h5.aoneroom.com/"
 
-    const/4 v3, 0x2
+    const/4 v3, 0x1
 
     invoke-static {v1, v2, v3}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5JsonWithRetry(Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
 
@@ -4090,7 +4204,7 @@
 
     move-result-object v3
 
-    invoke-static {v7, v0, v3}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v0, v3, v4, v14}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrlForItem(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -4711,7 +4825,7 @@
     move-result-object v10
 
     .line 209
-    invoke-static {v8}, Lcom/mymovie/playbackfix/H5StreamResolver;->getDetailPath(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v8}, Lcom/mymovie/playbackfix/PlaybackStartupOptimizer;->resolveDetailPathDedup(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v11
 
@@ -4763,7 +4877,7 @@
     move-result-object v12
 
     .line 215
-    invoke-static {v8, v11, v9, v10, v12}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5PlayDataWithFallback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v8, v11, v9, v10, v12}, Lcom/mymovie/playbackfix/PlaybackStartupOptimizer;->getOrFetchPlayData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v9
     :try_end_0
@@ -4827,42 +4941,12 @@
 
     const-string v10, ""
 
-    if-eqz v14, :cond_4
-
-    .line 227
     move-object/from16 v18, v4
 
     :try_start_2
-    invoke-virtual {v14, v7, v10}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v9, v8, v11, v12}, Lcom/mymovie/playbackfix/PlaybackStartupOptimizer;->getOrFetchCaptions(Lorg/json/JSONArray;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v4
-
-    .line 228
-    invoke-virtual {v14, v13, v15}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v14
-
-    .line 229
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v19
-
-    if-nez v19, :cond_5
-
-    .line 230
-    invoke-static {v8, v11, v4, v14, v12}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchCaptions(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object v4
-
-    goto :goto_0
-
-    .line 226
-    :cond_4
-    move-object/from16 v18, v4
-
-    .line 234
-    :cond_5
-    move-object/from16 v4, v17
 
     :goto_0
     new-instance v8, Lorg/json/JSONArray;
@@ -5004,7 +5088,9 @@
     invoke-virtual {v15, v7, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 256
-    invoke-static {v9, v0, v1}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-object/from16 v10, p0
+
+    invoke-static {v10, v9, v0, v1}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrlFromRequest(Lokhttp3/Request;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -5530,7 +5616,7 @@
 .end method
 
 .method private static searchH5ByDubHint(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 5
+    .locals 6
 
     if-eqz p0, :cond_6
 
@@ -5620,8 +5706,17 @@
 
     move-result v4
 
+    if-nez v4, :cond_strip_suffix
+
+    const-string v4, " sub"
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v4
+
     if-eqz v4, :cond_3
 
+    :cond_strip_suffix
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v3
@@ -5679,6 +5774,53 @@
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
+    move-result-object v5
+
+    invoke-static {v5, p1, v4}, Lcom/mymovie/playbackfix/H5StreamResolver;->searchH5Keyword(Ljava/lang/String;Ljava/lang/String;I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_try_colon
+
+    return-void
+
+    :cond_try_colon
+    const/16 v3, 0x3a
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v3
+
+    if-lez v3, :cond_4
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v0, v5, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
     move-result-object p0
 
     invoke-static {p0, p1, v4}, Lcom/mymovie/playbackfix/H5StreamResolver;->searchH5Keyword(Ljava/lang/String;Ljava/lang/String;I)Z
@@ -5727,6 +5869,40 @@
 .end method
 
 .method private static searchH5Keyword(Ljava/lang/String;Ljava/lang/String;I)Z
+    .locals 3
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, p1, p2, v0}, Lcom/mymovie/playbackfix/H5StreamResolver;->searchH5KeywordForType(Ljava/lang/String;Ljava/lang/String;II)Z
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_try_tv
+
+    return v2
+
+    :cond_try_tv
+    const/4 v1, 0x2
+
+    invoke-static {p0, p1, p2, v1}, Lcom/mymovie/playbackfix/H5StreamResolver;->searchH5KeywordForType(Ljava/lang/String;Ljava/lang/String;II)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_try_movie
+
+    return v2
+
+    :cond_try_movie
+    invoke-static {p0, p1, p2, v2}, Lcom/mymovie/playbackfix/H5StreamResolver;->searchH5KeywordForType(Ljava/lang/String;Ljava/lang/String;II)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method private static searchH5KeywordForType(Ljava/lang/String;Ljava/lang/String;II)Z
     .locals 6
 
     .line 664
@@ -5763,7 +5939,7 @@
     .line 669
     const-string v3, "subjectType"
 
-    const/4 v4, 0x0
+    move v4, p3
 
     invoke-virtual {v2, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
@@ -5841,6 +6017,8 @@
 
     const-string v3, "hasMore"
 
+    const/4 v4, 0x0
+
     invoke-virtual {v2, v3, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 
     move-result v2
@@ -5880,17 +6058,435 @@
     return p0
 .end method
 
+.method public static fetchCaptionsForStreams(Lorg/json/JSONArray;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONArray;
+    .locals 5
+
+    new-instance v0, Lorg/json/JSONArray;
+
+    invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
+
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_2
+
+    const/4 v2, 0x2
+
+    if-ge v1, v2, :cond_2
+
+    invoke-virtual {p0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_1
+
+    const-string v3, "id"
+
+    const-string v4, ""
+
+    invoke-virtual {v2, v3, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_1
+
+    const-string v4, "format"
+
+    const-string v0, "MP4"
+
+    invoke-virtual {v2, v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p1, p2, v3, v2, p3}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchCaptions(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-lez v2, :cond_1
+
+    return-object v0
+
+    :cond_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    new-instance v0, Lorg/json/JSONArray;
+
+    invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
+
+    return-object v0
+.end method
+
+.method public static refreshDownloadUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 7
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_6
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto/16 :goto_2
+
+    :cond_0
+    :try_start_0
+    invoke-static {p0}, Lcom/mymovie/playbackfix/H5StreamResolver;->getDetailPath(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_6
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    goto/16 :goto_2
+
+    :cond_1
+    const-string v2, "0"
+
+    invoke-static {p1, v2}, Lcom/mymovie/playbackfix/H5StreamResolver;->nonEmptyOr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {p2, v2}, Lcom/mymovie/playbackfix/H5StreamResolver;->nonEmptyOr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const/16 v4, 0x1e0
+
+    invoke-static {p3, v4}, Lcom/mymovie/playbackfix/H5StreamResolver;->parseIntSafe(Ljava/lang/String;I)I
+
+    move-result v4
+
+    invoke-static {p0, v1, v3, v2}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5DownloadBundle(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_2
+
+    const-string v6, "downloads"
+
+    invoke-virtual {v5, v6}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v5
+
+    invoke-static {v5, v4}, Lcom/mymovie/playbackfix/H5StreamResolver;->pickDownloadByResolution(Lorg/json/JSONArray;I)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_2
+
+    const-string v6, "url"
+
+    const-string v1, ""
+
+    invoke-virtual {v5, v6, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :cond_2
+
+    return-object v5
+
+    :cond_2
+    invoke-static {p0}, Lcom/mymovie/playbackfix/H5StreamResolver;->getDetailPath(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "https://h5.aoneroom.com/spa/videoPlayPage/movies/"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v6, "?id="
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v6, "&type=/movie/detail"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {p0, v1, v3, v2, v5}, Lcom/mymovie/playbackfix/H5StreamResolver;->fetchH5PlayDataWithFallback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    if-nez p0, :cond_3
+
+    return-object v0
+
+    :cond_3
+    const-string v1, "streams"
+
+    invoke-virtual {p0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_5
+
+    invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    goto :goto_1
+
+    :cond_4
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_5
+
+    const-string v1, "url"
+
+    const-string v2, ""
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    return-object p0
+
+    :cond_5
+    :goto_1
+    return-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    move-exception p0
+
+    :cond_6
+    :goto_2
+    return-object v0
+.end method
+
+.method private static toProxyUrlFromRequest(Lokhttp3/Request;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 6
+
+    if-nez p0, :cond_0
+
+    invoke-static {p1, p2, p3}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    invoke-virtual {p0}, Lokhttp3/Request;->url()Lokhttp3/HttpUrl;
+
+    move-result-object p0
+
+    const-string v0, "subjectId"
+
+    invoke-virtual {p0, v0}, Lokhttp3/HttpUrl;->queryParameter(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v0, "se"
+
+    invoke-virtual {p0, v0}, Lokhttp3/HttpUrl;->queryParameter(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v0, "ep"
+
+    invoke-virtual {p0, v0}, Lokhttp3/HttpUrl;->queryParameter(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    move-object v0, p1
+
+    move-object v1, p2
+
+    move-object v2, p3
+
+    invoke-static/range {v0 .. v5}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static toProxyUrlForItem(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)Ljava/lang/String;
+    .locals 6
+
+    const-string v0, "0"
+
+    if-eqz p4, :cond_1
+
+    const-string v1, "se"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p4, v1, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v1
+
+    const-string v3, "ep"
+
+    invoke-virtual {p4, v3, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v3
+
+    if-gtz v3, :cond_0
+
+    const-string v3, "episode"
+
+    invoke-virtual {p4, v3, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v3
+
+    :cond_0
+    invoke-static {v1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object v3, p3
+
+    invoke-static/range {v0 .. v5}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_1
+    move-object v4, v0
+
+    move-object v5, v0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object v3, p3
+
+    invoke-static/range {v0 .. v5}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static toProxyUrlFromEp(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 6
+
+    const-string v4, "0"
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object v3, p3
+
+    move-object v5, p4
+
+    invoke-static/range {v0 .. v5}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method public static toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 4
+    .locals 6
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    invoke-static/range {v0 .. v5}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 5
 
     .line 85
-    if-eqz p0, :cond_2
+    if-eqz p0, :cond_5
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_5
 
     const-string v0, "http://127.0.0.1:"
 
@@ -5900,7 +6496,7 @@
 
     if-eqz v1, :cond_0
 
-    goto :goto_0
+    goto/16 :goto_1
 
     .line 88
     :cond_0
@@ -5935,14 +6531,14 @@
 
     invoke-static {p0, v2}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v3
 
     .line 96
-    new-instance v3, Ljava/lang/StringBuilder;
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -5970,16 +6566,91 @@
 
     move-result-object p1
 
-    const-string p2, ".mp4?u="
+    const-string v0, ".mp4?u="
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
+    invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    if-eqz p3, :cond_4
+
+    invoke-virtual {p3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    const-string v0, "&sid="
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p3, v2}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "&se="
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    if-eqz p4, :cond_2
+
+    invoke-virtual {p4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    goto :goto_se
+
+    :cond_2
+    const-string p4, "0"
+
+    :goto_se
+    invoke-static {p4, v2}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "&ep="
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    if-eqz p5, :cond_3
+
+    invoke-virtual {p5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    goto :goto_ep
+
+    :cond_3
+    const-string p5, "0"
+
+    :goto_ep
+    invoke-static {p5, v2}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "&r="
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p2, v2}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_4
     invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
@@ -5996,8 +6667,8 @@
     return-object p0
 
     .line 86
-    :cond_2
-    :goto_0
+    :cond_5
+    :goto_1
     return-object p0
 .end method
 

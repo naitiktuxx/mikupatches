@@ -21,6 +21,20 @@
 
 .field public static final OVERSHOOT_SUBTLE:Landroid/view/animation/Interpolator;
 
+.field private static final sSharedPools:Ljava/util/WeakHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap<",
+            "Landroid/content/Context;",
+            "Ljava/util/HashMap<",
+            "Ljava/lang/Class<",
+            "*>;",
+            "Landroidx/recyclerview/widget/RecyclerView$s;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -57,6 +71,12 @@
     invoke-direct {v0}, Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
 
     sput-object v0, Lapp/patches/ui/GpuUiCompat;->EASE_IN_OUT:Landroid/view/animation/Interpolator;
+
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/GpuUiCompat;->sSharedPools:Ljava/util/WeakHashMap;
 
     return-void
 .end method
@@ -787,4 +807,217 @@
 
     :goto_11
     return p0
+.end method
+
+.method public static attachSharedCarouselPool(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/Object;)V
+    .registers 7
+
+    if-eqz p0, :cond_pool_done
+
+    if-nez p1, :cond_pool_go
+
+    goto :cond_pool_done
+
+    :cond_pool_go
+    :try_start_pool
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-nez v0, :cond_pool_ctx
+
+    return-void
+
+    :cond_pool_ctx
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    sget-object v2, Lapp/patches/ui/GpuUiCompat;->sSharedPools:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v2, v0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/util/HashMap;
+
+    if-nez v3, :cond_pool_map
+
+    new-instance v3, Ljava/util/HashMap;
+
+    invoke-direct {v3}, Ljava/util/HashMap;-><init>()V
+
+    invoke-virtual {v2, v0, v3}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_pool_map
+    invoke-virtual {v3, v1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView$s;
+
+    if-nez v0, :cond_pool_have
+
+    new-instance v0, Landroidx/recyclerview/widget/RecyclerView$s;
+
+    invoke-direct {v0}, Landroidx/recyclerview/widget/RecyclerView$s;-><init>()V
+
+    const/4 v2, 0x0
+
+    const/16 v4, 0x10
+
+    invoke-virtual {v0, v2, v4}, Landroidx/recyclerview/widget/RecyclerView$s;->m(II)V
+
+    invoke-virtual {v3, v1, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_pool_have
+    invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getRecycledViewPool()Landroidx/recyclerview/widget/RecyclerView$s;
+
+    move-result-object v1
+
+    if-eq v1, v0, :cond_pool_done
+
+    invoke-virtual {p0, v0}, Landroidx/recyclerview/widget/RecyclerView;->setRecycledViewPool(Landroidx/recyclerview/widget/RecyclerView$s;)V
+    :try_end_pool
+    .catchall {:try_start_pool .. :try_end_pool} :catchall_pool
+
+    :catchall_pool
+    :cond_pool_done
+    return-void
+.end method
+
+.method public static animateBottomTabShow(Landroidx/fragment/app/Fragment;Landroidx/fragment/app/Fragment;)V
+    .registers 7
+
+    if-eqz p0, :cond_tab_done
+
+    if-eqz p1, :cond_tab_done
+
+    if-ne p0, p1, :cond_tab_go
+
+    goto :cond_tab_done
+
+    :cond_tab_go
+    :try_start_tab
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_tab_view
+
+    return-void
+
+    :cond_tab_view
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_tab_anim
+
+    invoke-static {v1}, Lapp/patches/ui/MikuFxHelper;->isBatterySaverEnabled(Landroid/content/Context;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_tab_anim
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setTranslationY(F)V
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setScaleX(F)V
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setScaleY(F)V
+
+    return-void
+
+    :cond_tab_anim
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setAlpha(F)V
+
+    if-eqz v1, :cond_tab_dp
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v3, 0x41000000    # 8.0f
+
+    mul-float/2addr v1, v3
+
+    goto :goto_tab_ty
+
+    :cond_tab_dp
+    const/high16 v1, 0x41a00000    # 20.0f
+
+    :goto_tab_ty
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
+
+    const v1, 0x3f7c28f6    # 0.985f
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setScaleX(F)V
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setScaleY(F)V
+
+    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0xbe
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    sget-object v1, Lapp/patches/ui/GpuUiCompat;->DECEL:Landroid/view/animation/Interpolator;
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->withLayer()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
+    :try_end_tab
+    .catchall {:try_start_tab .. :try_end_tab} :catchall_tab
+
+    :catchall_tab
+    :cond_tab_done
+    return-void
 .end method

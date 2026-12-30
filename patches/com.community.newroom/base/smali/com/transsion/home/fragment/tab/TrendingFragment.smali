@@ -1991,7 +1991,13 @@
 
     invoke-virtual {v2, v1}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$m;)V
 
+    const/4 v5, 0x1
+
+    invoke-virtual {v2, v5}, Landroidx/recyclerview/widget/RecyclerView;->setHasFixedSize(Z)V
+
     const/4 v5, 0x6
+
+    invoke-virtual {v2, v5}, Landroidx/recyclerview/widget/RecyclerView;->setItemViewCacheSize(I)V
 
     invoke-virtual {v1, v5}, Landroidx/recyclerview/widget/LinearLayoutManager;->setInitialPrefetchItemCount(I)V
 

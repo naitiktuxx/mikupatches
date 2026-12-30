@@ -2374,13 +2374,24 @@
 
     .line 162
     :goto_1
+    invoke-static {v7}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
+
+    move-result v16
+
+    if-eqz v16, :cond_p_init_ok
+
+    const/4 v2, 0x2
+
+    if-ge v0, v2, :cond_p_init_ok
+
+    const/4 v0, 0x2
+
+    :cond_p_init_ok
     filled-new-array {v0}, [I
 
     move-result-object v0
 
     .line 164
-    move/from16 v16, v2
-
     move-object v2, v0
 
     new-instance v0, Lapp/patches/ui/PortraitSettingsSheetHelper$2;
@@ -2519,11 +2530,24 @@
     invoke-virtual {v7, v1, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 217
+    if-eqz v16, :cond_p_enable_tab
+
+    const/4 v3, 0x2
+
+    if-ge v5, v3, :cond_p_enable_tab
+
+    invoke-static {v7, v14}, Lapp/patches/ui/OfflinePlayerBridge;->disableTab(Landroid/view/View;Landroid/widget/TextView;)V
+
+    goto :goto_p_tab_done
+
+    :cond_p_enable_tab
     new-instance v3, Lapp/patches/ui/PortraitSettingsSheetHelper$3;
 
     invoke-direct {v3, v2, v5, v0}, Lapp/patches/ui/PortraitSettingsSheetHelper$3;-><init>([IILjava/lang/Runnable;)V
 
     invoke-virtual {v7, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    :goto_p_tab_done
 
     .line 224
     aput-object v14, v18, v5
@@ -2560,6 +2584,17 @@
 
     invoke-direct {v0, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
+    if-eqz v16, :cond_p_no_top
+
+    invoke-static {v10}, Lapp/patches/ui/OfflinePlayerBridge;->resolvePortraitTopOffset(Landroid/view/View;)I
+
+    move-result v3
+
+    if-lez v3, :cond_p_no_top
+
+    iput v3, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    :cond_p_no_top
     invoke-virtual {v10, v11, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 235

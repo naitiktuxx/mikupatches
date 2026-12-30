@@ -66,7 +66,7 @@
     .end annotation
 .end field
 
-.field private static final H5_WORKERS:I = 0x4
+.field private static final H5_WORKERS:I = 0x1
 
 .field private static final INITIAL_H5_LOOKAHEAD:I = 0x8
 
@@ -392,9 +392,9 @@
 
     invoke-direct {v9}, Lapp/patches/downloader/DownloadSheetController$1;-><init>()V
 
-    const/4 v3, 0x4
+    const/4 v3, 0x1
 
-    const/4 v4, 0x4
+    const/4 v4, 0x1
 
     const-wide/16 v5, 0x3c
 
@@ -3888,7 +3888,140 @@
 
     invoke-static {p0}, Lapp/patches/downloader/DownloadSheetController;->clearQualityTabs(Lpy/a0;)V
 
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->clearAllInflight()V
+
     .line 387
+    return-void
+.end method
+
+.method private static clearAllInflight()V
+    .locals 5
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->SESSIONS:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_sess_next
+    :goto_sess
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_done
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lapp/patches/downloader/DownloadSheetController$SeasonSession;
+
+    if-eqz v1, :cond_sess_next
+
+    iget-object v1, v1, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->episodes:Ljava/util/concurrent/ConcurrentHashMap;
+
+    if-nez v1, :cond_ep_iter
+
+    goto :goto_sess
+
+    :cond_ep_iter
+    invoke-virtual {v1}, Ljava/util/concurrent/ConcurrentHashMap;->values()Ljava/util/Collection;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_ep_next
+    :goto_ep
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_sess_next
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;
+
+    if-eqz v2, :cond_ep_next
+
+    iget-object v3, v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->inflight:Ljava/util/concurrent/ConcurrentHashMap;
+
+    if-eqz v3, :cond_waiter
+
+    invoke-virtual {v3}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
+
+    :cond_waiter
+    iget-object v3, v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    if-eqz v3, :cond_ep_next
+
+    sget-object v4, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-virtual {v3, v4}, Ljava/util/concurrent/CompletableFuture;->complete(Ljava/lang/Object;)Z
+
+    const/4 v3, 0x0
+
+    iput-object v3, v2, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->activeWaiter:Ljava/util/concurrent/CompletableFuture;
+
+    goto :goto_ep
+
+    :cond_done
+    return-void
+.end method
+
+.method private static onH5SuccessPacing()V
+    .locals 6
+
+    sget-object v0, Lapp/patches/downloader/DownloadSheetController;->ERR_STREAK:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v1
+
+    if-lez v1, :cond_pace
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    move-result v1
+
+    if-gez v1, :cond_pace
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+
+    :cond_pace
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0xb4
+
+    add-long/2addr v0, v2
+
+    sget-object v2, Lapp/patches/downloader/DownloadSheetController;->BACKOFF_UNTIL_MS:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v4
+
+    cmp-long v3, v0, v4
+
+    if-lez v3, :cond_ret
+
+    invoke-virtual {v2, v0, v1}, Ljava/util/concurrent/atomic/AtomicLong;->set(J)V
+
+    :cond_ret
     return-void
 .end method
 
@@ -4636,12 +4769,12 @@
 
     if-nez v8, :cond_a
 
-    const/4 v8, 0x3
+    const/4 v8, 0x4
 
     goto :goto_0
 
     :cond_a
-    const/4 v8, 0x2
+    const/4 v8, 0x4
 
     .line 1691
     :goto_0
@@ -5030,9 +5163,7 @@
     if-lez v0, :cond_1b
 
     .line 1707
-    sget-object v8, Lapp/patches/downloader/DownloadSheetController;->ERR_STREAK:Ljava/util/concurrent/atomic/AtomicInteger;
-
-    invoke-virtual {v8, v7}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+    invoke-static {}, Lapp/patches/downloader/DownloadSheetController;->onH5SuccessPacing()V
 
     .line 1708
     iput-boolean v5, v3, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->h5Resolved:Z
@@ -9864,6 +9995,287 @@
     return-void
 .end method
 
+.method private static toProxyUrlForEntry(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)Ljava/lang/String;
+    .locals 6
+
+    if-eqz p3, :cond_0
+
+    if-eqz p4, :cond_0
+
+    iget-object v3, p3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    iget v0, p3, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    iget v0, p4, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->ep:I
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    invoke-static/range {v0 .. v5}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    invoke-static {p0, p1, p2}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static parseH5Subtitles(Lorg/json/JSONObject;Ljava/lang/String;Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;I)Ljava/util/List;
+    .locals 22
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lorg/json/JSONObject;",
+            "Ljava/lang/String;",
+            "Lapp/patches/downloader/DownloadSheetController$SeasonSession;",
+            "Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;",
+            "I)",
+            "Ljava/util/List<",
+            "Lcom/transsion/baselib/db/download/SubtitleBean;",
+            ">;"
+        }
+    .end annotation
+
+    move-object/from16 v0, p0
+
+    if-eqz v0, :cond_ret_null
+
+    move-object/from16 v1, p2
+
+    if-eqz v1, :cond_ret_null
+
+    move-object/from16 v2, p3
+
+    if-eqz v2, :cond_ret_null
+
+    :try_start_0
+    const-string v3, "captions"
+
+    invoke-virtual {v0, v3}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_try_ext
+
+    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+
+    move-result v4
+
+    if-nez v4, :cond_have_arr
+
+    :cond_try_ext
+    const-string v3, "extCaptions"
+
+    invoke-virtual {v0, v3}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v3
+
+    :cond_have_arr
+    move-object v0, v3
+
+    if-eqz v0, :cond_ret_null
+
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v3
+
+    if-nez v3, :cond_build
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_build
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1, v3}, Ljava/util/ArrayList;-><init>(I)V
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v3, :cond_done
+
+    invoke-virtual {v0, v2}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v4
+
+    if-nez v4, :cond_check_url
+
+    goto :goto_next
+
+    :cond_check_url
+    const-string v5, "url"
+
+    const-string v7, ""
+
+    invoke-virtual {v4, v5, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_next_j
+
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_make_bean
+
+    :cond_next_j
+    goto :goto_next
+
+    :cond_make_bean
+    move-object/from16 v6, p1
+
+    const-string v5, "id"
+
+    invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    if-eqz v6, :cond_id_fallback
+
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_id_ok
+
+    :cond_id_fallback
+    move-object/from16 v6, p1
+
+    :cond_id_ok
+    const-string v5, "lan"
+
+    invoke-virtual {v4, v5, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v5, "lanName"
+
+    invoke-virtual {v4, v5, v10}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    if-eqz v11, :cond_ln_fb
+
+    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_ln_ok
+
+    :cond_ln_fb
+    const-string v11, "Subtitle"
+
+    :cond_ln_ok
+    const-string v5, "size"
+
+    invoke-virtual {v4, v5}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    invoke-static {v5}, Lapp/patches/downloader/DownloadSheetController;->parseLongFlexible(Ljava/lang/Object;)J
+
+    move-result-wide v13
+
+    invoke-static {v13, v14}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v13
+
+    const-string v5, "delay"
+
+    invoke-virtual {v4, v5}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    invoke-static {v4}, Lapp/patches/downloader/DownloadSheetController;->parseLongFlexible(Ljava/lang/Object;)J
+
+    move-result-wide v14
+
+    invoke-static {v14, v15}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v14
+
+    new-instance v5, Lcom/transsion/baselib/db/download/SubtitleBean;
+
+    const-string v9, ""
+
+    move-object v12, v11
+
+    const/4 v15, 0x0
+
+    const/16 v16, 0x1
+
+    const-string v17, "UTF-8"
+
+    move-object/from16 v4, p2
+
+    iget-object v4, v4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->subjectId:Ljava/lang/String;
+
+    move-object/from16 v18, v4
+
+    move-object/from16 v4, p3
+
+    iget v4, v4, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->ep:I
+
+    move/from16 v19, v4
+
+    move-object/from16 v4, p2
+
+    iget v4, v4, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->se:I
+
+    move/from16 v20, v4
+
+    move/from16 v21, p4
+
+    invoke-direct/range {v5 .. v21}, Lcom/transsion/baselib/db/download/SubtitleBean;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;IILjava/lang/String;Ljava/lang/String;III)V
+
+    invoke-interface {v1, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :goto_next
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_done
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_ret_list
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_ret_list
+    return-object v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    :cond_ret_null
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
 .method private static ingestH5Bundle(Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;Lorg/json/JSONObject;)I
     .locals 24
 
@@ -10068,7 +10480,7 @@
 
     move-result-object v7
 
-    invoke-static {v8, v6, v7}, Lcom/mymovie/playbackfix/H5StreamResolver;->toProxyUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v8, v6, v7, v0, v1}, Lapp/patches/downloader/DownloadSheetController;->toProxyUrlForEntry(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)Ljava/lang/String;
 
     move-result-object v7
 
@@ -10084,8 +10496,6 @@
 
     iget-object v4, v0, Lapp/patches/downloader/DownloadSheetController$SeasonSession;->vipInfo:Lcom/transsion/baselib/db/download/VipInfo;
 
-    const/16 v18, 0x0
-
     const/4 v14, 0x0
 
     const/4 v15, 0x0
@@ -10099,6 +10509,32 @@
     move/from16 v6, v17
 
     move-object/from16 v17, v4
+
+    move-object/from16 v5, v16
+
+    move-object/from16 v14, p2
+
+    move-object v15, v9
+
+    move-object/from16 v16, v0
+
+    move-object/from16 v17, v1
+
+    move/from16 v18, v6
+
+    invoke-static/range {v14 .. v18}, Lapp/patches/downloader/DownloadSheetController;->parseH5Subtitles(Lorg/json/JSONObject;Ljava/lang/String;Lapp/patches/downloader/DownloadSheetController$SeasonSession;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;I)Ljava/util/List;
+
+    move-result-object v18
+
+    move-object/from16 v16, v5
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    move-object/from16 v17, v4
+
+    new-instance v5, Lapp/patches/downloader/DownloadSheetController$VariantData;
 
     invoke-direct/range {v5 .. v22}, Lapp/patches/downloader/DownloadSheetController$VariantData;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/transsion/baselib/db/download/VipInfo;Ljava/util/List;JJ)V
 
@@ -14373,6 +14809,15 @@
     .line 997
     sput v3, Lapp/patches/downloader/DownloadSheetController;->activeResolution:I
 
+    sget-boolean v2, Lapp/patches/downloader/DownloadSheetController;->selectAllLoading:Z
+
+    if-eqz v2, :cond_no_sa_cancel
+
+    const-string v2, "quality_switch"
+
+    invoke-static {v2}, Lapp/patches/downloader/DownloadSheetController;->cancelSelectAllLoading(Ljava/lang/String;)V
+
+    :cond_no_sa_cancel
     .line 998
     sget-object v2, Lapp/patches/downloader/DownloadSheetController;->pendingSeasonPayload:Lapp/patches/downloader/DownloadSheetController$PendingSeasonPayload;
 
@@ -21565,7 +22010,7 @@
 
     move-object v10, v6
 
-    const/4 v6, 0x0
+    const/4 v6, 0x1
 
     move-object/from16 v7, v16
 
@@ -21617,7 +22062,7 @@
 
     move-result-wide v0
 
-    const-wide/32 v2, 0x2bf20
+    const-wide/32 v2, 0x927c0
 
     add-long/2addr v2, v0
 

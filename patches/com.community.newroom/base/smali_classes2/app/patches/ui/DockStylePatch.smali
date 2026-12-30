@@ -35,6 +35,8 @@
 
 .field private final isDock:Z
 
+.field private lastActiveMs:J
+
 .field private lastBlurTime:J
 
 .field private lastH:I
@@ -1767,9 +1769,15 @@
 .end method
 
 .method public onScrollChanged()V
-    .registers 2
+    .registers 3
 
     .line 225
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lapp/patches/ui/DockStylePatch;->lastActiveMs:J
+
     iget-object v0, p0, Lapp/patches/ui/DockStylePatch;->targetView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->postInvalidateOnAnimation()V
@@ -1782,9 +1790,11 @@
     .registers 6
 
     .line 200
-    const-wide/16 v0, 0x0
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    iput-wide v0, p0, Lapp/patches/ui/DockStylePatch;->lastBlurTime:J
+    move-result-wide v0
+
+    iput-wide v0, p0, Lapp/patches/ui/DockStylePatch;->lastActiveMs:J
 
     .line 201
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I

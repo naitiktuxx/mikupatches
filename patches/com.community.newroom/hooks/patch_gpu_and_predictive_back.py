@@ -380,9 +380,18 @@ def _patch_dock_style(root: Path, verbose: bool) -> int:
             "    :cond_gpu_bg_ok\n"
             "    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J\n\n"
             "    move-result-wide v3\n\n"
+            "    iget-wide v7, v1, Lapp/patches/ui/DockStylePatch;->lastActiveMs:J\n\n"
+            "    sub-long v7, v3, v7\n\n"
+            "    const-wide/16 v9, 0x258\n\n"
+            "    cmp-long v0, v7, v9\n\n"
+            "    if-gez v0, :cond_gpu_idle_iv\n\n"
+            "    const-wide/16 v7, 0x20\n\n"
+            "    goto :goto_gpu_iv\n\n"
+            "    :cond_gpu_idle_iv\n"
+            "    const-wide/16 v7, 0x1f4\n\n"
+            "    :goto_gpu_iv\n"
             "    iget-wide v5, v1, Lapp/patches/ui/DockStylePatch;->lastBlurTime:J\n\n"
             "    sub-long v5, v3, v5\n\n"
-            "    const-wide/16 v7, 0x20\n\n"
             "    cmp-long v0, v5, v7\n\n"
             "    if-ltz v0, :cond_gpu_done\n\n"
             "    iput-wide v3, v1, Lapp/patches/ui/DockStylePatch;->lastBlurTime:J\n\n"
@@ -612,6 +621,9 @@ def _patch_progressive_blur(root: Path, verbose: bool) -> int:
             updated = updated.replace(
                 ".method public onScrollChanged()V\n    .locals 1\n\n    iget-boolean v0, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->isCapturing:Z\n\n    if-nez v0, :cond_0\n\n    invoke-virtual {p0}, Landroid/view/View;->invalidate()V",
                 ".method public onScrollChanged()V\n    .locals 2\n\n    iget-boolean v0, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->isCapturing:Z\n\n    if-nez v0, :cond_0\n\n"
+                "    invoke-virtual {p0}, Landroid/view/View;->isShown()Z\n\n"
+                "    move-result v0\n\n"
+                "    if-eqz v0, :cond_0\n\n"
                 "    iget-object v0, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->gpuHelper:Ljava/lang/Object;\n\n"
                 "    instance-of v1, v0, Lapp/patches/ui/ProgressiveBlurHeaderView$Api31Helper;\n\n"
                 "    if-eqz v1, :cond_sc_md\n\n"
@@ -1299,6 +1311,275 @@ def _patch_base_dialog_predictive_back(root: Path, verbose: bool) -> int:
 
 
 # ---------------------------------------------------------------------------
+# 10. RoundedConstraintLayout: fix unbounded Path leak + use GPU outline clip
+# ---------------------------------------------------------------------------
+
+
+def _patch_rounded_constraint_layouts(root: Path, verbose: bool) -> int:
+    """Fix missing path.reset() leak and promote uniform cornerRadius to GPU clipToOutline."""
+    targets = [
+        "com/transsion/baseui/widget/RoundedConstraintLayout.smali",
+        "com/transsion/shorttv/base/widget/ShortTvRoundedConstraintLayout.smali",
+        "com/transsion/shorttv_pugc/base/widget/ShortTvRoundedConstraintLayout.smali",
+    ]
+    changed = 0
+    for cls_rel in targets:
+        rel = _find_smali_rel(root, cls_rel)
+        if not rel:
+            continue
+        desc = "L" + cls_rel[:-6] + ";"
+
+        def make_transform(class_desc: str):
+            def transform(text: str) -> Optional[str]:
+                if "applyPillOutline" in text and "Landroid/graphics/Path;->reset()V" in text:
+                    return None
+                updated = text
+                # 1. In <init>: apply hardware ViewOutlineProvider when uniform cornerRadius (b) > 0
+                ctor_end = (
+                    "    invoke-virtual {p1}, Landroid/content/res/TypedArray;->recycle()V\n\n"
+                    "    return-void"
+                )
+                if ctor_end not in updated:
+                    return None
+                ctor_repl = (
+                    "    invoke-virtual {p1}, Landroid/content/res/TypedArray;->recycle()V\n\n"
+                    f"    iget v0, p0, {class_desc}->b:F\n\n"
+                    "    const/4 v1, 0x0\n\n"
+                    "    cmpl-float v1, v0, v1\n\n"
+                    "    if-lez v1, :cond_miku_rcl_no_ol\n\n"
+                    "    invoke-static {p0, v0}, Lapp/patches/ui/GpuUiCompat;->applyPillOutline(Landroid/view/View;F)V\n\n"
+                    "    :cond_miku_rcl_no_ol\n"
+                    "    return-void"
+                )
+                updated = updated.replace(ctor_end, ctor_repl, 1)
+
+                # 2. In dispatchDraw(Canvas): skip clipPath on hardware canvas when b > 0 (GPU outline clips it),
+                #    and ALWAYS reset path before addRoundRect to stop unbounded contour growth leak!
+                uniform_anchor = (
+                    f"    cmpl-float v0, v0, v1\n\n"
+                    f"    if-lez v0, :cond_0\n\n"
+                    f"    iget-object v1, p0, {class_desc}->a:Landroid/graphics/Path;"
+                )
+                if uniform_anchor not in updated:
+                    return None
+                uniform_repl = (
+                    "    cmpl-float v0, v0, v1\n\n"
+                    "    if-lez v0, :cond_0\n\n"
+                    "    invoke-virtual {p1}, Landroid/graphics/Canvas;->isHardwareAccelerated()Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :cond_miku_rcl_sw\n\n"
+                    "    invoke-virtual {p0}, Landroid/view/View;->getClipToOutline()Z\n\n"
+                    "    move-result v0\n\n"
+                    "    if-eqz v0, :cond_miku_rcl_sw\n\n"
+                    "    goto :goto_0\n\n"
+                    "    :cond_miku_rcl_sw\n"
+                    f"    iget-object v1, p0, {class_desc}->a:Landroid/graphics/Path;\n\n"
+                    "    invoke-virtual {v1}, Landroid/graphics/Path;->reset()V"
+                )
+                updated = updated.replace(uniform_anchor, uniform_repl, 1)
+
+                nonuniform_anchor = (
+                    f"    iget-object v5, p0, {class_desc}->a:Landroid/graphics/Path;\n\n"
+                    "    invoke-virtual {p0}, Landroid/view/View;->getWidth()I"
+                )
+                if nonuniform_anchor not in updated:
+                    return None
+                nonuniform_repl = (
+                    f"    iget-object v5, p0, {class_desc}->a:Landroid/graphics/Path;\n\n"
+                    "    invoke-virtual {v5}, Landroid/graphics/Path;->reset()V\n\n"
+                    "    invoke-virtual {p0}, Landroid/view/View;->getWidth()I"
+                )
+                updated = updated.replace(nonuniform_anchor, nonuniform_repl, 1)
+                return updated if updated != text else None
+
+            return transform
+
+        if _patch_file(root, rel, make_transform(desc), verbose=verbose, tag=f"Fix Path leak & GPU outline ({cls_rel.split('/')[-1]})"):
+            changed += 1
+    return changed
+
+
+# ---------------------------------------------------------------------------
+# 11. Dead SDK cold-start stubbing & shared Home carousel RecycledViewPools
+# ---------------------------------------------------------------------------
+
+
+def _patch_dead_sdk_init(root: Path, verbose: bool) -> int:
+    """Short-circuit leftover Hisavana / Athena analytics cold-start initialization."""
+    changed = 0
+    stubs = [
+        (
+            "a7/c.smali",
+            [
+                r"(\.method private static d\(La7/c\$a;\)V\s+\.locals \d+\n)([\s\S]*?)(\n\.end method)",
+                r"(\.method private static f\(\)V\s+\.locals \d+\n)([\s\S]*?)(\n\.end method)",
+            ],
+            "Hisavana init (a7/c)",
+        ),
+        (
+            "com/cloud/hisavana/sdk/common/athena/AthenaTracker.smali",
+            [
+                r"(\.method public static o\(ZLandroid/content/Context;\)V\s+\.locals \d+\n)([\s\S]*?)(\n\.end method)",
+                r"(\.method public static R\(\)V\s+\.locals \d+\n)([\s\S]*?)(\n\.end method)",
+            ],
+            "Hisavana AthenaTracker init",
+        ),
+        (
+            "com/transsion/ga/AthenaAnalytics.smali",
+            [
+                r"(\.method public static Q\(Landroid/content/Context;Ljava/lang/String;IZZ\)V\s+\.locals \d+\n)([\s\S]*?)(\n\.end method)",
+            ],
+            "AthenaAnalytics init",
+        ),
+    ]
+    for cls_rel, patterns, tag in stubs:
+        rel = _find_smali_rel(root, cls_rel)
+        if not rel:
+            continue
+
+        def make_tf(pats):
+            def tf(text: str) -> Optional[str]:
+                updated = text
+                for pat in pats:
+                    def repl(m: re.Match) -> str:
+                        if m.group(2).strip() == "return-void":
+                            return m.group(0)
+                        return m.group(1) + "\n    return-void\n" + m.group(3)
+                    updated = re.sub(pat, repl, updated, count=1)
+                return updated if updated != text else None
+            return tf
+
+        if _patch_file(root, rel, make_tf(patterns), verbose=verbose, tag=tag):
+            changed += 1
+    return changed
+
+
+def _patch_home_carousel_pools(root: Path, verbose: bool) -> int:
+    """Attach context-scoped shared RecycledViewPool across horizontal Home carousels."""
+    providers = [
+        "com/transsion/home/adapter/suboperate/provider/b0.smali",
+        "com/transsion/home/adapter/suboperate/provider/k.smali",
+        "com/transsion/home/adapter/suboperate/provider/c.smali",
+        "com/transsion/home/adapter/suboperate/provider/k0.smali",
+        "com/transsion/home/adapter/suboperate/provider/SubRankingProvider.smali",
+        "com/transsion/home/adapter/suboperate/provider/SubRankListProvider.smali",
+        "com/transsion/home/adapter/trending/provider/l0.smali",
+        "com/transsion/home/adapter/trending/provider/p.smali",
+        "com/transsion/home/adapter/trending/provider/b.smali",
+    ]
+    changed = 0
+    call_pat = re.compile(
+        r"(    invoke-virtual \{(v\d+|p\d+), (v\d+|p\d+)\}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter\(Landroidx/recyclerview/widget/RecyclerView\$Adapter;\)V)"
+    )
+    for cls_rel in providers:
+        rel = _find_smali_rel(root, cls_rel)
+        if not rel:
+            continue
+
+        def tf(text: str) -> Optional[str]:
+            if "attachSharedCarouselPool" in text:
+                return None
+
+            # Key pool by adapter instance class so two distinct nested lists never mix ViewHolders
+            def repl(m: re.Match) -> str:
+                rv_reg = m.group(2)
+                adapter_reg = m.group(3)
+                return (
+                    f"    invoke-static {{{rv_reg}, {adapter_reg}}}, Lapp/patches/ui/GpuUiCompat;->attachSharedCarouselPool(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/Object;)V\n\n"
+                    f"{m.group(1)}"
+                )
+
+            updated = call_pat.sub(repl, text)
+            return updated if updated != text else None
+
+        if _patch_file(root, rel, tf, verbose=verbose, tag=f"Shared RecycledViewPool ({cls_rel.split('/')[-1]})"):
+            changed += 1
+    return changed
+
+
+def _patch_upgrade_rounded_image(root: Path, verbose: bool) -> int:
+    """Use hardware clipToOutline in UpgradeRoundedImageView on hardware canvases."""
+    rel = _find_smali_rel(root, "com/transsion/upgradesdk/view/UpgradeRoundedImageView.smali")
+    if not rel:
+        return 0
+
+    def tf(text: str) -> Optional[str]:
+        if "applyPillOutline" in text:
+            return None
+        updated = text
+        old_end = "    invoke-virtual {p1}, Landroid/content/res/TypedArray;->recycle()V\n\n    return-void"
+        if old_end not in updated:
+            return None
+        updated = updated.replace(
+            old_end,
+            "    invoke-virtual {p1}, Landroid/content/res/TypedArray;->recycle()V\n\n"
+            "    iget v0, p0, Lcom/transsion/upgradesdk/view/UpgradeRoundedImageView;->a:F\n\n"
+            "    const/4 v1, 0x0\n\n"
+            "    cmpl-float v1, v0, v1\n\n"
+            "    if-lez v1, :cond_miku_uriv_no_ol\n\n"
+            "    invoke-static {p0, v0}, Lapp/patches/ui/GpuUiCompat;->applyPillOutline(Landroid/view/View;F)V\n\n"
+            "    :cond_miku_uriv_no_ol\n"
+            "    return-void",
+            1,
+        )
+        old_draw = (
+            "    new-instance v0, Landroid/graphics/Path;\n\n"
+            "    invoke-direct {v0}, Landroid/graphics/Path;-><init>()V"
+        )
+        if old_draw not in updated:
+            return None
+        updated = updated.replace(
+            old_draw,
+            "    invoke-virtual {p1}, Landroid/graphics/Canvas;->isHardwareAccelerated()Z\n\n"
+            "    move-result v0\n\n"
+            "    if-eqz v0, :cond_miku_uriv_sw\n\n"
+            "    invoke-virtual {p0}, Landroid/view/View;->getClipToOutline()Z\n\n"
+            "    move-result v0\n\n"
+            "    if-eqz v0, :cond_miku_uriv_sw\n\n"
+            "    const/4 v4, 0x0\n\n"
+            "    goto :goto_miku_uriv_super\n\n"
+            "    :cond_miku_uriv_sw\n"
+            "    new-instance v0, Landroid/graphics/Path;\n\n"
+            "    invoke-direct {v0}, Landroid/graphics/Path;-><init>()V",
+            1,
+        )
+        updated = updated.replace(
+            "    invoke-super {p0, p1}, Landroid/widget/ImageView;->onDraw(Landroid/graphics/Canvas;)V",
+            "    :goto_miku_uriv_super\n    invoke-super {p0, p1}, Landroid/widget/ImageView;->onDraw(Landroid/graphics/Canvas;)V",
+            1,
+        )
+        return updated if updated != text else None
+
+    return 1 if _patch_file(root, rel, tf, verbose=verbose, tag="UpgradeRoundedImageView GPU outline") else 0
+
+
+def _patch_home_viewpager_limit(root: Path, verbose: bool) -> int:
+    """Keep all 4 Home tabs warm in ViewPager2 to eliminate swipe-time inflation lag."""
+    rel = _find_smali_rel(root, "com/transsion/home/fragment/home/HomeFragment.smali")
+    if not rel:
+        return 0
+
+    def tf(text: str) -> Optional[str]:
+        old = (
+            "    iget-object v0, v0, Lgl/r;->s:Landroidx/viewpager2/widget/ViewPager2;\n\n"
+            "    if-eqz v0, :cond_11\n\n"
+            "    const/4 v1, 0x1\n\n"
+            "    invoke-virtual {v0, v1}, Landroidx/viewpager2/widget/ViewPager2;->setOffscreenPageLimit(I)V"
+        )
+        new = (
+            "    iget-object v0, v0, Lgl/r;->s:Landroidx/viewpager2/widget/ViewPager2;\n\n"
+            "    if-eqz v0, :cond_11\n\n"
+            "    const/4 v1, 0x3\n\n"
+            "    invoke-virtual {v0, v1}, Landroidx/viewpager2/widget/ViewPager2;->setOffscreenPageLimit(I)V"
+        )
+        if old not in text:
+            return None
+        return text.replace(old, new, 1)
+
+    return 1 if _patch_file(root, rel, tf, verbose=verbose, tag="HomeFragment ViewPager2 offscreenPageLimit=3") else 0
+
+
+# ---------------------------------------------------------------------------
 # Entry Point
 # ---------------------------------------------------------------------------
 
@@ -1313,6 +1594,10 @@ def apply_hook(decompiled_dir: str, app_profile, verbose: bool = False) -> None:
     total += _patch_dock_style(root, verbose)
     total += _patch_progressive_blur(root, verbose)
     total += _patch_bounce_interpolators(root, verbose)
+    total += _patch_rounded_constraint_layouts(root, verbose)
+    total += _patch_upgrade_rounded_image(root, verbose)
+    total += _patch_dead_sdk_init(root, verbose)
+    total += _patch_home_carousel_pools(root, verbose)
     total += _patch_main_activity_back(root, verbose)
     total += _patch_player_predictive_back(root, verbose)
     total += _patch_search_predictive_back(root, verbose)

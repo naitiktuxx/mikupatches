@@ -99,10 +99,23 @@
 
     .line 169
     :goto_1
-    iget-object v2, p0, Lapp/patches/ui/PortraitSettingsSheetHelper$2;->val$tabTexts:[Landroid/widget/TextView;
+    iget-object v2, p0, Lapp/patches/ui/PortraitSettingsSheetHelper$2;->val$playerRoot:Landroid/view/View;
 
-    aget-object v2, v2, v1
+    invoke-static {v2}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
 
+    move-result v2
+
+    if-eqz v2, :cond_p_tab_color_ok
+
+    const/4 v2, 0x2
+
+    if-ge v1, v2, :cond_p_tab_color_ok
+
+    const v4, -0x858179
+
+    goto :goto_2
+
+    :cond_p_tab_color_ok
     if-eqz v3, :cond_1
 
     const/4 v4, -0x1
@@ -113,6 +126,10 @@
     const v4, -0x73000001
 
     :goto_2
+    iget-object v2, p0, Lapp/patches/ui/PortraitSettingsSheetHelper$2;->val$tabTexts:[Landroid/widget/TextView;
+
+    aget-object v2, v2, v1
+
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 170

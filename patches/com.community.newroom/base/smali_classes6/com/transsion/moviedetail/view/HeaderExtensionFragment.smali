@@ -2437,6 +2437,22 @@
     return-void
 .end method
 
+.method public isAudioShowNoNetworkLayout()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public isMonitorNetworkState()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method public receiveArguments()V
     .locals 4
 

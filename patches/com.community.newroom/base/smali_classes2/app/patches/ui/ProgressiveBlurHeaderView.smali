@@ -46,6 +46,8 @@
 
 .field private outputCanvas:Landroid/graphics/Canvas;
 
+.field private visRect:Landroid/graphics/Rect;
+
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
@@ -727,21 +729,6 @@
     iput-boolean v2, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->activeScroll:Z
 
     :cond_0
-    mul-int/lit8 v0, v0, 0x1f
-
-    invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->computeVerticalScrollOffset()I
-
-    move-result v2
-
-    add-int/2addr v0, v2
-
-    mul-int/lit8 v0, v0, 0x1f
-
-    invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->computeHorizontalScrollOffset()I
-
-    move-result v2
-
-    add-int/2addr v0, v2
 
     invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -1062,6 +1049,12 @@
 
     iput-object v0, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->dstRect:Landroid/graphics/RectF;
 
+    new-instance v0, Landroid/graphics/Rect;
+
+    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
+
+    iput-object v0, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->visRect:Landroid/graphics/Rect;
+
     return-void
 .end method
 
@@ -1235,6 +1228,21 @@
 
     if-eqz v0, :cond_4
 
+    iget-object v1, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->visRect:Landroid/graphics/Rect;
+
+    if-eqz v1, :cond_vis_ok
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->getGlobalVisibleRect(Landroid/graphics/Rect;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_vis_ok
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_vis_ok
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lapp/patches/ui/ProgressiveBlurHeaderView;->activeScroll:Z

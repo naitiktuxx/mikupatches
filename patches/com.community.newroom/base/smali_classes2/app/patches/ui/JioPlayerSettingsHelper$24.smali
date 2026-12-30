@@ -51,6 +51,23 @@
 .method public onClick(Landroid/view/View;)V
     .locals 4
 
+    iget-object p1, p0, Lapp/patches/ui/JioPlayerSettingsHelper$24;->val$playerRoot:Landroid/view/View;
+
+    iget v0, p0, Lapp/patches/ui/JioPlayerSettingsHelper$24;->val$speedVal:F
+
+    invoke-static {p1, v0}, Lapp/patches/ui/OfflinePlayerBridge;->applySpeed(Landroid/view/View;F)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_online_speed
+
+    iget-object p1, p0, Lapp/patches/ui/JioPlayerSettingsHelper$24;->val$dismissAction:Ljava/lang/Runnable;
+
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+
+    return-void
+
+    :cond_online_speed
     .line 1471
     :try_start_0
     iget-object p1, p0, Lapp/patches/ui/JioPlayerSettingsHelper$24;->val$playerRoot:Landroid/view/View;

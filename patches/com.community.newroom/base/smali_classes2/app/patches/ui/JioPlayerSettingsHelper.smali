@@ -1953,6 +1953,19 @@
 .method private static getCurrentSpeed(Landroid/view/View;)F
     .locals 5
 
+    invoke-static {p0}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_online_cur_speed
+
+    invoke-static {p0}, Lapp/patches/ui/OfflinePlayerBridge;->getSpeed(Landroid/view/View;)F
+
+    move-result p0
+
+    return p0
+
+    :cond_online_cur_speed
     .line 174
     sget-object v0, Lapp/patches/ui/JioPlayerSettingsHelper;->sPlayerSpeeds:Ljava/util/WeakHashMap;
 
@@ -2946,9 +2959,22 @@
 
     .line 1380
     :goto_0
-    const-string v1, "d0"
-
     move-object/from16 v2, p1
+
+    invoke-static {v2}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_online_sub_ctrl
+
+    invoke-static {v2}, Lapp/patches/ui/OfflinePlayerBridge;->resolveSubCtrl(Landroid/view/View;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    goto :goto_after_sub_ctrl
+
+    :cond_online_sub_ctrl
+    const-string v1, "d0"
 
     invoke-static {v2, v1}, Lapp/patches/ui/JioPlayerSettingsHelper;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -2960,6 +2986,8 @@
     invoke-static {v1, v2}, Lapp/patches/ui/JioPlayerSettingsHelper;->getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
+
+    :goto_after_sub_ctrl
 
     .line 1382
     const-string v2, "l"
@@ -3710,7 +3738,7 @@
     return-void
 .end method
 
-.method private static showLandscapeOverlay(Landroid/view/View;I)V
+.method public static showLandscapeOverlay(Landroid/view/View;I)V
     .locals 17
 
     .line 1033
@@ -4000,6 +4028,17 @@
 
     move-result v0
 
+    invoke-static {v9}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
+
+    move-result v16
+
+    if-eqz v16, :cond_l_tab_ok
+
+    if-nez v0, :cond_l_tab_ok
+
+    const/4 v0, 0x1
+
+    :cond_l_tab_ok
     filled-new-array {v0}, [I
 
     move-result-object v0
@@ -4135,11 +4174,26 @@
     invoke-virtual {v7, v12, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1137
+    if-nez v5, :cond_l_enable_tab
+
+    invoke-static {v9}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_l_enable_tab
+
+    invoke-static {v7, v11}, Lapp/patches/ui/OfflinePlayerBridge;->disableTab(Landroid/view/View;Landroid/widget/TextView;)V
+
+    goto :goto_l_tab_done
+
+    :cond_l_enable_tab
     new-instance v1, Lapp/patches/ui/JioPlayerSettingsHelper$13;
 
     invoke-direct {v1, v2, v5, v0}, Lapp/patches/ui/JioPlayerSettingsHelper$13;-><init>([IILjava/lang/Runnable;)V
 
     invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    :goto_l_tab_done
 
     .line 1143
     aput-object v11, v3, v5
@@ -5845,6 +5899,17 @@
 .method private static updateSpeedLabel(Landroid/view/View;F)V
     .locals 2
 
+    invoke-static {p0}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_online_upd_speed
+
+    invoke-static {p0, p1}, Lapp/patches/ui/OfflinePlayerBridge;->updateSpeedLabel(Landroid/view/View;F)V
+
+    return-void
+
+    :cond_online_upd_speed
     .line 196
     sget-object v0, Lapp/patches/ui/JioPlayerSettingsHelper;->sPlayerSpeeds:Ljava/util/WeakHashMap;
 

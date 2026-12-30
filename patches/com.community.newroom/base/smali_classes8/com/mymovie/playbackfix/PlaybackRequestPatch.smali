@@ -89,6 +89,8 @@
     .line 35
     move-object/from16 v0, p0
 
+    invoke-static {v0}, Lcom/mymovie/playbackfix/PlaybackStartupOptimizer;->onRequest(Lokhttp3/Request;)V
+
     const-string v1, "application/json"
 
     const-string v2, "host"

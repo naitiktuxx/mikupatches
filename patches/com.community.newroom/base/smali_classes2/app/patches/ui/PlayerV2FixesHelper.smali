@@ -551,17 +551,27 @@
     :cond_6
     if-eqz v3, :cond_a
 
-    .line 625
+    if-eqz v7, :cond_skip_ccl_show
+
+    invoke-virtual {v7}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {v7, v11}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {v7, v10}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_skip_ccl_show
     invoke-virtual {v3}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p0
 
     invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 626
     invoke-virtual {v3, v11}, Landroid/view/View;->setAlpha(F)V
 
-    .line 627
     invoke-virtual {v3, v10}, Landroid/view/View;->setVisibility(I)V
 
     goto :goto_1
@@ -570,14 +580,16 @@
     :cond_7
     if-eqz v3, :cond_8
 
-    .line 631
     invoke-virtual {v3}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p0
 
     invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 632
+    const/4 p0, 0x0
+
+    invoke-virtual {v3, p0}, Landroid/view/View;->setAlpha(F)V
+
     invoke-virtual {v3, v9}, Landroid/view/View;->setVisibility(I)V
 
     .line 634
@@ -1414,7 +1426,7 @@
 
     .line 1499
     :cond_1
-    invoke-static {v2}, Lapp/patches/ui/PlayerV2FixesHelper;->grayOutButton(Landroid/view/View;)V
+    invoke-static {p0, p1, v2}, Lapp/patches/ui/OfflinePlayerBridge;->attachMiddle(Ljava/lang/Object;Landroid/view/View;Landroid/view/View;)V
 
     .line 1501
     new-instance v2, Lapp/patches/ui/PlayerV2FixesHelper$7;
@@ -1651,17 +1663,13 @@
     .line 1552
     :cond_4
     :goto_1
-    invoke-static {v1}, Lapp/patches/ui/PlayerV2FixesHelper;->grayOutButton(Landroid/view/View;)V
+    const-string v7, "tvSubtitleSetting"
 
-    .line 1554
-    const-string v1, "tvSubtitleSetting"
+    invoke-static {p1, v7}, Lapp/patches/ui/PlayerV2FixesHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
-    invoke-static {p1, v1}, Lapp/patches/ui/PlayerV2FixesHelper;->findByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+    move-result-object v7
 
-    move-result-object v1
-
-    .line 1555
-    invoke-static {v1}, Lapp/patches/ui/PlayerV2FixesHelper;->grayOutButton(Landroid/view/View;)V
+    invoke-static {p0, p1, v1, v7, v9}, Lapp/patches/ui/OfflinePlayerBridge;->attachLand(Ljava/lang/Object;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
 
     .line 1556
     invoke-static {p1}, Lapp/patches/ui/PlayerV2FixesHelper;->areLocalControlsVisible(Landroid/view/View;)Z
@@ -11812,6 +11820,13 @@
     :cond_0
     invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->shouldBlockShowForLoading(Landroid/view/View;)Z
 
+    move-result v0
+
+    if-eqz v0, :cond_sync_not_loading
+
+    return-void
+
+    :cond_sync_not_loading
     check-cast p0, Landroid/widget/ImageView;
 
     .line 313
@@ -12291,6 +12306,13 @@
     :cond_0
     invoke-static {p0}, Lapp/patches/ui/PlayerV2FixesHelper;->shouldBlockShowForLoading(Landroid/view/View;)Z
 
+    move-result v0
+
+    if-eqz v0, :cond_icon_not_loading
+
+    return-void
+
+    :cond_icon_not_loading
     check-cast p0, Landroid/widget/ImageView;
 
     .line 239

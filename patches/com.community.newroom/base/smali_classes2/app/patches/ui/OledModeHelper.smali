@@ -68,6 +68,31 @@
     .end annotation
 .end field
 
+.field private static sLastBgEnabled:Z
+
+.field private static final sLastAppliedBg:Ljava/util/WeakHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap<",
+            "Landroid/view/View;",
+            "Ljava/lang/ref/WeakReference<",
+            "Landroid/graphics/drawable/Drawable;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
+.field private static final sLastWindowState:Ljava/util/WeakHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/WeakHashMap<",
+            "Landroid/view/Window;",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final sMainHandler:Landroid/os/Handler;
 
 .field private static final sOrigGradientColors:Ljava/util/WeakHashMap;
@@ -244,6 +269,18 @@
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lapp/patches/ui/OledModeHelper;->sLastAppliedState:Ljava/util/WeakHashMap;
+
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/OledModeHelper;->sLastAppliedBg:Ljava/util/WeakHashMap;
+
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    sput-object v0, Lapp/patches/ui/OledModeHelper;->sLastWindowState:Ljava/util/WeakHashMap;
 
     .line 61
     new-instance v0, Landroid/os/Handler;
@@ -846,7 +883,7 @@
 .end method
 
 .method private static applyToViewBackground(Landroid/view/View;Z)V
-    .registers 4
+    .registers 5
 
     .line 284
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
@@ -861,27 +898,65 @@
 
     .line 288
     :cond_7
+    sget-boolean v1, Lapp/patches/ui/OledModeHelper;->sLastBgEnabled:Z
+
+    if-eq v1, p1, :cond_opt_same
+
+    sput-boolean p1, Lapp/patches/ui/OledModeHelper;->sLastBgEnabled:Z
+
+    sget-object v1, Lapp/patches/ui/OledModeHelper;->sLastAppliedBg:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1}, Ljava/util/WeakHashMap;->clear()V
+
+    sget-object v1, Lapp/patches/ui/OledModeHelper;->sLastAppliedState:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1}, Ljava/util/WeakHashMap;->clear()V
+
+    goto :cond_opt_apply
+
+    :cond_opt_same
+    sget-object v1, Lapp/patches/ui/OledModeHelper;->sLastAppliedBg:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/ref/WeakReference;
+
+    if-eqz v2, :cond_opt_apply
+
+    invoke-virtual {v2}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-ne v2, v0, :cond_opt_apply
+
+    return-void
+
+    :cond_opt_apply
     invoke-static {v0, p1}, Lapp/patches/ui/OledModeHelper;->applyToDrawable(Landroid/graphics/drawable/Drawable;Z)Landroid/graphics/drawable/Drawable;
 
-    move-result-object v1
+    move-result-object v2
 
     .line 289
-    if-eqz v1, :cond_12
+    if-eqz v2, :cond_12
 
-    if-eq v1, v0, :cond_12
+    if-eq v2, v0, :cond_12
 
     .line 290
-    invoke-virtual {p0, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p0, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    move-object v0, v2
 
     .line 292
     :cond_12
-    sget-object v0, Lapp/patches/ui/OledModeHelper;->sLastAppliedState:Ljava/util/WeakHashMap;
+    sget-object v1, Lapp/patches/ui/OledModeHelper;->sLastAppliedBg:Ljava/util/WeakHashMap;
 
-    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    new-instance v2, Ljava/lang/ref/WeakReference;
 
-    move-result-object p1
+    invoke-direct {v2, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    invoke-virtual {v0, p0, p1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, p0, v2}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 293
     return-void
@@ -1092,11 +1167,37 @@
 .end method
 
 .method private static applyToWindowAndTree(Landroid/view/Window;Landroid/view/View;Z)V
-    .registers 3
+    .registers 6
 
     .line 225
+    const/4 v0, 0x1
+
+    if-eqz p0, :cond_win_do
+
+    sget-object v1, Lapp/patches/ui/OledModeHelper;->sLastWindowState:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Boolean;
+
+    if-eqz v2, :cond_win_do
+
+    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-ne v2, p2, :cond_win_do
+
+    const/4 v0, 0x0
+
+    :cond_win_do
+    if-eqz v0, :cond_win_skip
+
     invoke-static {p0, p2}, Lapp/patches/ui/OledModeHelper;->applyToWindow(Landroid/view/Window;Z)V
 
+    :cond_win_skip
     .line 226
     if-eqz p1, :cond_8
 
@@ -1105,8 +1206,21 @@
 
     .line 229
     :cond_8
+    if-eqz v0, :cond_scrim_skip
+
     invoke-static {p0, p1, p2}, Lapp/patches/ui/OledModeHelper;->syncActivityNavBarScrim(Landroid/view/Window;Landroid/view/View;Z)V
 
+    if-eqz p0, :cond_scrim_skip
+
+    sget-object v1, Lapp/patches/ui/OledModeHelper;->sLastWindowState:Ljava/util/WeakHashMap;
+
+    invoke-static {p2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v2
+
+    invoke-virtual {v1, p0, v2}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_scrim_skip
     return-void
 .end method
 

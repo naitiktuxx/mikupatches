@@ -72,6 +72,84 @@
 
 
 # virtual methods
+.method private static findBestFreshVariant(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;IJ)Lapp/patches/downloader/DownloadSheetController$VariantData;
+    .locals 7
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    :cond_0
+    iget-object p0, p0, Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;->variants:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/ConcurrentHashMap;->values()Ljava/util/Collection;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    move-object v1, v0
+
+    const/4 v2, -0x1
+
+    const v3, 0x7fffffff
+
+    :cond_1
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_4
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    if-eqz v4, :cond_1
+
+    invoke-virtual {v4, p2, p3}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
+
+    move-result v5
+
+    if-nez v5, :cond_1
+
+    iget v5, v4, Lapp/patches/downloader/DownloadSheetController$VariantData;->resolution:I
+
+    if-gt v5, p1, :cond_2
+
+    if-le v5, v2, :cond_1
+
+    move v2, v5
+
+    move-object v0, v4
+
+    goto :goto_0
+
+    :cond_2
+    if-ge v5, v3, :cond_1
+
+    move v3, v5
+
+    move-object v1, v4
+
+    goto :goto_0
+
+    :cond_4
+    if-eqz v0, :cond_5
+
+    return-object v0
+
+    :cond_5
+    return-object v1
+.end method
+
 .method private runInner()V
     .locals 20
 
@@ -503,14 +581,24 @@
 
     .line 2216
     :goto_7
-    if-eqz v12, :cond_e
+    if-eqz v12, :cond_try_fallback_var
 
     invoke-virtual {v12, v6, v7}, Lapp/patches/downloader/DownloadSheetController$VariantData;->isExpired(J)Z
 
     move-result v13
 
-    if-nez v13, :cond_e
+    if-nez v13, :cond_try_fallback_var
 
+    goto :cond_use_var
+
+    :cond_try_fallback_var
+    invoke-static {v10, v9, v6, v7}, Lapp/patches/downloader/DownloadSheetController$11;->findBestFreshVariant(Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;IJ)Lapp/patches/downloader/DownloadSheetController$VariantData;
+
+    move-result-object v12
+
+    if-eqz v12, :cond_e
+
+    :cond_use_var
     .line 2217
     invoke-static {v8, v12, v10}, Lapp/patches/downloader/DownloadSheetController;->access$1600(Lcom/transsion/baselib/db/download/DownloadBean;Lapp/patches/downloader/DownloadSheetController$VariantData;Lapp/patches/downloader/DownloadSheetController$EpisodeEntry;)V
 

@@ -163,67 +163,7 @@
 .end method
 
 .method private final a()V
-    .locals 6
-
-    new-instance v0, Landroid/graphics/Paint;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object v0, p0, Lcom/transsion/baseui/widget/BlurredSectorView;->a:Landroid/graphics/Paint;
-
-    const-string v2, "#00000000"
-
-    invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
-
-    iget-object v0, p0, Lcom/transsion/baseui/widget/BlurredSectorView;->a:Landroid/graphics/Paint;
-
-    const-string v2, "mPaint"
-
-    const/4 v3, 0x0
-
-    if-nez v0, :cond_0
-
-    invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->z(Ljava/lang/String;)V
-
-    move-object v0, v3
-
-    :cond_0
-    sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
-
-    invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
-
-    iget-object v0, p0, Lcom/transsion/baseui/widget/BlurredSectorView;->a:Landroid/graphics/Paint;
-
-    if-nez v0, :cond_1
-
-    invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->z(Ljava/lang/String;)V
-
-    move-object v0, v3
-
-    :cond_1
-    new-instance v2, Landroid/graphics/BlurMaskFilter;
-
-    iget v4, p0, Lcom/transsion/baseui/widget/BlurredSectorView;->d:F
-
-    sget-object v5, Landroid/graphics/BlurMaskFilter$Blur;->NORMAL:Landroid/graphics/BlurMaskFilter$Blur;
-
-    invoke-direct {v2, v4, v5}, Landroid/graphics/BlurMaskFilter;-><init>(FLandroid/graphics/BlurMaskFilter$Blur;)V
-
-    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setMaskFilter(Landroid/graphics/MaskFilter;)Landroid/graphics/MaskFilter;
-
-    new-instance v0, Landroid/graphics/RectF;
-
-    invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
-
-    iput-object v0, p0, Lcom/transsion/baseui/widget/BlurredSectorView;->b:Landroid/graphics/RectF;
-
-    invoke-virtual {p0, v1, v3}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
+    .locals 0
 
     return-void
 .end method

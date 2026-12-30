@@ -99,10 +99,21 @@
 
     .line 1099
     :goto_1
-    iget-object v2, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$tabTexts:[Landroid/widget/TextView;
+    iget-object v2, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$playerRoot:Landroid/view/View;
 
-    aget-object v2, v2, v1
+    invoke-static {v2}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
 
+    move-result v2
+
+    if-eqz v2, :cond_off_tab_color_ok
+
+    if-nez v1, :cond_off_tab_color_ok
+
+    const v4, -0x858179
+
+    goto :goto_2
+
+    :cond_off_tab_color_ok
     if-eqz v3, :cond_1
 
     const/4 v4, -0x1
@@ -113,6 +124,10 @@
     const v4, -0x615b4d
 
     :goto_2
+    iget-object v2, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$tabTexts:[Landroid/widget/TextView;
+
+    aget-object v2, v2, v1
+
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1100
@@ -192,16 +207,28 @@
     .line 1106
     if-ne v0, v3, :cond_6
 
-    .line 1107
     iget-object v0, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$playerRoot:Landroid/view/View;
 
+    invoke-static {v0}, Lapp/patches/ui/OfflinePlayerBridge;->isOffline(Landroid/view/View;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_online_audio_sec
+
+    iget-object v2, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$contentList:Landroid/widget/LinearLayout;
+
+    invoke-static {v1, v2}, Lapp/patches/ui/OfflinePlayerBridge;->addOfflineAudioNote(Landroid/content/Context;Landroid/widget/LinearLayout;)V
+
+    goto :goto_after_audio_sec
+
+    :cond_online_audio_sec
     iget-object v2, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$contentList:Landroid/widget/LinearLayout;
 
     iget-object v4, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$dismissAction:Ljava/lang/Runnable;
 
     invoke-static {v1, v0, v2, v4, v3}, Lapp/patches/ui/JioPlayerSettingsHelper;->access$400(Landroid/content/Context;Landroid/view/View;Landroid/widget/LinearLayout;Ljava/lang/Runnable;Z)V
 
-    .line 1108
+    :goto_after_audio_sec
     iget-object v0, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$ctx:Landroid/content/Context;
 
     iget-object v1, p0, Lapp/patches/ui/JioPlayerSettingsHelper$12;->val$playerRoot:Landroid/view/View;
