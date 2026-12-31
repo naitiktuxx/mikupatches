@@ -8662,8 +8662,6 @@
 
     invoke-virtual {v9, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-static {v9}, Lapp/patches/ui/JioPlayerSettingsHelper;->attachPressFeedbackView(Landroid/view/View;)V
-
     .line 1078
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 

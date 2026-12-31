@@ -3447,6 +3447,259 @@ def _patch_local_download_player(root: Path, verbose: bool) -> int:
     return count
 
 
+def _patch_watch_history_fixes(root: Path, verbose: bool = False) -> int:
+    """Fix episode watch history loss, coroutine race, resolution-switch reset, and float-player rows."""
+    count = 0
+
+    def _transform_player_view_history(s: str) -> str:
+        if "mikuTimeStamp" in s:
+            return s
+        # 1. setDataSource: save previous episode BEFORE playProgress is reset to 0L
+        s = _sub_regex(
+            s,
+            r'(\.method public setDataSource\(Lgo/a;\)V\s+\.locals \d+\s+const-string v0, "bean"\s+invoke-static \{p1, v0\}, Lkotlin/jvm/internal/Intrinsics;->h\(Ljava/lang/Object;Ljava/lang/String;\)V\s+)',
+            r"\g<1>invoke-virtual {p0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->onSaveHistory()V\n\n    ",
+            label="LongVodPlayerView setDataSource save before reset",
+        )
+        # Remove the now-dead late onSaveHistory() call after playProgress = 0L
+        s = _sub_regex(
+            s,
+            r"(const-string v3, \"LongVodPlayerView\"\s+const/4 v5, 0x0\s+invoke-static/range \{v2 \.\. v7\}, Llg/a\$a;->f\(Llg/a\$a;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;\)V\s+)invoke-virtual \{p0\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->onSaveHistory\(\)V\s+",
+            r"\g<1>",
+            label="LongVodPlayerView setDataSource remove late onSaveHistory",
+        )
+        # 2. onSaveHistory: guard null curBean/curPlayStream and snapshot mutable fields onto coroutine
+        s = _sub_regex(
+            s,
+            r"(\.method public onSaveHistory\(\)V\s+\.locals 9[\s\S]*?iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->K:Lgo/a;\s+)",
+            r"\g<1>if-nez v0, :cond_miku_has_bean\n\n    return-void\n\n    :cond_miku_has_bean\n    ",
+            label="LongVodPlayerView onSaveHistory null curBean guard",
+        )
+        s = _sub_regex(
+            s,
+            r"(:cond_2\s+)(iget-object v3, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->w0:Lkotlinx/coroutines/n0;\s+new-instance v6, Lcom/transsion/player/longvideo/ui/LongVodPlayerView\$onSaveHistory\$1;\s+const/4 v1, 0x0\s+invoke-direct \{v6, v0, p0, v1\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView\$onSaveHistory\$1;-><init>\(Lgo/a;Lcom/transsion/player/longvideo/ui/LongVodPlayerView;Lkotlin/coroutines/Continuation;\)V\s+)",
+            r"\g<1>iget-object v1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->L:Lgo/c;\n\n    "
+            r"if-nez v1, :cond_miku_has_stream\n\n    return-void\n\n    :cond_miku_has_stream\n    \g<2>"
+            r"iget-wide v1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->s:J\n\n    "
+            r"iput-wide v1, v6, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuProgress:J\n\n    "
+            r"iget-wide v1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->r:J\n\n    "
+            r"iput-wide v1, v6, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuDuration:J\n\n    "
+            r"iget-object v1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->L:Lgo/c;\n\n    "
+            r"iput-object v1, v6, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuStream:Lgo/c;\n\n    "
+            r"iget-object v1, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->u:Ljava/lang/String;\n\n    "
+            r"iput-object v1, v6, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuSubId:Ljava/lang/String;\n\n    "
+            r"invoke-static {}, Ljava/lang/System;->currentTimeMillis()J\n\n    "
+            r"move-result-wide v1\n\n    "
+            r"iput-wide v1, v6, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuTimeStamp:J\n\n    ",
+            label="LongVodPlayerView onSaveHistory snapshot fields",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView.smali",
+        _transform_player_view_history,
+        verbose=verbose,
+        tag="LongVodPlayerView history save order & snapshot",
+    ):
+        count += 1
+
+    def _transform_save_history_coro(s: str) -> str:
+        if "mikuTimeStamp" in s:
+            return s
+        s = _sub_regex(
+            s,
+            r"(# instance fields\s+)",
+            r"\g<1>.field mikuDuration:J\n\n.field mikuProgress:J\n\n.field mikuStream:Lgo/c;\n\n.field mikuSubId:Ljava/lang/String;\n\n.field mikuTimeStamp:J\n\n",
+            label="onSaveHistory$1 snapshot fields",
+        )
+        s = _sub_regex(
+            s,
+            r"(invoke-direct \{p1, v0, v1, p2\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView\$onSaveHistory\$1;-><init>\(Lgo/a;Lcom/transsion/player/longvideo/ui/LongVodPlayerView;Lkotlin/coroutines/Continuation;\)V\s+)(return-object p1)",
+            r"\g<1>iget-wide v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuProgress:J\n\n    "
+            r"iput-wide v0, p1, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuProgress:J\n\n    "
+            r"iget-wide v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuDuration:J\n\n    "
+            r"iput-wide v0, p1, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuDuration:J\n\n    "
+            r"iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuStream:Lgo/c;\n\n    "
+            r"iput-object v0, p1, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuStream:Lgo/c;\n\n    "
+            r"iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuSubId:Ljava/lang/String;\n\n    "
+            r"iput-object v0, p1, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuSubId:Ljava/lang/String;\n\n    "
+            r"iget-wide v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuTimeStamp:J\n\n    "
+            r"iput-wide v0, p1, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuTimeStamp:J\n\n    \g<2>",
+            label="onSaveHistory$1 create copy snapshot fields",
+        )
+        s = _sub_regex(
+            s,
+            r"invoke-static \{v9, v2\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$setRewardUnlock\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;Z\)V\s+"
+            r"invoke-static \{v9\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$getCurPlayStream\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\)Lgo/c;\s+move-result-object v2",
+            r"move/from16 v39, v2\n\n    "
+            r"invoke-static {v9}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access$getCurBean$p(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;)Lgo/a;\n\n    "
+            r"move-result-object v2\n\n    "
+            r"if-ne v2, v8, :cond_miku_skip_ru\n\n    "
+            r"move/from16 v2, v39\n\n    "
+            r"invoke-static {v9, v2}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access$setRewardUnlock$p(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;Z)V\n\n    "
+            r":cond_miku_skip_ru\n    "
+            r"iget-object v2, v0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuStream:Lgo/c;",
+            label="onSaveHistory$1 use snapshot stream & guard rewardUnlock",
+        )
+        s = _sub_regex(
+            s,
+            r"invoke-static \{v9\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$getPlayProgress\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\)J\s+move-result-wide v16\s+"
+            r"invoke-static \{v9\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$getTotalDuration\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\)J\s+move-result-wide v18",
+            r"iget-wide v4, v0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuProgress:J\n\n    "
+            r"move-wide/from16 v16, v4\n\n    "
+            r"iget-wide v4, v0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuDuration:J\n\n    "
+            r"move-wide/from16 v18, v4",
+            label="onSaveHistory$1 use snapshot progress/duration",
+        )
+        s = _sub_regex(
+            s,
+            r"invoke-static \{\}, Ljava/lang/System;->currentTimeMillis\(\)J\s+move-result-wide v22",
+            r"iget-wide v2, v0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuTimeStamp:J\n\n    "
+            r"move-wide/from16 v22, v2\n\n    "
+            r"const/4 v3, 0x2",
+            label="onSaveHistory$1 use snapshot timeStamp",
+        )
+        s = _sub_regex(
+            s,
+            r"invoke-static \{v9\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$isRewardUnlock\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\)Z\s+move-result v39\s+",
+            r"",
+            label="onSaveHistory$1 keep local rewardUnlock",
+        )
+        s = _sub_regex(
+            s,
+            r"invoke-static \{v9\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$getSubSelectId\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\)Ljava/lang/String;\s+move-result-object v2\s+if-eqz v2, :cond_f\s+invoke-static \{v9\}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->access\$getSubSelectId\$p\(Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\)Ljava/lang/String;\s+move-result-object v2",
+            r"iget-object v2, v0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1;->mikuSubId:Ljava/lang/String;\n\n    "
+            r"if-eqz v2, :cond_f",
+            label="onSaveHistory$1 use snapshot subSelectId",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView$onSaveHistory$1.smali",
+        _transform_save_history_coro,
+        verbose=verbose,
+        tag="LongVodPlayerView$onSaveHistory$1 snapshot race fix",
+    ):
+        count += 1
+
+    def _transform_player_cb_history(s: str) -> str:
+        if "->onSaveHistory()V" in s:
+            return s
+        # 3. Save completed episode before auto-next resets player
+        s = _sub_regex(
+            s,
+            r"(\.method public onCompletion\(Lao/e;\)V\s+\.locals \d+\s+iget-object v0, p0, Lcom/transsion/player/longvideo/ui/LongVodPlayerView\$k;->a:Lcom/transsion/player/longvideo/ui/LongVodPlayerView;\s+)",
+            r"\g<1>invoke-virtual {v0}, Lcom/transsion/player/longvideo/ui/LongVodPlayerView;->onSaveHistory()V\n\n    ",
+            label="LongVodPlayerView$k onCompletion save history",
+        )
+        # 5. Ignore spurious progress=0 during resolution switch (don't clobber playProgress)
+        s = _sub_regex(
+            s,
+            r'(const-string v2, "onProgress, \\u6b63\\u5728\\u5207\\u6362\\u5206\\u8fa8\\u7387\\uff0cprogress\\u91cd\\u7f6e\\uff0c\\u4e0d\\u505a\\u5904\\u7406"\s+const/4 v3, 0x0\s+invoke-static/range \{v0 \.\. v5\}, Llg/a\$a;->f\(Llg/a\$a;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;\)V\s+)goto :goto_0',
+            r"\g<1>return-void",
+            label="LongVodPlayerView$k onProgress skip res-switch zero",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes6/com/transsion/player/longvideo/ui/LongVodPlayerView$k.smali",
+        _transform_player_cb_history,
+        verbose=verbose,
+        tag="LongVodPlayerView$k completion save & res-switch guard",
+    ):
+        count += 1
+
+    def _transform_stream_detail_history(s: str) -> str:
+        if "cond_miku_pause_save" in s:
+            return s
+        # 2. Save current episode before g1() resets player on episode switch
+        s = _sub_regex(
+            s,
+            r"(\.method private final g1\(Lcom/transsion/videodetail/bean/VideoDetailMediaSource;\)V[\s\S]*?:cond_1\s+iget-object v0, p0, Lcom/transsion/videodetail/StreamDetailFragment;->a:Lfo/a;\s+if-eqz v0, :cond_2\s+)(invoke-interface \{v0\}, Lfo/a;->reset\(\)V)",
+            r"\g<1>invoke-interface {v0}, Lfo/a;->onSaveHistory()V\n\n    \g<2>",
+            label="StreamDetailFragment g1 save before reset",
+        )
+        # 7. Also save on onPause() and before onPageDestroy()
+        s = _sub_regex(
+            s,
+            r"(\.method public onPause\(\)V\s+\.locals \d+\s+invoke-super \{p0\}, Lcom/transsion/baseui/fragment/PageStatusFragment;->onPause\(\)V\s+)",
+            r"\g<1>iget-object v1, p0, Lcom/transsion/videodetail/StreamDetailFragment;->a:Lfo/a;\n\n    "
+            r"if-eqz v1, :cond_miku_pause_save\n\n    "
+            r"invoke-interface {v1}, Lfo/a;->onSaveHistory()V\n\n    "
+            r":cond_miku_pause_save\n    ",
+            label="StreamDetailFragment onPause save history",
+        )
+        s = _sub_regex(
+            s,
+            r"(\.method private final S1\(\)V[\s\S]*?if-eqz v0, :cond_0\s+)(invoke-interface \{v0\}, Lfo/a;->onPageDestroy\(\)V)",
+            r"\g<1>invoke-interface {v0}, Lfo/a;->onSaveHistory()V\n\n    \g<2>",
+            label="StreamDetailFragment S1 save before onPageDestroy",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes7/com/transsion/videodetail/StreamDetailFragment.smali",
+        _transform_stream_detail_history,
+        verbose=verbose,
+        tag="StreamDetailFragment save on switch/pause/destroy",
+    ):
+        count += 1
+
+    def _transform_play_dao_defaults(s: str) -> str:
+        if "0x3ef8c00" in s:
+            return s
+        # 6a. Copy cover/title/metadata from existing subject row when inserting new episode progress
+        s = _sub_regex(
+            s,
+            r"(if-eqz v4, :cond_9\s+new-instance v0, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;\s+move-object/from16 v16, v0\s+invoke-virtual \{v4\}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getSubjectId\(\)Ljava/lang/String;\s+move-result-object v17\s+invoke-virtual \{v4\}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getId\(\)Ljava/lang/String;\s+move-result-object v18\s+)"
+            r"const v47, 0x7fffde0\s+const/16 v48, 0x0\s+"
+            r"const/16 v23, 0x0\s+const/16 v24, 0x0\s+const/16 v25, 0x0\s+const/16 v26, 0x0\s+"
+            r"const/16 v29, 0x0\s+const/16 v30, 0x0\s+"
+            r"const/16 v31, 0x0\s+const/16 v32, 0x0\s+const/16 v33, 0x0\s+"
+            r"const/16 v34, 0x0\s+const/16 v35, 0x0\s+const/16 v36, 0x0\s+const/16 v37, 0x0\s+const-wide/16 v38, 0x0\s+"
+            r"const/16 v40, 0x0\s+const/16 v41, 0x0\s+const/16 v42, 0x0\s+const/16 v43, 0x0\s+const/16 v44, 0x0\s+const/16 v45, 0x0\s+const/16 v46, 0x0",
+            r"\g<1>const v47, 0x3ef8c00\n\n    const/16 v48, 0x0\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getTitle()Ljava/lang/String;\n\n    move-result-object v23\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getCoverUrl()Ljava/lang/String;\n\n    move-result-object v24\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getThumbnail()Ljava/lang/String;\n\n    move-result-object v25\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getVideoUrl()Ljava/lang/String;\n\n    move-result-object v26\n\n    "
+            r"const/16 v29, 0x0\n\n    const/16 v30, 0x0\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getSubjectDurationSeconds()Ljava/lang/Long;\n\n    move-result-object v31\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getAverageHueLight()Ljava/lang/String;\n\n    move-result-object v32\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getSubjectType()Ljava/lang/Integer;\n\n    move-result-object v33\n\n    "
+            r"const/16 v34, 0x0\n\n    const/16 v35, 0x0\n\n    const/16 v36, 0x0\n\n    const/16 v37, 0x0\n\n    const-wide/16 v38, 0x0\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getDubs()Ljava/util/ArrayList;\n\n    move-result-object v40\n\n    "
+            r"const/16 v41, 0x0\n\n    const/16 v42, 0x0\n\n    const/16 v43, 0x0\n\n    const/16 v44, 0x0\n\n    const/16 v45, 0x0\n\n    "
+            r"invoke-virtual {v4}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->getOps()Ljava/lang/String;\n\n    move-result-object v46",
+            label="VideoDetailPlayDao$DefaultImpls copy metadata on insert",
+        )
+        # 6b. Update timeStamp when updating existing episode progress
+        s = _sub_regex(
+            s,
+            r"(invoke-virtual \{v3, v0, v1\}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->setProgress\(J\)V\s+)",
+            r"\g<1>invoke-static {}, Ljava/lang/System;->currentTimeMillis()J\n\n    "
+            r"move-result-wide v0\n\n    "
+            r"invoke-virtual {v3, v0, v1}, Lcom/transsion/baselib/db/video/VideoDetailPlayBean;->setTimeStamp(J)V\n\n    ",
+            label="VideoDetailPlayDao$DefaultImpls update timeStamp on progress update",
+        )
+        return s
+
+    if _patch_file(
+        root,
+        "smali_classes5/com/transsion/baselib/db/video/VideoDetailPlayDao$DefaultImpls.smali",
+        _transform_play_dao_defaults,
+        verbose=verbose,
+        tag="VideoDetailPlayDao$DefaultImpls metadata & timeStamp fix",
+    ):
+        count += 1
+
+    return count
+
+
 def apply_hook(decompiled_dir: str | Path, app_profile, verbose: bool = False) -> bool:
     """Apply the complete custom video player & detail screen redesign."""
     root = Path(decompiled_dir)
@@ -3461,6 +3714,7 @@ def apply_hook(decompiled_dir: str | Path, app_profile, verbose: bool = False) -
     total_changes += _patch_for_you_feed(root, verbose)
     total_changes += _patch_download_ui_redesign(root, verbose)
     total_changes += _patch_local_download_player(root, verbose)
+    total_changes += _patch_watch_history_fixes(root, verbose)
 
     if verbose:
         print(f"  [OK] modern_video_player_redesign applied across {total_changes} file edits")
