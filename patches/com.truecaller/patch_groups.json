@@ -11,5 +11,113 @@
       "smali_classes5/com/truecaller/ads/mutliad/util/MultiAdRemoteConfigAutoScroll.smali": "Disable MultiAd AutoScroll Remote Config",
       "smali_classes5/com/truecaller/ads/domain/core/multiad/remoteconfig/MultiAdAutoScrollRemote.smali": "Disable MultiAd AutoScroll Engine"
     }
+  },
+  {
+    "id": "clean_ui",
+    "name": "Clean UI (Hide Upsells, Promos & Tutorial)",
+    "desc": "Hides Family Protect header icon (and fixes search bar right gap), removes Explore Truecaller Premium card, hides Scams & Premium bottom tabs, replaces Voicemail with native Contacts tab, hides Profile upsell/bloat rows, hides Settings Premium/Assistant/Wear OS rows, removes Contact Details upgrade paywall cards, disables full-screen Premium offer/promo interstitials (incl. Family promo & Home banner), post-block/Assistant promos, and skips fresh-install tutorial & promo startup dialogs without spoofing Premium state",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "clean_ui.py"
+    ]
+  },
+  {
+    "id": "unlock_contact_info",
+    "name": "Reveal Contact Details (No Premium Mask)",
+    "desc": "Disables client-side Premium locks on Contact Details Address/More Info, Email, Job, and extra fields so data already sent by the server is displayed directly instead of 'Upgrade to Premium to view'",
+    "default": true,
+    "files": {},
+    "hooks": [
+      "unlock_contact_info.py"
+    ]
+  },
+  {
+    "id": "modern_ui",
+    "name": "Native Glass UI (OnePlus Phone Restyle, Blur Dock & Header)",
+    "desc": "Restyles Calls, Contacts, Messages, header, and dock to match the native Phone app: floating blurred dock pill (x=40..671) + fixed separate blue circular button (x=728..869), white filled selected tab with no pill background, collapsing bold Calls/Contacts headers with blurred circular Search/More buttons, strong header+status-bar blur/fade, system font everywhere, bright native letter avatars, removed t/true/availability badges, (i) info button with row=call / (i)=details, Contacts A-Z index & hidden safe banner, and full bottom scroll padding",
+    "default": true,
+    "files": {
+      "smali_classes9/com/miku/tc/BlurEngine$BackdropGlassFrame$1.smali": "Clean Native Glass UI (BlurEngine$BackdropGlassFrame$1.smali)",
+      "smali_classes9/com/miku/tc/BlurEngine$BackdropGlassFrame.smali": "Clean Native Glass UI (BlurEngine$BackdropGlassFrame.smali)",
+      "smali_classes9/com/miku/tc/BlurEngine$SeamlessBlurView.smali": "Clean Native Glass UI (BlurEngine$SeamlessBlurView.smali)",
+      "smali_classes9/com/miku/tc/BlurEngine.smali": "Clean Native Glass UI (BlurEngine.smali)",
+      "smali_classes9/com/miku/tc/CallLogController$1.smali": "Clean Native Glass UI (CallLogController$1.smali)",
+      "smali_classes9/com/miku/tc/CallLogController$2.smali": "Clean Native Glass UI (CallLogController$2.smali)",
+      "smali_classes9/com/miku/tc/CallLogController$CallRowRefs.smali": "Clean Native Glass UI (CallLogController$CallRowRefs.smali)",
+      "smali_classes9/com/miku/tc/CallLogController-IA.smali": "Clean Native Glass UI (CallLogController-IA.smali)",
+      "smali_classes9/com/miku/tc/CallLogController.smali": "Clean Native Glass UI (CallLogController.smali)",
+      "smali_classes9/com/miku/tc/GestureController$UnifiedCallback$1.smali": "Clean Native Glass UI (GestureController$UnifiedCallback$1.smali)",
+      "smali_classes9/com/miku/tc/GestureController$UnifiedCallback$2.smali": "Clean Native Glass UI (GestureController$UnifiedCallback$2.smali)",
+      "smali_classes9/com/miku/tc/GestureController$UnifiedCallback$3.smali": "Clean Native Glass UI (GestureController$UnifiedCallback$3.smali)",
+      "smali_classes9/com/miku/tc/GestureController$UnifiedCallback$4.smali": "Clean Native Glass UI (GestureController$UnifiedCallback$4.smali)",
+      "smali_classes9/com/miku/tc/GestureController$UnifiedCallback$5.smali": "Clean Native Glass UI (GestureController$UnifiedCallback$5.smali)",
+      "smali_classes9/com/miku/tc/GestureController$UnifiedCallback.smali": "Clean Native Glass UI (GestureController$UnifiedCallback.smali)",
+      "smali_classes9/com/miku/tc/GestureController.smali": "Clean Native Glass UI (GestureController.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$1.smali": "Clean Native Glass UI (GlassPopupMenu$1.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$10.smali": "Clean Native Glass UI (GlassPopupMenu$10.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$11.smali": "Clean Native Glass UI (GlassPopupMenu$11.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$2.smali": "Clean Native Glass UI (GlassPopupMenu$2.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$3.smali": "Clean Native Glass UI (GlassPopupMenu$3.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$4.smali": "Clean Native Glass UI (GlassPopupMenu$4.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$5.smali": "Clean Native Glass UI (GlassPopupMenu$5.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$6.smali": "Clean Native Glass UI (GlassPopupMenu$6.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$7.smali": "Clean Native Glass UI (GlassPopupMenu$7.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$8.smali": "Clean Native Glass UI (GlassPopupMenu$8.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$9.smali": "Clean Native Glass UI (GlassPopupMenu$9.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu$Entry.smali": "Clean Native Glass UI (GlassPopupMenu$Entry.smali)",
+      "smali_classes9/com/miku/tc/GlassPopupMenu.smali": "Clean Native Glass UI (GlassPopupMenu.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$AzIndexView.smali": "Clean Native Glass UI (HeaderAndDockViews$AzIndexView.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$DockActiveCapsuleView$1.smali": "Clean Native Glass UI (HeaderAndDockViews$DockActiveCapsuleView$1.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$DockActiveCapsuleView.smali": "Clean Native Glass UI (HeaderAndDockViews$DockActiveCapsuleView.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$DockBadgeView.smali": "Clean Native Glass UI (HeaderAndDockViews$DockBadgeView.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$DockTabIconDrawable.smali": "Clean Native Glass UI (HeaderAndDockViews$DockTabIconDrawable.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeHeaderView$1.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeHeaderView$1.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeHeaderView$2.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeHeaderView$2.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeHeaderView$3.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeHeaderView$3.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeHeaderView$4.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeHeaderView$4.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeHeaderView$5.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeHeaderView$5.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeHeaderView$6.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeHeaderView$6.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeHeaderView.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeHeaderView.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable.smali": "Clean Native Glass UI (HeaderAndDockViews$NativeRowDividerDrawable.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$ProfileCircleDrawable.smali": "Clean Native Glass UI (HeaderAndDockViews$ProfileCircleDrawable.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews$VectorIconDrawable.smali": "Clean Native Glass UI (HeaderAndDockViews$VectorIconDrawable.smali)",
+      "smali_classes9/com/miku/tc/HeaderAndDockViews.smali": "Clean Native Glass UI (HeaderAndDockViews.smali)",
+      "smali_classes9/com/miku/tc/ModernUiHelper$1.smali": "Clean Native Glass UI (ModernUiHelper$1.smali)",
+      "smali_classes9/com/miku/tc/ModernUiHelper$2.smali": "Clean Native Glass UI (ModernUiHelper$2.smali)",
+      "smali_classes9/com/miku/tc/ModernUiHelper$3.smali": "Clean Native Glass UI (ModernUiHelper$3.smali)",
+      "smali_classes9/com/miku/tc/ModernUiHelper$4.smali": "Clean Native Glass UI (ModernUiHelper$4.smali)",
+      "smali_classes9/com/miku/tc/ModernUiHelper.smali": "Clean Native Glass UI (ModernUiHelper.smali)",
+      "smali_classes9/com/miku/tc/UiTheme.smali": "Clean Native Glass UI (UiTheme.smali)"
+    },
+    "hooks": [
+      "modern_ui.py"
+    ]
+  },
+  {
+    "id": "calls_swipe_tabs",
+    "name": "Swipe Between Calls All & Missed",
+    "desc": "Adds smooth horizontal swipe gestures between the Calls 'All' and 'Missed' tabs with live pill tracking, label color crossfade, fling detection, edge rubber-banding, and system edge-gesture exclusion so Predictive Back stays intact",
+    "default": true,
+    "files": {
+      "smali_classes9/com/miku/tc/CallsSwipeHelper.smali": "Clean swipe facade (CallsSwipeHelper.smali)"
+    },
+    "hooks": [
+      "calls_swipe_tabs.py"
+    ]
+  },
+  {
+    "id": "predictive_back",
+    "name": "Predictive Back Gestures (Android 13-17)",
+    "desc": "Enables android:enableOnBackInvokedCallback=true on <application> in binary AXML (no_res safe, leaves Freshchat SDK opted out) and registers lifecycle-aware OnBackPressedCallback bridges via PredictiveBackHelper: native back-to-home on default Calls tab, GPU swipe previews on non-default tabs & SDK bottom sheets, and proper back handling across Conversation, Global Search, Add Favourite Contact, Edit Profile, Wizard, OTP overlay, and SDK consent screens",
+    "default": true,
+    "files": {
+      "smali_classes9/com/miku/tc/PredictiveBackHelper.smali": "Predictive Back helper (PredictiveBackHelper.smali)",
+      "smali_classes9/com/miku/tc/PredictiveBackHelper$ActivityCallback.smali": "Predictive Back activity callback bridge",
+      "smali_classes9/com/miku/tc/PredictiveBackHelper$MainCallback.smali": "Predictive Back TruecallerInit callback"
+    },
+    "hooks": [
+      "predictive_back.py"
+    ]
   }
 ]
