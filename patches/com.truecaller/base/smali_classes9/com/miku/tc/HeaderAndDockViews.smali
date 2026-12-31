@@ -10,6 +10,10 @@
         Lcom/miku/tc/HeaderAndDockViews$DockBadgeView;,
         Lcom/miku/tc/HeaderAndDockViews$ProfileCircleDrawable;,
         Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;,
+        Lcom/miku/tc/HeaderAndDockViews$InfoCircleDrawable;,
+        Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;,
+        Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;,
+        Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;,
         Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;,
         Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;,
         Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;,
@@ -41,12 +45,12 @@
 .method private static blendColor(IIF)I
     .locals 4
 
-    .line 666
+    .line 873
     const/high16 v0, 0x3f800000    # 1.0f
 
     sub-float/2addr v0, p2
 
-    .line 667
+    .line 874
     invoke-static {p0}, Landroid/graphics/Color;->red(I)I
 
     move-result v1
@@ -69,7 +73,7 @@
 
     move-result v1
 
-    .line 668
+    .line 875
     invoke-static {p0}, Landroid/graphics/Color;->green(I)I
 
     move-result v2
@@ -92,7 +96,7 @@
 
     move-result v2
 
-    .line 669
+    .line 876
     invoke-static {p0}, Landroid/graphics/Color;->blue(I)I
 
     move-result p0
@@ -115,7 +119,7 @@
 
     move-result p0
 
-    .line 670
+    .line 877
     const/16 p1, 0xff
 
     invoke-static {p1, v1, v2, p0}, Landroid/graphics/Color;->argb(IIII)I

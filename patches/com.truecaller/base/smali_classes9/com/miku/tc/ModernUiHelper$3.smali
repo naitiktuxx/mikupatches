@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 436
+    .line 440
     iput-object p1, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fabRing:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,15 +43,15 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 2
 
-    .line 439
+    .line 443
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p1
 
-    .line 440
+    .line 444
     if-nez p1, :cond_0
 
-    .line 441
+    .line 445
     iget-object p1, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fabRing:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->animate()Landroid/view/ViewPropertyAnimator;
@@ -60,7 +60,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 442
+    .line 446
     iget-object p1, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fabRing:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->animate()Landroid/view/ViewPropertyAnimator;
@@ -93,7 +93,7 @@
 
     goto :goto_0
 
-    .line 443
+    .line 447
     :cond_0
     const/4 p2, 0x1
 
@@ -103,7 +103,7 @@
 
     if-ne p1, p2, :cond_2
 
-    .line 444
+    .line 448
     :cond_1
     iget-object p1, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fabRing:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
@@ -113,7 +113,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 445
+    .line 449
     iget-object p1, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fabRing:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->animate()Landroid/view/ViewPropertyAnimator;
@@ -144,7 +144,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 447
+    .line 451
     :cond_2
     :goto_0
     const/4 p1, 0x0

@@ -89,6 +89,10 @@ public final class ModernUiHelper {
         CallLogController.markCallIconColor(iv, color);
     }
 
+    public static void styleCallInfoIcon(ImageView iv) {
+        CallLogController.styleInfoButton(iv);
+    }
+
     public static Paint clearBadgePaint(Paint p) {
         if (p != null) {
             p.setColor(0);
@@ -346,7 +350,7 @@ public final class ModernUiHelper {
             );
             int dockH = UiTheme.dockHeight(activity);
             int dockBM = UiTheme.dockBottomMargin(activity);
-            int botBlurH = dockH + dockBM + UiTheme.dp(activity, 28);
+            int botBlurH = dockH + dockBM + UiTheme.dp(activity, 18);
 
             overlayHost.addView(topBlur, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, maxTopH, Gravity.TOP
@@ -380,7 +384,7 @@ public final class ModernUiHelper {
                 slot.setClipChildren(false);
                 ImageView icon = new ImageView(activity);
                 icon.setTag(UiTheme.TAG_DOCK_ICON_STATE, i);
-                int isz = UiTheme.refPx(activity, 52.0f);
+                int isz = UiTheme.refPx(activity, 48.0f);
                 slot.addView(icon, new FrameLayout.LayoutParams(isz, isz, Gravity.CENTER));
                 if (i == UiTheme.TAB_MESSAGES) {
                     FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(badgeSz, badgeSz, Gravity.CENTER);
@@ -757,8 +761,22 @@ public final class ModernUiHelper {
             if (child == null || child.getVisibility() == View.GONE) continue;
             if (Boolean.TRUE.equals(child.getTag(UiTheme.TAG_ROW_STYLED))) continue;
             // Only add hairline dividers to real contact rows (those with an avatar)
-            if (child.findViewById(UiTheme.ID_CALL_AVATAR) == null) continue;
+            View avatar = child.findViewById(UiTheme.ID_CALL_AVATAR);
+            if (avatar == null) continue;
             child.setTag(UiTheme.TAG_ROW_STYLED, Boolean.TRUE);
+            int avatarBox = UiTheme.refPx(act, UiTheme.REF_AVATAR_BOX);
+            int avatarLeft = UiTheme.refPx(act, UiTheme.REF_AVATAR_BOX_LEFT);
+            ViewGroup.LayoutParams alp = avatar.getLayoutParams();
+            if (alp != null && (alp.width != avatarBox || alp.height != avatarBox)) {
+                alp.width = avatarBox;
+                alp.height = avatarBox;
+                if (alp instanceof ViewGroup.MarginLayoutParams) {
+                    ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) alp;
+                    mlp.leftMargin = avatarLeft;
+                    mlp.setMarginStart(avatarLeft);
+                }
+                avatar.setLayoutParams(alp);
+            }
             View titleV = child.findViewById(UiTheme.ID_CALL_TITLE);
             if (titleV instanceof TextView) {
                 TextView tv = (TextView) titleV;

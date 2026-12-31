@@ -228,7 +228,7 @@ final class HeaderAndDockViews {
             titleTv.setAlpha(1.0f);
             countTv.setTranslationX(0.0f);
             countTv.setTranslationY(0.0f);
-            countTv.setAlpha(1.0f);
+            countTv.setAlpha(tab == UiTheme.TAB_CONTACTS ? 0.0f : 1.0f);
             if (tab == UiTheme.TAB_MESSAGES) {
                 setVisibility(GONE);
                 setAlpha(0.0f);
@@ -287,6 +287,34 @@ final class HeaderAndDockViews {
             lastFrameNs = nowNs;
             float p = displayP;
             int titleH = titleTv.getHeight();
+            if (tab == UiTheme.TAB_CONTACTS && countTv.getVisibility() == VISIBLE) {
+                float listTy = list != null ? list.getTranslationY() : 0.0f;
+                float effScroll = Math.max(0.0f, scrollPx + Math.max(0.0f, -listTy));
+                float fadeDist = Math.max(1.0f, UiTheme.refPx(activity, 28.0f));
+                float countAlpha = Math.max(0.0f, 1.0f - (effScroll / fadeDist));
+                // Also clamp strictly against the live top edge of the first visible row ("#")
+                // so countTv is guaranteed invisible before "#" can ever reach it.
+                if (list != null && countTv.getHeight() > 0 && countAlpha > 0.0f) {
+                    int[] cLoc = new int[2];
+                    countTv.getLocationOnScreen(cLoc);
+                    float countRestBot = cLoc[1] - countTv.getTranslationY() + countTv.getHeight();
+                    int cnt = Math.min(list.getChildCount(), 4);
+                    int[] lLoc = new int[2];
+                    for (int i = 0; i < cnt; i++) {
+                        View c = list.getChildAt(i);
+                        if (c == null || c.getVisibility() != VISIBLE || c.getHeight() <= 0) continue;
+                        c.getLocationOnScreen(lLoc);
+                        float gap = lLoc[1] - countRestBot;
+                        float safeGap = UiTheme.refPx(activity, 26.0f);
+                        float ramp = Math.max(1.0f, UiTheme.refPx(activity, 34.0f));
+                        float gapAlpha = Math.max(0.0f, Math.min(1.0f, (gap - safeGap) / ramp));
+                        if (gapAlpha < countAlpha) countAlpha = gapAlpha;
+                        break;
+                    }
+                }
+                countTv.setAlpha(countAlpha);
+                countTv.setTranslationY((-UiTheme.refPx(activity, 12.0f)) * (1.0f - countAlpha));
+            }
             if (Math.abs(p - lastCollapse) >= 0.0005f || titleH != lastTitleH) {
                 lastCollapse = p;
                 lastTitleH = titleH;
@@ -301,10 +329,6 @@ final class HeaderAndDockViews {
                 titleTv.setScaleX(scale);
                 titleTv.setScaleY(scale);
                 titleTv.setTranslationY(ty);
-                if (countTv.getVisibility() == VISIBLE) {
-                    countTv.setAlpha(Math.max(0.0f, 1.0f - p * 1.9f));
-                    countTv.setTranslationY((-UiTheme.refPx(activity, 28.0f)) * p);
-                }
             }
             return p;
         }
@@ -340,10 +364,10 @@ final class HeaderAndDockViews {
         DockActiveCapsuleView(Context ctx) {
             super(ctx);
             boolean dark = UiTheme.isDark(ctx);
-            paint.setColor(dark ? 0x2AFFFFFF : 0x1C000000);
+            paint.setColor(dark ? 0x20FFFFFF : 0x18000000);
             strokePaint.setStyle(Paint.Style.STROKE);
-            strokePaint.setStrokeWidth(Math.max(1.0f, ctx.getResources().getDisplayMetrics().density * 0.65f));
-            strokePaint.setColor(dark ? 0x1CFFFFFF : 0x16000000);
+            strokePaint.setStrokeWidth(Math.max(1.0f, ctx.getResources().getDisplayMetrics().density * 0.6f));
+            strokePaint.setColor(dark ? 0x10FFFFFF : 0x12000000);
         }
 
         void setActiveTab(int tab, boolean animate) {
@@ -489,6 +513,189 @@ final class HeaderAndDockViews {
 
         @Override public void setAlpha(int a) { paint.setAlpha(a); }
         @Override public void setColorFilter(ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    static final class CallArrowDrawable extends Drawable {
+        static final int INCOMING = 0;      // ↘
+        static final int OUTGOING = 1;      // ↖
+        static final int MISSED = 2;        // ↘ red
+        static final int INCOMING_WIFI = 3; // WiFi + ↓
+        static final int OUTGOING_WIFI = 4; // WiFi + ↑
+        static final int MISSED_WIFI = 5;   // WiFi + ↓ red
+
+        private final int kind;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        CallArrowDrawable(int kind, int color) {
+            this.kind = kind;
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(3.6f);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            fillPaint.setColor(color);
+            fillPaint.setStyle(Paint.Style.FILL);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            if (b.isEmpty()) return;
+            canvas.save();
+            canvas.translate(b.left, b.top);
+            if (kind == INCOMING_WIFI || kind == OUTGOING_WIFI || kind == MISSED_WIFI) {
+                canvas.scale(b.width() / 35.0f, b.height() / 27.0f);
+                paint.setStrokeWidth(3.7f);
+                canvas.drawArc(-5.5f, 4.0f, 31.5f, 41.0f, -132.0f, 84.0f, false, paint);
+                canvas.drawArc(1.5f, 11.0f, 24.5f, 34.0f, -132.0f, 84.0f, false, paint);
+                canvas.drawCircle(13.0f, 20.5f, 3.0f, fillPaint);
+                paint.setStrokeWidth(2.7f);
+                if (kind == OUTGOING_WIFI) {
+                    canvas.drawLine(29.2f, 24.2f, 29.2f, 13.8f, paint);
+                    canvas.drawLine(25.6f, 17.5f, 29.2f, 13.8f, paint);
+                    canvas.drawLine(32.8f, 17.5f, 29.2f, 13.8f, paint);
+                } else {
+                    canvas.drawLine(29.2f, 13.8f, 29.2f, 24.2f, paint);
+                    canvas.drawLine(25.6f, 20.5f, 29.2f, 24.2f, paint);
+                    canvas.drawLine(32.8f, 20.5f, 29.2f, 24.2f, paint);
+                }
+                paint.setStrokeWidth(3.6f);
+            } else {
+                canvas.scale(b.width() / 24.0f, b.height() / 24.0f);
+                if (kind == OUTGOING) {
+                    canvas.drawLine(20.4f, 20.4f, 3.8f, 3.8f, paint);
+                    canvas.drawLine(15.2f, 3.5f, 3.5f, 3.5f, paint);
+                    canvas.drawLine(3.5f, 15.2f, 3.5f, 3.5f, paint);
+                } else {
+                    // INCOMING & MISSED match OnePlus Phone bold ↘ arrow (23x23 refPx)
+                    canvas.drawLine(3.5f, 3.5f, 20.2f, 20.2f, paint);
+                    canvas.drawLine(8.8f, 20.5f, 20.5f, 20.5f, paint);
+                    canvas.drawLine(20.5f, 8.8f, 20.5f, 20.5f, paint);
+                }
+            }
+            canvas.restore();
+        }
+
+        @Override public void setAlpha(int a) { paint.setAlpha(a); fillPaint.setAlpha(a); }
+        @Override public void setColorFilter(ColorFilter cf) { paint.setColorFilter(cf); fillPaint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    static final class VoBadgeDrawable extends Drawable {
+        private final String top;
+        private final String bottom;
+        private final float topSizePx;
+        private final float botSizePx;
+        private final int wPx;
+        private final int hPx;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        VoBadgeDrawable(Context ctx, String top, String bottom, int color) {
+            this.top = top;
+            this.bottom = bottom;
+            boolean isWifi = "WiFi".equals(bottom);
+            this.topSizePx = UiTheme.refPx(ctx, 18.5f);
+            this.botSizePx = UiTheme.refPx(ctx, isWifi ? 16.5f : 18.5f);
+            this.hPx = UiTheme.refPx(ctx, 31.0f);
+            paint.setColor(color);
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTypeface(UiTheme.font(700));
+            paint.setTextScaleX(isWifi ? 0.95f : 1.0f);
+            paint.setTextSize(topSizePx);
+            float tw = paint.measureText(top);
+            paint.setTextSize(botSizePx);
+            float bw = paint.measureText(bottom);
+            this.wPx = Math.max(UiTheme.refPx(ctx, isWifi ? 36.0f : 27.0f), (int) Math.ceil(Math.max(tw, bw)) + 2);
+        }
+
+        @Override public int getIntrinsicWidth() { return wPx; }
+        @Override public int getIntrinsicHeight() { return hPx; }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            float cx = b.centerX();
+            paint.setTextSize(topSizePx);
+            canvas.drawText(top, cx, b.top + UiTheme.refPx(null, 14.0f), paint);
+            paint.setTextSize(botSizePx);
+            canvas.drawText(bottom, cx, b.bottom - UiTheme.refPx(null, 0.5f), paint);
+        }
+
+        @Override public void setAlpha(int a) { paint.setAlpha(a); }
+        @Override public void setColorFilter(ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    static final class HdPillDrawable extends Drawable {
+        private final int wPx;
+        private final int hPx;
+        private final float radiusPx;
+        private final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        HdPillDrawable(Context ctx, int fillColor, int textColor) {
+            this.wPx = UiTheme.refPx(ctx, 37.0f);
+            this.hPx = UiTheme.refPx(ctx, 27.0f);
+            this.radiusPx = UiTheme.refPx(ctx, 4.5f);
+            bg.setColor(fillColor);
+            text.setColor(textColor);
+            text.setTextAlign(Paint.Align.CENTER);
+            text.setTypeface(UiTheme.font(700));
+            text.setTextSize(UiTheme.refPx(ctx, 19.5f));
+        }
+
+        @Override public int getIntrinsicWidth() { return wPx; }
+        @Override public int getIntrinsicHeight() { return hPx; }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            canvas.drawRoundRect(b.left, b.top, b.right, b.bottom, radiusPx, radiusPx, bg);
+            float base = b.centerY() - (text.descent() + text.ascent()) * 0.5f;
+            canvas.drawText("HD", b.centerX(), base, text);
+        }
+
+        @Override public void setAlpha(int a) { bg.setAlpha(a); text.setAlpha(a); }
+        @Override public void setColorFilter(ColorFilter cf) { bg.setColorFilter(cf); text.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    static final class InfoCircleDrawable extends Drawable {
+        private final int sizePx;
+        private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        InfoCircleDrawable(Context ctx, int color) {
+            this.sizePx = UiTheme.refPx(ctx, 46.0f);
+            stroke.setColor(color);
+            stroke.setStyle(Paint.Style.STROKE);
+            stroke.setStrokeCap(Paint.Cap.ROUND);
+            fill.setColor(color);
+            fill.setStyle(Paint.Style.FILL);
+        }
+
+        @Override public int getIntrinsicWidth() { return sizePx; }
+        @Override public int getIntrinsicHeight() { return sizePx; }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            if (b.isEmpty()) return;
+            float sz = Math.min(b.width(), b.height());
+            float cx = b.centerX();
+            float cy = b.centerY();
+            float u = sz / 46.0f;
+            // OnePlus Phone reference: 46 refPx diameter, ~2.7 refPx hairline stroke
+            stroke.setStrokeWidth(2.65f * u);
+            canvas.drawCircle(cx, cy, 21.3f * u, stroke);
+            canvas.drawCircle(cx, cy - 10.2f * u, 1.65f * u, fill);
+            canvas.drawLine(cx, cy - 3.6f * u, cx, cy + 9.8f * u, stroke);
+        }
+
+        @Override public void setAlpha(int a) { stroke.setAlpha(a); fill.setAlpha(a); }
+        @Override public void setColorFilter(ColorFilter cf) { stroke.setColorFilter(cf); fill.setColorFilter(cf); }
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 

@@ -270,15 +270,15 @@
     .line 288
     iget v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
-    const v11, 0x16ffffff
+    const v11, 0x1effffff
 
-    const/4 v14, 0x0
+    const v12, 0x52ffffff
 
-    const v15, 0xffffff
+    const/4 v15, 0x0
 
     const/high16 v16, 0x3f000000    # 0.5f
 
-    const/4 v4, 0x3
+    const/4 v5, 0x3
 
     if-eqz v2, :cond_1
 
@@ -297,172 +297,170 @@
     move-result v3
 
     .line 291
-    iget v7, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
+    iget v8, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
-    invoke-static {v7}, Landroid/graphics/Color;->blue(I)I
+    invoke-static {v8}, Landroid/graphics/Color;->blue(I)I
 
-    move-result v7
+    move-result v8
 
     .line 292
-    iget-object v8, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
+    iget-object v9, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
 
-    new-instance v9, Landroid/graphics/LinearGradient;
+    new-instance v17, Landroid/graphics/LinearGradient;
 
-    add-int/lit8 v5, v2, 0x18
+    add-int/lit8 v4, v2, 0x18
 
     .line 295
-    const p2, 0x3f51eb85    # 0.82f
+    const/16 v7, 0xff
 
-    const/16 v12, 0xff
+    invoke-static {v7, v4}, Ljava/lang/Math;->min(II)I
 
-    invoke-static {v12, v5}, Ljava/lang/Math;->min(II)I
+    move-result v4
 
-    move-result v5
-
-    const v17, 0x3e3851ec    # 0.18f
+    const v18, 0x3f51eb85    # 0.82f
 
     add-int/lit8 v13, v3, 0x18
 
-    invoke-static {v12, v13}, Ljava/lang/Math;->min(II)I
+    invoke-static {v7, v13}, Ljava/lang/Math;->min(II)I
 
     move-result v13
 
-    add-int/lit8 v10, v7, 0x18
+    const v19, 0x3e3851ec    # 0.18f
 
-    invoke-static {v12, v10}, Ljava/lang/Math;->min(II)I
+    add-int/lit8 v14, v8, 0x18
 
-    move-result v10
+    invoke-static {v7, v14}, Ljava/lang/Math;->min(II)I
 
-    const/16 v12, 0xe8
+    move-result v7
 
-    invoke-static {v12, v5, v13, v10}, Landroid/graphics/Color;->argb(IIII)I
+    const/16 v14, 0xe8
 
-    move-result v5
+    invoke-static {v14, v4, v13, v7}, Landroid/graphics/Color;->argb(IIII)I
+
+    move-result v4
 
     .line 296
-    const/16 v10, 0xda
+    const/16 v7, 0xda
 
-    invoke-static {v10, v2, v3, v7}, Landroid/graphics/Color;->argb(IIII)I
+    invoke-static {v7, v2, v3, v8}, Landroid/graphics/Color;->argb(IIII)I
 
-    move-result v10
+    move-result v7
 
     add-int/lit8 v2, v2, -0x12
 
     .line 297
-    invoke-static {v14, v2}, Ljava/lang/Math;->max(II)I
+    invoke-static {v15, v2}, Ljava/lang/Math;->max(II)I
 
     move-result v2
 
     add-int/lit8 v3, v3, -0x12
 
-    invoke-static {v14, v3}, Ljava/lang/Math;->max(II)I
+    invoke-static {v15, v3}, Ljava/lang/Math;->max(II)I
 
     move-result v3
 
-    add-int/lit8 v7, v7, -0x12
+    add-int/lit8 v8, v8, -0x12
 
-    invoke-static {v14, v7}, Ljava/lang/Math;->max(II)I
+    invoke-static {v15, v8}, Ljava/lang/Math;->max(II)I
 
-    move-result v7
+    move-result v8
 
-    const/16 v12, 0xe4
+    const/16 v13, 0xe4
 
-    invoke-static {v12, v2, v3, v7}, Landroid/graphics/Color;->argb(IIII)I
+    invoke-static {v13, v2, v3, v8}, Landroid/graphics/Color;->argb(IIII)I
 
     move-result v2
 
-    filled-new-array {v5, v10, v2}, [I
+    filled-new-array {v4, v7, v2}, [I
 
     move-result-object v7
 
-    move-object v2, v8
-
-    new-array v8, v4, [F
+    new-array v8, v5, [F
 
     fill-array-data v8, :array_0
-
-    move-object v3, v2
 
     move-object v2, v9
 
     sget-object v9, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v5, v3
-
     const/4 v3, 0x0
-
-    move v10, v4
 
     const/4 v4, 0x0
 
-    move-object v12, v5
+    move v13, v5
 
     const/4 v5, 0x0
 
-    const/high16 v13, 0x3f800000    # 1.0f
+    move v15, v13
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    const v14, 0xffffff
+
+    move-object v13, v2
+
+    move-object/from16 v2, v17
 
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
     .line 292
-    invoke-virtual {v12, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v13, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 302
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
 
-    new-instance v19, Landroid/graphics/RadialGradient;
+    new-instance v20, Landroid/graphics/RadialGradient;
 
-    mul-float v20, v1, v16
+    mul-float v21, v1, v16
 
     const v3, 0x3d23d70a    # 0.04f
 
-    mul-float v21, v6, v3
+    mul-float v22, v6, v3
 
     const v3, 0x3f59999a    # 0.85f
 
     mul-float/2addr v3, v6
 
     .line 303
-    invoke-static {v13, v3}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v10, v3}, Ljava/lang/Math;->max(FF)F
 
-    move-result v22
+    move-result v23
 
     const v3, 0x48ffffff
 
-    filled-new-array {v3, v11, v15}, [I
+    const v4, 0x16ffffff
 
-    move-result-object v23
+    filled-new-array {v3, v4, v14}, [I
 
-    new-array v3, v10, [F
+    move-result-object v24
+
+    new-array v3, v15, [F
 
     fill-array-data v3, :array_1
 
-    sget-object v25, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    sget-object v26, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object/from16 v24, v3
+    move-object/from16 v25, v3
 
-    invoke-direct/range {v19 .. v25}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
+    invoke-direct/range {v20 .. v26}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
     .line 302
-    move-object/from16 v3, v19
+    move-object/from16 v3, v20
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 308
-    iget-object v11, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
+    iget-object v10, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     new-instance v2, Landroid/graphics/LinearGradient;
 
-    const v3, 0x1effffff
+    const v3, 0x28ffffff
 
-    const v4, 0x28ffffff
-
-    const v5, 0x52ffffff
-
-    filled-new-array {v5, v3, v4}, [I
+    filled-new-array {v12, v11, v3}, [I
 
     move-result-object v7
 
-    new-array v8, v10, [F
+    new-array v8, v15, [F
 
     fill-array-data v8, :array_2
 
@@ -472,102 +470,92 @@
 
     const/4 v4, 0x0
 
-    const/4 v5, 0x0
-
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v11, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v10, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 314
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
-    new-instance v18, Landroid/graphics/LinearGradient;
+    new-instance v3, Landroid/graphics/LinearGradient;
 
-    mul-float v19, v1, v17
+    mul-float v4, v1, v19
 
-    mul-float v21, v1, p2
+    mul-float v6, v1, v18
 
     const v1, 0x6affffff
 
-    filled-new-array {v15, v1, v15}, [I
+    filled-new-array {v14, v1, v14}, [I
 
-    move-result-object v23
+    move-result-object v8
 
-    new-array v1, v10, [F
+    new-array v9, v15, [F
 
-    fill-array-data v1, :array_3
+    fill-array-data v9, :array_3
 
-    sget-object v25, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    sget-object v10, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    const/16 v20, 0x0
+    const/4 v7, 0x0
 
-    const/16 v22, 0x0
+    invoke-direct/range {v3 .. v10}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    move-object/from16 v24, v1
-
-    invoke-direct/range {v18 .. v25}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    move-object/from16 v1, v18
-
-    invoke-virtual {v2, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 320
     return-void
 
     .line 322
     :cond_1
-    move v10, v4
+    move v13, v5
 
-    const p2, 0x3f51eb85    # 0.82f
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    const/high16 v13, 0x3f800000    # 1.0f
+    const v14, 0xffffff
 
-    const v17, 0x3e3851ec    # 0.18f
+    const v18, 0x3f51eb85    # 0.82f
+
+    const v19, 0x3e3851ec    # 0.18f
 
     .line 348
-    iget-object v12, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
+    iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
 
     .line 322
-    const v2, 0x14ffffff
-
-    const v19, 0x3f733333    # 0.95f
+    const v17, 0x3f733333    # 0.95f
 
     if-eqz v3, :cond_2
 
     .line 323
-    move v3, v2
+    move-object v3, v2
 
     new-instance v2, Landroid/graphics/LinearGradient;
 
-    const v4, 0x3c141418
+    const v4, 0x52121214
 
-    const v5, 0x4818181c
+    const v5, 0x6218181a
 
-    const v7, 0x541c1c20
+    const v7, 0x6c1a1a1c
 
     filled-new-array {v7, v4, v5}, [I
 
     move-result-object v7
 
-    new-array v8, v10, [F
+    new-array v8, v13, [F
 
     fill-array-data v8, :array_4
 
     sget-object v9, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move v4, v3
+    move-object v4, v3
 
     const/4 v3, 0x0
 
-    move v5, v4
+    move-object v5, v4
 
     const/4 v4, 0x0
 
-    move/from16 v18, v5
+    move-object v12, v5
 
     const/4 v5, 0x0
-
-    move/from16 v15, v18
 
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
@@ -580,20 +568,22 @@
 
     mul-float v21, v1, v16
 
-    mul-float v3, v6, v19
+    mul-float v3, v6, v17
 
     .line 330
-    invoke-static {v13, v3}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v10, v3}, Ljava/lang/Math;->max(FF)F
 
     move-result v23
 
-    const v3, 0x5ffffff
+    const v3, 0x10ffffff
 
-    filled-new-array {v15, v3, v14}, [I
+    const v4, 0x4ffffff
+
+    filled-new-array {v3, v4, v15}, [I
 
     move-result-object v24
 
-    new-array v3, v10, [F
+    new-array v3, v13, [F
 
     fill-array-data v3, :array_5
 
@@ -611,19 +601,19 @@
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 335
-    iget-object v12, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
+    iget-object v10, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     new-instance v2, Landroid/graphics/LinearGradient;
 
-    const v3, 0x20ffffff
+    const v3, 0x30ffffff
 
-    const v13, 0x38ffffff
+    const v4, 0xaffffff
 
-    filled-new-array {v13, v11, v3}, [I
+    filled-new-array {v3, v4, v11}, [I
 
     move-result-object v7
 
-    new-array v8, v10, [F
+    new-array v8, v13, [F
 
     fill-array-data v8, :array_6
 
@@ -631,46 +621,44 @@
 
     const/4 v3, 0x0
 
+    const/4 v4, 0x0
+
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v12, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v10, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 341
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
-    new-instance v18, Landroid/graphics/LinearGradient;
+    new-instance v3, Landroid/graphics/LinearGradient;
 
-    mul-float v19, v1, v17
+    mul-float v4, v1, v19
 
-    mul-float v21, v1, p2
+    mul-float v6, v1, v18
 
-    const v1, 0xffffff
+    const v1, 0x28ffffff
 
-    filled-new-array {v1, v13, v1}, [I
+    filled-new-array {v14, v1, v14}, [I
 
-    move-result-object v23
+    move-result-object v8
 
-    new-array v1, v10, [F
+    new-array v9, v13, [F
 
-    fill-array-data v1, :array_7
+    fill-array-data v9, :array_7
 
-    sget-object v25, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    sget-object v10, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    const/16 v20, 0x0
+    const/4 v7, 0x0
 
-    move-object/from16 v24, v1
+    invoke-direct/range {v3 .. v10}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    invoke-direct/range {v18 .. v25}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    move-object/from16 v1, v18
-
-    invoke-virtual {v2, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     goto/16 :goto_0
 
     .line 348
     :cond_2
-    move v15, v2
+    move-object v11, v2
 
     new-instance v2, Landroid/graphics/LinearGradient;
 
@@ -684,7 +672,7 @@
 
     move-result-object v7
 
-    new-array v8, v10, [F
+    new-array v8, v13, [F
 
     fill-array-data v8, :array_8
 
@@ -698,7 +686,7 @@
 
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v12, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v11, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 354
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
@@ -707,22 +695,20 @@
 
     mul-float v21, v1, v16
 
-    mul-float v3, v6, v19
+    mul-float v3, v6, v17
 
     .line 355
-    invoke-static {v13, v3}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v10, v3}, Ljava/lang/Math;->max(FF)F
 
     move-result v23
 
-    const v3, 0xffffff
+    const v3, 0x14ffffff
 
-    const v5, 0x52ffffff
-
-    filled-new-array {v5, v15, v3}, [I
+    filled-new-array {v12, v3, v14}, [I
 
     move-result-object v24
 
-    new-array v3, v10, [F
+    new-array v3, v13, [F
 
     fill-array-data v3, :array_9
 
@@ -740,7 +726,7 @@
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 360
-    iget-object v11, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
+    iget-object v10, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     new-instance v2, Landroid/graphics/LinearGradient;
 
@@ -754,7 +740,7 @@
 
     move-result-object v7
 
-    new-array v8, v10, [F
+    new-array v8, v13, [F
 
     fill-array-data v8, :array_a
 
@@ -768,46 +754,38 @@
 
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v11, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v10, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 366
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
-    new-instance v18, Landroid/graphics/LinearGradient;
+    new-instance v3, Landroid/graphics/LinearGradient;
 
-    mul-float v19, v1, v17
+    mul-float v4, v1, v19
 
-    mul-float v21, v1, p2
+    mul-float v6, v1, v18
 
     const v1, -0x3b000001    # -2047.9999f
 
-    const v3, 0xffffff
+    filled-new-array {v14, v1, v14}, [I
 
-    filled-new-array {v3, v1, v3}, [I
+    move-result-object v8
 
-    move-result-object v23
+    new-array v9, v13, [F
 
-    new-array v1, v10, [F
+    fill-array-data v9, :array_b
 
-    fill-array-data v1, :array_b
+    sget-object v10, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    sget-object v25, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    const/4 v7, 0x0
 
-    const/16 v20, 0x0
+    invoke-direct/range {v3 .. v10}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    move-object/from16 v24, v1
-
-    invoke-direct/range {v18 .. v25}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    move-object/from16 v1, v18
-
-    invoke-virtual {v2, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     .line 373
     :goto_0
     return-void
-
-    nop
 
     :array_0
     .array-data 4

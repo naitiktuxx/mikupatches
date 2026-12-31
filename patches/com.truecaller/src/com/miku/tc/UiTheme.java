@@ -27,6 +27,8 @@ final class UiTheme {
     // Call feature bitmask
     static final int FEATURE_HD = 1;
     static final int FEATURE_VOWIFI = 2;
+    static final int FEATURE_VOLTE = 4;
+    static final int FEATURE_VO5G = 8;
 
     // Resource IDs verified against Truecaller v26.31.5
     static final int ID_ROOT = 0x7f0a0cb9;               // 2131365049
@@ -81,6 +83,11 @@ final class UiTheme {
     static final float REF_W = 909.0f;
     static final float REF_AVATAR_LEFT = 40.0f;
     static final float REF_AVATAR_SIZE = 101.0f;
+    // Both OptimizedAvatarXView (125/140=0.892) and AvatarXView (162/182=0.890)
+    // draw their circle at ~0.89x of the view box, so a 113 refPx box at x=34
+    // renders an exact 101 refPx circle aligned at x=40 across Calls & Contacts.
+    static final float REF_AVATAR_BOX = 113.0f;
+    static final float REF_AVATAR_BOX_LEFT = 34.0f;
     static final float REF_TEXT_LEFT = 171.0f;
     static final float REF_DIVIDER_LEFT = 171.0f;
     static final float REF_DIVIDER_RIGHT = 869.0f;
@@ -92,8 +99,8 @@ final class UiTheme {
     static final float REF_HEADER_SEARCH_CX = 693.0f;
     static final float REF_HEADER_MORE_CX = 819.0f;
     static final float REF_DOCK_H = 141.0f;
-    static final float REF_DOCK_BOTTOM_MARGIN = 59.0f;
-    static final float REF_DOCK_PILL_L = 40.0f;
+    static final float REF_DOCK_BOTTOM_MARGIN = 60.0f;
+    static final float REF_DOCK_PILL_L = 100.0f;
     static final float REF_DOCK_PILL_R = 671.0f;
     static final float REF_DOCK_FAB_GAP = 57.0f;
     static final float REF_DOCK_FAB_R_MARGIN = 40.0f;

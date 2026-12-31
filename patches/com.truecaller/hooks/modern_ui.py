@@ -481,19 +481,33 @@ def _patch_native_call_row_view(content: str):
 
 def _patch_native_call_action_info_icon(content: str):
     # tf1/f.smali: when ActionType.PROFILE is rendered on a call row, swap chevron
-    # drawable (0x7f08054d) to native outlined (i) info icon (0x7f080a58).
-    marker = "# miku_info_icon"
+    # drawable (0x7f08054d) to hairline InfoCircleDrawable (skipping setImageResource + d0.F tint).
+    marker = "Lcom/miku/tc/ModernUiHelper;->styleCallInfoIcon("
     if marker in content:
         return None
-    updated, n = re.subn(
+    updated, n_swap = re.subn(
         r"(invoke-virtual \{v1\}, Lcom/truecaller/common/ui/listitem/BaseListItem\$Action;->getDrawableResId\(\)I\s*\n"
         r"(?:\s*\.line \d+\s*\n|\s*\n)*"
         r"\s*move-result v0)",
-        r"\1\n\n    const v1, 0x7f08054d\n    if-ne v0, v1, :miku_not_profile\n    const v0, 0x7f080a58\n    :miku_not_profile\n    " + marker,
+        r"\1\n\n    const v1, 0x7f08054d\n    if-ne v0, v1, :miku_not_profile\n    const v0, 0x7f080a58\n    :miku_not_profile",
         content,
         count=1,
     )
-    return updated if n else None
+    updated, n_draw = re.subn(
+        r"(invoke-virtual \{p1, v0\}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource\(I\)V)",
+        r"const v1, 0x7f080a58\n    if-ne v0, v1, :miku_normal_action\n    invoke-static {p1}, Lcom/miku/tc/ModernUiHelper;->styleCallInfoIcon(Landroid/widget/ImageView;)V\n    goto :miku_after_tint\n    :miku_normal_action\n    \1",
+        updated,
+        count=1,
+    )
+    updated, n_lbl = re.subn(
+        r"(invoke-static \{p1, p2\}, Lm40/d0;->F\(Landroid/widget/ImageView;I\)V\s*\n(?:\s*\.line \d+\s*\n|\s*\n)*\s*:[a-zA-Z0-9_]+)",
+        r"\1\n    :miku_after_tint",
+        updated,
+        count=1,
+    )
+    if not n_swap or not n_draw or not n_lbl:
+        return None
+    return updated
 
 
 def _patch_native_call_row_binder(content: str):

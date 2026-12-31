@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Handler;
 import android.os.Looper;
@@ -24,9 +25,13 @@ import android.widget.TextView;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
@@ -40,25 +45,28 @@ import java.util.regex.Pattern;
  */
 final class CallLogController {
     private static final int COLOR_NAME_NORMAL = 0xFFF1F1F1;
-    private static final int COLOR_NAME_MISSED = 0xFFFF4D4D;
+    private static final int COLOR_NAME_MISSED = 0xFFFF5B55;
     private static final int COLOR_SUBTITLE = 0xFF959595;
     private static final int COLOR_TIME = 0xFF929292;
     private static final int COLOR_SPAM = 0xFFEE7E22;
     private static final int COLOR_SPAM_ICON = 0xFFE88539;
-    private static final int COLOR_BADGE = 0xFF88888C;
-    private static final int COLOR_INFO_DARK = 0xFF919191;
+    private static final int COLOR_BADGE = 0xFF808080;
+    private static final int COLOR_INFO_DARK = 0xFF8B8B8B;
     private static final int COLOR_INFO_LIGHT = 0xFF6B6E75;
-    private static final int COLOR_RED_ICON = 0xFFFF4D4D;
-    private static final int COLOR_GREY_ICON = 0xFF86868A;
+    private static final int COLOR_RED_ICON = 0xFFFF5B55;
+    private static final int COLOR_GREY_ICON = 0xFF808080;
 
-    private static final int BULK_LIMIT = 600;
+    private static final int BULK_LIMIT = 2000;
     private static final long CACHE_TTL_MS = 30_000L;
 
     private static final Pattern PAT_SPLIT_DOT = Pattern.compile("\\s*[·•]\\s*");
+    private static final Pattern PAT_COUNT_ONLY = Pattern.compile("\\(\\d+\\)");
     private static final Pattern PAT_DATE_TOK = Pattern.compile(
         "\\b(am|pm|yesterday|today|mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\b"
     );
     private static final Pattern PAT_TIME_TOK = Pattern.compile("\\d{1,2}:\\d{2}.*");
+    private static final SimpleDateFormat FMT_TIME = new SimpleDateFormat("h:mm a", Locale.US);
+    private static final SimpleDateFormat FMT_DATE = new SimpleDateFormat("dd/MM/yy", Locale.US);
 
     // Adapter backing-list filtering (kf1.b0)
     private static WeakReference<Object> sModelRef;
@@ -73,11 +81,12 @@ final class CallLogController {
     // Reflection cache for tf1.o call row item data
     private static boolean sItemFieldsResolved;
     private static Field sFldTitle;
-    private static Field sFldNumber;
+    private static Field sFldSearchKey;
+    private static Field sFldNormNumber;
     private static Field sFldTs;
 
-    // Async bulk CallLog features cache (immutable snapshot swap)
-    private static volatile Map<String, Integer> sFeatureMap;
+    // Async bulk CallLog features + type cache (packed: (callType << 8) | featureBits)
+    private static volatile Map<String, Integer> sMetaMap;
     private static volatile boolean sLoading;
     private static volatile long sLastLoadMs;
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
@@ -147,38 +156,52 @@ final class CallLogController {
     }
 
     static int getFeatures(Context ctx, String number, long tsMs) {
-        return getFeaturesTagged(null, ctx, number, tsMs);
+        return getMetaTagged(null, ctx, number, tsMs) & 0xFF;
     }
 
-    private static int lookupFeatures(Map<String, Integer> map, String number, long tsMs) {
-        if (map == null || number == null || number.isEmpty() || tsMs <= 0L) return 0;
+    private static String normalizeNumberKey(String number) {
+        if (number == null || number.isEmpty()) return "";
+        int len = number.length();
+        StringBuilder sb = new StringBuilder(len);
+        for (int i = 0; i < len; i++) {
+            char c = number.charAt(i);
+            if (c >= '0' && c <= '9') sb.append(c);
+        }
+        int dLen = sb.length();
+        if (dLen == 0) return "";
+        return dLen > 10 ? sb.substring(dLen - 10) : sb.toString();
+    }
+
+    private static int lookupMeta(Map<String, Integer> map, String normNum, long tsMs) {
+        if (map == null || normNum.isEmpty() || tsMs <= 0L) return 0;
         long bucket = tsMs / 60_000L;
-        Integer v = map.get(number + "|" + bucket);
+        Integer v = map.get(normNum + "|" + bucket);
         if (v != null) return v;
-        v = map.get(number + "|" + (bucket - 1L));
+        v = map.get(normNum + "|" + (bucket - 1L));
         if (v != null) return v;
-        v = map.get(number + "|" + (bucket + 1L));
+        v = map.get(normNum + "|" + (bucket + 1L));
         return v != null ? v : 0;
     }
 
-    private static int getFeaturesTagged(CallRowRefs refs, Context ctx, String number, long tsMs) {
-        if (ctx == null || number == null || number.isEmpty() || tsMs <= 0L) {
+    private static int getMetaTagged(CallRowRefs refs, Context ctx, String number, long tsMs) {
+        String normNum = normalizeNumberKey(number);
+        if (ctx == null || normNum.isEmpty() || tsMs <= 0L) {
             if (refs != null && refs.overlay != null) {
                 refs.overlay.setTag(UiTheme.TAG_CALL_BIND_KEY, null);
             }
             return 0;
         }
-        String key = number + "|" + (tsMs / 60_000L);
+        String key = normNum + "|" + (tsMs / 60_000L);
         if (refs != null && refs.overlay != null) {
             refs.overlay.setTag(UiTheme.TAG_CALL_BIND_KEY, key);
         }
         ensureLoaded(ctx);
-        return lookupFeatures(sFeatureMap, number, tsMs);
+        return lookupMeta(sMetaMap, normNum, tsMs);
     }
 
     private static void ensureLoaded(Context ctx) {
         if (sLoading) return;
-        if (sFeatureMap != null && (SystemClock.uptimeMillis() - sLastLoadMs) < CACHE_TTL_MS) return;
+        if (sMetaMap != null && (SystemClock.uptimeMillis() - sLastLoadMs) < CACHE_TTL_MS) return;
         if (ctx.checkSelfPermission("android.permission.READ_CALL_LOG") != 0) return;
         sLoading = true;
         final Context appCtx = ctx.getApplicationContext();
@@ -191,27 +214,36 @@ final class CallLogController {
     }
 
     private static void runBulkQuery(Context ctx) {
-        HashMap<String, Integer> map = new HashMap<>(512);
+        HashMap<String, Integer> map = new HashMap<>(1024);
         Cursor c = null;
         try {
             c = ctx.getContentResolver().query(
                 CallLog.Calls.CONTENT_URI,
-                new String[]{"number", "date", "features"},
+                new String[]{"number", "date", "features", "type"},
                 null,
                 null,
                 "date DESC"
             );
             int count = 0;
             while (c != null && count < BULK_LIMIT && c.moveToNext()) {
-                String num = c.getString(0);
-                if (num != null && !num.isEmpty()) {
+                String normNum = normalizeNumberKey(c.getString(0));
+                if (!normNum.isEmpty()) {
                     long bucket = c.getLong(1) / 60_000L;
                     int raw = c.getInt(2);
-                    int bits = ((raw & 4) != 0 ? UiTheme.FEATURE_HD : 0)
-                             | ((raw & 8) != 0 ? UiTheme.FEATURE_VOWIFI : 0);
-                    String k = num + "|" + bucket;
+                    int cType = c.getInt(3);
+                    int bits = ((raw & 0x4) != 0 ? UiTheme.FEATURE_HD : 0)
+                             | ((raw & 0x8) != 0 ? UiTheme.FEATURE_VOWIFI : 0)
+                             | ((raw & 0x40) != 0 ? UiTheme.FEATURE_VOLTE : 0)
+                             | ((raw & 0x1000000) != 0 ? UiTheme.FEATURE_VO5G : 0);
+                    String k = normNum + "|" + bucket;
                     Integer prev = map.get(k);
-                    map.put(k, prev != null ? (prev | bits) : bits);
+                    if (prev == null) {
+                        map.put(k, ((cType & 0xFFFF) << 8) | bits);
+                    } else {
+                        // Keep most recent callType (rows sorted date DESC), OR feature bits
+                        int keepType = prev & ~0xFF;
+                        map.put(k, keepType | (prev & 0xFF) | bits);
+                    }
                 }
                 count++;
             }
@@ -221,7 +253,7 @@ final class CallLogController {
                 try { c.close(); } catch (Throwable ignored) {}
             }
         }
-        sFeatureMap = map;
+        sMetaMap = map;
         sLastLoadMs = SystemClock.uptimeMillis();
         sLoading = false;
         MAIN_HANDLER.post(new Runnable() {
@@ -233,9 +265,10 @@ final class CallLogController {
     }
 
     private static void applyToVisibleRows() {
-        Map<String, Integer> map = sFeatureMap;
+        Map<String, Integer> map = sMetaMap;
         ViewGroup rv = ModernUiHelper.getHistoryList();
         if (map == null || rv == null) return;
+        Context ctx = rv.getContext();
         int n = rv.getChildCount();
         for (int i = 0; i < n; i++) {
             View child = rv.getChildAt(i);
@@ -260,17 +293,126 @@ final class CallLogController {
                 }
             }
             if (val == null) continue;
-            int bits = val;
+            int packed = val;
+            int bits = packed & 0xFF;
+            int cType = (packed >>> 8) & 0xFFFF;
             boolean nativeWifi = Boolean.TRUE.equals(refs.overlay.getTag(UiTheme.TAG_CALL_WIFI_NATIVE));
-            int wifiVis = (nativeWifi || (bits & UiTheme.FEATURE_VOWIFI) != 0) ? View.VISIBLE : View.GONE;
-            int hdVis = (bits & UiTheme.FEATURE_HD) != 0 ? View.VISIBLE : View.GONE;
-            if (refs.voWifiBadge.getVisibility() != wifiVis) refs.voWifiBadge.setVisibility(wifiVis);
-            if (refs.hdBadge.getVisibility() != hdVis) refs.hdBadge.setVisibility(hdVis);
+            applyRowState(refs, ctx, cType, bits, nativeWifi, refs.fallbackMissed);
+        }
+    }
+
+    private static void applyRowState(CallRowRefs refs, Context ctx, int callType, int bits, boolean nativeWifi, boolean fallbackMissed) {
+        boolean isWifi = nativeWifi || (bits & UiTheme.FEATURE_VOWIFI) != 0 || callType == 100 || callType == 101;
+        boolean missed = (callType == 3 || callType == 5 || callType == 6) || (callType == 0 && fallbackMissed) || ((callType == 51 || callType == 52) && fallbackMissed);
+        boolean outgoing = (callType == 2 || callType == 100);
+
+        int arrowKind;
+        if (isWifi) {
+            arrowKind = missed
+                ? HeaderAndDockViews.CallArrowDrawable.MISSED_WIFI
+                : (outgoing ? HeaderAndDockViews.CallArrowDrawable.OUTGOING_WIFI : HeaderAndDockViews.CallArrowDrawable.INCOMING_WIFI);
+        } else {
+            arrowKind = missed
+                ? HeaderAndDockViews.CallArrowDrawable.MISSED
+                : (outgoing ? HeaderAndDockViews.CallArrowDrawable.OUTGOING : HeaderAndDockViews.CallArrowDrawable.INCOMING);
+        }
+        int iconColor = missed ? COLOR_RED_ICON : COLOR_GREY_ICON;
+        refs.nameTv.setTextColor(missed ? COLOR_NAME_MISSED : COLOR_NAME_NORMAL);
+
+        int arrowKey = (arrowKind << 24) ^ (iconColor & 0xFFFFFF);
+        if (refs.arrowKey != arrowKey) {
+            refs.arrowKey = arrowKey;
+            refs.dirIcon.setImageDrawable(new HeaderAndDockViews.CallArrowDrawable(arrowKind, iconColor));
+            ViewGroup.LayoutParams dlp = refs.dirIcon.getLayoutParams();
+            int targetW = UiTheme.refPx(ctx, isWifi ? 35.0f : 26.0f);
+            int targetH = UiTheme.refPx(ctx, isWifi ? 27.0f : 26.0f);
+            if (dlp != null && (dlp.width != targetW || dlp.height != targetH)) {
+                dlp.width = targetW;
+                dlp.height = targetH;
+                refs.dirIcon.setLayoutParams(dlp);
+            }
+        }
+        if (refs.dirIcon.getVisibility() != View.VISIBLE) refs.dirIcon.setVisibility(View.VISIBLE);
+
+        String voBottom = null;
+        if (isWifi) {
+            voBottom = "WiFi";
+        } else if ((bits & UiTheme.FEATURE_VO5G) != 0) {
+            voBottom = "5G";
+        } else if ((bits & UiTheme.FEATURE_VOLTE) != 0) {
+            voBottom = "LTE";
+        }
+        if (voBottom != null) {
+            if (!voBottom.equals(refs.voTag)) {
+                refs.voTag = voBottom;
+                refs.voBadge.setImageDrawable(new HeaderAndDockViews.VoBadgeDrawable(ctx, "Vo", voBottom, COLOR_BADGE));
+            }
+            if (refs.voBadge.getVisibility() != View.VISIBLE) refs.voBadge.setVisibility(View.VISIBLE);
+        } else if (refs.voBadge.getVisibility() != View.GONE) {
+            refs.voBadge.setVisibility(View.GONE);
+        }
+        int hdVis = (bits & UiTheme.FEATURE_HD) != 0 ? View.VISIBLE : View.GONE;
+        if (refs.hdBadge.getVisibility() != hdVis) refs.hdBadge.setVisibility(hdVis);
+    }
+
+    private static String formatCallDate(long tsMs) {
+        if (tsMs <= 0L) return "";
+        if (tsMs < 1_000_000_000_000L) tsMs *= 1000L;
+        Calendar now = Calendar.getInstance();
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(tsMs);
+        int ny = now.get(Calendar.YEAR), nd = now.get(Calendar.DAY_OF_YEAR);
+        int cy = cal.get(Calendar.YEAR), cd = cal.get(Calendar.DAY_OF_YEAR);
+        if (ny == cy && nd == cd) {
+            synchronized (FMT_TIME) {
+                return FMT_TIME.format(new Date(tsMs)).toLowerCase(Locale.US);
+            }
+        }
+        Calendar yest = Calendar.getInstance();
+        yest.add(Calendar.DAY_OF_YEAR, -1);
+        if (yest.get(Calendar.YEAR) == cy && yest.get(Calendar.DAY_OF_YEAR) == cd) {
+            return "Yesterday";
+        }
+        synchronized (FMT_DATE) {
+            return FMT_DATE.format(new Date(tsMs));
         }
     }
 
     static void markCallIconColor(ImageView iv, int color) {
         if (iv != null) iv.setTag(UiTheme.TAG_CALL_ICON_COLOR, color);
+    }
+
+    static void styleInfoButton(ImageView iv) {
+        if (iv == null) return;
+        Context ctx = iv.getContext();
+        boolean dark = UiTheme.isDark(ctx);
+        int infoTint = dark ? COLOR_INFO_DARK : COLOR_INFO_LIGHT;
+        if (iv.getVisibility() != View.VISIBLE) iv.setVisibility(View.VISIBLE);
+        if (!(iv.getDrawable() instanceof HeaderAndDockViews.InfoCircleDrawable)
+                || !Integer.valueOf(infoTint).equals(iv.getTag(UiTheme.TAG_ROW_STYLED))) {
+            iv.clearColorFilter();
+            iv.setImageTintList(null);
+            iv.setScaleType(ImageView.ScaleType.CENTER);
+            iv.setScaleX(1.0f);
+            iv.setScaleY(1.0f);
+            iv.setImageDrawable(new HeaderAndDockViews.InfoCircleDrawable(ctx, infoTint));
+            // Subtle, tight circular ripple centered on (i) so it never spills onto date/edge
+            int rSz = UiTheme.refPx(ctx, 64.0f);
+            GradientDrawable mask = new GradientDrawable();
+            mask.setShape(GradientDrawable.OVAL);
+            mask.setColor(0xFFFFFFFF);
+            LayerDrawable maskLayer = new LayerDrawable(new Drawable[]{mask});
+            maskLayer.setLayerGravity(0, Gravity.CENTER);
+            maskLayer.setLayerSize(0, rSz, rSz);
+            RippleDrawable rd = new RippleDrawable(
+                ColorStateList.valueOf(dark ? 0x1AFFFFFF : 0x12000000),
+                null,
+                maskLayer
+            );
+            rd.setRadius(rSz / 2);
+            iv.setBackground(rd);
+            iv.setTag(UiTheme.TAG_ROW_STYLED, infoTint);
+        }
     }
 
     private static void resolveItemFields(Object item) {
@@ -279,7 +421,8 @@ final class CallLogController {
         try {
             Class<?> cls = item.getClass();
             sFldTitle = cls.getField("d");
-            sFldNumber = cls.getField("e");
+            sFldSearchKey = cls.getField("e");
+            sFldNormNumber = cls.getField("f");
             sFldTs = cls.getField("k");
         } catch (Throwable ignored) {}
     }
@@ -290,8 +433,8 @@ final class CallLogController {
         Context ctx = row.getContext();
         try {
             int rowH = UiTheme.refPx(ctx, UiTheme.REF_CALL_ROW_H);
-            int avatarSize = UiTheme.refPx(ctx, UiTheme.REF_AVATAR_SIZE);
-            int avatarLeft = UiTheme.refPx(ctx, UiTheme.REF_AVATAR_LEFT);
+            int avatarSize = UiTheme.refPx(ctx, UiTheme.REF_AVATAR_BOX);
+            int avatarLeft = UiTheme.refPx(ctx, UiTheme.REF_AVATAR_BOX_LEFT);
             int textLeft = UiTheme.refPx(ctx, UiTheme.REF_TEXT_LEFT);
             int rightMargin = Math.max(0, UiTheme.sScreenWidthPx - UiTheme.refPx(ctx, UiTheme.REF_DIVIDER_RIGHT));
 
@@ -338,13 +481,7 @@ final class CallLogController {
 
             View infoBtn = row.findViewById(UiTheme.ID_CALL_ACTION_PRIMARY);
             if (infoBtn instanceof ImageView) {
-                ImageView iv = (ImageView) infoBtn;
-                if (iv.getVisibility() != View.VISIBLE) iv.setVisibility(View.VISIBLE);
-                int infoTint = UiTheme.isDark(ctx) ? COLOR_INFO_DARK : COLOR_INFO_LIGHT;
-                if (!Integer.valueOf(infoTint).equals(iv.getTag(UiTheme.TAG_ROW_STYLED))) {
-                    iv.setColorFilter(infoTint);
-                    iv.setTag(UiTheme.TAG_ROW_STYLED, infoTint);
-                }
+                styleInfoButton((ImageView) infoBtn);
             }
 
             TextView origTitle = asTv(row.findViewById(UiTheme.ID_CALL_TITLE));
@@ -357,7 +494,7 @@ final class CallLogController {
             if (origStatus != null && origStatus.getVisibility() != View.INVISIBLE) origStatus.setVisibility(View.INVISIBLE);
             if (origWifi != null && origWifi.getVisibility() != View.INVISIBLE) origWifi.setVisibility(View.INVISIBLE);
 
-            // Read name, number, timestamp from tf1.o (with View fallback)
+            // Read name, normalized number, timestamp from tf1.o (with View fallback)
             resolveItemFields(item);
             String name = "";
             String number = "";
@@ -368,8 +505,12 @@ final class CallLogController {
                         Object o = sFldTitle.get(item);
                         if (o instanceof String) name = ((String) o).trim();
                     }
-                    if (sFldNumber != null) {
-                        Object o = sFldNumber.get(item);
+                    if (sFldNormNumber != null) {
+                        Object o = sFldNormNumber.get(item);
+                        if (o instanceof String) number = ((String) o).trim();
+                    }
+                    if (number.isEmpty() && sFldSearchKey != null) {
+                        Object o = sFldSearchKey.get(item);
                         if (o instanceof String) number = ((String) o).trim();
                     }
                     if (sFldTs != null) tsMs = sFldTs.getLong(item);
@@ -381,72 +522,51 @@ final class CallLogController {
             String rawSub = (origSub != null && origSub.getText() != null) ? origSub.getText().toString().trim() : "";
             boolean nativeWifi = (origWifi != null && origWifi.getVisibility() == View.VISIBLE);
 
-            // Determine call direction tint & missed state (muted grey like OnePlus Phone, red on missed, warm orange on spam)
-            int iconColor = COLOR_GREY_ICON;
-            boolean missed = false;
+            // Fallback missed detection from Truecaller status icon color (for rows outside bulk window)
+            boolean fallbackMissed = false;
             if (origStatus != null) {
                 Object cTag = origStatus.getTag(UiTheme.TAG_CALL_ICON_COLOR);
                 if (cTag instanceof Integer) {
                     int tc = (Integer) cTag;
                     if (tc == 0x7f06008e || tc == 0 || tc == COLOR_RED_ICON || isRed(tc)) {
-                        iconColor = COLOR_RED_ICON;
-                        missed = true;
+                        fallbackMissed = true;
                     }
                 }
             }
+            refs.fallbackMissed = fallbackMissed;
 
-            // Parse subtitle into detail / spam / time using pre-compiled patterns
+            // Parse subtitle into detail / spam / fallback time using pre-compiled patterns
             String detail = number;
             String spam = "";
-            String time = "";
+            String time = formatCallDate(tsMs);
+            String parsedTime = "";
             if (!rawSub.isEmpty()) {
                 String[] parts = PAT_SPLIT_DOT.split(rawSub);
                 for (int i = 0; i < parts.length; i++) {
                     String p = parts[i].trim();
-                    if (p.isEmpty()) continue;
+                    if (p.isEmpty() || PAT_COUNT_ONLY.matcher(p).matches()) continue;
                     String low = p.toLowerCase();
                     if (low.contains("spam") || low.contains("scam") || low.contains("fraud") || low.contains("harass")) {
                         spam = p;
                     } else if (PAT_DATE_TOK.matcher(low).find() || PAT_TIME_TOK.matcher(low).matches()) {
-                        time = p;
+                        parsedTime = p;
                     } else if (spam.isEmpty() && detail.isEmpty()) {
                         detail = p;
                     }
                 }
-                if (time.isEmpty() && spam.isEmpty() && parts.length > 0) {
-                    time = parts[parts.length - 1].trim();
-                }
             }
+            if (time.isEmpty()) time = parsedTime;
 
-            if (!spam.isEmpty() && !missed) {
-                iconColor = COLOR_SPAM_ICON;
-            }
-
-            // Lock-free bulk feature lookup with recycle-safe tagging
-            int feat = getFeaturesTagged(refs, ctx, number, tsMs);
+            // Lock-free bulk CallLog type + feature lookup with recycle-safe tagging
+            int packed = getMetaTagged(refs, ctx, number, tsMs);
+            int feat = packed & 0xFF;
+            int callType = (packed >>> 8) & 0xFFFF;
             if (refs.overlay != null) {
                 refs.overlay.setTag(UiTheme.TAG_CALL_WIFI_NATIVE, nativeWifi);
             }
-            boolean showWifi = nativeWifi || (feat & UiTheme.FEATURE_VOWIFI) != 0;
-            boolean showHd = (feat & UiTheme.FEATURE_HD) != 0;
 
             refs.nameTv.setText(name);
-            refs.nameTv.setTextColor(missed ? COLOR_NAME_MISSED : COLOR_NAME_NORMAL);
-
-            if (origStatus != null && origStatus.getDrawable() != null) {
-                Drawable.ConstantState cs = origStatus.getDrawable().getConstantState();
-                Drawable d = (cs != null ? cs.newDrawable() : origStatus.getDrawable()).mutate();
-                d.setTint(iconColor);
-                refs.dirIcon.setImageDrawable(d);
-                if (refs.dirIcon.getVisibility() != View.VISIBLE) refs.dirIcon.setVisibility(View.VISIBLE);
-            } else if (refs.dirIcon.getVisibility() != View.GONE) {
-                refs.dirIcon.setVisibility(View.GONE);
-            }
-
-            int wifiVis = showWifi ? View.VISIBLE : View.GONE;
-            if (refs.voWifiBadge.getVisibility() != wifiVis) refs.voWifiBadge.setVisibility(wifiVis);
-            int hdVis = showHd ? View.VISIBLE : View.GONE;
-            if (refs.hdBadge.getVisibility() != hdVis) refs.hdBadge.setVisibility(hdVis);
+            applyRowState(refs, ctx, callType, feat, nativeWifi, fallbackMissed);
 
             if (detail.equals(name)) detail = "";
             if (!detail.isEmpty()) {
@@ -509,23 +629,27 @@ final class CallLogController {
         subRow.setGravity(Gravity.CENTER_VERTICAL);
 
         ImageView dirIcon = new ImageView(ctx);
-        int iconSz = UiTheme.refPx(ctx, 30.0f);
+        int iconSz = UiTheme.refPx(ctx, 26.0f);
         LinearLayout.LayoutParams dirLp = new LinearLayout.LayoutParams(iconSz, iconSz);
-        dirLp.rightMargin = UiTheme.dp(ctx, 5);
+        dirLp.rightMargin = UiTheme.refPx(ctx, 18.0f);
         subRow.addView(dirIcon, dirLp);
 
-        TextView wifi = makeBadge(ctx, "Vo\nWiFi", 16.0f, false);
-        LinearLayout.LayoutParams wifiLp = new LinearLayout.LayoutParams(
+        ImageView voBadge = new ImageView(ctx);
+        voBadge.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        LinearLayout.LayoutParams voLp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
         );
-        wifiLp.rightMargin = UiTheme.dp(ctx, 4);
-        subRow.addView(wifi, wifiLp);
+        voLp.rightMargin = UiTheme.refPx(ctx, 10.0f);
+        voBadge.setVisibility(View.GONE);
+        subRow.addView(voBadge, voLp);
 
-        TextView hd = makeBadge(ctx, "HD", 19.5f, true);
+        ImageView hd = new ImageView(ctx);
+        hd.setImageDrawable(new HeaderAndDockViews.HdPillDrawable(ctx, COLOR_BADGE, dark ? 0xFF000000 : 0xFFFFFFFF));
         LinearLayout.LayoutParams hdLp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
         );
-        hdLp.rightMargin = UiTheme.dp(ctx, 5);
+        hdLp.rightMargin = UiTheme.refPx(ctx, 10.0f);
+        hd.setVisibility(View.GONE);
         subRow.addView(hd, hdLp);
 
         TextView detailTv = new TextView(ctx);
@@ -538,7 +662,10 @@ final class CallLogController {
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ));
 
-        FrameLayout overlay = new FrameLayout(ctx);
+        // Horizontal LinearLayout guarantees long names ellipsize BEFORE the date (zero collision!)
+        LinearLayout overlay = new LinearLayout(ctx);
+        overlay.setOrientation(LinearLayout.HORIZONTAL);
+        overlay.setGravity(Gravity.CENTER_VERTICAL);
         overlay.setClipChildren(false);
         overlay.setClipToPadding(false);
 
@@ -558,10 +685,9 @@ final class CallLogController {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ));
 
-        int colRightPad = rightMargin + UiTheme.refPx(ctx, 224.0f);
-        col.setPadding(textLeft, 0, colRightPad, 0);
-        overlay.addView(col, new FrameLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
+        col.setPadding(textLeft, 0, UiTheme.dp(ctx, 10), 0);
+        overlay.addView(col, new LinearLayout.LayoutParams(
+            0, ViewGroup.LayoutParams.MATCH_PARENT, 1.0f
         ));
 
         TextView timeTv = new TextView(ctx);
@@ -569,11 +695,10 @@ final class CallLogController {
         timeTv.setTypeface(UiTheme.font(400));
         timeTv.setTextColor(COLOR_TIME);
         timeTv.setSingleLine(true);
-        FrameLayout.LayoutParams tLp = new FrameLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-            Gravity.END | Gravity.CENTER_VERTICAL
+        LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
         );
-        tLp.rightMargin = rightMargin + UiTheme.refPx(ctx, 128.0f);
+        tLp.rightMargin = rightMargin + UiTheme.refPx(ctx, 124.0f);
         overlay.addView(timeTv, tLp);
 
         row.addView(overlay, new ViewGroup.LayoutParams(
@@ -583,33 +708,12 @@ final class CallLogController {
         r.overlay = overlay;
         r.nameTv = nameTv;
         r.dirIcon = dirIcon;
-        r.voWifiBadge = wifi;
+        r.voBadge = voBadge;
         r.hdBadge = hd;
         r.detailTv = detailTv;
         r.spamTv = spamTv;
         r.timeTv = timeTv;
         return r;
-    }
-
-    private static TextView makeBadge(Context ctx, String text, float refSize, boolean boxed) {
-        TextView tv = new TextView(ctx);
-        tv.setText(text);
-        tv.setTextColor(COLOR_BADGE);
-        tv.setTypeface(UiTheme.font(600));
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UiTheme.refPx(ctx, refSize));
-        tv.setGravity(Gravity.CENTER);
-        tv.setLineSpacing(0.0f, 0.85f);
-        if (boxed) {
-            GradientDrawable gd = new GradientDrawable();
-            gd.setCornerRadius(UiTheme.dp(ctx, 2));
-            gd.setStroke(Math.max(1, Math.round(UiTheme.sDensity * 0.7f)), COLOR_BADGE);
-            gd.setColor(Color.TRANSPARENT);
-            tv.setBackground(gd);
-            int ph = UiTheme.dp(ctx, 3);
-            tv.setPadding(ph, 0, ph, 0);
-        }
-        tv.setVisibility(View.GONE);
-        return tv;
     }
 
     private static void setConstraintVertCenter(ViewGroup.LayoutParams lp) {
@@ -648,10 +752,13 @@ final class CallLogController {
         View overlay;
         TextView nameTv;
         ImageView dirIcon;
-        TextView voWifiBadge;
-        TextView hdBadge;
+        ImageView voBadge;
+        ImageView hdBadge;
         TextView detailTv;
         TextView spamTv;
         TextView timeTv;
+        String voTag;
+        int arrowKey;
+        boolean fallbackMissed;
     }
 }

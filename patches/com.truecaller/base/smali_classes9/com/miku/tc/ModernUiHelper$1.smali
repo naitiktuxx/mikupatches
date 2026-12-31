@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 190
+    .line 194
     iput-object p1, p0, Lcom/miku/tc/ModernUiHelper$1;->val$frag:Landroid/view/View;
 
     iput-object p2, p0, Lcom/miku/tc/ModernUiHelper$1;->val$host:Landroid/widget/FrameLayout;
@@ -47,12 +47,12 @@
 .method public run()V
     .locals 1
 
-    .line 193
+    .line 197
     const/4 v0, 0x1
 
     invoke-static {v0}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
 
-    .line 194
+    .line 198
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$1;->val$frag:Landroid/view/View;
 
     if-eqz v0, :cond_0
@@ -61,12 +61,12 @@
 
     invoke-virtual {v0}, Landroid/view/View;->postInvalidateOnAnimation()V
 
-    .line 195
+    .line 199
     :cond_0
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$1;->val$host:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->invalidate()V
 
-    .line 196
+    .line 200
     return-void
 .end method

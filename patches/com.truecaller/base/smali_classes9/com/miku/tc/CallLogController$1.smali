@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 185
+    .line 208
     iput-object p1, p0, Lcom/miku/tc/CallLogController$1;->val$appCtx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public run()V
     .locals 1
 
-    .line 188
+    .line 211
     iget-object v0, p0, Lcom/miku/tc/CallLogController$1;->val$appCtx:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/miku/tc/CallLogController;->-$$Nest$smrunBulkQuery(Landroid/content/Context;)V
 
-    .line 189
+    .line 212
     return-void
 .end method

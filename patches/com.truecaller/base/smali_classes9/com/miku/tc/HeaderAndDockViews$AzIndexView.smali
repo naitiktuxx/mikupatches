@@ -28,7 +28,7 @@
 .method static constructor <clinit>()V
     .locals 29
 
-    .line 596
+    .line 803
     const-string v27, "Y"
 
     const-string v28, "Z"
@@ -97,10 +97,10 @@
 .method constructor <init>(Landroid/content/Context;)V
     .locals 2
 
-    .line 604
+    .line 811
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 600
+    .line 807
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -109,26 +109,26 @@
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->paint:Landroid/graphics/Paint;
 
-    .line 601
+    .line 808
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->lastIdx:I
 
-    .line 605
+    .line 812
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->paint:Landroid/graphics/Paint;
 
     const v1, -0x70695e
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 606
+    .line 813
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 607
+    .line 814
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->paint:Landroid/graphics/Paint;
 
     const/16 v1, 0x1f4
@@ -139,7 +139,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 608
+    .line 815
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->paint:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41a80000    # 21.0f
@@ -152,24 +152,24 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 609
+    .line 816
     return-void
 .end method
 
 .method private jumpToLetter(Ljava/lang/String;)V
     .locals 6
 
-    .line 645
+    .line 852
     invoke-static {}, Lcom/miku/tc/ModernUiHelper;->getContactsList()Landroid/view/ViewGroup;
 
     move-result-object v0
 
-    .line 646
+    .line 853
     if-nez v0, :cond_0
 
     return-void
 
-    .line 648
+    .line 855
     :cond_0
     :try_start_0
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -192,12 +192,12 @@
 
     move-result-object v1
 
-    .line 649
+    .line 856
     if-nez v1, :cond_1
 
     return-void
 
-    .line 650
+    .line 857
     :cond_1
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -223,12 +223,12 @@
 
     move-result v1
 
-    .line 651
+    .line 858
     if-gtz v1, :cond_2
 
     return-void
 
-    .line 653
+    .line 860
     :cond_2
     const-string v2, "\u2605"
 
@@ -250,7 +250,7 @@
 
     goto :goto_0
 
-    .line 656
+    .line 863
     :cond_3
     invoke-virtual {p1, v3}, Ljava/lang/String;->charAt(I)C
 
@@ -262,7 +262,7 @@
 
     move-result p1
 
-    .line 657
+    .line 864
     sub-int/2addr v1, v4
 
     int-to-float p1, p1
@@ -285,12 +285,12 @@
 
     goto :goto_1
 
-    .line 654
+    .line 861
     :cond_4
     :goto_0
     move p1, v3
 
-    .line 659
+    .line 866
     :goto_1
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -318,21 +318,21 @@
 
     invoke-virtual {v1, v0, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 660
+    .line 867
     invoke-static {v3}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_2
 
-    .line 661
+    .line 868
     :catchall_0
     move-exception p1
 
     :goto_2
     nop
 
-    .line 662
+    .line 869
     return-void
 .end method
 
@@ -341,24 +341,24 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 8
 
-    .line 613
+    .line 820
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->getWidth()I
 
     move-result v0
 
-    .line 614
+    .line 821
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->getHeight()I
 
     move-result v1
 
-    .line 615
+    .line 822
     if-lez v0, :cond_2
 
     if-gtz v1, :cond_0
 
     goto :goto_1
 
-    .line 616
+    .line 823
     :cond_0
     int-to-float v1, v1
 
@@ -370,14 +370,14 @@
 
     div-float/2addr v1, v2
 
-    .line 617
+    .line 824
     int-to-float v0, v0
 
     const/high16 v2, 0x3f000000    # 0.5f
 
     mul-float/2addr v0, v2
 
-    .line 618
+    .line 825
     iget-object v3, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v3}, Landroid/graphics/Paint;->descent()F
@@ -394,7 +394,7 @@
 
     mul-float/2addr v3, v2
 
-    .line 619
+    .line 826
     const/4 v4, 0x0
 
     :goto_0
@@ -404,7 +404,7 @@
 
     if-ge v4, v5, :cond_1
 
-    .line 620
+    .line 827
     int-to-float v5, v4
 
     add-float/2addr v5, v2
@@ -413,7 +413,7 @@
 
     sub-float/2addr v5, v3
 
-    .line 621
+    .line 828
     sget-object v6, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->LETTERS:[Ljava/lang/String;
 
     aget-object v6, v6, v4
@@ -422,16 +422,16 @@
 
     invoke-virtual {p1, v6, v0, v5, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 619
+    .line 826
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
-    .line 623
+    .line 830
     :cond_1
     return-void
 
-    .line 615
+    .line 822
     :cond_2
     :goto_1
     return-void
@@ -440,12 +440,12 @@
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .locals 3
 
-    .line 627
+    .line 834
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 628
+    .line 835
     const/4 v1, 0x1
 
     if-eqz v0, :cond_3
@@ -456,7 +456,7 @@
 
     goto :goto_1
 
-    .line 637
+    .line 844
     :cond_0
     if-eq v0, v1, :cond_2
 
@@ -466,7 +466,7 @@
 
     goto :goto_0
 
-    .line 641
+    .line 848
     :cond_1
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -474,17 +474,17 @@
 
     return p1
 
-    .line 638
+    .line 845
     :cond_2
     :goto_0
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->lastIdx:I
 
-    .line 639
+    .line 846
     return v1
 
-    .line 629
+    .line 836
     :cond_3
     :goto_1
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->getHeight()I
@@ -495,7 +495,7 @@
 
     move-result v0
 
-    .line 630
+    .line 837
     sget-object v2, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->LETTERS:[Ljava/lang/String;
 
     array-length v2, v2
@@ -530,22 +530,22 @@
 
     move-result p1
 
-    .line 631
+    .line 838
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->lastIdx:I
 
     if-eq p1, v0, :cond_4
 
-    .line 632
+    .line 839
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->lastIdx:I
 
-    .line 633
+    .line 840
     sget-object v0, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->LETTERS:[Ljava/lang/String;
 
     aget-object p1, v0, p1
 
     invoke-direct {p0, p1}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->jumpToLetter(Ljava/lang/String;)V
 
-    .line 635
+    .line 842
     :cond_4
     return v1
 .end method

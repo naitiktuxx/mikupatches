@@ -26,35 +26,35 @@
 .method constructor <init>(III)V
     .locals 1
 
-    .line 392
+    .line 416
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 390
+    .line 414
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 393
+    .line 417
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->leftPx:I
 
-    .line 394
+    .line 418
     iput p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->rightMarginPx:I
 
-    .line 395
+    .line 419
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 396
+    .line 420
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->paint:Landroid/graphics/Paint;
 
     const/high16 p2, 0x3f800000    # 1.0f
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 397
+    .line 421
     return-void
 .end method
 
@@ -63,12 +63,12 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 9
 
-    .line 401
+    .line 425
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 402
+    .line 426
     iget v1, v0, Landroid/graphics/Rect;->bottom:I
 
     int-to-float v1, v1
@@ -77,7 +77,7 @@
 
     sub-float v5, v1, v2
 
-    .line 403
+    .line 427
     iget v1, v0, Landroid/graphics/Rect;->left:I
 
     iget v2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->leftPx:I
@@ -102,14 +102,14 @@
 
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 404
+    .line 428
     return-void
 .end method
 
 .method public getOpacity()I
     .locals 1
 
-    .line 408
+    .line 432
     const/4 v0, -0x3
 
     return v0
@@ -118,7 +118,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 406
+    .line 430
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -129,7 +129,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 407
+    .line 431
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

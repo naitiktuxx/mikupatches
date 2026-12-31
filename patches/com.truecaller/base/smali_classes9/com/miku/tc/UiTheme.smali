@@ -16,6 +16,10 @@
 
 .field static final FEATURE_HD:I = 0x1
 
+.field static final FEATURE_VO5G:I = 0x8
+
+.field static final FEATURE_VOLTE:I = 0x4
+
 .field static final FEATURE_VOWIFI:I = 0x2
 
 .field static final ID_ACTION_ADD_CONTACT:I = 0x7f0a0077
@@ -100,6 +104,10 @@
 
 .field static final NATIVE_AVATAR_TEXT:[Ljava/lang/Integer;
 
+.field static final REF_AVATAR_BOX:F = 113.0f
+
+.field static final REF_AVATAR_BOX_LEFT:F = 34.0f
+
 .field static final REF_AVATAR_LEFT:F = 40.0f
 
 .field static final REF_AVATAR_SIZE:F = 101.0f
@@ -114,7 +122,7 @@
 
 .field static final REF_DIVIDER_RIGHT_AZ:F = 819.0f
 
-.field static final REF_DOCK_BOTTOM_MARGIN:F = 59.0f
+.field static final REF_DOCK_BOTTOM_MARGIN:F = 60.0f
 
 .field static final REF_DOCK_FAB_GAP:F = 57.0f
 
@@ -122,7 +130,7 @@
 
 .field static final REF_DOCK_H:F = 141.0f
 
-.field static final REF_DOCK_PILL_L:F = 40.0f
+.field static final REF_DOCK_PILL_L:F = 100.0f
 
 .field static final REF_DOCK_PILL_R:F = 671.0f
 
@@ -207,10 +215,10 @@
 .method static constructor <clinit>()V
     .locals 8
 
-    .line 124
+    .line 131
     nop
 
-    .line 125
+    .line 132
     const v0, -0xfc560c
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -259,10 +267,10 @@
 
     sput-object v0, Lcom/miku/tc/UiTheme;->NATIVE_AVATAR_BG:[Ljava/lang/Integer;
 
-    .line 127
+    .line 134
     nop
 
-    .line 128
+    .line 135
     const/4 v0, -0x1
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -287,7 +295,7 @@
 
     sput-object v0, Lcom/miku/tc/UiTheme;->NATIVE_AVATAR_TEXT:[Ljava/lang/Integer;
 
-    .line 132
+    .line 139
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
     const v1, 0x3e4ccccd    # 0.2f
@@ -300,34 +308,34 @@
 
     sput-object v0, Lcom/miku/tc/UiTheme;->EASE_OUT:Landroid/view/animation/PathInterpolator;
 
-    .line 133
+    .line 140
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
     invoke-direct {v0, v2, v2, v1, v3}, Landroid/view/animation/PathInterpolator;-><init>(FFFF)V
 
     sput-object v0, Lcom/miku/tc/UiTheme;->TAB_IN_EASE:Landroid/view/animation/PathInterpolator;
 
-    .line 136
+    .line 143
     const/high16 v0, 0x40600000    # 3.5f
 
     sput v0, Lcom/miku/tc/UiTheme;->sDensity:F
 
-    .line 137
+    .line 144
     const/16 v0, 0x4f0
 
     sput v0, Lcom/miku/tc/UiTheme;->sScreenWidthPx:I
 
-    .line 138
+    .line 145
     const/16 v0, 0xadc
 
     sput v0, Lcom/miku/tc/UiTheme;->sScreenHeightPx:I
 
-    .line 139
+    .line 146
     const/16 v0, 0x8c
 
     sput v0, Lcom/miku/tc/UiTheme;->sStatusBarPx:I
 
-    .line 140
+    .line 147
     const/16 v0, 0x38
 
     sput v0, Lcom/miku/tc/UiTheme;->sNavBarPx:I
@@ -338,7 +346,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 148
+    .line 155
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -347,7 +355,7 @@
 .method static avatarColorForKey(Ljava/lang/String;)I
     .locals 2
 
-    .line 241
+    .line 248
     if-eqz p0, :cond_1
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
@@ -358,7 +366,7 @@
 
     goto :goto_0
 
-    .line 242
+    .line 249
     :cond_0
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
@@ -368,7 +376,7 @@
 
     and-int/2addr p0, v0
 
-    .line 243
+    .line 250
     sget-object v0, Lcom/miku/tc/UiTheme;->NATIVE_AVATAR_BG:[Ljava/lang/Integer;
 
     sget-object v1, Lcom/miku/tc/UiTheme;->NATIVE_AVATAR_BG:[Ljava/lang/Integer;
@@ -385,7 +393,7 @@
 
     return p0
 
-    .line 241
+    .line 248
     :cond_1
     :goto_0
     sget-object p0, Lcom/miku/tc/UiTheme;->NATIVE_AVATAR_BG:[Ljava/lang/Integer;
@@ -404,8 +412,8 @@
 .method static dockBottomMargin(Landroid/content/Context;)I
     .locals 3
 
-    .line 210
-    const/high16 v0, 0x426c0000    # 59.0f
+    .line 217
+    const/high16 v0, 0x42700000    # 60.0f
 
     invoke-static {p0, v0}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
@@ -431,7 +439,7 @@
 .method static dockHeight(Landroid/content/Context;)I
     .locals 1
 
-    .line 206
+    .line 213
     const/high16 v0, 0x430d0000    # 141.0f
 
     invoke-static {p0, v0}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -444,7 +452,7 @@
 .method static dockTotalReserve(Landroid/content/Context;)I
     .locals 2
 
-    .line 214
+    .line 221
     invoke-static {p0}, Lcom/miku/tc/UiTheme;->dockHeight(Landroid/content/Context;)I
 
     move-result v0
@@ -469,7 +477,7 @@
 .method static dp(Landroid/content/Context;I)I
     .locals 0
 
-    .line 172
+    .line 179
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -487,7 +495,7 @@
     :cond_0
     sget p0, Lcom/miku/tc/UiTheme;->sDensity:F
 
-    .line 173
+    .line 180
     :goto_0
     int-to-float p1, p1
 
@@ -509,7 +517,7 @@
 .method static enforceFullBleedParents(Landroid/view/View;)Z
     .locals 6
 
-    .line 265
+    .line 272
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     const/4 v1, 0x0
@@ -518,14 +526,14 @@
 
     return v1
 
-    .line 266
+    .line 273
     :cond_0
     nop
 
-    .line 267
+    .line 274
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 268
+    .line 275
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getFitsSystemWindows()Z
 
     move-result v0
@@ -534,19 +542,19 @@
 
     if-eqz v0, :cond_1
 
-    .line 269
+    .line 276
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->setFitsSystemWindows(Z)V
 
-    .line 270
+    .line 277
     move v0, v2
 
     goto :goto_0
 
-    .line 268
+    .line 275
     :cond_1
     move v0, v1
 
-    .line 272
+    .line 279
     :goto_0
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getPaddingTop()I
 
@@ -560,7 +568,7 @@
 
     if-eqz v3, :cond_3
 
-    .line 273
+    .line 280
     :cond_2
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getPaddingLeft()I
 
@@ -572,24 +580,24 @@
 
     invoke-virtual {p0, v0, v1, v3, v1}, Landroid/view/ViewGroup;->setPadding(IIII)V
 
-    .line 274
+    .line 281
     move v0, v2
 
-    .line 276
+    .line 283
     :cond_3
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
 
-    .line 277
+    .line 284
     instance-of v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;
 
     if-eqz v4, :cond_5
 
-    .line 278
+    .line 285
     check-cast v3, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 279
+    .line 286
     iget v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     if-nez v4, :cond_4
@@ -598,20 +606,20 @@
 
     if-eqz v4, :cond_5
 
-    .line 280
+    .line 287
     :cond_4
     iput v1, v3, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 281
+    .line 288
     iput v1, v3, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 282
+    .line 289
     invoke-virtual {p0, v3}, Landroid/view/ViewGroup;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 283
+    .line 290
     move v0, v2
 
-    .line 286
+    .line 293
     :cond_5
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getClipChildren()Z
 
@@ -621,7 +629,7 @@
 
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    .line 287
+    .line 294
     :cond_6
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getClipToPadding()Z
 
@@ -631,7 +639,7 @@
 
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 288
+    .line 295
     :cond_7
     const v3, 0x7f0a0cbc
 
@@ -639,30 +647,30 @@
 
     move-result-object v3
 
-    .line 289
+    .line 296
     instance-of v4, v3, Landroid/view/ViewGroup;
 
     if-eqz v4, :cond_d
 
-    .line 290
+    .line 297
     move-object v4, v3
 
     check-cast v4, Landroid/view/ViewGroup;
 
-    .line 291
+    .line 298
     invoke-virtual {v4}, Landroid/view/ViewGroup;->getFitsSystemWindows()Z
 
     move-result v5
 
     if-eqz v5, :cond_8
 
-    .line 292
+    .line 299
     invoke-virtual {v4, v1}, Landroid/view/ViewGroup;->setFitsSystemWindows(Z)V
 
-    .line 293
+    .line 300
     move v0, v2
 
-    .line 295
+    .line 302
     :cond_8
     invoke-virtual {v4}, Landroid/view/ViewGroup;->getPaddingTop()I
 
@@ -676,7 +684,7 @@
 
     if-eqz v5, :cond_a
 
-    .line 296
+    .line 303
     :cond_9
     invoke-virtual {v4}, Landroid/view/ViewGroup;->getPaddingLeft()I
 
@@ -688,10 +696,10 @@
 
     invoke-virtual {v4, v0, v1, v5, v1}, Landroid/view/ViewGroup;->setPadding(IIII)V
 
-    .line 297
+    .line 304
     move v0, v2
 
-    .line 299
+    .line 306
     :cond_a
     invoke-virtual {v4}, Landroid/view/ViewGroup;->getClipChildren()Z
 
@@ -701,7 +709,7 @@
 
     invoke-virtual {v4, v1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    .line 300
+    .line 307
     :cond_b
     invoke-virtual {v4}, Landroid/view/ViewGroup;->getClipToPadding()Z
 
@@ -711,7 +719,7 @@
 
     invoke-virtual {v4, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 301
+    .line 308
     :cond_c
     invoke-static {v3}, Lcom/miku/tc/UiTheme;->makeCoordinatorFullBleed(Landroid/view/View;)Z
 
@@ -719,7 +727,7 @@
 
     or-int/2addr v0, v3
 
-    .line 303
+    .line 310
     :cond_d
     const v3, 0x7f0a08a7
 
@@ -727,10 +735,10 @@
 
     move-result-object p0
 
-    .line 304
+    .line 311
     if-eqz p0, :cond_12
 
-    .line 305
+    .line 312
     invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
 
     move-result v3
@@ -750,7 +758,7 @@
 
     goto :goto_2
 
-    .line 306
+    .line 313
     :cond_f
     :goto_1
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
@@ -763,21 +771,21 @@
 
     invoke-virtual {p0, v0, v1, v3, v1}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 307
+    .line 314
     nop
 
-    .line 309
+    .line 316
     :goto_2
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_11
 
-    .line 310
+    .line 317
     move-object v0, p0
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 311
+    .line 318
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getClipChildren()Z
 
     move-result v3
@@ -786,7 +794,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    .line 312
+    .line 319
     :cond_10
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getClipToPadding()Z
 
@@ -796,7 +804,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 314
+    .line 321
     :cond_11
     invoke-static {p0}, Lcom/miku/tc/UiTheme;->removeAppBarScrollingBehavior(Landroid/view/View;)Z
 
@@ -804,7 +812,7 @@
 
     or-int v0, v2, p0
 
-    .line 316
+    .line 323
     :cond_12
     return v0
 .end method
@@ -812,14 +820,14 @@
 .method static font(I)Landroid/graphics/Typeface;
     .locals 2
 
-    .line 224
+    .line 231
     const/4 v0, 0x0
 
     const/16 v1, 0x2bc
 
     if-lt p0, v1, :cond_1
 
-    .line 225
+    .line 232
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont700:Landroid/graphics/Typeface;
 
     if-nez p0, :cond_0
@@ -832,19 +840,19 @@
 
     sput-object p0, Lcom/miku/tc/UiTheme;->sFont700:Landroid/graphics/Typeface;
 
-    .line 226
+    .line 233
     :cond_0
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont700:Landroid/graphics/Typeface;
 
     return-object p0
 
-    .line 228
+    .line 235
     :cond_1
     const/16 v1, 0x258
 
     if-lt p0, v1, :cond_3
 
-    .line 229
+    .line 236
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont600:Landroid/graphics/Typeface;
 
     if-nez p0, :cond_2
@@ -857,19 +865,19 @@
 
     sput-object p0, Lcom/miku/tc/UiTheme;->sFont600:Landroid/graphics/Typeface;
 
-    .line 230
+    .line 237
     :cond_2
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont600:Landroid/graphics/Typeface;
 
     return-object p0
 
-    .line 232
+    .line 239
     :cond_3
     const/16 v1, 0x1f4
 
     if-lt p0, v1, :cond_5
 
-    .line 233
+    .line 240
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont500:Landroid/graphics/Typeface;
 
     if-nez p0, :cond_4
@@ -882,13 +890,13 @@
 
     sput-object p0, Lcom/miku/tc/UiTheme;->sFont500:Landroid/graphics/Typeface;
 
-    .line 234
+    .line 241
     :cond_4
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont500:Landroid/graphics/Typeface;
 
     return-object p0
 
-    .line 236
+    .line 243
     :cond_5
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont400:Landroid/graphics/Typeface;
 
@@ -904,7 +912,7 @@
 
     sput-object p0, Lcom/miku/tc/UiTheme;->sFont400:Landroid/graphics/Typeface;
 
-    .line 237
+    .line 244
     :cond_6
     sget-object p0, Lcom/miku/tc/UiTheme;->sFont400:Landroid/graphics/Typeface;
 
@@ -914,7 +922,7 @@
 .method static headerBtnTop(Landroid/content/Context;)I
     .locals 2
 
-    .line 188
+    .line 195
     sget v0, Lcom/miku/tc/UiTheme;->sStatusBarPx:I
 
     const/high16 v1, 0x41b00000    # 22.0f
@@ -931,12 +939,12 @@
 .method static headerExpandedBottom(Landroid/content/Context;I)I
     .locals 2
 
-    .line 192
+    .line 199
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_0
 
-    .line 193
+    .line 200
     sget p1, Lcom/miku/tc/UiTheme;->sStatusBarPx:I
 
     const/high16 v0, 0x43390000    # 185.0f
@@ -949,7 +957,7 @@
 
     return p1
 
-    .line 195
+    .line 202
     :cond_0
     invoke-static {p0}, Lcom/miku/tc/UiTheme;->headerBtnTop(Landroid/content/Context;)I
 
@@ -987,7 +995,7 @@
 .method static hideView(Landroid/view/View;)V
     .locals 2
 
-    .line 259
+    .line 266
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
@@ -998,10 +1006,10 @@
 
     if-eq v0, v1, :cond_0
 
-    .line 260
+    .line 267
     invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 262
+    .line 269
     :cond_0
     return-void
 .end method
@@ -1009,18 +1017,18 @@
 .method static initMetrics(Landroid/app/Activity;)V
     .locals 3
 
-    .line 151
+    .line 158
     if-nez p0, :cond_0
 
     return-void
 
-    .line 152
+    .line 159
     :cond_0
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 153
+    .line 160
     invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
     move-result-object v1
@@ -1029,7 +1037,7 @@
 
     sput v1, Lcom/miku/tc/UiTheme;->sDensity:F
 
-    .line 154
+    .line 161
     invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
     move-result-object v1
@@ -1044,7 +1052,7 @@
 
     sput v1, Lcom/miku/tc/UiTheme;->sScreenWidthPx:I
 
-    .line 155
+    .line 162
     invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
     move-result-object v0
@@ -1059,7 +1067,7 @@
 
     sput v0, Lcom/miku/tc/UiTheme;->sScreenHeightPx:I
 
-    .line 156
+    .line 163
     const/16 v0, 0x28
 
     invoke-static {p0, v0}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
@@ -1074,7 +1082,7 @@
 
     sput v0, Lcom/miku/tc/UiTheme;->sStatusBarPx:I
 
-    .line 157
+    .line 164
     const/16 v0, 0x10
 
     invoke-static {p0, v0}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
@@ -1089,21 +1097,21 @@
 
     sput p0, Lcom/miku/tc/UiTheme;->sNavBarPx:I
 
-    .line 158
+    .line 165
     return-void
 .end method
 
 .method static isDark(Landroid/content/Context;)Z
     .locals 2
 
-    .line 218
+    .line 225
     const/4 v0, 0x1
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 219
+    .line 226
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1117,7 +1125,7 @@
 
     and-int/lit8 p0, p0, 0x30
 
-    .line 220
+    .line 227
     const/16 v1, 0x20
 
     if-ne p0, v1, :cond_1
@@ -1134,7 +1142,7 @@
 .method private static makeCoordinatorFullBleed(Landroid/view/View;)Z
     .locals 6
 
-    .line 320
+    .line 327
     const/4 v0, 0x0
 
     if-eqz p0, :cond_7
@@ -1147,21 +1155,21 @@
 
     goto/16 :goto_3
 
-    .line 321
+    .line 328
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
-    .line 322
+    .line 329
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
 
-    .line 323
+    .line 330
     nop
 
-    .line 324
+    .line 331
     const-string v3, "e6.a"
 
     invoke-virtual {v2}, Ljava/lang/Class;->getName()Ljava/lang/String;
@@ -1176,7 +1184,7 @@
 
     if-eqz v3, :cond_1
 
-    .line 325
+    .line 332
     const-string v3, "j"
 
     invoke-static {v1, v2, v3, v4}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1185,7 +1193,7 @@
 
     or-int/2addr v3, v0
 
-    .line 326
+    .line 333
     const-string v5, "k"
 
     invoke-static {v1, v2, v5, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1194,7 +1202,7 @@
 
     or-int/2addr v3, v5
 
-    .line 327
+    .line 334
     const-string v5, "h"
 
     invoke-static {v1, v2, v5, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1203,7 +1211,7 @@
 
     or-int/2addr v3, v5
 
-    .line 328
+    .line 335
     const-string v5, "l"
 
     invoke-static {v1, v2, v5, v4}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1212,7 +1220,7 @@
 
     or-int/2addr v3, v4
 
-    .line 329
+    .line 336
     const-string v4, "d"
 
     invoke-static {v1, v2, v4, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1221,7 +1229,7 @@
 
     or-int/2addr v3, v4
 
-    .line 330
+    .line 337
     const-string v4, "g"
 
     invoke-static {v1, v2, v4, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1230,7 +1238,7 @@
 
     or-int/2addr v3, v4
 
-    .line 331
+    .line 338
     const-string v4, "q"
 
     invoke-static {v1, v2, v4, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1239,7 +1247,7 @@
 
     or-int/2addr v3, v4
 
-    .line 332
+    .line 339
     const-string v4, "s"
 
     invoke-static {v1, v2, v4, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1250,7 +1258,7 @@
 
     goto :goto_0
 
-    .line 334
+    .line 341
     :cond_1
     const-string v3, "bottomToTop"
 
@@ -1260,7 +1268,7 @@
 
     or-int/2addr v3, v0
 
-    .line 335
+    .line 342
     const-string v5, "bottomToBottom"
 
     invoke-static {v1, v2, v5, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1269,7 +1277,7 @@
 
     or-int/2addr v3, v5
 
-    .line 336
+    .line 343
     const-string v5, "topToTop"
 
     invoke-static {v1, v2, v5, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1278,7 +1286,7 @@
 
     or-int/2addr v3, v5
 
-    .line 337
+    .line 344
     const-string v5, "baselineToBaseline"
 
     invoke-static {v1, v2, v5, v4}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1287,7 +1295,7 @@
 
     or-int/2addr v3, v4
 
-    .line 338
+    .line 345
     const-string v4, "startToStart"
 
     invoke-static {v1, v2, v4, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1296,7 +1304,7 @@
 
     or-int/2addr v3, v4
 
-    .line 339
+    .line 346
     const-string v4, "endToEnd"
 
     invoke-static {v1, v2, v4, v0}, Lcom/miku/tc/UiTheme;->setIntField(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;I)Z
@@ -1305,7 +1313,7 @@
 
     or-int/2addr v2, v3
 
-    .line 341
+    .line 348
     :goto_0
     instance-of v3, v1, Landroid/view/ViewGroup$MarginLayoutParams;
 
@@ -1313,12 +1321,12 @@
 
     if-eqz v3, :cond_3
 
-    .line 342
+    .line 349
     move-object v3, v1
 
     check-cast v3, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 343
+    .line 350
     iget v5, v3, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
     if-nez v5, :cond_2
@@ -1335,14 +1343,14 @@
 
     if-eqz v5, :cond_3
 
-    .line 344
+    .line 351
     :cond_2
     invoke-virtual {v3, v0, v0, v0, v0}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
-    .line 345
+    .line 352
     move v2, v4
 
-    .line 348
+    .line 355
     :cond_3
     iget v3, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
 
@@ -1359,28 +1367,28 @@
 
     goto :goto_2
 
-    .line 349
+    .line 356
     :cond_5
     :goto_1
     iput v0, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 350
+    .line 357
     iput v0, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 351
+    .line 358
     nop
 
-    .line 353
+    .line 360
     :goto_2
     if-eqz v4, :cond_6
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 354
+    .line 361
     :cond_6
     return v4
 
-    .line 320
+    .line 327
     :cond_7
     :goto_3
     return v0
@@ -1389,7 +1397,7 @@
 .method static refDp(Landroid/content/Context;F)F
     .locals 2
 
-    .line 177
+    .line 184
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -1407,7 +1415,7 @@
     :cond_0
     sget v0, Lcom/miku/tc/UiTheme;->sDensity:F
 
-    .line 178
+    .line 185
     :goto_0
     if-eqz p0, :cond_1
 
@@ -1426,7 +1434,7 @@
     :cond_1
     sget p0, Lcom/miku/tc/UiTheme;->sScreenWidthPx:I
 
-    .line 179
+    .line 186
     :goto_1
     int-to-float p0, p0
 
@@ -1450,7 +1458,7 @@
 .method static refPx(Landroid/content/Context;F)I
     .locals 1
 
-    .line 183
+    .line 190
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -1468,7 +1476,7 @@
     :cond_0
     sget p0, Lcom/miku/tc/UiTheme;->sScreenWidthPx:I
 
-    .line 184
+    .line 191
     :goto_0
     int-to-float p0, p0
 
@@ -1488,7 +1496,7 @@
 .method static removeAppBarScrollingBehavior(Landroid/view/View;)Z
     .locals 10
 
-    .line 358
+    .line 365
     const/4 v0, 0x0
 
     if-eqz p0, :cond_5
@@ -1501,18 +1509,18 @@
 
     goto :goto_1
 
-    .line 359
+    .line 366
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
-    .line 360
+    .line 367
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
 
-    .line 362
+    .line 369
     :try_start_0
     const-string v3, "f6.b"
 
@@ -1530,14 +1538,14 @@
 
     if-eqz v3, :cond_2
 
-    .line 363
+    .line 370
     const-string v3, "a"
 
     invoke-virtual {v2, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v2
 
-    .line 364
+    .line 371
     invoke-virtual {v2, v1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
@@ -1546,17 +1554,17 @@
 
     return v0
 
-    .line 365
+    .line 372
     :cond_1
     invoke-virtual {v2, v1, v4}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 366
+    .line 373
     invoke-virtual {p0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 367
+    .line 374
     return v5
 
-    .line 369
+    .line 376
     :cond_2
     invoke-virtual {v2}, Ljava/lang/Class;->getMethods()[Ljava/lang/reflect/Method;
 
@@ -1571,7 +1579,7 @@
 
     aget-object v7, v2, v6
 
-    .line 370
+    .line 377
     const-string v8, "setBehavior"
 
     invoke-virtual {v7}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
@@ -1592,38 +1600,38 @@
 
     if-ne v8, v5, :cond_3
 
-    .line 371
+    .line 378
     filled-new-array {v4}, [Ljava/lang/Object;
 
     move-result-object v2
 
     invoke-virtual {v7, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 372
+    .line 379
     invoke-virtual {p0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 373
+    .line 380
     return v5
 
-    .line 369
+    .line 376
     :cond_3
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_0
 
-    .line 376
+    .line 383
     :catchall_0
     move-exception p0
 
     :cond_4
     nop
 
-    .line 377
+    .line 384
     return v0
 
-    .line 358
+    .line 365
     :cond_5
     :goto_1
     return v0
@@ -1632,7 +1640,7 @@
 .method private static resolveBarHeight(Landroid/content/Context;Ljava/lang/String;I)I
     .locals 3
 
-    .line 162
+    .line 169
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1646,10 +1654,10 @@
 
     move-result p1
 
-    .line 163
+    .line 170
     if-lez p1, :cond_0
 
-    .line 164
+    .line 171
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -1660,19 +1668,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 165
+    .line 172
     if-lez p0, :cond_0
 
     return p0
 
-    .line 167
+    .line 174
     :catchall_0
     move-exception p0
 
     :cond_0
     nop
 
-    .line 168
+    .line 175
     return p2
 .end method
 
@@ -1689,7 +1697,7 @@
         }
     .end annotation
 
-    .line 382
+    .line 389
     const/4 v0, 0x0
 
     :try_start_0
@@ -1697,7 +1705,7 @@
 
     move-result-object p1
 
-    .line 383
+    .line 390
     invoke-virtual {p1, p0}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
 
     move-result p2
@@ -1706,34 +1714,34 @@
 
     return v0
 
-    .line 384
+    .line 391
     :cond_0
     invoke-virtual {p1, p0, p3}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 385
+    .line 392
     const/4 p0, 0x1
 
     return p0
 
-    .line 386
+    .line 393
     :catchall_0
     move-exception p0
 
-    .line 387
+    .line 394
     return v0
 .end method
 
 .method static topBlurHeight(Landroid/content/Context;I)I
     .locals 1
 
-    .line 199
+    .line 206
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_0
 
-    .line 200
+    .line 207
     sget p1, Lcom/miku/tc/UiTheme;->sStatusBarPx:I
 
     const/high16 v0, 0x41e00000    # 28.0f
@@ -1746,7 +1754,7 @@
 
     return p1
 
-    .line 202
+    .line 209
     :cond_0
     invoke-static {p0, p1}, Lcom/miku/tc/UiTheme;->headerExpandedBottom(Landroid/content/Context;I)I
 
@@ -1766,7 +1774,7 @@
 .method static transparentDrawable()Landroid/graphics/drawable/Drawable;
     .locals 2
 
-    .line 247
+    .line 254
     new-instance v0, Landroid/graphics/drawable/ColorDrawable;
 
     const/4 v1, 0x0
@@ -1779,7 +1787,7 @@
 .method static unwrapActivity(Landroid/content/Context;)Landroid/app/Activity;
     .locals 1
 
-    .line 251
+    .line 258
     nop
 
     :goto_0
@@ -1787,7 +1795,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 252
+    .line 259
     instance-of v0, p0, Landroid/app/Activity;
 
     if-eqz v0, :cond_0
@@ -1796,7 +1804,7 @@
 
     return-object p0
 
-    .line 253
+    .line 260
     :cond_0
     check-cast p0, Landroid/content/ContextWrapper;
 
@@ -1806,7 +1814,7 @@
 
     goto :goto_0
 
-    .line 255
+    .line 262
     :cond_1
     const/4 p0, 0x0
 

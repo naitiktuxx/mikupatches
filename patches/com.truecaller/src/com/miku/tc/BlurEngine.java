@@ -322,25 +322,25 @@ final class BlurEngine {
             if (dark) {
                 tintPaint.setShader(new LinearGradient(
                     0, 0, 0, fh,
-                    new int[]{0x541C1C20, 0x3C141418, 0x4818181C},
+                    new int[]{0x6C1A1A1C, 0x52121214, 0x6218181A},
                     new float[]{0.0f, 0.52f, 1.0f},
                     Shader.TileMode.CLAMP
                 ));
                 sheenPaint.setShader(new RadialGradient(
                     fw * 0.5f, 0.0f, Math.max(1.0f, fh * 0.95f),
-                    new int[]{0x14FFFFFF, 0x05FFFFFF, 0x00000000},
+                    new int[]{0x10FFFFFF, 0x04FFFFFF, 0x00000000},
                     new float[]{0.0f, 0.45f, 1.0f},
                     Shader.TileMode.CLAMP
                 ));
                 strokePaint.setShader(new LinearGradient(
                     0, 0, 0, fh,
-                    new int[]{0x38FFFFFF, 0x16FFFFFF, 0x20FFFFFF},
+                    new int[]{0x30FFFFFF, 0x0AFFFFFF, 0x1EFFFFFF},
                     new float[]{0.0f, 0.5f, 1.0f},
                     Shader.TileMode.CLAMP
                 ));
                 rimGlowPaint.setShader(new LinearGradient(
                     fw * 0.18f, 0, fw * 0.82f, 0,
-                    new int[]{0x00FFFFFF, 0x38FFFFFF, 0x00FFFFFF},
+                    new int[]{0x00FFFFFF, 0x28FFFFFF, 0x00FFFFFF},
                     new float[]{0.0f, 0.5f, 1.0f},
                     Shader.TileMode.CLAMP
                 ));

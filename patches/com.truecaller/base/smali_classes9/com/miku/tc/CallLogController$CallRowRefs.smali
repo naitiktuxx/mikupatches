@@ -15,11 +15,15 @@
 
 
 # instance fields
+.field arrowKey:I
+
 .field detailTv:Landroid/widget/TextView;
 
 .field dirIcon:Landroid/widget/ImageView;
 
-.field hdBadge:Landroid/widget/TextView;
+.field fallbackMissed:Z
+
+.field hdBadge:Landroid/widget/ImageView;
 
 .field nameTv:Landroid/widget/TextView;
 
@@ -29,14 +33,16 @@
 
 .field timeTv:Landroid/widget/TextView;
 
-.field voWifiBadge:Landroid/widget/TextView;
+.field voBadge:Landroid/widget/ImageView;
+
+.field voTag:Ljava/lang/String;
 
 
 # direct methods
 .method private constructor <init>()V
     .locals 0
 
-    .line 647
+    .line 751
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

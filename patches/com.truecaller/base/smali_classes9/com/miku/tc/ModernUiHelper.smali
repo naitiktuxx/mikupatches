@@ -297,18 +297,18 @@
 .method public static clearBadgePaint(Landroid/graphics/Paint;)Landroid/graphics/Paint;
     .locals 1
 
-    .line 93
+    .line 97
     if-eqz p0, :cond_0
 
-    .line 94
+    .line 98
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 95
+    .line 99
     invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 97
+    .line 101
     :cond_0
     return-object p0
 .end method
@@ -316,7 +316,7 @@
 .method static computeScrollKey(Landroid/view/ViewGroup;)F
     .locals 8
 
-    .line 241
+    .line 245
     const/4 v0, 0x0
 
     if-eqz p0, :cond_7
@@ -329,7 +329,7 @@
 
     goto :goto_2
 
-    .line 242
+    .line 246
     :cond_0
     const/4 v1, -0x1
 
@@ -341,43 +341,43 @@
 
     return v0
 
-    .line 243
+    .line 247
     :cond_1
     invoke-static {p0}, Lcom/miku/tc/ModernUiHelper;->ensureChildAdapterPosMethod(Landroid/view/ViewGroup;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    .line 244
+    .line 248
     if-eqz v0, :cond_6
 
-    .line 246
+    .line 250
     :try_start_0
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
-    .line 247
+    .line 251
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getPaddingTop()I
 
     move-result v2
 
-    .line 248
+    .line 252
     const/4 v3, 0x0
 
     :goto_0
     if-ge v3, v1, :cond_5
 
-    .line 249
+    .line 253
     invoke-virtual {p0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    .line 250
+    .line 254
     if-nez v4, :cond_2
 
     goto :goto_1
 
-    .line 251
+    .line 255
     :cond_2
     filled-new-array {v4}, [Ljava/lang/Object;
 
@@ -393,12 +393,12 @@
 
     move-result v5
 
-    .line 252
+    .line 256
     if-gez v5, :cond_3
 
     goto :goto_1
 
-    .line 253
+    .line 257
     :cond_3
     if-nez v5, :cond_4
 
@@ -416,13 +416,13 @@
 
     if-nez v6, :cond_4
 
-    .line 248
+    .line 252
     :goto_1
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 254
+    .line 258
     :cond_4
     int-to-float v0, v5
 
@@ -444,14 +444,14 @@
 
     return v0
 
-    .line 256
+    .line 260
     :catchall_0
     move-exception v0
 
     :cond_5
     nop
 
-    .line 258
+    .line 262
     :cond_6
     invoke-static {p0}, Lcom/miku/tc/ModernUiHelper;->computeVerticalScrollOffset(Landroid/view/ViewGroup;)F
 
@@ -459,7 +459,7 @@
 
     return p0
 
-    .line 241
+    .line 245
     :cond_7
     :goto_2
     return v0
@@ -468,7 +468,7 @@
 .method static computeVerticalScrollOffset(Landroid/view/ViewGroup;)F
     .locals 13
 
-    .line 212
+    .line 216
     const/4 v0, 0x0
 
     if-eqz p0, :cond_a
@@ -481,7 +481,7 @@
 
     goto/16 :goto_3
 
-    .line 213
+    .line 217
     :cond_0
     const/4 v1, -0x1
 
@@ -493,32 +493,32 @@
 
     return v0
 
-    .line 214
+    .line 218
     :cond_1
     invoke-static {p0}, Lcom/miku/tc/ModernUiHelper;->ensureChildAdapterPosMethod(Landroid/view/ViewGroup;)Ljava/lang/reflect/Method;
 
     move-result-object v2
 
-    .line 215
+    .line 219
     const v3, 0x461c3c00    # 9999.0f
 
     if-eqz v2, :cond_8
 
-    .line 217
+    .line 221
     :try_start_0
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v4
 
-    .line 218
+    .line 222
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getPaddingTop()I
 
     move-result v5
 
-    .line 219
+    .line 223
     nop
 
-    .line 220
+    .line 224
     const/4 v6, 0x0
 
     move v7, v6
@@ -526,17 +526,17 @@
     :goto_0
     if-ge v6, v4, :cond_7
 
-    .line 221
+    .line 225
     invoke-virtual {p0, v6}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v8
 
-    .line 222
+    .line 226
     if-nez v8, :cond_2
 
     goto :goto_1
 
-    .line 223
+    .line 227
     :cond_2
     filled-new-array {v8}, [Ljava/lang/Object;
 
@@ -552,12 +552,12 @@
 
     move-result v9
 
-    .line 224
+    .line 228
     if-gez v9, :cond_3
 
     goto :goto_1
 
-    .line 225
+    .line 229
     :cond_3
     const/4 v10, 0x1
 
@@ -577,19 +577,19 @@
 
     if-nez v11, :cond_4
 
-    .line 226
+    .line 230
     nop
 
-    .line 227
+    .line 231
     move v7, v10
 
-    .line 220
+    .line 224
     :goto_1
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_0
 
-    .line 229
+    .line 233
     :cond_4
     if-eqz v9, :cond_6
 
@@ -599,11 +599,11 @@
 
     goto :goto_2
 
-    .line 232
+    .line 236
     :cond_5
     return v3
 
-    .line 230
+    .line 234
     :cond_6
     :goto_2
     invoke-virtual {v8}, Landroid/view/View;->getTop()I
@@ -622,14 +622,14 @@
 
     return p0
 
-    .line 234
+    .line 238
     :catchall_0
     move-exception v2
 
     :cond_7
     nop
 
-    .line 236
+    .line 240
     :cond_8
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->canScrollVertically(I)Z
 
@@ -642,7 +642,7 @@
     :cond_9
     return v0
 
-    .line 212
+    .line 216
     :cond_a
     :goto_3
     return v0
@@ -651,12 +651,12 @@
 .method private static configureEdgeToEdge(Landroid/view/Window;)V
     .locals 3
 
-    .line 612
+    .line 616
     if-nez p0, :cond_0
 
     return-void
 
-    .line 614
+    .line 618
     :cond_0
     :try_start_0
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -667,34 +667,34 @@
 
     if-lt v0, v1, :cond_1
 
-    .line 615
+    .line 619
     invoke-virtual {p0, v2}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
 
-    .line 617
+    .line 621
     :cond_1
     invoke-virtual {p0, v2}, Landroid/view/Window;->setStatusBarColor(I)V
 
-    .line 618
+    .line 622
     invoke-virtual {p0, v2}, Landroid/view/Window;->setNavigationBarColor(I)V
 
-    .line 619
+    .line 623
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1d
 
     if-lt v0, v1, :cond_2
 
-    .line 620
+    .line 624
     invoke-virtual {p0, v2}, Landroid/view/Window;->setStatusBarContrastEnforced(Z)V
 
-    .line 621
+    .line 625
     invoke-virtual {p0, v2}, Landroid/view/Window;->setNavigationBarContrastEnforced(Z)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_0
 
-    .line 623
+    .line 627
     :catchall_0
     move-exception p0
 
@@ -702,21 +702,21 @@
     :goto_0
     nop
 
-    .line 624
+    .line 628
     return-void
 .end method
 
 .method private static containsSafeBannerText(Landroid/view/View;)Z
     .locals 5
 
-    .line 734
+    .line 738
     instance-of v0, p0, Landroid/widget/TextView;
 
     const/4 v1, 0x1
 
     if-eqz v0, :cond_0
 
-    .line 735
+    .line 739
     move-object v0, p0
 
     check-cast v0, Landroid/widget/TextView;
@@ -725,7 +725,7 @@
 
     move-result-object v0
 
-    .line 736
+    .line 740
     if-eqz v0, :cond_0
 
     invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
@@ -746,7 +746,7 @@
 
     return v1
 
-    .line 738
+    .line 742
     :cond_0
     instance-of v0, p0, Landroid/view/ViewGroup;
 
@@ -754,10 +754,10 @@
 
     if-eqz v0, :cond_2
 
-    .line 739
+    .line 743
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 740
+    .line 744
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
@@ -768,13 +768,13 @@
 
     move-result v0
 
-    .line 741
+    .line 745
     move v3, v2
 
     :goto_0
     if-ge v3, v0, :cond_2
 
-    .line 742
+    .line 746
     invoke-virtual {p0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
@@ -787,13 +787,13 @@
 
     return v1
 
-    .line 741
+    .line 745
     :cond_1
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 745
+    .line 749
     :cond_2
     return v2
 .end method
@@ -801,17 +801,17 @@
 .method private static ensureChildAdapterPosMethod(Landroid/view/ViewGroup;)Ljava/lang/reflect/Method;
     .locals 4
 
-    .line 202
+    .line 206
     sget-boolean v0, Lcom/miku/tc/ModernUiHelper;->sChildAdapterPosLookedUp:Z
 
     if-nez v0, :cond_0
 
-    .line 203
+    .line 207
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/miku/tc/ModernUiHelper;->sChildAdapterPosLookedUp:Z
 
-    .line 205
+    .line 209
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -837,14 +837,14 @@
 
     goto :goto_0
 
-    .line 206
+    .line 210
     :catchall_0
     move-exception p0
 
     :goto_0
     nop
 
-    .line 208
+    .line 212
     :cond_0
     sget-object p0, Lcom/miku/tc/ModernUiHelper;->sMethodChildAdapterPos:Ljava/lang/reflect/Method;
 
@@ -854,7 +854,7 @@
 .method private static ensureMessagesSearchTopMargin(Landroid/app/Activity;Landroid/view/View;)Z
     .locals 4
 
-    .line 652
+    .line 656
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2
@@ -863,7 +863,7 @@
 
     goto :goto_0
 
-    .line 653
+    .line 657
     :cond_0
     const v1, 0x7f0a1186
 
@@ -871,7 +871,7 @@
 
     move-result-object p1
 
-    .line 654
+    .line 658
     if-eqz p1, :cond_1
 
     invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -882,14 +882,14 @@
 
     if-eqz v1, :cond_1
 
-    .line 655
+    .line 659
     invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
     check-cast v1, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 656
+    .line 660
     sget v2, Lcom/miku/tc/UiTheme;->sStatusBarPx:I
 
     const/16 v3, 0x8
@@ -900,27 +900,27 @@
 
     add-int/2addr v2, p0
 
-    .line 657
+    .line 661
     iget p0, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     if-ge p0, v2, :cond_1
 
-    .line 658
+    .line 662
     iput v2, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 659
+    .line 663
     invoke-virtual {p1, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 660
+    .line 664
     const/4 p0, 0x1
 
     return p0
 
-    .line 663
+    .line 667
     :cond_1
     return v0
 
-    .line 652
+    .line 656
     :cond_2
     :goto_0
     return v0
@@ -929,29 +929,29 @@
 .method private static ensureZOrder(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
     .locals 0
 
-    .line 627
+    .line 631
     invoke-virtual {p0}, Landroid/view/View;->bringToFront()V
 
-    .line 628
+    .line 632
     invoke-virtual {p1}, Landroid/view/View;->bringToFront()V
 
-    .line 629
+    .line 633
     invoke-virtual {p2}, Landroid/view/View;->bringToFront()V
 
-    .line 630
+    .line 634
     invoke-virtual {p3}, Landroid/view/View;->bringToFront()V
 
-    .line 631
+    .line 635
     invoke-virtual {p4}, Landroid/view/View;->bringToFront()V
 
-    .line 632
+    .line 636
     return-void
 .end method
 
 .method static getActiveTab()I
     .locals 1
 
-    .line 147
+    .line 151
     sget v0, Lcom/miku/tc/ModernUiHelper;->sActiveTab:I
 
     return v0
@@ -960,7 +960,7 @@
 .method static getAppBar()Landroid/view/View;
     .locals 1
 
-    .line 171
+    .line 175
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sAppBarRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -985,7 +985,7 @@
 .method public static getAvatarColorForKey(Ljava/lang/String;)I
     .locals 0
 
-    .line 101
+    .line 105
     invoke-static {p0}, Lcom/miku/tc/UiTheme;->avatarColorForKey(Ljava/lang/String;)I
 
     move-result p0
@@ -996,7 +996,7 @@
 .method static getAzIndexView()Landroid/view/View;
     .locals 1
 
-    .line 167
+    .line 171
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sAzIndexViewRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -1021,7 +1021,7 @@
 .method public static getCallsBottomPaddingDp()F
     .locals 3
 
-    .line 131
+    .line 135
     sget v0, Lcom/miku/tc/UiTheme;->sDensity:F
 
     const/4 v1, 0x0
@@ -1037,7 +1037,7 @@
     :cond_0
     const/high16 v0, 0x40600000    # 3.5f
 
-    .line 132
+    .line 136
     :goto_0
     sget v1, Lcom/miku/tc/UiTheme;->sScreenWidthPx:I
 
@@ -1049,11 +1049,11 @@
 
     div-float/2addr v1, v2
 
-    const/high16 v2, 0x426c0000    # 59.0f
+    const/high16 v2, 0x42700000    # 60.0f
 
     mul-float/2addr v1, v2
 
-    .line 134
+    .line 138
     sget v2, Lcom/miku/tc/UiTheme;->sNavBarPx:I
 
     if-lez v2, :cond_1
@@ -1074,7 +1074,7 @@
 
     add-float/2addr v2, v0
 
-    .line 132
+    .line 136
     invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
@@ -1093,7 +1093,7 @@
 .method public static getCallsTopPaddingDp()F
     .locals 3
 
-    .line 125
+    .line 129
     sget v0, Lcom/miku/tc/UiTheme;->sDensity:F
 
     const/4 v1, 0x0
@@ -1109,7 +1109,7 @@
     :cond_0
     const/high16 v0, 0x40600000    # 3.5f
 
-    .line 126
+    .line 130
     :goto_0
     sget v1, Lcom/miku/tc/UiTheme;->sStatusBarPx:I
 
@@ -1149,7 +1149,7 @@
 .method static getContactsList()Landroid/view/ViewGroup;
     .locals 1
 
-    .line 155
+    .line 159
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sContactsListRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -1174,7 +1174,7 @@
 .method static getDockCapsule()Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;
     .locals 1
 
-    .line 159
+    .line 163
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sDockCapsuleRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -1199,7 +1199,7 @@
 .method static getHeaderView()Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
     .locals 1
 
-    .line 163
+    .line 167
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sHeaderViewRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -1224,7 +1224,7 @@
 .method static getHistoryList()Landroid/view/ViewGroup;
     .locals 1
 
-    .line 151
+    .line 155
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sHistoryListRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -1249,7 +1249,7 @@
 .method static getLastBlurScrollKey()F
     .locals 1
 
-    .line 179
+    .line 183
     sget v0, Lcom/miku/tc/ModernUiHelper;->sLastBlurScrollKey:F
 
     return v0
@@ -1258,7 +1258,7 @@
 .method public static getNativeAvatarBgColors()[Ljava/lang/Integer;
     .locals 1
 
-    .line 105
+    .line 109
     sget-object v0, Lcom/miku/tc/UiTheme;->NATIVE_AVATAR_BG:[Ljava/lang/Integer;
 
     return-object v0
@@ -1267,7 +1267,7 @@
 .method public static getNativeAvatarTextColors()[Ljava/lang/Integer;
     .locals 1
 
-    .line 109
+    .line 113
     sget-object v0, Lcom/miku/tc/UiTheme;->NATIVE_AVATAR_TEXT:[Ljava/lang/Integer;
 
     return-object v0
@@ -1276,7 +1276,7 @@
 .method static getOverlayHost()Landroid/widget/FrameLayout;
     .locals 1
 
-    .line 175
+    .line 179
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sOverlayHostRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -1312,7 +1312,7 @@
 .method public static getTransparentDrawable()Landroid/graphics/drawable/Drawable;
     .locals 1
 
-    .line 113
+    .line 117
     invoke-static {}, Lcom/miku/tc/UiTheme;->transparentDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
@@ -1323,10 +1323,10 @@
 .method private static hideContactsSafeBanner(Landroid/view/ViewGroup;)V
     .locals 8
 
-    .line 710
+    .line 714
     nop
 
-    .line 711
+    .line 715
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
@@ -1337,7 +1337,7 @@
 
     move-result v0
 
-    .line 712
+    .line 716
     const/4 v1, 0x0
 
     move v2, v1
@@ -1349,12 +1349,12 @@
 
     if-ge v2, v0, :cond_3
 
-    .line 713
+    .line 717
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v5
 
-    .line 714
+    .line 718
     if-eqz v5, :cond_2
 
     invoke-virtual {v5}, Landroid/view/View;->getVisibility()I
@@ -1367,7 +1367,7 @@
 
     goto :goto_1
 
-    .line 715
+    .line 719
     :cond_0
     invoke-static {v5}, Lcom/miku/tc/ModernUiHelper;->containsSafeBannerText(Landroid/view/View;)Z
 
@@ -1375,39 +1375,39 @@
 
     if-eqz v6, :cond_2
 
-    .line 716
+    .line 720
     invoke-virtual {v5, v7}, Landroid/view/View;->setVisibility(I)V
 
-    .line 717
+    .line 721
     invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
 
-    .line 718
+    .line 722
     if-eqz v3, :cond_1
 
     iget v6, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     if-eqz v6, :cond_1
 
-    .line 719
+    .line 723
     iput v1, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 720
+    .line 724
     invoke-virtual {v5, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 722
+    .line 726
     :cond_1
     move v3, v4
 
-    .line 712
+    .line 716
     :cond_2
     :goto_1
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 725
+    .line 729
     :cond_3
     if-eqz v3, :cond_4
 
@@ -1415,10 +1415,10 @@
 
     if-nez v0, :cond_4
 
-    .line 726
+    .line 730
     sput-boolean v4, Lcom/miku/tc/ModernUiHelper;->sSafeBannerResetDone:Z
 
-    .line 728
+    .line 732
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1450,14 +1450,14 @@
 
     goto :goto_2
 
-    .line 729
+    .line 733
     :catchall_0
     move-exception p0
 
     :goto_2
     nop
 
-    .line 731
+    .line 735
     :cond_4
     return-void
 .end method
@@ -1477,7 +1477,7 @@
         }
     .end annotation
 
-    .line 790
+    .line 808
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1493,14 +1493,14 @@
 
     goto :goto_0
 
-    .line 791
+    .line 809
     :catchall_0
     move-exception p0
 
     :goto_0
     nop
 
-    .line 792
+    .line 810
     return-void
 .end method
 
@@ -1538,14 +1538,14 @@
 .method private static prepareCallsList(Landroid/app/Activity;Landroid/view/View;)Z
     .locals 3
 
-    .line 667
+    .line 671
     const v0, 0x7f0a0a6e
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object p1
 
-    .line 668
+    .line 672
     instance-of v0, p1, Landroid/view/ViewGroup;
 
     const/4 v1, 0x0
@@ -1554,31 +1554,31 @@
 
     return v1
 
-    .line 669
+    .line 673
     :cond_0
     check-cast p1, Landroid/view/ViewGroup;
 
-    .line 670
+    .line 674
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lcom/miku/tc/ModernUiHelper;->sHistoryListRef:Ljava/lang/ref/WeakReference;
 
-    .line 671
+    .line 675
     nop
 
-    .line 672
+    .line 676
     invoke-static {p0, v1}, Lcom/miku/tc/UiTheme;->headerExpandedBottom(Landroid/content/Context;I)I
 
     move-result v0
 
-    .line 673
+    .line 677
     invoke-static {p0}, Lcom/miku/tc/UiTheme;->dockTotalReserve(Landroid/content/Context;)I
 
     move-result p0
 
-    .line 674
+    .line 678
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getPaddingTop()I
 
     move-result v2
@@ -1598,18 +1598,18 @@
 
     goto :goto_1
 
-    .line 675
+    .line 679
     :cond_2
     :goto_0
     invoke-virtual {p1, v1, v0, v1, p0}, Landroid/view/ViewGroup;->setPadding(IIII)V
 
-    .line 676
+    .line 680
     invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 677
+    .line 681
     const/4 p0, 0x1
 
-    .line 679
+    .line 683
     :goto_1
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getClipChildren()Z
 
@@ -1619,7 +1619,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    .line 680
+    .line 684
     :cond_3
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;
 
@@ -1629,14 +1629,14 @@
 
     if-eqz v0, :cond_5
 
-    .line 681
+    .line 685
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;
 
     move-result-object p1
 
     check-cast p1, Landroid/view/ViewGroup;
 
-    .line 682
+    .line 686
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getClipChildren()Z
 
     move-result v0
@@ -1645,7 +1645,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    .line 683
+    .line 687
     :cond_4
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getClipToPadding()Z
 
@@ -1655,7 +1655,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 685
+    .line 689
     :cond_5
     return p0
 .end method
@@ -1663,14 +1663,14 @@
 .method private static prepareContactsList(Landroid/app/Activity;Landroid/view/View;)Z
     .locals 9
 
-    .line 795
+    .line 813
     const v0, 0x7f0a054b
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 796
+    .line 814
     instance-of v1, v0, Landroid/view/ViewGroup;
 
     const/4 v2, 0x0
@@ -1679,34 +1679,34 @@
 
     return v2
 
-    .line 797
+    .line 815
     :cond_0
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 798
+    .line 816
     new-instance v1, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v1, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v1, Lcom/miku/tc/ModernUiHelper;->sContactsListRef:Ljava/lang/ref/WeakReference;
 
-    .line 799
+    .line 817
     sget-boolean v1, Lcom/miku/tc/GestureController;->sOverscrollActive:Z
 
     if-eqz v1, :cond_1
 
     return v2
 
-    .line 803
+    .line 821
     :cond_1
     nop
 
-    .line 804
+    .line 822
     move-object v1, v0
 
     move v3, v2
 
-    .line 805
+    .line 823
     :goto_0
     const/4 v4, 0x1
 
@@ -1714,17 +1714,17 @@
 
     if-eq v1, p1, :cond_6
 
-    .line 806
+    .line 824
     instance-of v5, v1, Landroid/view/ViewGroup;
 
     if-eqz v5, :cond_4
 
-    .line 807
+    .line 825
     move-object v5, v1
 
     check-cast v5, Landroid/view/ViewGroup;
 
-    .line 808
+    .line 826
     invoke-virtual {v5}, Landroid/view/ViewGroup;->getClipChildren()Z
 
     move-result v6
@@ -1733,7 +1733,7 @@
 
     invoke-virtual {v5, v2}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    .line 809
+    .line 827
     :cond_2
     invoke-virtual {v5}, Landroid/view/ViewGroup;->getClipToPadding()Z
 
@@ -1743,7 +1743,7 @@
 
     invoke-virtual {v5, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 811
+    .line 829
     :cond_3
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -1751,7 +1751,7 @@
 
     if-ne v6, p1, :cond_4
 
-    .line 812
+    .line 830
     const v6, 0x7f0a01dd
 
     invoke-virtual {v5, v6}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
@@ -1760,7 +1760,7 @@
 
     invoke-static {v6}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 813
+    .line 831
     const v6, 0x7f0a14bf
 
     invoke-virtual {v5, v6}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
@@ -1769,7 +1769,7 @@
 
     invoke-static {v6}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 814
+    .line 832
     const v6, 0x7f0a14c3
 
     invoke-virtual {v5, v6}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
@@ -1778,7 +1778,7 @@
 
     invoke-static {v6}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 815
+    .line 833
     const v6, 0x7f0a07f8
 
     invoke-virtual {v5, v6}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
@@ -1787,12 +1787,12 @@
 
     invoke-static {v6}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 816
+    .line 834
     invoke-virtual {v5}, Landroid/view/ViewGroup;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v6
 
-    .line 817
+    .line 835
     if-eqz v6, :cond_4
 
     iget v7, v6, Landroid/view/ViewGroup$LayoutParams;->height:I
@@ -1801,16 +1801,16 @@
 
     if-eq v7, v8, :cond_4
 
-    .line 818
+    .line 836
     iput v8, v6, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 819
+    .line 837
     invoke-virtual {v5, v6}, Landroid/view/ViewGroup;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 820
+    .line 838
     move v3, v4
 
-    .line 824
+    .line 842
     :cond_4
     invoke-static {v1}, Lcom/miku/tc/UiTheme;->removeAppBarScrollingBehavior(Landroid/view/View;)Z
 
@@ -1818,15 +1818,15 @@
 
     if-eqz v5, :cond_5
 
-    .line 825
+    .line 843
     const/4 v3, 0x0
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 826
+    .line 844
     move v3, v4
 
-    .line 828
+    .line 846
     :cond_5
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -1844,16 +1844,16 @@
 
     goto :goto_0
 
-    .line 831
+    .line 849
     :cond_6
     instance-of v1, p1, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_8
 
-    .line 832
+    .line 850
     check-cast p1, Landroid/view/ViewGroup;
 
-    .line 833
+    .line 851
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getClipChildren()Z
 
     move-result v1
@@ -1862,7 +1862,7 @@
 
     invoke-virtual {p1, v2}, Landroid/view/ViewGroup;->setClipChildren(Z)V
 
-    .line 834
+    .line 852
     :cond_7
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getClipToPadding()Z
 
@@ -1872,14 +1872,14 @@
 
     invoke-virtual {p1, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 836
+    .line 854
     :cond_8
     if-eqz v3, :cond_a
 
-    .line 837
+    .line 855
     invoke-virtual {v0}, Landroid/view/ViewGroup;->requestLayout()V
 
-    .line 838
+    .line 856
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;
 
     move-result-object p1
@@ -1896,23 +1896,23 @@
 
     invoke-virtual {p1}, Landroid/view/View;->requestLayout()V
 
-    .line 839
+    .line 857
     :cond_9
     invoke-static {v4}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
 
-    .line 841
+    .line 859
     :cond_a
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 843
+    .line 861
     const/4 p1, 0x2
 
     new-array v1, p1, [I
 
-    .line 844
+    .line 862
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getLocationOnScreen([I)V
 
-    .line 845
+    .line 863
     aget v1, v1, v4
 
     int-to-float v1, v1
@@ -1931,7 +1931,7 @@
 
     move-result v1
 
-    .line 846
+    .line 864
     invoke-static {p0, p1}, Lcom/miku/tc/UiTheme;->headerExpandedBottom(Landroid/content/Context;I)I
 
     move-result p1
@@ -1942,12 +1942,12 @@
 
     move-result p1
 
-    .line 847
+    .line 865
     invoke-static {p0}, Lcom/miku/tc/UiTheme;->dockTotalReserve(Landroid/content/Context;)I
 
     move-result p0
 
-    .line 848
+    .line 866
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getPaddingTop()I
 
     move-result v1
@@ -1967,21 +1967,21 @@
 
     goto :goto_2
 
-    .line 849
+    .line 867
     :cond_c
     :goto_1
     invoke-virtual {v0, v2, p1, v2, p0}, Landroid/view/ViewGroup;->setPadding(IIII)V
 
-    .line 850
+    .line 868
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    .line 851
+    .line 869
     invoke-static {v4}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
 
-    .line 852
+    .line 870
     nop
 
-    .line 854
+    .line 872
     :goto_2
     return v4
 .end method
@@ -1989,7 +1989,7 @@
 .method private static readCallsLazyScrollPx()F
     .locals 5
 
-    .line 858
+    .line 876
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sCallsListStateRef:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
@@ -2005,7 +2005,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 859
+    .line 877
     :goto_0
     if-nez v0, :cond_1
 
@@ -2013,7 +2013,7 @@
 
     return v0
 
-    .line 861
+    .line 879
     :cond_1
     :try_start_0
     sget-boolean v1, Lcom/miku/tc/ModernUiHelper;->sLazyLookedUp:Z
@@ -2022,12 +2022,12 @@
 
     if-nez v1, :cond_2
 
-    .line 862
+    .line 880
     const/4 v1, 0x1
 
     sput-boolean v1, Lcom/miku/tc/ModernUiHelper;->sLazyLookedUp:Z
 
-    .line 863
+    .line 881
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -2040,14 +2040,14 @@
 
     sput-object v1, Lcom/miku/tc/ModernUiHelper;->sFldLazyPos:Ljava/lang/reflect/Field;
 
-    .line 864
+    .line 882
     sget-object v1, Lcom/miku/tc/ModernUiHelper;->sFldLazyPos:Ljava/lang/reflect/Field;
 
     invoke-virtual {v1}, Ljava/lang/reflect/Field;->getType()Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 865
+    .line 883
     const-string v3, "b"
 
     invoke-virtual {v1, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2056,7 +2056,7 @@
 
     sput-object v3, Lcom/miku/tc/ModernUiHelper;->sFldLazyIdx:Ljava/lang/reflect/Field;
 
-    .line 866
+    .line 884
     const-string v3, "c"
 
     invoke-virtual {v1, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2065,7 +2065,7 @@
 
     sput-object v1, Lcom/miku/tc/ModernUiHelper;->sFldLazyOff:Ljava/lang/reflect/Field;
 
-    .line 867
+    .line 885
     sget-object v1, Lcom/miku/tc/ModernUiHelper;->sFldLazyIdx:Ljava/lang/reflect/Field;
 
     invoke-virtual {v1}, Ljava/lang/reflect/Field;->getType()Ljava/lang/Class;
@@ -2082,7 +2082,7 @@
 
     sput-object v1, Lcom/miku/tc/ModernUiHelper;->sMethodStateInt:Ljava/lang/reflect/Method;
 
-    .line 869
+    .line 887
     :cond_2
     sget-object v1, Lcom/miku/tc/ModernUiHelper;->sFldLazyPos:Ljava/lang/reflect/Field;
 
@@ -2090,10 +2090,10 @@
 
     move-result-object v0
 
-    .line 870
+    .line 888
     if-eqz v0, :cond_4
 
-    .line 871
+    .line 889
     sget-object v1, Lcom/miku/tc/ModernUiHelper;->sMethodStateInt:Ljava/lang/reflect/Method;
 
     sget-object v3, Lcom/miku/tc/ModernUiHelper;->sFldLazyIdx:Ljava/lang/reflect/Field;
@@ -2114,7 +2114,7 @@
 
     move-result v1
 
-    .line 872
+    .line 890
     sget-object v3, Lcom/miku/tc/ModernUiHelper;->sMethodStateInt:Ljava/lang/reflect/Method;
 
     sget-object v4, Lcom/miku/tc/ModernUiHelper;->sFldLazyOff:Ljava/lang/reflect/Field;
@@ -2135,14 +2135,14 @@
 
     move-result v0
 
-    .line 873
+    .line 891
     if-lez v1, :cond_3
 
     const/high16 v0, 0x447a0000    # 1000.0f
 
     return v0
 
-    .line 874
+    .line 892
     :cond_3
     const/4 v1, 0x0
 
@@ -2156,14 +2156,14 @@
 
     return v0
 
-    .line 876
+    .line 894
     :catchall_0
     move-exception v0
 
     :cond_4
     nop
 
-    .line 877
+    .line 895
     sget v0, Lcom/miku/tc/ModernUiHelper;->sCallsScrollPx:F
 
     return v0
@@ -2172,18 +2172,18 @@
 .method private static readMessagesBadgeCount(Landroid/view/View;)I
     .locals 7
 
-    .line 689
+    .line 693
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 691
+    .line 695
     :cond_0
     nop
 
-    .line 693
+    .line 697
     const/4 v1, 0x1
 
     const v2, 0x7f0a001b
@@ -2207,7 +2207,7 @@
 
     move-result-object v3
 
-    .line 694
+    .line 698
     instance-of v4, v3, Landroid/view/Menu;
 
     if-eqz v4, :cond_1
@@ -2222,7 +2222,7 @@
 
     if-le v4, v1, :cond_1
 
-    .line 695
+    .line 699
     check-cast v3, Landroid/view/Menu;
 
     invoke-interface {v3, v1}, Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;
@@ -2237,7 +2237,7 @@
 
     goto :goto_0
 
-    .line 697
+    .line 701
     :catchall_0
     move-exception v3
 
@@ -2245,7 +2245,7 @@
     :goto_0
     nop
 
-    .line 698
+    .line 702
     :try_start_1
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2275,12 +2275,12 @@
 
     move-result-object p0
 
-    .line 699
+    .line 703
     if-nez p0, :cond_2
 
     return v0
 
-    .line 700
+    .line 704
     :cond_2
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2306,12 +2306,12 @@
 
     move-result v2
 
-    .line 701
+    .line 705
     if-nez v2, :cond_3
 
     return v0
 
-    .line 702
+    .line 706
     :cond_3
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2339,7 +2339,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 703
+    .line 707
     if-lez p0, :cond_4
 
     move v1, p0
@@ -2347,18 +2347,18 @@
     :cond_4
     return v1
 
-    .line 704
+    .line 708
     :catchall_1
     move-exception p0
 
-    .line 705
+    .line 709
     return v0
 .end method
 
 .method public static refDp(Landroid/content/Context;F)F
     .locals 0
 
-    .line 117
+    .line 121
     invoke-static {p0, p1}, Lcom/miku/tc/UiTheme;->refDp(Landroid/content/Context;F)F
 
     move-result p0
@@ -2369,7 +2369,7 @@
 .method public static refPx(Landroid/content/Context;F)I
     .locals 0
 
-    .line 121
+    .line 125
     invoke-static {p0, p1}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
     move-result p0
@@ -2380,10 +2380,10 @@
 .method static requestBlurRebuild()V
     .locals 5
 
-    .line 184
+    .line 188
     invoke-static {}, Lcom/miku/tc/BlurEngine;->resetForResume()V
 
-    .line 185
+    .line 189
     sget-object v0, Lcom/miku/tc/ModernUiHelper;->sOverlayHostRef:Ljava/lang/ref/WeakReference;
 
     const/4 v1, 0x0
@@ -2403,7 +2403,7 @@
     :cond_0
     move-object v0, v1
 
-    .line 186
+    .line 190
     :goto_0
     sget-object v2, Lcom/miku/tc/ModernUiHelper;->sFragRef:Ljava/lang/ref/WeakReference;
 
@@ -2417,20 +2417,20 @@
 
     check-cast v1, Landroid/view/View;
 
-    .line 187
+    .line 191
     :cond_1
     if-eqz v1, :cond_2
 
     invoke-virtual {v1}, Landroid/view/View;->postInvalidateOnAnimation()V
 
-    .line 188
+    .line 192
     :cond_2
     if-eqz v0, :cond_3
 
-    .line 189
+    .line 193
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->postInvalidateOnAnimation()V
 
-    .line 190
+    .line 194
     new-instance v2, Lcom/miku/tc/ModernUiHelper$1;
 
     invoke-direct {v2, v1, v0}, Lcom/miku/tc/ModernUiHelper$1;-><init>(Landroid/view/View;Landroid/widget/FrameLayout;)V
@@ -2439,7 +2439,7 @@
 
     invoke-virtual {v0, v2, v3, v4}, Landroid/widget/FrameLayout;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 199
+    .line 203
     :cond_3
     return-void
 .end method
@@ -2447,43 +2447,43 @@
 .method public static setup(Landroid/app/Activity;)V
     .locals 35
 
-    .line 300
+    .line 304
     move-object/from16 v6, p0
 
     if-nez v6, :cond_0
 
     return-void
 
-    .line 302
+    .line 306
     :cond_0
     :try_start_0
     invoke-static {v6}, Lcom/miku/tc/UiTheme;->initMetrics(Landroid/app/Activity;)V
 
-    .line 303
+    .line 307
     invoke-virtual {v6}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
     invoke-static {v0}, Lcom/miku/tc/ModernUiHelper;->configureEdgeToEdge(Landroid/view/Window;)V
 
-    .line 304
+    .line 308
     invoke-static {v6}, Lcom/miku/tc/GestureController;->install(Landroid/app/Activity;)V
 
-    .line 306
+    .line 310
     const v0, 0x7f0a0cb9
 
     invoke-virtual {v6, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 307
+    .line 311
     const v1, 0x1020002
 
     invoke-virtual {v6, v1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 308
+    .line 312
     instance-of v2, v0, Landroid/view/ViewGroup;
 
     if-eqz v2, :cond_a
@@ -2494,7 +2494,7 @@
 
     goto/16 :goto_4
 
-    .line 309
+    .line 313
     :cond_1
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -2512,117 +2512,117 @@
 
     return-void
 
-    .line 310
+    .line 314
     :cond_2
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v1, v3, v2}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 312
+    .line 316
     move-object v3, v1
 
     check-cast v3, Landroid/view/ViewGroup;
 
-    .line 313
+    .line 317
     move-object v4, v0
 
     check-cast v4, Landroid/view/ViewGroup;
 
-    .line 314
+    .line 318
     const v0, 0x7f0a08a7
 
     invoke-virtual {v4, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v5
 
-    .line 315
+    .line 319
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, v5}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lcom/miku/tc/ModernUiHelper;->sFragRef:Ljava/lang/ref/WeakReference;
 
-    .line 316
+    .line 320
     const v0, 0x7f0a01e4
 
     invoke-virtual {v4, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v7
 
-    .line 317
+    .line 321
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, v7}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lcom/miku/tc/ModernUiHelper;->sAppBarRef:Ljava/lang/ref/WeakReference;
 
-    .line 318
+    .line 322
     const v0, 0x7f0a02d8
 
     invoke-virtual {v4, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v10
 
-    .line 319
+    .line 323
     const v0, 0x7f0a0887
 
     invoke-virtual {v4, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v8
 
-    .line 320
+    .line 324
     const v0, 0x7f0a0886
 
     invoke-virtual {v4, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 321
+    .line 325
     const v0, 0x7f0a02da
 
     invoke-virtual {v4, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 322
+    .line 326
     if-nez v5, :cond_3
 
     return-void
 
-    .line 324
+    .line 328
     :cond_3
     invoke-static {v1}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 325
+    .line 329
     invoke-static {v2}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 326
+    .line 330
     invoke-static {v4}, Lcom/miku/tc/UiTheme;->enforceFullBleedParents(Landroid/view/View;)Z
 
-    .line 327
+    .line 331
     invoke-static {v6, v7}, Lcom/miku/tc/ModernUiHelper;->ensureMessagesSearchTopMargin(Landroid/app/Activity;Landroid/view/View;)Z
 
-    .line 332
+    .line 336
     new-instance v0, Landroid/widget/FrameLayout;
 
     invoke-direct {v0, v6}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 333
+    .line 337
     const/4 v9, 0x0
 
     invoke-virtual {v0, v9}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
 
-    .line 334
+    .line 338
     invoke-virtual {v0, v9}, Landroid/widget/FrameLayout;->setClipToPadding(Z)V
 
-    .line 335
+    .line 339
     new-instance v11, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v11, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v11, Lcom/miku/tc/ModernUiHelper;->sOverlayHostRef:Ljava/lang/ref/WeakReference;
 
-    .line 336
+    .line 340
     new-instance v11, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v12, -0x1
@@ -2631,27 +2631,27 @@
 
     invoke-virtual {v3, v0, v11}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 341
+    .line 345
     new-instance v15, Lcom/miku/tc/BlurEngine$SeamlessBlurView;
 
     const/4 v11, 0x1
 
     invoke-direct {v15, v6, v5, v11}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;-><init>(Landroid/content/Context;Landroid/view/View;Z)V
 
-    .line 342
+    .line 346
     new-instance v13, Lcom/miku/tc/BlurEngine$SeamlessBlurView;
 
     invoke-direct {v13, v6, v5, v9}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;-><init>(Landroid/content/Context;Landroid/view/View;Z)V
 
-    .line 343
+    .line 347
     nop
 
-    .line 344
+    .line 348
     invoke-static {v6, v9}, Lcom/miku/tc/UiTheme;->topBlurHeight(Landroid/content/Context;I)I
 
     move-result v14
 
-    .line 345
+    .line 349
     const/4 v9, 0x2
 
     invoke-static {v6, v9}, Lcom/miku/tc/UiTheme;->topBlurHeight(Landroid/content/Context;I)I
@@ -2666,25 +2666,25 @@
 
     move-result v9
 
-    .line 343
+    .line 347
     invoke-static {v14, v9}, Ljava/lang/Math;->max(II)I
 
     move-result v9
 
-    .line 347
+    .line 351
     invoke-static {v6}, Lcom/miku/tc/UiTheme;->dockHeight(Landroid/content/Context;)I
 
     move-result v12
 
-    .line 348
+    .line 352
     invoke-static {v6}, Lcom/miku/tc/UiTheme;->dockBottomMargin(Landroid/content/Context;)I
 
     move-result v14
 
-    .line 349
+    .line 353
     add-int v18, v12, v14
 
-    const/16 v11, 0x1c
+    const/16 v11, 0x12
 
     invoke-static {v6, v11}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
 
@@ -2692,7 +2692,7 @@
 
     add-int v11, v18, v11
 
-    .line 351
+    .line 355
     move-object/from16 v18, v1
 
     new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
@@ -2709,7 +2709,7 @@
 
     invoke-virtual {v0, v15, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 354
+    .line 358
     new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
 
     const/16 v2, 0x50
@@ -2718,35 +2718,35 @@
 
     invoke-virtual {v0, v13, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 359
-    const/high16 v1, 0x42200000    # 40.0f
+    .line 363
+    const/high16 v1, 0x42c80000    # 100.0f
 
     invoke-static {v6, v1}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
+    move-result v1
+
+    .line 364
+    const v2, 0x440ec000    # 571.0f
+
+    invoke-static {v6, v2}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
     move-result v2
 
-    .line 360
-    const v3, 0x441dc000    # 631.0f
-
-    invoke-static {v6, v3}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
-
-    move-result v3
-
-    .line 361
-    new-instance v11, Landroid/widget/FrameLayout;
-
-    invoke-direct {v11, v6}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
-
-    .line 362
-    const/4 v1, 0x0
-
-    invoke-virtual {v11, v1}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
-
-    .line 363
-    invoke-virtual {v11, v1}, Landroid/widget/FrameLayout;->setClipToPadding(Z)V
-
     .line 365
-    new-instance v1, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    new-instance v3, Landroid/widget/FrameLayout;
+
+    invoke-direct {v3, v6}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    .line 366
+    const/4 v11, 0x0
+
+    invoke-virtual {v3, v11}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
+
+    .line 367
+    invoke-virtual {v3, v11}, Landroid/widget/FrameLayout;->setClipToPadding(Z)V
+
+    .line 369
+    new-instance v11, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     move-object/from16 v21, v4
 
@@ -2760,14 +2760,14 @@
 
     const/4 v7, 0x0
 
-    invoke-direct {v1, v6, v5, v7, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
+    invoke-direct {v11, v6, v5, v7, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
 
-    .line 366
+    .line 370
     new-instance v7, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;
 
     invoke-direct {v7, v6}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;-><init>(Landroid/content/Context;)V
 
-    .line 367
+    .line 371
     move-object/from16 v23, v13
 
     new-instance v13, Ljava/lang/ref/WeakReference;
@@ -2776,7 +2776,7 @@
 
     sput-object v13, Lcom/miku/tc/ModernUiHelper;->sDockCapsuleRef:Ljava/lang/ref/WeakReference;
 
-    .line 368
+    .line 372
     new-instance v13, Landroid/widget/FrameLayout$LayoutParams;
 
     move-object/from16 v24, v15
@@ -2785,14 +2785,14 @@
 
     invoke-direct {v13, v15, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v1, v7, v13}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v11, v7, v13}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 373
+    .line 377
     new-instance v13, Lcom/miku/tc/HeaderAndDockViews$DockBadgeView;
 
     invoke-direct {v13, v6}, Lcom/miku/tc/HeaderAndDockViews$DockBadgeView;-><init>(Landroid/content/Context;)V
 
-    .line 374
+    .line 378
     const/high16 v15, 0x42080000    # 34.0f
 
     move-object/from16 v25, v7
@@ -2801,19 +2801,19 @@
 
     move-result v7
 
-    .line 375
+    .line 379
     const/4 v15, 0x4
 
     invoke-static {v6, v15}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
 
     move-result v15
 
-    .line 376
+    .line 380
     mul-int/lit8 v26, v15, 0x2
 
     move/from16 v27, v15
 
-    sub-int v15, v3, v26
+    sub-int v15, v2, v26
 
     int-to-float v15, v15
 
@@ -2821,7 +2821,7 @@
 
     div-float v15, v15, v26
 
-    .line 377
+    .line 381
     move/from16 v26, v15
 
     const/4 v15, 0x0
@@ -2831,29 +2831,29 @@
 
     const/4 v9, 0x3
 
-    move-object/from16 v29, v0
-
     if-ge v15, v9, :cond_5
 
-    .line 378
+    .line 382
     nop
 
-    .line 379
+    .line 383
     new-instance v9, Landroid/widget/FrameLayout;
 
     invoke-direct {v9, v6}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 380
+    .line 384
+    move-object/from16 v29, v0
+
     const/4 v0, 0x0
 
     invoke-virtual {v9, v0}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
 
-    .line 381
+    .line 385
     new-instance v0, Landroid/widget/ImageView;
 
     invoke-direct {v0, v6}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 382
+    .line 386
     move-object/from16 v31, v8
 
     invoke-static {v15}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -2866,14 +2866,14 @@
 
     invoke-virtual {v0, v4, v8}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
 
-    .line 383
-    const/high16 v4, 0x42500000    # 52.0f
+    .line 387
+    const/high16 v4, 0x42400000    # 48.0f
 
     invoke-static {v6, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
     move-result v4
 
-    .line 384
+    .line 388
     new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
 
     move-object/from16 v33, v5
@@ -2884,26 +2884,26 @@
 
     invoke-virtual {v9, v0, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 385
+    .line 389
     const/4 v0, 0x1
 
     if-ne v15, v0, :cond_4
 
-    .line 386
+    .line 390
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v0, v7, v7, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 387
+    .line 391
     const/high16 v4, 0x42200000    # 40.0f
 
     invoke-static {v6, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
-    move-result v5
+    move-result v4
 
-    iput v5, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 388
+    .line 392
     const/high16 v4, 0x42080000    # 34.0f
 
     invoke-static {v6, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -2912,16 +2912,16 @@
 
     iput v5, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 389
+    .line 393
     invoke-virtual {v9, v13, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_1
 
-    .line 385
+    .line 389
     :cond_4
     const/high16 v4, 0x42080000    # 34.0f
 
-    .line 391
+    .line 395
     :goto_1
     new-instance v0, Lcom/miku/tc/ModernUiHelper$2;
 
@@ -2929,7 +2929,7 @@
 
     invoke-virtual {v9, v0}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 394
+    .line 398
     int-to-float v0, v15
 
     mul-float v0, v0, v26
@@ -2940,7 +2940,7 @@
 
     add-int v0, v27, v0
 
-    .line 395
+    .line 399
     add-int/lit8 v15, v15, 0x1
 
     int-to-float v5, v15
@@ -2953,7 +2953,7 @@
 
     add-int v5, v27, v5
 
-    .line 396
+    .line 400
     new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
 
     sub-int/2addr v5, v0
@@ -2966,13 +2966,13 @@
 
     invoke-direct {v8, v5, v7, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 399
+    .line 403
     iput v0, v8, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 400
-    invoke-virtual {v1, v9, v8}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 404
+    invoke-virtual {v11, v9, v8}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 377
+    .line 381
     move/from16 v9, v28
 
     move-object/from16 v0, v29
@@ -2987,8 +2987,10 @@
 
     goto/16 :goto_0
 
-    .line 402
+    .line 406
     :cond_5
+    move-object/from16 v29, v0
+
     move/from16 v32, v4
 
     move-object/from16 v33, v5
@@ -2999,111 +3001,111 @@
 
     const v4, 0x800053
 
-    invoke-direct {v0, v3, v12, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v0, v2, v12, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 403
-    iput v2, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
-
-    .line 404
-    iput v14, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
-
-    .line 405
-    invoke-virtual {v11, v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 407
+    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     .line 408
+    iput v14, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    .line 409
+    invoke-virtual {v3, v11, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 412
     const/4 v0, 0x0
 
     if-eqz v10, :cond_6
 
-    .line 409
+    .line 413
     invoke-virtual {v10, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 410
-    const/16 v2, 0x190
-
-    invoke-static {v6, v2}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
-
-    move-result v2
-
-    int-to-float v2, v2
-
-    invoke-virtual {v10, v2}, Landroid/view/View;->setTranslationY(F)V
-
     .line 414
+    const/16 v1, 0x190
+
+    invoke-static {v6, v1}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {v10, v1}, Landroid/view/View;->setTranslationY(F)V
+
+    .line 418
     :cond_6
-    new-instance v2, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    new-instance v1, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     move/from16 v4, v32
 
     move-object/from16 v5, v33
 
-    const/4 v3, 0x1
+    const/4 v2, 0x1
 
-    invoke-direct {v2, v6, v5, v3, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
+    invoke-direct {v1, v6, v5, v2, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
 
-    .line 415
+    .line 419
     const v4, -0xf57b01
 
-    invoke-virtual {v2, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setCustomFillColor(I)V
+    invoke-virtual {v1, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setCustomFillColor(I)V
 
-    .line 416
-    invoke-virtual {v2, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClipChildren(Z)V
+    .line 420
+    invoke-virtual {v1, v2}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClipChildren(Z)V
 
-    .line 417
+    .line 421
     if-eqz v31, :cond_9
 
-    .line 418
+    .line 422
     invoke-virtual/range {v31 .. v31}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v3
+    move-result-object v2
 
-    instance-of v3, v3, Landroid/view/ViewGroup;
+    instance-of v2, v2, Landroid/view/ViewGroup;
 
-    if-eqz v3, :cond_7
+    if-eqz v2, :cond_7
 
     invoke-virtual/range {v31 .. v31}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v3
+    move-result-object v2
 
-    check-cast v3, Landroid/view/ViewGroup;
+    check-cast v2, Landroid/view/ViewGroup;
 
     move-object/from16 v8, v31
 
-    invoke-virtual {v3, v8}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+    invoke-virtual {v2, v8}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
     goto :goto_2
 
     :cond_7
     move-object/from16 v8, v31
 
-    .line 419
+    .line 423
     :goto_2
     invoke-virtual {v8, v0}, Landroid/view/View;->setElevation(F)V
 
-    .line 420
+    .line 424
     invoke-virtual {v8, v0}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 421
+    .line 425
     invoke-virtual {v8, v0}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 422
+    .line 426
     invoke-virtual {v8, v0}, Landroid/view/View;->setTranslationZ(F)V
 
-    .line 423
-    const/high16 v3, 0x3f800000    # 1.0f
+    .line 427
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    invoke-virtual {v8, v3}, Landroid/view/View;->setScaleX(F)V
+    invoke-virtual {v8, v2}, Landroid/view/View;->setScaleX(F)V
 
-    .line 424
-    invoke-virtual {v8, v3}, Landroid/view/View;->setScaleY(F)V
+    .line 428
+    invoke-virtual {v8, v2}, Landroid/view/View;->setScaleY(F)V
 
-    .line 425
-    const/4 v3, 0x0
+    .line 429
+    const/4 v2, 0x0
 
-    invoke-virtual {v8, v3}, Landroid/view/View;->setStateListAnimator(Landroid/animation/StateListAnimator;)V
+    invoke-virtual {v8, v2}, Landroid/view/View;->setStateListAnimator(Landroid/animation/StateListAnimator;)V
 
-    .line 426
-    const-string v3, "setCustomSize"
+    .line 430
+    const-string v2, "setCustomSize"
 
     const/4 v4, 0x1
 
@@ -3123,10 +3125,10 @@
 
     move-result-object v4
 
-    invoke-static {v8, v3, v7, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
+    invoke-static {v8, v2, v7, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
 
-    .line 427
-    const-string v3, "setCompatElevation"
+    .line 431
+    const-string v2, "setCompatElevation"
 
     const/4 v4, 0x1
 
@@ -3146,20 +3148,20 @@
 
     move-result-object v0
 
-    invoke-static {v8, v3, v7, v0}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
+    invoke-static {v8, v2, v7, v0}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
 
-    .line 428
+    .line 432
     const-string v0, "setEnsureMinTouchTargetSize"
 
     const/4 v4, 0x1
 
-    new-array v3, v4, [Ljava/lang/Class;
+    new-array v2, v4, [Ljava/lang/Class;
 
     sget-object v4, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
     const/16 v16, 0x0
 
-    aput-object v4, v3, v16
+    aput-object v4, v2, v16
 
     invoke-static/range {v16 .. v16}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
@@ -3169,20 +3171,20 @@
 
     move-result-object v4
 
-    invoke-static {v8, v0, v3, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
+    invoke-static {v8, v0, v2, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
 
-    .line 429
+    .line 433
     const-string v0, "setBackgroundTintList"
 
     const/4 v4, 0x1
 
-    new-array v3, v4, [Ljava/lang/Class;
+    new-array v2, v4, [Ljava/lang/Class;
 
     const-class v4, Landroid/content/res/ColorStateList;
 
     const/16 v16, 0x0
 
-    aput-object v4, v3, v16
+    aput-object v4, v2, v16
 
     invoke-static/range {v16 .. v16}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
@@ -3192,20 +3194,20 @@
 
     move-result-object v4
 
-    invoke-static {v8, v0, v3, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
+    invoke-static {v8, v0, v2, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
 
-    .line 430
+    .line 434
     const-string v0, "setRippleColor"
 
     const/4 v4, 0x1
 
-    new-array v3, v4, [Ljava/lang/Class;
+    new-array v2, v4, [Ljava/lang/Class;
 
     sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
     const/16 v16, 0x0
 
-    aput-object v4, v3, v16
+    aput-object v4, v2, v16
 
     const v4, 0x28ffffff
 
@@ -3217,20 +3219,20 @@
 
     move-result-object v4
 
-    invoke-static {v8, v0, v3, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
+    invoke-static {v8, v0, v2, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
 
-    .line 431
+    .line 435
     const-string v0, "setImageTintList"
 
     const/4 v4, 0x1
 
-    new-array v3, v4, [Ljava/lang/Class;
+    new-array v2, v4, [Ljava/lang/Class;
 
     const-class v4, Landroid/content/res/ColorStateList;
 
     const/16 v16, 0x0
 
-    aput-object v4, v3, v16
+    aput-object v4, v2, v16
 
     const/16 v17, -0x1
 
@@ -3242,73 +3244,73 @@
 
     move-result-object v4
 
-    invoke-static {v8, v0, v3, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
+    invoke-static {v8, v0, v2, v4}, Lcom/miku/tc/ModernUiHelper;->invokeIfExists(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)V
 
-    .line 432
+    .line 436
     const/4 v0, 0x0
 
     invoke-virtual {v8, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 433
+    .line 437
     instance-of v0, v8, Landroid/widget/ImageView;
 
     if-eqz v0, :cond_8
 
-    .line 434
+    .line 438
     move-object v0, v8
 
     check-cast v0, Landroid/widget/ImageView;
 
-    sget-object v3, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
+    sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
-    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 436
+    .line 440
     :cond_8
     new-instance v0, Lcom/miku/tc/ModernUiHelper$3;
 
-    invoke-direct {v0, v2}, Lcom/miku/tc/ModernUiHelper$3;-><init>(Lcom/miku/tc/BlurEngine$BackdropGlassFrame;)V
+    invoke-direct {v0, v1}, Lcom/miku/tc/ModernUiHelper$3;-><init>(Lcom/miku/tc/BlurEngine$BackdropGlassFrame;)V
 
     invoke-virtual {v8, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 450
+    .line 454
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/16 v3, 0x11
+    const/16 v2, 0x11
 
-    invoke-direct {v0, v12, v12, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v0, v12, v12, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    invoke-virtual {v2, v8, v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v8, v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 451
+    .line 455
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    const v3, 0x800055
+    const v2, 0x800055
 
-    invoke-direct {v0, v12, v12, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v0, v12, v12, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 452
+    .line 456
     const/high16 v4, 0x42200000    # 40.0f
 
     invoke-static {v6, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
-    move-result v3
+    move-result v2
 
-    iput v3, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+    iput v2, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 453
+    .line 457
     iput v14, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 454
-    invoke-virtual {v11, v2, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 458
+    invoke-virtual {v3, v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_3
 
-    .line 417
+    .line 421
     :cond_9
     move-object/from16 v8, v31
 
-    .line 457
+    .line 461
     :goto_3
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
@@ -3316,69 +3318,73 @@
 
     invoke-direct {v0, v15, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    move-object/from16 v3, v29
+    move-object/from16 v2, v29
 
-    invoke-virtual {v3, v11, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v3, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 462
-    new-instance v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
+    .line 466
+    move-object v9, v13
 
-    invoke-direct {v0, v6, v5}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;-><init>(Landroid/app/Activity;Landroid/view/View;)V
+    move-object v13, v11
 
-    .line 463
-    new-instance v4, Ljava/lang/ref/WeakReference;
+    new-instance v11, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
-    invoke-direct {v4, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {v11, v6, v5}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;-><init>(Landroid/app/Activity;Landroid/view/View;)V
 
-    sput-object v4, Lcom/miku/tc/ModernUiHelper;->sHeaderViewRef:Ljava/lang/ref/WeakReference;
+    .line 467
+    new-instance v0, Ljava/lang/ref/WeakReference;
 
-    .line 464
-    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+    invoke-direct {v0, v11}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    move/from16 v7, v28
+    sput-object v0, Lcom/miku/tc/ModernUiHelper;->sHeaderViewRef:Ljava/lang/ref/WeakReference;
 
-    const/16 v9, 0x30
+    .line 468
+    new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    move/from16 v4, v28
+
+    const/16 v7, 0x30
 
     const/4 v15, -0x1
 
-    invoke-direct {v4, v15, v7, v9}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v0, v15, v4, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    invoke-virtual {v3, v0, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v11, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 468
-    move v4, v14
+    .line 472
+    move v0, v14
 
     new-instance v14, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;
 
     invoke-direct {v14, v6}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;-><init>(Landroid/content/Context;)V
 
-    .line 469
-    new-instance v7, Ljava/lang/ref/WeakReference;
+    .line 473
+    new-instance v4, Ljava/lang/ref/WeakReference;
 
-    invoke-direct {v7, v14}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {v4, v14}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    sput-object v7, Lcom/miku/tc/ModernUiHelper;->sAzIndexViewRef:Ljava/lang/ref/WeakReference;
+    sput-object v4, Lcom/miku/tc/ModernUiHelper;->sAzIndexViewRef:Ljava/lang/ref/WeakReference;
 
-    .line 470
-    const/high16 v7, 0x42400000    # 48.0f
+    .line 474
+    const/high16 v4, 0x42400000    # 48.0f
 
-    invoke-static {v6, v7}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+    invoke-static {v6, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
-    move-result v7
+    move-result v4
 
-    .line 471
-    const/4 v9, 0x2
+    .line 475
+    const/4 v7, 0x2
 
-    invoke-static {v6, v9}, Lcom/miku/tc/UiTheme;->headerExpandedBottom(Landroid/content/Context;I)I
+    invoke-static {v6, v7}, Lcom/miku/tc/UiTheme;->headerExpandedBottom(Landroid/content/Context;I)I
 
     move-result v15
 
-    .line 472
-    const/16 v9, 0xc8
+    .line 476
+    const/16 v7, 0xc8
 
-    invoke-static {v6, v9}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v7}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
 
-    move-result v9
+    move-result v7
 
     sget v16, Lcom/miku/tc/UiTheme;->sScreenHeightPx:I
 
@@ -3386,70 +3392,68 @@
 
     sub-int v16, v16, v12
 
-    sub-int v16, v16, v4
+    sub-int v16, v16, v0
 
-    const/16 v4, 0x18
+    const/16 v0, 0x18
 
-    invoke-static {v6, v4}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v0}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
 
-    move-result v4
+    move-result v0
 
-    sub-int v4, v16, v4
+    sub-int v0, v16, v0
 
-    invoke-static {v9, v4}, Ljava/lang/Math;->max(II)I
+    invoke-static {v7, v0}, Ljava/lang/Math;->max(II)I
 
-    move-result v4
+    move-result v0
 
-    .line 473
-    new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
+    .line 477
+    new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
 
     const v12, 0x800035
 
-    invoke-direct {v9, v7, v4, v12}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v7, v4, v0, v12}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 474
-    iput v15, v9, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
-
-    .line 475
-    const/4 v4, 0x2
-
-    invoke-static {v6, v4}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
-
-    move-result v4
-
-    iput v4, v9, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
-
-    .line 476
-    const/16 v4, 0x8
-
-    invoke-virtual {v14, v4}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->setVisibility(I)V
-
-    .line 477
-    invoke-virtual {v3, v14, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 478
+    iput v15, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
     .line 479
-    move-object/from16 v3, v23
+    const/4 v0, 0x2
+
+    invoke-static {v6, v0}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    iput v0, v7, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    .line 480
+    const/16 v0, 0x8
+
+    invoke-virtual {v14, v0}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->setVisibility(I)V
+
+    .line 481
+    invoke-virtual {v2, v14, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 483
+    move-object/from16 v0, v23
 
     move-object/from16 v15, v24
 
-    invoke-static {v15, v0, v3, v11, v14}, Lcom/miku/tc/ModernUiHelper;->ensureZOrder(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
+    invoke-static {v15, v11, v0, v3, v14}, Lcom/miku/tc/ModernUiHelper;->ensureZOrder(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
 
-    .line 482
+    .line 486
     invoke-virtual/range {v20 .. v20}, Landroid/view/ViewGroup;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
-    move-result-object v4
+    move-result-object v2
 
-    move-object v11, v0
+    move-object/from16 v16, v0
 
     new-instance v0, Lcom/miku/tc/ModernUiHelper$4;
 
-    move-object/from16 v17, v2
+    move-object/from16 v17, v1
 
-    move-object/from16 v16, v3
+    move-object/from16 v34, v2
 
-    move-object/from16 v34, v4
-
-    move-object v9, v13
+    move-object/from16 v1, v18
 
     move-object/from16 v2, v19
 
@@ -3461,10 +3465,6 @@
 
     move-object/from16 v12, v25
 
-    move-object v13, v1
-
-    move-object/from16 v1, v18
-
     invoke-direct/range {v0 .. v17}, Lcom/miku/tc/ModernUiHelper$4;-><init>(Landroid/view/View;Landroid/view/View;Landroid/view/ViewGroup;Landroid/view/ViewGroup;Landroid/view/View;Landroid/app/Activity;Landroid/view/View;Landroid/view/View;Lcom/miku/tc/HeaderAndDockViews$DockBadgeView;Landroid/view/View;Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;Lcom/miku/tc/BlurEngine$BackdropGlassFrame;Lcom/miku/tc/HeaderAndDockViews$AzIndexView;Lcom/miku/tc/BlurEngine$SeamlessBlurView;Lcom/miku/tc/BlurEngine$SeamlessBlurView;Lcom/miku/tc/BlurEngine$BackdropGlassFrame;)V
 
     move-object/from16 v1, v34
@@ -3475,43 +3475,53 @@
 
     goto :goto_5
 
-    .line 308
+    .line 312
     :cond_a
     :goto_4
     return-void
 
-    .line 608
+    .line 612
     :catchall_0
     move-exception v0
 
     :goto_5
     nop
 
-    .line 609
+    .line 613
+    return-void
+.end method
+
+.method public static styleCallInfoIcon(Landroid/widget/ImageView;)V
+    .locals 0
+
+    .line 93
+    invoke-static {p0}, Lcom/miku/tc/CallLogController;->styleInfoButton(Landroid/widget/ImageView;)V
+
+    .line 94
     return-void
 .end method
 
 .method private static styleContactsRows(Landroid/app/Activity;Landroid/view/ViewGroup;)V
     .locals 16
 
-    .line 749
+    .line 753
     move-object/from16 v1, p0
 
     move-object/from16 v2, p1
 
-    if-eqz v1, :cond_c
+    if-eqz v1, :cond_f
 
     if-nez v2, :cond_0
 
     goto/16 :goto_6
 
-    .line 750
+    .line 754
     :cond_0
     invoke-static {v1}, Lcom/miku/tc/UiTheme;->isDark(Landroid/content/Context;)Z
 
     move-result v3
 
-    .line 751
+    .line 755
     const/high16 v5, 0x18000000
 
     if-eqz v3, :cond_1
@@ -3523,7 +3533,7 @@
     :cond_1
     move v6, v5
 
-    .line 752
+    .line 756
     :goto_0
     const/high16 v0, 0x432b0000    # 171.0f
 
@@ -3531,7 +3541,7 @@
 
     move-result v7
 
-    .line 753
+    .line 757
     sget v0, Lcom/miku/tc/UiTheme;->sScreenWidthPx:I
 
     const v8, 0x444cc000    # 819.0f
@@ -3548,24 +3558,24 @@
 
     move-result v9
 
-    .line 754
+    .line 758
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v10
 
-    .line 755
+    .line 759
     move v11, v8
 
     :goto_1
-    if-ge v11, v10, :cond_b
+    if-ge v11, v10, :cond_e
 
-    .line 756
+    .line 760
     invoke-virtual {v2, v11}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v12
 
-    .line 757
-    if-eqz v12, :cond_a
+    .line 761
+    if-eqz v12, :cond_d
 
     invoke-virtual {v12}, Landroid/view/View;->getVisibility()I
 
@@ -3577,7 +3587,7 @@
 
     goto/16 :goto_5
 
-    .line 758
+    .line 762
     :cond_2
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -3595,7 +3605,7 @@
 
     goto/16 :goto_5
 
-    .line 760
+    .line 764
     :cond_3
     const v0, 0x7f0a024e
 
@@ -3603,165 +3613,224 @@
 
     move-result-object v0
 
+    .line 765
     if-nez v0, :cond_4
 
     goto/16 :goto_5
 
-    .line 761
+    .line 766
     :cond_4
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    sget-object v14, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    invoke-virtual {v12, v13, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+    invoke-virtual {v12, v13, v14}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 762
+    .line 767
+    const/high16 v13, 0x42e20000    # 113.0f
+
+    invoke-static {v1, v13}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
+    move-result v13
+
+    .line 768
+    const/high16 v14, 0x42080000    # 34.0f
+
+    invoke-static {v1, v14}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
+    move-result v14
+
+    .line 769
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v15
+
+    .line 770
+    if-eqz v15, :cond_7
+
+    iget v4, v15, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    if-ne v4, v13, :cond_5
+
+    iget v4, v15, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq v4, v13, :cond_7
+
+    .line 771
+    :cond_5
+    iput v13, v15, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    .line 772
+    iput v13, v15, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 773
+    instance-of v4, v15, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v4, :cond_6
+
+    .line 774
+    move-object v4, v15
+
+    check-cast v4, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    .line 775
+    iput v14, v4, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    .line 776
+    invoke-virtual {v4, v14}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginStart(I)V
+
+    .line 778
+    :cond_6
+    invoke-virtual {v0, v15}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 780
+    :cond_7
     const v0, 0x7f0a1475
 
     invoke-virtual {v12, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 763
-    instance-of v13, v0, Landroid/widget/TextView;
+    .line 781
+    instance-of v4, v0, Landroid/widget/TextView;
 
-    if-eqz v13, :cond_6
+    if-eqz v4, :cond_9
 
-    .line 764
+    .line 782
     check-cast v0, Landroid/widget/TextView;
 
-    .line 765
-    if-eqz v3, :cond_5
+    .line 783
+    if-eqz v3, :cond_8
 
-    const v13, -0xe0e0f
+    const v4, -0xe0e0f
 
     goto :goto_2
 
-    :cond_5
-    const v13, -0xebe9e6
+    :cond_8
+    const v4, -0xebe9e6
 
     :goto_2
-    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 766
-    const/16 v13, 0x1f4
+    .line 784
+    const/16 v4, 0x1f4
 
-    invoke-static {v13}, Lcom/miku/tc/UiTheme;->font(I)Landroid/graphics/Typeface;
+    invoke-static {v4}, Lcom/miku/tc/UiTheme;->font(I)Landroid/graphics/Typeface;
 
-    move-result-object v13
+    move-result-object v4
 
-    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 767
-    const/high16 v13, 0x42220000    # 40.5f
+    .line 785
+    const/high16 v4, 0x42220000    # 40.5f
 
-    invoke-static {v1, v13}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+    invoke-static {v1, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
-    move-result v13
+    move-result v4
 
-    int-to-float v13, v13
+    int-to-float v4, v4
 
-    invoke-virtual {v0, v8, v13}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v0, v8, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 769
-    :cond_6
+    .line 787
+    :cond_9
     const v0, 0x7f0a1322
 
     invoke-virtual {v12, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 770
-    instance-of v13, v0, Landroid/widget/TextView;
+    .line 788
+    instance-of v4, v0, Landroid/widget/TextView;
 
-    if-eqz v13, :cond_8
+    if-eqz v4, :cond_b
 
-    .line 771
+    .line 789
     check-cast v0, Landroid/widget/TextView;
 
-    .line 772
-    if-eqz v3, :cond_7
+    .line 790
+    if-eqz v3, :cond_a
 
-    const v13, -0x6a6a6b
+    const v4, -0x6a6a6b
 
     goto :goto_3
 
-    :cond_7
-    const v13, -0xa39c90
+    :cond_a
+    const v4, -0xa39c90
 
     :goto_3
-    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 773
-    const/high16 v13, 0x42060000    # 33.5f
+    .line 791
+    const/high16 v4, 0x42060000    # 33.5f
 
-    invoke-static {v1, v13}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+    invoke-static {v1, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
 
-    move-result v13
+    move-result v4
 
-    int-to-float v13, v13
+    int-to-float v4, v4
 
-    invoke-virtual {v0, v8, v13}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v0, v8, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 775
-    :cond_8
-    new-instance v13, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;
+    .line 793
+    :cond_b
+    new-instance v4, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;
 
-    invoke-direct {v13, v7, v9, v6}, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;-><init>(III)V
+    invoke-direct {v4, v7, v9, v6}, Lcom/miku/tc/HeaderAndDockViews$NativeRowDividerDrawable;-><init>(III)V
 
-    .line 777
+    .line 795
     :try_start_0
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
-    .line 778
-    if-eqz v3, :cond_9
+    .line 796
+    if-eqz v3, :cond_c
 
-    const v14, 0x26ffffff
+    const v13, 0x26ffffff
 
     goto :goto_4
 
-    :cond_9
-    move v14, v5
+    :cond_c
+    move v13, v5
 
     :goto_4
-    invoke-static {v14}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+    invoke-static {v13}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    move-result-object v14
+    move-result-object v13
 
-    new-instance v15, Landroid/graphics/drawable/ColorDrawable;
+    new-instance v14, Landroid/graphics/drawable/ColorDrawable;
 
-    const/4 v4, -0x1
+    const/4 v15, -0x1
 
-    invoke-direct {v15, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-direct {v14, v15}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
-    invoke-direct {v0, v14, v13, v15}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v0, v13, v4, v14}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    .line 777
+    .line 795
     invoke-virtual {v12, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 784
+    .line 802
     goto :goto_5
 
-    .line 782
+    .line 800
     :catchall_0
     move-exception v0
 
-    .line 783
-    invoke-virtual {v12, v13}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    .line 801
+    invoke-virtual {v12, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 755
-    :cond_a
+    .line 759
+    :cond_d
     :goto_5
     add-int/lit8 v11, v11, 0x1
 
     goto/16 :goto_1
 
-    .line 786
-    :cond_b
+    .line 804
+    :cond_e
     return-void
 
-    .line 749
-    :cond_c
+    .line 753
+    :cond_f
     :goto_6
     return-void
 .end method
@@ -3769,7 +3838,7 @@
 .method public static trackCallsListState(Ljava/lang/Object;)V
     .locals 1
 
-    .line 139
+    .line 143
     if-eqz p0, :cond_0
 
     new-instance v0, Ljava/lang/ref/WeakReference;
@@ -3778,7 +3847,7 @@
 
     sput-object v0, Lcom/miku/tc/ModernUiHelper;->sCallsListStateRef:Ljava/lang/ref/WeakReference;
 
-    .line 140
+    .line 144
     :cond_0
     return-void
 .end method
@@ -3786,12 +3855,12 @@
 .method static triggerSearch(Landroid/app/Activity;I)V
     .locals 7
 
-    .line 262
+    .line 266
     if-nez p0, :cond_0
 
     return-void
 
-    .line 264
+    .line 268
     :cond_0
     const v0, 0x7f0a1186
 
@@ -3802,20 +3871,20 @@
 
     move-result-object v0
 
-    .line 265
+    .line 269
     if-eqz v0, :cond_7
 
-    .line 266
+    .line 270
     const v2, 0x7f0a0cbd
 
     invoke-virtual {v0, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 267
+    .line 271
     if-nez v2, :cond_1
 
-    .line 268
+    .line 272
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v3
@@ -3832,14 +3901,14 @@
 
     move-result v3
 
-    .line 269
+    .line 273
     if-lez v3, :cond_1
 
     invoke-virtual {v0, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 271
+    .line 275
     :cond_1
     if-eqz v2, :cond_2
 
@@ -3851,7 +3920,7 @@
 
     return-void
 
-    .line 272
+    .line 276
     :cond_2
     invoke-virtual {v0}, Landroid/view/View;->performClick()Z
 
@@ -3861,16 +3930,16 @@
 
     return-void
 
-    .line 273
+    .line 277
     :cond_3
     instance-of v0, v2, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_7
 
-    .line 274
+    .line 278
     check-cast v2, Landroid/view/ViewGroup;
 
-    .line 275
+    .line 279
     move v0, v1
 
     :goto_0
@@ -3880,12 +3949,12 @@
 
     if-ge v0, v3, :cond_7
 
-    .line 276
+    .line 280
     invoke-virtual {v2, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
-    .line 277
+    .line 281
     if-eqz v3, :cond_6
 
     invoke-virtual {v3}, Landroid/view/View;->isClickable()Z
@@ -3896,13 +3965,13 @@
 
     goto :goto_1
 
-    .line 278
+    .line 282
     :cond_4
     invoke-virtual {v3}, Landroid/view/View;->getId()I
 
     move-result v4
 
-    .line 279
+    .line 283
     const v5, 0x7f0a0dbf
 
     if-eq v4, v5, :cond_6
@@ -3913,7 +3982,7 @@
 
     goto :goto_1
 
-    .line 280
+    .line 284
     :cond_5
     invoke-virtual {v3}, Landroid/view/View;->performClick()Z
 
@@ -3923,27 +3992,27 @@
 
     return-void
 
-    .line 275
+    .line 279
     :cond_6
     :goto_1
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 284
+    .line 288
     :cond_7
     const/4 v0, 0x2
 
     if-ne p1, v0, :cond_8
 
-    .line 285
+    .line 289
     const p1, 0x7f0a0b25
 
     invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
 
     move-result-object p1
 
-    .line 286
+    .line 290
     if-eqz p1, :cond_8
 
     invoke-virtual {p1}, Landroid/view/View;->performClick()Z
@@ -3956,14 +4025,14 @@
 
     return-void
 
-    .line 288
+    .line 292
     :catchall_0
     move-exception p1
 
     :cond_8
     nop
 
-    .line 290
+    .line 294
     :try_start_1
     const-string p1, "com.truecaller.search.global.GlobalSearchResultActivity"
 
@@ -3975,7 +4044,7 @@
 
     move-result-object p1
 
-    .line 291
+    .line 295
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0, p0, p1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
@@ -3986,14 +4055,14 @@
 
     goto :goto_2
 
-    .line 292
+    .line 296
     :catchall_1
     move-exception p0
 
     :goto_2
     nop
 
-    .line 293
+    .line 297
     return-void
 .end method
 
@@ -4011,7 +4080,7 @@
 .method private static updateDockIcons(Landroid/view/ViewGroup;I)V
     .locals 9
 
-    .line 635
+    .line 639
     const/4 v0, 0x0
 
     move v1, v0
@@ -4023,23 +4092,23 @@
 
     if-ge v1, v2, :cond_5
 
-    .line 636
+    .line 640
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 637
+    .line 641
     instance-of v3, v2, Landroid/view/ViewGroup;
 
     if-nez v3, :cond_0
 
     goto :goto_4
 
-    .line 638
+    .line 642
     :cond_0
     check-cast v2, Landroid/view/ViewGroup;
 
-    .line 639
+    .line 643
     move v3, v0
 
     :goto_1
@@ -4049,12 +4118,12 @@
 
     if-ge v3, v4, :cond_4
 
-    .line 640
+    .line 644
     invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    .line 641
+    .line 645
     instance-of v5, v4, Landroid/widget/ImageView;
 
     if-eqz v5, :cond_3
@@ -4069,7 +4138,7 @@
 
     if-eqz v6, :cond_3
 
-    .line 642
+    .line 646
     invoke-virtual {v4, v5}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
     move-result-object v5
@@ -4080,7 +4149,7 @@
 
     move-result v5
 
-    .line 643
+    .line 647
     if-ne v5, p1, :cond_1
 
     const/4 v6, 0x1
@@ -4090,7 +4159,7 @@
     :cond_1
     move v6, v0
 
-    .line 644
+    .line 648
     :goto_2
     if-eqz v6, :cond_2
 
@@ -4101,7 +4170,7 @@
     :cond_2
     const v7, -0x47000001
 
-    .line 645
+    .line 649
     :goto_3
     check-cast v4, Landroid/widget/ImageView;
 
@@ -4111,20 +4180,20 @@
 
     invoke-virtual {v4, v8}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 639
+    .line 643
     :cond_3
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
-    .line 635
+    .line 639
     :cond_4
     :goto_4
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 649
+    .line 653
     :cond_5
     return-void
 .end method
