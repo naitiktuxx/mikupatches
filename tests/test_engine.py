@@ -53,29 +53,9 @@ class TestAppProfiles(unittest.TestCase):
         self.assertIn("arm64-v8a", profile.supported_arches)
         self.assertIn("armeabi-v7a", profile.supported_arches)
         patch_ids = [g.id for g in profile.patch_groups]
-        for expected_id in (
-            "remove_ads",
-            "unlock_premium",
-            "caller_tools",
-            "clean_ui",
-            "disable_telemetry",
-            "block_updates_bloat",
-            AppCloner.CLONE_PATCH_ID,
-        ):
-            self.assertIn(expected_id, patch_ids)
-        for hook_gid in (
-            "unlock_premium",
-            "caller_tools",
-            "clean_ui",
-            "disable_telemetry",
-            "block_updates_bloat",
-        ):
-            group = profile.get_patch_group(hook_gid)
-            self.assertIsNotNone(group)
-            self.assertTrue(group.default)
-            self.assertEqual(len(group.hooks), 1)
-            hook_file = os.path.join(profile.profile_dir, "hooks", group.hooks[0])
-            self.assertTrue(os.path.isfile(hook_file), f"Missing hook file: {hook_file}")
+        self.assertIn("remove_ads", patch_ids)
+        self.assertIn(AppCloner.CLONE_PATCH_ID, patch_ids)
+        self.assertEqual(len(patch_ids), 2)
 
     def test_moviebox_disable_media_player_status_profile(self):
         profile = AppManager.find_app_profile("com.community.newroom")

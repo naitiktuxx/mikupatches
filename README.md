@@ -83,7 +83,7 @@ Modular multi app patch build engine for Android applications. It automatically 
 </details>
 
 <details>
-<summary><b>Truecaller: Trusted Caller ID</b> (7 patches)</summary>
+<summary><b>Truecaller: Trusted Caller ID</b> (2 patches)</summary>
 
 <br>
 
@@ -92,11 +92,6 @@ Modular multi app patch build engine for Android applications. It automatically 
 | Patch | Description | Options |
 |---|---|---|
 | [Remove Ads & Promotional Banners](patches/com.truecaller/patch_groups.json) | Completely removes in app ads, disables AdsRouter engine (`shouldShowAds=false`), blocks SMS/Insights notification ads, neutralizes MultiAd autoscroll, and enables the official `NO_ADS` feature entitlement without breaking XML drawables. | None |
-| [Unlock Truecaller Gold & Premium](patches/com.truecaller/patch_groups.json) | Unlocks Gold tier state, Gold Caller ID, Premium badge, Extended Spam Blocking, Verified Badge, Contact Request, and Identify AI client-side entitlements. | None |
-| [Unlock Caller ID & Call Tools](patches/com.truecaller/patch_groups.json) | Enables client-side access and feature toggles for Who Viewed My Profile, Who Searched For Me, Incognito Mode, Announce Calls, Ghost Call, Call Recording, and WhatsApp Caller ID. | None |
-| [Clean UI & Anti-Upsell](patches/com.truecaller/patch_groups.json) | Auto-finishes full-screen paywall and after-block-call promo activities, hides call-log and ACS promo banners, and neutralizes paywall screen launchers. | None |
-| [Disable Tracking & Telemetry](patches/com.truecaller/patch_groups.json) | Disables Truecaller analytics logging/uploading, Firebase Analytics, Firebase Crashlytics, and AppsFlyer attribution tracking. | None |
-| [Block Update Prompts & Strip Bloat](patches/com.truecaller/patch_groups.json) | Blocks forced update screens and Google Play in-app update prompts, and strips dead Facebook Audience Network and iAds SDK asset bundles (~6.5 MB). | None |
 | [App Clone (Dual Install)](mikupatches/cloner.py) | Allows installing alongside the official Truecaller app by renaming package name to `com.truecaller.miku` and isolating ContentProvider authorities. | Clone suffix, Custom package |
 
 </details>
