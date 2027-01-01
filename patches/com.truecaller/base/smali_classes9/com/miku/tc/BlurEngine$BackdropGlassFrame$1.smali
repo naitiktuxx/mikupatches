@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 492
+    .line 521
     iput-object p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame$1;->this$0:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-direct {p0}, Landroid/view/ViewOutlineProvider;-><init>()V
@@ -43,24 +43,24 @@
 .method public getOutline(Landroid/view/View;Landroid/graphics/Outline;)V
     .locals 6
 
-    .line 495
+    .line 524
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
     move-result v3
 
-    .line 496
+    .line 525
     invoke-virtual {p1}, Landroid/view/View;->getHeight()I
 
     move-result v4
 
-    .line 497
+    .line 526
     if-lez v3, :cond_3
 
     if-gtz v4, :cond_0
 
     goto :goto_2
 
-    .line 498
+    .line 527
     :cond_0
     iget-object p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame$1;->this$0:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
@@ -92,7 +92,7 @@
     :goto_0
     move v5, p1
 
-    .line 499
+    .line 528
     sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1e
@@ -107,7 +107,7 @@
 
     if-nez p1, :cond_2
 
-    .line 500
+    .line 529
     invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
 
     move-result p1
@@ -122,25 +122,25 @@
 
     if-gez p1, :cond_2
 
-    .line 501
+    .line 530
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
-    .line 502
+    .line 531
     int-to-float v0, v3
 
     int-to-float v1, v4
 
     invoke-static {p1, v0, v1, v5}, Lcom/miku/tc/BlurEngine;->buildSmoothRoundRect(Landroid/graphics/Path;FFF)V
 
-    .line 503
+    .line 532
     invoke-virtual {p2, p1}, Landroid/graphics/Outline;->setPath(Landroid/graphics/Path;)V
 
-    .line 504
+    .line 533
     goto :goto_1
 
-    .line 505
+    .line 534
     :cond_2
     const/4 v1, 0x0
 
@@ -150,11 +150,11 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Outline;->setRoundRect(IIIIF)V
 
-    .line 507
+    .line 536
     :goto_1
     return-void
 
-    .line 497
+    .line 526
     :cond_3
     :goto_2
     return-void

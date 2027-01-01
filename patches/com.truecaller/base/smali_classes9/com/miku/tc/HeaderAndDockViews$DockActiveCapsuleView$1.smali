@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 387
+    .line 543
     iput-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView$1;->this$0:Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 1
 
-    .line 390
+    .line 546
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView$1;->this$0:Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
@@ -61,11 +61,11 @@
 
     invoke-static {v0, p1}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->-$$Nest$fputpos(Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;F)V
 
-    .line 391
+    .line 547
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView$1;->this$0:Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;
 
     invoke-virtual {p1}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->invalidate()V
 
-    .line 392
+    .line 548
     return-void
 .end method

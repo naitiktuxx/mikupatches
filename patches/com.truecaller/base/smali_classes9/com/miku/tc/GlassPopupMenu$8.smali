@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 281
+    .line 466
     iput-object p1, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$item:Landroid/view/MenuItem;
 
     iput-object p2, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$act:Landroid/app/Activity;
@@ -55,7 +55,7 @@
 .method public run()V
     .locals 6
 
-    .line 285
+    .line 470
     :try_start_0
     iget-object v0, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$item:Landroid/view/MenuItem;
 
@@ -63,34 +63,34 @@
 
     move-result v0
 
-    .line 286
+    .line 471
     const v1, 0xf4d4b77
 
     if-ne v0, v1, :cond_0
 
-    .line 287
+    .line 472
     iget-object v0, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$act:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/miku/tc/GlassPopupMenu;->openFavoritesTab(Landroid/app/Activity;)Z
 
-    .line 288
+    .line 473
     return-void
 
-    .line 290
+    .line 475
     :cond_0
     const v1, 0xf4d4b78
 
     if-ne v0, v1, :cond_1
 
-    .line 291
+    .line 476
     iget-object v0, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$act:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/miku/tc/GlassPopupMenu;->openProfile(Landroid/app/Activity;)Z
 
-    .line 292
+    .line 477
     return-void
 
-    .line 294
+    .line 479
     :cond_1
     iget-object v1, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$listenerObj:Ljava/lang/Object;
 
@@ -98,7 +98,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 295
+    .line 480
     iget-object v1, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$listenerObj:Ljava/lang/Object;
 
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -119,7 +119,7 @@
 
     move-result-object v1
 
-    .line 296
+    .line 481
     iget-object v3, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$listenerObj:Ljava/lang/Object;
 
     iget-object v4, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$item:Landroid/view/MenuItem;
@@ -134,7 +134,7 @@
 
     check-cast v1, Ljava/lang/Boolean;
 
-    .line 297
+    .line 482
     sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v3, v1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -145,7 +145,7 @@
 
     return-void
 
-    .line 299
+    .line 484
     :cond_2
     iget-object v1, p0, Lcom/miku/tc/GlassPopupMenu$8;->val$menu:Landroid/view/Menu;
 
@@ -155,13 +155,13 @@
 
     goto :goto_0
 
-    .line 300
+    .line 485
     :catchall_0
     move-exception v0
 
     :goto_0
     nop
 
-    .line 301
+    .line 486
     return-void
 .end method

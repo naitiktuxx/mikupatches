@@ -38,10 +38,10 @@
 .method constructor <init>(Landroid/content/Context;)V
     .locals 3
 
-    .line 366
+    .line 522
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 359
+    .line 515
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -50,24 +50,24 @@
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->paint:Landroid/graphics/Paint;
 
-    .line 360
+    .line 516
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->strokePaint:Landroid/graphics/Paint;
 
-    .line 361
+    .line 517
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->activeTab:I
 
-    .line 367
+    .line 523
     invoke-static {p1}, Lcom/miku/tc/UiTheme;->isDark(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 368
+    .line 524
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->paint:Landroid/graphics/Paint;
 
     if-eqz v0, :cond_0
@@ -82,14 +82,14 @@
     :goto_0
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 369
+    .line 525
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->strokePaint:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 370
+    .line 526
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->strokePaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -114,7 +114,7 @@
 
     invoke-virtual {v1, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 371
+    .line 527
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->strokePaint:Landroid/graphics/Paint;
 
     if-eqz v0, :cond_1
@@ -129,7 +129,7 @@
     :goto_1
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 372
+    .line 528
     return-void
 .end method
 
@@ -138,26 +138,26 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 21
 
-    .line 399
+    .line 555
     move-object/from16 v0, p0
 
     invoke-virtual {v0}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->getWidth()I
 
     move-result v1
 
-    .line 400
+    .line 556
     invoke-virtual {v0}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->getHeight()I
 
     move-result v2
 
-    .line 401
+    .line 557
     if-lez v1, :cond_1
 
     if-gtz v2, :cond_0
 
     goto :goto_0
 
-    .line 402
+    .line 558
     :cond_0
     invoke-virtual {v0}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->getContext()Landroid/content/Context;
 
@@ -171,7 +171,7 @@
 
     int-to-float v6, v3
 
-    .line 403
+    .line 559
     int-to-float v1, v1
 
     const/high16 v3, 0x40000000    # 2.0f
@@ -184,14 +184,14 @@
 
     div-float/2addr v1, v4
 
-    .line 404
+    .line 560
     iget v4, v0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->pos:F
 
     mul-float/2addr v4, v1
 
     add-float v5, v6, v4
 
-    .line 405
+    .line 561
     int-to-float v2, v2
 
     sub-float v3, v2, v3
@@ -200,7 +200,7 @@
 
     mul-float v9, v3, v12
 
-    .line 406
+    .line 562
     add-float v7, v5, v1
 
     sub-float v8, v2, v6
@@ -213,7 +213,7 @@
 
     invoke-virtual/range {v4 .. v11}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 407
+    .line 563
     iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->strokePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v1}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -222,7 +222,7 @@
 
     mul-float/2addr v1, v12
 
-    .line 408
+    .line 564
     add-float v14, v5, v1
 
     add-float v15, v6, v1
@@ -251,10 +251,10 @@
 
     invoke-virtual/range {v13 .. v20}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 409
+    .line 565
     return-void
 
-    .line 401
+    .line 557
     :cond_1
     :goto_0
     return-void
@@ -263,7 +263,7 @@
 .method setActiveTab(IZ)V
     .locals 3
 
-    .line 375
+    .line 531
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->activeTab:I
 
     if-ne v0, p1, :cond_0
@@ -286,11 +286,11 @@
 
     return-void
 
-    .line 376
+    .line 532
     :cond_0
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->activeTab:I
 
-    .line 377
+    .line 533
     const/4 v0, 0x2
 
     invoke-static {v0, p1}, Ljava/lang/Math;->min(II)I
@@ -305,7 +305,7 @@
 
     int-to-float p1, p1
 
-    .line 378
+    .line 534
     iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->anim:Landroid/animation/ValueAnimator;
 
     if-eqz v2, :cond_1
@@ -314,7 +314,7 @@
 
     invoke-virtual {v2}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 379
+    .line 535
     :cond_1
     if-eqz p2, :cond_3
 
@@ -326,7 +326,7 @@
 
     goto :goto_0
 
-    .line 384
+    .line 540
     :cond_2
     iget p2, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->pos:F
 
@@ -344,21 +344,21 @@
 
     iput-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->anim:Landroid/animation/ValueAnimator;
 
-    .line 385
+    .line 541
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->anim:Landroid/animation/ValueAnimator;
 
     const-wide/16 v0, 0xf0
 
     invoke-virtual {p1, v0, v1}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 386
+    .line 542
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->anim:Landroid/animation/ValueAnimator;
 
     sget-object p2, Lcom/miku/tc/UiTheme;->EASE_OUT:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 387
+    .line 543
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->anim:Landroid/animation/ValueAnimator;
 
     new-instance p2, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView$1;
@@ -367,22 +367,22 @@
 
     invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 394
+    .line 550
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->anim:Landroid/animation/ValueAnimator;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->start()V
 
-    .line 395
+    .line 551
     return-void
 
-    .line 380
+    .line 536
     :cond_3
     :goto_0
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->pos:F
 
-    .line 381
+    .line 537
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->invalidate()V
 
-    .line 382
+    .line 538
     return-void
 .end method

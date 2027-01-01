@@ -431,7 +431,7 @@ public final class ModernUiHelper {
                 invokeIfExists(fab, "setCompatElevation", new Class[]{float.class}, new Object[]{0.0f});
                 invokeIfExists(fab, "setEnsureMinTouchTargetSize", new Class[]{boolean.class}, new Object[]{false});
                 invokeIfExists(fab, "setBackgroundTintList", new Class[]{ColorStateList.class}, new Object[]{ColorStateList.valueOf(0)});
-                invokeIfExists(fab, "setRippleColor", new Class[]{int.class}, new Object[]{0x28FFFFFF});
+                invokeIfExists(fab, "setRippleColor", new Class[]{int.class}, new Object[]{0});
                 invokeIfExists(fab, "setImageTintList", new Class[]{ColorStateList.class}, new Object[]{ColorStateList.valueOf(0xFFFFFFFF)});
                 fab.setBackgroundColor(0);
                 if (fab instanceof ImageView) {
@@ -453,6 +453,7 @@ public final class ModernUiHelper {
             } else {
                 ColorOsPhysics.attach(dockPill, fabRing);
             }
+            ensureDialerMergeHook(activity);
 
             // Collapsing native header & Contacts A-Z rail
             final HeaderAndDockViews.NativeHeaderView header = new HeaderAndDockViews.NativeHeaderView(activity, frag);
@@ -625,6 +626,35 @@ public final class ModernUiHelper {
         botBlur.bringToFront();
         dockRow.bringToFront();
         az.bringToFront();
+    }
+
+    private static boolean sDialerLifecycleHooked;
+
+    private static void ensureDialerMergeHook(Activity activity) {
+        if (sDialerLifecycleHooked || activity == null) return;
+        android.app.Application app = activity.getApplication();
+        if (app == null) return;
+        sDialerLifecycleHooked = true;
+        app.registerActivityLifecycleCallbacks(new android.app.Application.ActivityLifecycleCallbacks() {
+            private static final String DIALER_CLS = "com.truecaller.dialer.ui.DialerActivity";
+            @Override public void onActivityCreated(Activity a, android.os.Bundle b) {}
+            @Override public void onActivityStarted(Activity a) {
+                if (DIALER_CLS.equals(a.getClass().getName())) ColorOsPhysics.setMerged(true);
+            }
+            @Override public void onActivityResumed(Activity a) {
+                if (DIALER_CLS.equals(a.getClass().getName())) ColorOsPhysics.setMerged(true);
+            }
+            @Override public void onActivityPaused(Activity a) {
+                if (DIALER_CLS.equals(a.getClass().getName())) ColorOsPhysics.setMerged(false);
+            }
+            @Override public void onActivityStopped(Activity a) {
+                if (DIALER_CLS.equals(a.getClass().getName())) ColorOsPhysics.setMerged(false);
+            }
+            @Override public void onActivitySaveInstanceState(Activity a, android.os.Bundle b) {}
+            @Override public void onActivityDestroyed(Activity a) {
+                if (DIALER_CLS.equals(a.getClass().getName())) ColorOsPhysics.setMerged(false);
+            }
+        });
     }
 
     private static void updateDockIcons(ViewGroup dockPill, int activeTab) {

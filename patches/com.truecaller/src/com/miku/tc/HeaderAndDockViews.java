@@ -44,6 +44,13 @@ final class HeaderAndDockViews {
         private final TextView missedLabel;
         private final BlurEngine.BackdropGlassFrame searchBtn;
         private final BlurEngine.BackdropGlassFrame moreBtn;
+        private final ColorOsPhysics.TouchMotionController searchMotion;
+        private final ColorOsPhysics.TouchMotionController moreMotion;
+        private final ColorOsPhysics.TouchMotionController filterMotion;
+        private final int touchSlop;
+        private boolean segDragging;
+        private float segDownRawX;
+        private boolean segSwitchedDuringDrag;
 
         private int activeTab = -1;
         private int lastCount = -1;
@@ -53,8 +60,10 @@ final class HeaderAndDockViews {
         private float displayP = -1.0f;
         private long lastFrameNs;
         private boolean missedSelected;
-        private ValueAnimator pillAnim;
         private float pillProgress; // 0 = All, 1 = Missed
+        private final ColorOsPhysics.Spring thumbPosSpring;
+        private final ColorOsPhysics.Spring thumbScaleSpring;
+        private int thumbShiftPx;
 
         NativeHeaderView(final Activity activity, View blurSrc) {
             super(activity);
@@ -64,7 +73,9 @@ final class HeaderAndDockViews {
 
             boolean dark = UiTheme.isDark(activity);
             int fg = dark ? 0xFFF3F3F3 : 0xFF14161A;
+            int iconFg = dark ? 0xE6FFFFFF : 0xE6000000; // stock ?couiColorLabelPrimary
             int sub = dark ? 0xFF929292 : 0xFF5C6370;
+            touchSlop = android.view.ViewConfiguration.get(activity).getScaledTouchSlop();
 
             titleTv = new TextView(activity);
             titleTv.setTextColor(fg);
@@ -83,19 +94,22 @@ final class HeaderAndDockViews {
             countTv.setVisibility(GONE);
             addView(countTv, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            // Segmented All / Missed pill (tap-only)
+            // Segmented All / Missed pill (tap or slide-to-switch, ColorOS physics + spotlight)
             int btnSz = UiTheme.refPx(activity, UiTheme.REF_HEADER_BTN_SIZE);
             int pillW = UiTheme.refPx(activity, 312.0f);
             filterPill = new BlurEngine.BackdropGlassFrame(activity, blurSrc, false, btnSz * 0.5f);
             filterPill.setSurface(BlurEngine.SURFACE_SEGMENT);
+            filterPill.setSpotlight(new BlurEngine.SurfaceSpotlightDrawable(
+                    activity, true, 0.15f, 0.15f, 100.0f, 500.0f, btnSz * 0.5f));
             filterThumb = new View(activity);
             GradientDrawable thumbBg = new GradientDrawable();
+            // Stock active segment thumb: #33FFFFFF over #1F1F1F -> #4C4C4C, ZERO border
             thumbBg.setColor(dark ? 0x33FFFFFF : 0xB2FFFFFF);
-            thumbBg.setStroke(Math.max(1, Math.round(UiTheme.sDensity * 0.6f)), dark ? 0x18FFFFFF : 0x16000000);
             thumbBg.setCornerRadius((btnSz - UiTheme.dp(activity, 8)) * 0.5f);
             filterThumb.setBackground(thumbBg);
             int thumbPad = UiTheme.dp(activity, 4);
             int halfW = (pillW - thumbPad * 2) / 2;
+            thumbShiftPx = halfW;
             LayoutParams tlp = new LayoutParams(halfW, btnSz - thumbPad * 2, Gravity.START | Gravity.CENTER_VERTICAL);
             tlp.leftMargin = thumbPad;
             filterPill.addView(filterThumb, tlp);
@@ -109,44 +123,193 @@ final class HeaderAndDockViews {
             filterPill.addView(allLabel, alp);
             filterPill.addView(missedLabel, mlp);
 
-            allLabel.setOnClickListener(new OnClickListener() {
-                @Override public void onClick(View v) { switchCallsFilter(false); }
+            // Stock COUISegmentButtonLayout fluid thumb: shrinks to 0.90 on hold, follows finger while dragging,
+            // springs back to target half (r=0.40, b=0.10) and full scale on release.
+            thumbPosSpring = new ColorOsPhysics.Spring(
+                    0.0f, ColorOsPhysics.responseToStiffness(0.40f), ColorOsPhysics.bounceToDamping(0.10f), 0.001f,
+                    new ColorOsPhysics.Spring.Out() {
+                        @Override public void set(float v) { applyThumbVisual(v); }
+                    });
+            thumbScaleSpring = new ColorOsPhysics.Spring(
+                    1.0f, ColorOsPhysics.responseToStiffness(0.25f), ColorOsPhysics.bounceToDamping(0.0f), 0.001f,
+                    new ColorOsPhysics.Spring.Out() {
+                        @Override public void set(float v) {
+                            filterThumb.setScaleX(v);
+                            filterThumb.setScaleY(v);
+                        }
+                    });
+
+            filterMotion = new ColorOsPhysics.TouchMotionController(activity, filterPill, new Runnable() {
+                @Override public void run() {
+                    filterMotion.applyTo(filterPill, 1.0f, 0.0f, 1.0f);
+                    filterPill.invalidate();
+                }
             });
-            missedLabel.setOnClickListener(new OnClickListener() {
-                @Override public void onClick(View v) { switchCallsFilter(true); }
-            });
+            OnTouchListener segTouch = new OnTouchListener() {
+                private float pillRestLeft() {
+                    int[] loc = new int[2];
+                    if (filterPill.getParent() instanceof View) {
+                        ((View) filterPill.getParent()).getLocationOnScreen(loc);
+                        return loc[0] + filterPill.getLeft();
+                    }
+                    filterPill.getLocationOnScreen(loc);
+                    return loc[0];
+                }
+
+                private float dragFrac(float rawX) {
+                    float pillWLive = Math.max(1.0f, filterPill.getWidth());
+                    // Map finger x inside [0.25, 0.75] pill width to [0, 1] thumb position (clamped smoothly)
+                    float rel = (rawX - pillRestLeft()) / pillWLive;
+                    return Math.max(0.0f, Math.min(1.0f, (rel - 0.25f) / 0.50f));
+                }
+
+                @Override
+                public boolean onTouch(View v, MotionEvent e) {
+                    int a = e.getActionMasked();
+                    if (a == MotionEvent.ACTION_DOWN) {
+                        if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                        segDragging = false;
+                        segSwitchedDuringDrag = false;
+                        segDownRawX = e.getRawX();
+                        // Shrink fluid immediately on hold
+                        thumbScaleSpring.tuneResponseBounce(0.22f, 0.0f);
+                        thumbScaleSpring.to(0.90f);
+                    } else if (a == MotionEvent.ACTION_MOVE) {
+                        if (!segDragging && Math.abs(e.getRawX() - segDownRawX) > touchSlop) {
+                            segDragging = true;
+                        }
+                        if (segDragging) {
+                            float frac = dragFrac(e.getRawX());
+                            // Follow finger smoothly while held
+                            thumbPosSpring.tuneResponseBounce(0.14f, 0.0f);
+                            thumbPosSpring.to(frac);
+                        }
+                    } else if (a == MotionEvent.ACTION_UP) {
+                        boolean onMissed = dragFrac(e.getRawX()) >= 0.5f;
+                        // Spring fluid back to full size and target slot
+                        thumbScaleSpring.tuneResponseBounce(0.45f, 0.25f);
+                        thumbScaleSpring.to(1.0f);
+                        thumbPosSpring.tuneResponseBounce(0.40f, 0.10f);
+                        thumbPosSpring.to(onMissed ? 1.0f : 0.0f);
+                        if (onMissed != missedSelected) {
+                            switchCallsFilter(onMissed);
+                        }
+                        segDragging = false;
+                        segSwitchedDuringDrag = false;
+                        filterMotion.onTouch(e);
+                        return true;
+                    } else if (a == MotionEvent.ACTION_CANCEL) {
+                        thumbScaleSpring.tuneResponseBounce(0.45f, 0.25f);
+                        thumbScaleSpring.to(1.0f);
+                        thumbPosSpring.tuneResponseBounce(0.40f, 0.10f);
+                        thumbPosSpring.to(missedSelected ? 1.0f : 0.0f);
+                        segDragging = false;
+                        segSwitchedDuringDrag = false;
+                    }
+                    filterMotion.onTouch(e);
+                    return true;
+                }
+            };
+            filterPill.setOnTouchListener(segTouch);
+            allLabel.setOnTouchListener(segTouch);
+            missedLabel.setOnTouchListener(segTouch);
             addView(filterPill, new LayoutParams(pillW, btnSz));
 
-            // Circular Search button
+            // Circular Search button (stock TYPE_FRAMEWORK_TOP_BAR_BLUR + #E6FFFFFF icon + ColorOS physics)
             searchBtn = new BlurEngine.BackdropGlassFrame(activity, blurSrc, true, btnSz * 0.5f);
+            searchBtn.setSurface(BlurEngine.SURFACE_TOP_BTN);
+            searchBtn.setSpotlight(new BlurEngine.SurfaceSpotlightDrawable(
+                    activity, true, 0.15f, 0.15f, 100.0f, 500.0f, btnSz * 0.5f));
             ImageView sIcon = new ImageView(activity);
-            sIcon.setImageDrawable(new VectorIconDrawable(VectorIconDrawable.SEARCH, fg));
+            sIcon.setImageDrawable(new VectorIconDrawable(VectorIconDrawable.SEARCH, iconFg));
             int isz = UiTheme.refPx(activity, 46.0f);
             searchBtn.addView(sIcon, new LayoutParams(isz, isz, Gravity.CENTER));
+            searchBtn.setClickable(true);
             searchBtn.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) { ModernUiHelper.triggerSearch(activity, activeTab); }
             });
+            searchMotion = new ColorOsPhysics.TouchMotionController(activity, searchBtn, new Runnable() {
+                @Override public void run() {
+                    searchMotion.applyTo(searchBtn, 1.0f, 0.0f, 1.0f);
+                    searchBtn.invalidate();
+                }
+            });
+            searchBtn.setOnTouchListener(new OnTouchListener() {
+                @Override
+                public boolean onTouch(View v, MotionEvent e) {
+                    if (e.getActionMasked() == MotionEvent.ACTION_DOWN && getParent() != null) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    searchMotion.onTouch(e);
+                    return false; // preserve click listener
+                }
+            });
             addView(searchBtn, new LayoutParams(btnSz, btnSz));
 
-            // Circular More button
+            // Circular More button (stock TYPE_FRAMEWORK_TOP_BAR_BLUR + tap-only menu open + ColorOS physics)
             moreBtn = new BlurEngine.BackdropGlassFrame(activity, blurSrc, true, btnSz * 0.5f);
+            moreBtn.setSurface(BlurEngine.SURFACE_TOP_BTN);
+            moreBtn.setSpotlight(new BlurEngine.SurfaceSpotlightDrawable(
+                    activity, true, 0.15f, 0.15f, 100.0f, 500.0f, btnSz * 0.5f));
             ImageView mIcon = new ImageView(activity);
-            mIcon.setImageDrawable(new VectorIconDrawable(VectorIconDrawable.MORE, fg));
+            mIcon.setImageDrawable(new VectorIconDrawable(VectorIconDrawable.MORE, iconFg));
             moreBtn.addView(mIcon, new LayoutParams(isz, isz, Gravity.CENTER));
             GlassPopupMenu.setHeaderMoreAnchor(moreBtn);
+            moreBtn.setClickable(true);
             moreBtn.setOnClickListener(new OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    if (activeTab == UiTheme.TAB_CONTACTS) {
-                        GlassPopupMenu.triggerContactsMoreMenu(activity, moreBtn);
-                    } else {
-                        GlassPopupMenu.triggerCallsMoreMenu(activity, null, moreBtn);
+                    openMoreMenu();
+                }
+            });
+            moreMotion = new ColorOsPhysics.TouchMotionController(activity, moreBtn, new Runnable() {
+                @Override public void run() {
+                    moreMotion.applyTo(moreBtn, 1.0f, 0.0f, 1.0f);
+                    moreBtn.invalidate();
+                }
+            });
+            final float[] moreDownPos = new float[2];
+            final boolean[] moreDragged = new boolean[1];
+            moreBtn.setOnTouchListener(new OnTouchListener() {
+                @Override
+                public boolean onTouch(View v, MotionEvent e) {
+                    int a = e.getActionMasked();
+                    if (a == MotionEvent.ACTION_DOWN) {
+                        if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                        moreDownPos[0] = e.getRawX();
+                        moreDownPos[1] = e.getRawY();
+                        moreDragged[0] = false;
+                    } else if (a == MotionEvent.ACTION_MOVE) {
+                        if (Math.hypot(e.getRawX() - moreDownPos[0], e.getRawY() - moreDownPos[1]) > touchSlop) {
+                            moreDragged[0] = true;
+                        }
                     }
+                    moreMotion.onTouch(e);
+                    if (a == MotionEvent.ACTION_UP) {
+                        boolean isHold = (e.getEventTime() - e.getDownTime()) >= 400L;
+                        if (moreDragged[0] || isHold) {
+                            v.setPressed(false);
+                            moreDragged[0] = false;
+                            return true; // swallow click on hold or drag
+                        }
+                    } else if (a == MotionEvent.ACTION_CANCEL) {
+                        v.setPressed(false);
+                        moreDragged[0] = false;
+                    }
+                    return false; // open menu strictly on tap (onClick)
                 }
             });
             addView(moreBtn, new LayoutParams(btnSz, btnSz));
 
             layoutHeaderControls();
+        }
+
+        private void openMoreMenu() {
+            if (activeTab == UiTheme.TAB_CONTACTS) {
+                GlassPopupMenu.triggerContactsMoreMenu(activity, moreBtn);
+            } else {
+                GlassPopupMenu.triggerCallsMoreMenu(activity, null, moreBtn);
+            }
         }
 
         private TextView makeSegLabel(Context ctx, String text, boolean active) {
@@ -190,26 +353,19 @@ final class HeaderAndDockViews {
             countTv.setLayoutParams(clp);
         }
 
+        private void applyThumbVisual(float p) {
+            float clamped = Math.max(0.0f, Math.min(1.0f, p));
+            pillProgress = clamped;
+            filterThumb.setTranslationX(clamped * thumbShiftPx);
+            allLabel.setTextColor(blendColor(0xFFF4F4F4, 0xFFD0D0D4, clamped));
+            missedLabel.setTextColor(blendColor(0xFFD0D0D4, 0xFFF4F4F4, clamped));
+        }
+
         private void switchCallsFilter(final boolean missed) {
             if (missedSelected == missed) return;
             missedSelected = missed;
-            if (pillAnim != null) pillAnim.cancel();
-            final float start = pillProgress;
-            final float end = missed ? 1.0f : 0.0f;
-            final int thumbShift = filterThumb.getLayoutParams().width;
-            pillAnim = ValueAnimator.ofFloat(start, end);
-            pillAnim.setDuration(220);
-            pillAnim.setInterpolator(UiTheme.EASE_OUT);
-            pillAnim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                @Override
-                public void onAnimationUpdate(ValueAnimator a) {
-                    pillProgress = (Float) a.getAnimatedValue();
-                    filterThumb.setTranslationX(pillProgress * thumbShift);
-                    allLabel.setTextColor(blendColor(0xFFF4F4F4, 0xFFD0D0D4, pillProgress));
-                    missedLabel.setTextColor(blendColor(0xFFD0D0D4, 0xFFF4F4F4, pillProgress));
-                }
-            });
-            pillAnim.start();
+            thumbPosSpring.tuneResponseBounce(0.40f, 0.10f);
+            thumbPosSpring.to(missed ? 1.0f : 0.0f);
             // Switch real adapter data on the very next frame so pill starts sliding cleanly
             post(new Runnable() {
                 @Override public void run() { CallLogController.setMissedOnly(missed); }

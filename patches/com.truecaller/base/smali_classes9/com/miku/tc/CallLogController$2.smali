@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 259
+    .line 266
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,9 +32,9 @@
 .method public run()V
     .locals 0
 
-    .line 262
+    .line 269
     invoke-static {}, Lcom/miku/tc/CallLogController;->-$$Nest$smapplyToVisibleRows()V
 
-    .line 263
+    .line 270
     return-void
 .end method

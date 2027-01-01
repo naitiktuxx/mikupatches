@@ -27,6 +27,8 @@
 
 .field private displayP:F
 
+.field private final filterMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
 .field private final filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
 .field private final filterThumb:Landroid/view/View;
@@ -45,13 +47,29 @@
 
 .field private final moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-.field private pillAnim:Landroid/animation/ValueAnimator;
+.field private final moreMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
 
 .field private pillProgress:F
 
 .field private final searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
+.field private final searchMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+.field private segDownRawX:F
+
+.field private segDragging:Z
+
+.field private segSwitchedDuringDrag:Z
+
+.field private final thumbPosSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
+
+.field private final thumbScaleSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
+
+.field private thumbShiftPx:I
+
 .field private final titleTv:Landroid/widget/TextView;
+
+.field private final touchSlop:I
 
 
 # direct methods
@@ -63,10 +81,18 @@
     return p0
 .end method
 
-.method static bridge synthetic -$$Nest$fgetallLabel(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Landroid/widget/TextView;
+.method static bridge synthetic -$$Nest$fgetfilterMotion(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
     .locals 0
 
-    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
+    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetfilterPill(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    .locals 0
+
+    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     return-object p0
 .end method
@@ -79,12 +105,12 @@
     return-object p0
 .end method
 
-.method static bridge synthetic -$$Nest$fgetmissedLabel(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Landroid/widget/TextView;
+.method static bridge synthetic -$$Nest$fgetmissedSelected(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Z
     .locals 0
 
-    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
+    iget-boolean p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedSelected:Z
 
-    return-object p0
+    return p0
 .end method
 
 .method static bridge synthetic -$$Nest$fgetmoreBtn(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
@@ -95,18 +121,106 @@
     return-object p0
 .end method
 
-.method static bridge synthetic -$$Nest$fgetpillProgress(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)F
+.method static bridge synthetic -$$Nest$fgetmoreMotion(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
     .locals 0
 
-    iget p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillProgress:F
+    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetsearchBtn(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    .locals 0
+
+    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetsearchMotion(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+    .locals 0
+
+    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetsegDownRawX(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)F
+    .locals 0
+
+    iget p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->segDownRawX:F
 
     return p0
 .end method
 
-.method static bridge synthetic -$$Nest$fputpillProgress(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;F)V
+.method static bridge synthetic -$$Nest$fgetsegDragging(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Z
     .locals 0
 
-    iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillProgress:F
+    iget-boolean p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->segDragging:Z
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetthumbPosSpring(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/ColorOsPhysics$Spring;
+    .locals 0
+
+    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbPosSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetthumbScaleSpring(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/ColorOsPhysics$Spring;
+    .locals 0
+
+    iget-object p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbScaleSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgettouchSlop(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)I
+    .locals 0
+
+    iget p0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->touchSlop:I
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$fputsegDownRawX(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;F)V
+    .locals 0
+
+    iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->segDownRawX:F
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$fputsegDragging(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Z)V
+    .locals 0
+
+    iput-boolean p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->segDragging:Z
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$fputsegSwitchedDuringDrag(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Z)V
+    .locals 0
+
+    iput-boolean p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->segSwitchedDuringDrag:Z
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$mapplyThumbVisual(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;F)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->applyThumbVisual(F)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$mopenMoreMenu(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->openMoreMenu()V
 
     return-void
 .end method
@@ -120,535 +234,831 @@
 .end method
 
 .method constructor <init>(Landroid/app/Activity;Landroid/view/View;)V
-    .locals 17
+    .locals 25
 
-    .line 60
+    .line 69
     move-object/from16 v0, p0
 
-    move-object/from16 v1, p1
+    move-object/from16 v2, p1
 
-    move-object/from16 v2, p2
+    move-object/from16 v9, p2
 
     invoke-direct/range {p0 .. p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 48
-    const/4 v3, -0x1
+    .line 55
+    const/4 v10, -0x1
 
-    iput v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activeTab:I
+    iput v10, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activeTab:I
 
-    .line 49
-    iput v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCount:I
+    .line 56
+    iput v10, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCount:I
 
-    .line 51
-    const/high16 v4, -0x40800000    # -1.0f
+    .line 58
+    const/high16 v1, -0x40800000    # -1.0f
 
-    iput v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCollapse:F
+    iput v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCollapse:F
 
-    .line 52
-    iput v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastTitleH:I
+    .line 59
+    iput v10, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastTitleH:I
 
-    .line 53
-    iput v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
+    .line 60
+    iput v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
-    .line 61
-    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
+    .line 70
+    iput-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
-    .line 62
-    const/4 v4, 0x0
+    .line 71
+    const/4 v11, 0x0
 
-    invoke-virtual {v0, v4}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setClipChildren(Z)V
+    invoke-virtual {v0, v11}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setClipChildren(Z)V
 
-    .line 63
-    invoke-virtual {v0, v4}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setClipToPadding(Z)V
+    .line 72
+    invoke-virtual {v0, v11}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setClipToPadding(Z)V
 
-    .line 65
-    invoke-static {v1}, Lcom/miku/tc/UiTheme;->isDark(Landroid/content/Context;)Z
+    .line 74
+    invoke-static {v2}, Lcom/miku/tc/UiTheme;->isDark(Landroid/content/Context;)Z
 
-    move-result v5
+    move-result v12
 
-    .line 66
-    if-eqz v5, :cond_0
+    .line 75
+    if-eqz v12, :cond_0
 
-    const v6, -0xc0c0d
+    const v1, -0xc0c0d
 
     goto :goto_0
 
     :cond_0
-    const v6, -0xebe9e6
+    const v1, -0xebe9e6
 
-    .line 67
+    .line 76
     :goto_0
-    if-eqz v5, :cond_1
+    if-eqz v12, :cond_1
 
-    const v7, -0x6d6d6e
+    const v3, -0x19000001
 
     goto :goto_1
 
     :cond_1
-    const v7, -0xa39c90
+    const/high16 v3, -0x1a000000
 
-    .line 69
     :goto_1
-    new-instance v8, Landroid/widget/TextView;
+    move v13, v3
 
-    invoke-direct {v8, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    .line 77
+    if-eqz v12, :cond_2
 
-    iput-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    .line 70
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 71
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    const/16 v9, 0x2bc
-
-    invoke-static {v9}, Lcom/miku/tc/UiTheme;->font(I)Landroid/graphics/Typeface;
-
-    move-result-object v9
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 72
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    const/high16 v9, 0x42a40000    # 82.0f
-
-    invoke-static {v1, v9}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
-
-    move-result v9
-
-    int-to-float v9, v9
-
-    invoke-virtual {v8, v4, v9}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    .line 73
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    const v9, -0x435c28f6    # -0.02f
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setLetterSpacing(F)V
-
-    .line 74
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    const/4 v9, 0x1
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 75
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    invoke-virtual {v8, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-
-    .line 76
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
-
-    new-instance v10, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/4 v11, -0x2
-
-    invoke-direct {v10, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v0, v8, v10}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 78
-    new-instance v8, Landroid/widget/TextView;
-
-    invoke-direct {v8, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
-
-    .line 79
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
-
-    invoke-virtual {v8, v7}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 80
-    iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
-
-    const/16 v8, 0x190
-
-    invoke-static {v8}, Lcom/miku/tc/UiTheme;->font(I)Landroid/graphics/Typeface;
-
-    move-result-object v8
-
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 81
-    iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
-
-    const/high16 v8, 0x41e80000    # 29.0f
-
-    invoke-static {v1, v8}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
-
-    move-result v8
-
-    int-to-float v8, v8
-
-    invoke-virtual {v7, v4, v8}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    .line 82
-    iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
-
-    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 83
-    iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
-
-    const/16 v8, 0x8
-
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 84
-    iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
-
-    new-instance v10, Landroid/widget/FrameLayout$LayoutParams;
-
-    invoke-direct {v10, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v0, v7, v10}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 87
-    const/high16 v7, 0x42c80000    # 100.0f
-
-    invoke-static {v1, v7}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
-
-    move-result v7
-
-    .line 88
-    const/high16 v10, 0x439c0000    # 312.0f
-
-    invoke-static {v1, v10}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
-
-    move-result v10
-
-    .line 89
-    new-instance v11, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
-
-    int-to-float v12, v7
-
-    const/high16 v13, 0x3f000000    # 0.5f
-
-    mul-float/2addr v12, v13
-
-    invoke-direct {v11, v1, v2, v4, v12}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
-
-    iput-object v11, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
-
-    .line 90
-    iget-object v11, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
-
-    const/4 v14, 0x2
-
-    invoke-virtual {v11, v14}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setSurface(I)V
-
-    .line 91
-    new-instance v11, Landroid/view/View;
-
-    invoke-direct {v11, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    iput-object v11, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
-
-    .line 92
-    new-instance v11, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v11}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    .line 93
-    if-eqz v5, :cond_2
-
-    const v15, 0x33ffffff
+    const v3, -0x6d6d6e
 
     goto :goto_2
 
     :cond_2
-    const v15, -0x4d000001
+    const v3, -0xa39c90
 
+    .line 78
     :goto_2
-    invoke-virtual {v11, v15}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-static {v2}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
+
+    move-result v4
+
+    iput v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->touchSlop:I
+
+    .line 80
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    .line 81
+    iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    invoke-virtual {v4, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 82
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    const/16 v4, 0x2bc
+
+    invoke-static {v4}, Lcom/miku/tc/UiTheme;->font(I)Landroid/graphics/Typeface;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 83
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    const/high16 v4, 0x42a40000    # 82.0f
+
+    invoke-static {v2, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    invoke-virtual {v1, v11, v4}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 84
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    const v4, -0x435c28f6    # -0.02f
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setLetterSpacing(F)V
+
+    .line 85
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    const/4 v14, 0x1
+
+    invoke-virtual {v1, v14}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 86
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v11}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    .line 87
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
+
+    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v5, -0x2
+
+    invoke-direct {v4, v5, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v4}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 89
+    new-instance v1, Landroid/widget/TextView;
+
+    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
+
+    .line 90
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 91
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
+
+    const/16 v3, 0x190
+
+    invoke-static {v3}, Lcom/miku/tc/UiTheme;->font(I)Landroid/graphics/Typeface;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 92
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
+
+    const/high16 v3, 0x41e80000    # 29.0f
+
+    invoke-static {v2, v3}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v1, v11, v3}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 93
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v14}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 94
-    sget v15, Lcom/miku/tc/UiTheme;->sDensity:F
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
-    const v16, 0x3f19999a    # 0.6f
+    const/16 v15, 0x8
 
-    mul-float v15, v15, v16
+    invoke-virtual {v1, v15}, Landroid/widget/TextView;->setVisibility(I)V
 
-    invoke-static {v15}, Ljava/lang/Math;->round(F)I
+    .line 95
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
-    move-result v15
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-static {v9, v15}, Ljava/lang/Math;->max(II)I
+    invoke-direct {v3, v5, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    move-result v15
+    invoke-virtual {v0, v1, v3}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    if-eqz v5, :cond_3
+    .line 98
+    const/high16 v1, 0x42c80000    # 100.0f
 
-    const v5, 0x18ffffff
+    invoke-static {v2, v1}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
+    move-result v1
+
+    .line 99
+    const/high16 v3, 0x439c0000    # 312.0f
+
+    invoke-static {v2, v3}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
+    move-result v3
+
+    .line 100
+    new-instance v4, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    int-to-float v5, v1
+
+    const/high16 v16, 0x3f000000    # 0.5f
+
+    mul-float v8, v5, v16
+
+    invoke-direct {v4, v2, v9, v11, v8}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
+
+    iput-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    .line 101
+    iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    const/4 v5, 0x2
+
+    invoke-virtual {v4, v5}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setSurface(I)V
+
+    .line 102
+    iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    move v6, v1
+
+    new-instance v1, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;
+
+    move v7, v6
+
+    const/high16 v6, 0x42c80000    # 100.0f
+
+    move/from16 v17, v7
+
+    const/high16 v7, 0x43fa0000    # 500.0f
+
+    move/from16 v18, v3
+
+    const/4 v3, 0x1
+
+    move-object/from16 v19, v4
+
+    const v4, 0x3e19999a    # 0.15f
+
+    move/from16 v20, v5
+
+    const v5, 0x3e19999a    # 0.15f
+
+    move/from16 v10, v17
+
+    move/from16 v11, v18
+
+    move-object/from16 v14, v19
+
+    invoke-direct/range {v1 .. v8}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;-><init>(Landroid/content/Context;ZFFFFF)V
+
+    invoke-virtual {v14, v1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setSpotlight(Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;)V
+
+    .line 104
+    new-instance v1, Landroid/view/View;
+
+    invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
+
+    .line 105
+    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 107
+    if-eqz v12, :cond_3
+
+    const v3, 0x33ffffff
 
     goto :goto_3
 
     :cond_3
-    const/high16 v5, 0x16000000
+    const v3, -0x4d000001
 
     :goto_3
-    invoke-virtual {v11, v15, v5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-
-    .line 95
-    invoke-static {v1, v8}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
-
-    move-result v5
-
-    sub-int v5, v7, v5
-
-    int-to-float v5, v5
-
-    mul-float/2addr v5, v13
-
-    invoke-virtual {v11, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    .line 96
-    iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
-
-    invoke-virtual {v5, v11}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 97
-    const/4 v5, 0x4
-
-    invoke-static {v1, v5}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
-
-    move-result v5
-
-    .line 98
-    mul-int/lit8 v8, v5, 0x2
-
-    sub-int v11, v10, v8
-
-    div-int/2addr v11, v14
-
-    .line 99
-    new-instance v13, Landroid/widget/FrameLayout$LayoutParams;
-
-    sub-int v8, v7, v8
-
-    const v14, 0x800013
-
-    invoke-direct {v13, v11, v8, v14}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    .line 100
-    iput v5, v13, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
-
-    .line 101
-    iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
-
-    iget-object v15, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
-
-    invoke-virtual {v8, v15, v13}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 103
-    const-string v8, "All"
-
-    invoke-direct {v0, v1, v8, v9}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->makeSegLabel(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/TextView;
-
-    move-result-object v8
-
-    iput-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
-
-    .line 104
-    const-string v8, "Missed"
-
-    invoke-direct {v0, v1, v8, v4}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->makeSegLabel(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/TextView;
-
-    move-result-object v8
-
-    iput-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
-
-    .line 105
-    new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
-
-    invoke-direct {v8, v11, v3, v14}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    .line 106
-    iput v5, v8, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
-
-    .line 107
-    new-instance v13, Landroid/widget/FrameLayout$LayoutParams;
-
-    const v14, 0x800015
-
-    invoke-direct {v13, v11, v3, v14}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-virtual {v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 108
-    iput v5, v13, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+    invoke-static {v2, v15}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    sub-int v3, v10, v3
+
+    int-to-float v3, v3
+
+    mul-float v3, v3, v16
+
+    invoke-virtual {v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     .line 109
-    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
 
-    iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
-
-    invoke-virtual {v3, v5, v8}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 110
-    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    const/4 v12, 0x4
 
-    iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
+    invoke-static {v2, v12}, Lcom/miku/tc/UiTheme;->dp(Landroid/content/Context;I)I
 
-    invoke-virtual {v3, v5, v13}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result v1
+
+    .line 111
+    mul-int/lit8 v3, v1, 0x2
+
+    sub-int v4, v11, v3
+
+    const/4 v14, 0x2
+
+    div-int/2addr v4, v14
 
     .line 112
-    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
+    iput v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbShiftPx:I
 
-    new-instance v5, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$1;
+    .line 113
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v5, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$1;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+    sub-int v3, v10, v3
 
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const v6, 0x800013
+
+    invoke-direct {v5, v4, v3, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 114
+    iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     .line 115
-    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
-
-    new-instance v5, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$2;
-
-    invoke-direct {v5, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$2;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
-
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 118
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+    iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
 
-    invoke-direct {v5, v10, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v3, v7, v5}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v0, v3, v5}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 117
+    const-string v3, "All"
+
+    const/4 v5, 0x1
+
+    invoke-direct {v0, v2, v3, v5}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->makeSegLabel(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
+
+    .line 118
+    const-string v3, "Missed"
+
+    const/4 v5, 0x0
+
+    invoke-direct {v0, v2, v3, v5}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->makeSegLabel(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
+
+    .line 119
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v5, -0x1
+
+    invoke-direct {v3, v4, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 120
+    iput v1, v3, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     .line 121
-    new-instance v3, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v3, v1, v2, v9, v12}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
+    const v7, 0x800015
 
-    iput-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    invoke-direct {v6, v4, v5, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
     .line 122
-    new-instance v3, Landroid/widget/ImageView;
-
-    invoke-direct {v3, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    iput v1, v6, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
     .line 123
-    new-instance v5, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    invoke-direct {v5, v4, v6}, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;-><init>(II)V
+    iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v4, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 124
-    const/high16 v4, 0x42380000    # 46.0f
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    invoke-static {v1, v4}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
 
-    move-result v4
+    invoke-virtual {v1, v3, v6}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 125
-    iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
-
-    new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/16 v10, 0x11
-
-    invoke-direct {v8, v4, v4, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    invoke-virtual {v5, v3, v8}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 126
-    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
-
-    new-instance v5, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;
-
-    invoke-direct {v5, v0, v1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Landroid/app/Activity;)V
-
-    invoke-virtual {v3, v5}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    .line 128
+    new-instance v19, Lcom/miku/tc/ColorOsPhysics$Spring;
 
     .line 129
-    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    const v1, 0x3ecccccd    # 0.4f
 
-    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+    invoke-static {v1}, Lcom/miku/tc/ColorOsPhysics;->responseToStiffness(F)F
 
-    invoke-direct {v5, v7, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    move-result v21
 
-    invoke-virtual {v0, v3, v5}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const v1, 0x3dcccccd    # 0.1f
 
-    .line 132
-    new-instance v3, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    invoke-static {v1}, Lcom/miku/tc/ColorOsPhysics;->bounceToDamping(F)F
 
-    invoke-direct {v3, v1, v2, v9, v12}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
+    move-result v22
 
-    iput-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    new-instance v1, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$1;
+
+    invoke-direct {v1, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$1;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    const/16 v20, 0x0
+
+    const v23, 0x3a83126f    # 0.001f
+
+    move-object/from16 v24, v1
+
+    invoke-direct/range {v19 .. v24}, Lcom/miku/tc/ColorOsPhysics$Spring;-><init>(FFFFLcom/miku/tc/ColorOsPhysics$Spring$Out;)V
+
+    move-object/from16 v1, v19
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbPosSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
 
     .line 133
-    new-instance v2, Landroid/widget/ImageView;
-
-    invoke-direct {v2, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    new-instance v19, Lcom/miku/tc/ColorOsPhysics$Spring;
 
     .line 134
+    const/high16 v1, 0x3e800000    # 0.25f
+
+    invoke-static {v1}, Lcom/miku/tc/ColorOsPhysics;->responseToStiffness(F)F
+
+    move-result v21
+
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Lcom/miku/tc/ColorOsPhysics;->bounceToDamping(F)F
+
+    move-result v22
+
+    new-instance v1, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$2;
+
+    invoke-direct {v1, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$2;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    const/high16 v20, 0x3f800000    # 1.0f
+
+    move-object/from16 v24, v1
+
+    invoke-direct/range {v19 .. v24}, Lcom/miku/tc/ColorOsPhysics$Spring;-><init>(FFFFLcom/miku/tc/ColorOsPhysics$Spring$Out;)V
+
+    move-object/from16 v1, v19
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbScaleSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
+
+    .line 142
+    new-instance v1, Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v4, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;
+
+    invoke-direct {v4, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    invoke-direct {v1, v2, v3, v4}, Lcom/miku/tc/ColorOsPhysics$TouchMotionController;-><init>(Landroid/content/Context;Landroid/view/View;Ljava/lang/Runnable;)V
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    .line 148
+    new-instance v1, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;
+
+    invoke-direct {v1, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    .line 213
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    invoke-virtual {v3, v1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    .line 214
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
+
+    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    .line 215
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
+
+    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    .line 216
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v3, v11, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v3}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 219
+    new-instance v1, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    const/4 v5, 0x1
+
+    invoke-direct {v1, v2, v9, v5, v8}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    .line 220
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    invoke-virtual {v1, v12}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setSurface(I)V
+
+    .line 221
+    iget-object v11, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v1, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;
+
+    const/high16 v6, 0x42c80000    # 100.0f
+
+    const/high16 v7, 0x43fa0000    # 500.0f
+
+    const/4 v3, 0x1
+
+    const v4, 0x3e19999a    # 0.15f
+
+    const v5, 0x3e19999a    # 0.15f
+
+    invoke-direct/range {v1 .. v8}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;-><init>(Landroid/content/Context;ZFFFFF)V
+
+    invoke-virtual {v11, v1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setSpotlight(Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;)V
+
+    .line 223
+    new-instance v1, Landroid/widget/ImageView;
+
+    invoke-direct {v1, v2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 224
     new-instance v3, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;
 
-    invoke-direct {v3, v9, v6}, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;-><init>(II)V
+    const/4 v5, 0x0
 
-    invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v3, v5, v13}, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;-><init>(II)V
 
-    .line 135
+    invoke-virtual {v1, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 225
+    const/high16 v3, 0x42380000    # 46.0f
+
+    invoke-static {v2, v3}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
+
+    move-result v11
+
+    .line 226
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/16 v15, 0x11
+
+    invoke-direct {v4, v11, v11, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    invoke-virtual {v3, v1, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 227
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v1, v5}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClickable(Z)V
+
+    .line 228
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v3, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;
+
+    invoke-direct {v3, v0, v2}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Landroid/app/Activity;)V
+
+    invoke-virtual {v1, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 231
+    new-instance v1, Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v4, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$6;
+
+    invoke-direct {v4, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$6;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    invoke-direct {v1, v2, v3, v4}, Lcom/miku/tc/ColorOsPhysics$TouchMotionController;-><init>(Landroid/content/Context;Landroid/view/View;Ljava/lang/Runnable;)V
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    .line 237
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v3, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$7;
+
+    invoke-direct {v3, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$7;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    invoke-virtual {v1, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    .line 247
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v3, v10, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v3}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 250
+    new-instance v1, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    const/4 v5, 0x1
+
+    invoke-direct {v1, v2, v9, v5, v8}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;-><init>(Landroid/content/Context;Landroid/view/View;ZF)V
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    .line 251
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    invoke-virtual {v1, v12}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setSurface(I)V
+
+    .line 252
+    iget-object v9, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v1, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;
+
+    const/4 v3, 0x1
+
+    const v4, 0x3e19999a    # 0.15f
+
+    const v5, 0x3e19999a    # 0.15f
+
+    invoke-direct/range {v1 .. v8}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;-><init>(Landroid/content/Context;ZFFFFF)V
+
+    invoke-virtual {v9, v1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setSpotlight(Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;)V
+
+    .line 254
+    new-instance v1, Landroid/widget/ImageView;
+
+    invoke-direct {v1, v2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 255
+    new-instance v3, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;
+
+    const/4 v5, 0x1
+
+    invoke-direct {v3, v5, v13}, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;-><init>(II)V
+
+    invoke-virtual {v1, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 256
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v5, v4, v4, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v4, v11, v11, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    invoke-virtual {v3, v2, v5}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v1, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 136
-    iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    .line 257
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    invoke-static {v2}, Lcom/miku/tc/GlassPopupMenu;->setHeaderMoreAnchor(Landroid/view/View;)V
+    invoke-static {v1}, Lcom/miku/tc/GlassPopupMenu;->setHeaderMoreAnchor(Landroid/view/View;)V
 
-    .line 137
-    iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+    .line 258
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    new-instance v3, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;
+    const/4 v5, 0x1
 
-    invoke-direct {v3, v0, v1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Landroid/app/Activity;)V
+    invoke-virtual {v1, v5}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClickable(Z)V
 
-    invoke-virtual {v2, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    .line 259
+    iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    .line 147
+    new-instance v3, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$8;
+
+    invoke-direct {v3, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$8;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    invoke-virtual {v1, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 265
+    new-instance v1, Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v4, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$9;
+
+    invoke-direct {v4, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$9;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)V
+
+    invoke-direct {v1, v2, v3, v4}, Lcom/miku/tc/ColorOsPhysics$TouchMotionController;-><init>(Landroid/content/Context;Landroid/view/View;Ljava/lang/Runnable;)V
+
+    iput-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreMotion:Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
+
+    .line 271
+    new-array v1, v14, [F
+
+    .line 272
+    const/4 v5, 0x1
+
+    new-array v2, v5, [Z
+
+    .line 273
+    iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    new-instance v4, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$10;
+
+    invoke-direct {v4, v0, v1, v2}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$10;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;[F[Z)V
+
+    invoke-virtual {v3, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    .line 302
     iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v2, v7, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v10, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1, v2}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 149
+    .line 304
     invoke-direct {v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->layoutHeaderControls()V
 
-    .line 150
+    .line 305
+    return-void
+.end method
+
+.method private applyThumbVisual(F)V
+    .locals 4
+
+    .line 357
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
+
+    move-result p1
+
+    const/4 v0, 0x0
+
+    invoke-static {v0, p1}, Ljava/lang/Math;->max(FF)F
+
+    move-result p1
+
+    .line 358
+    iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillProgress:F
+
+    .line 359
+    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
+
+    iget v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbShiftPx:I
+
+    int-to-float v1, v1
+
+    mul-float/2addr v1, p1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationX(F)V
+
+    .line 360
+    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->allLabel:Landroid/widget/TextView;
+
+    const v1, -0xb0b0c
+
+    const v2, -0x2f2f2c
+
+    invoke-static {v1, v2, p1}, Lcom/miku/tc/HeaderAndDockViews;->-$$Nest$smblendColor(IIF)I
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 361
+    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedLabel:Landroid/widget/TextView;
+
+    invoke-static {v2, v1, p1}, Lcom/miku/tc/HeaderAndDockViews;->-$$Nest$smblendColor(IIF)I
+
+    move-result p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 362
     return-void
 .end method
 
 .method private layoutHeaderControls()V
     .locals 8
 
-    .line 164
+    .line 327
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/miku/tc/UiTheme;->headerBtnTop(Landroid/content/Context;)I
 
     move-result v0
 
-    .line 165
+    .line 328
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const/high16 v2, 0x42c80000    # 100.0f
@@ -657,7 +1067,7 @@
 
     move-result v1
 
-    .line 166
+    .line 329
     iget-object v3, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const v4, 0x442d4000    # 693.0f
@@ -670,7 +1080,7 @@
 
     sub-int/2addr v3, v4
 
-    .line 167
+    .line 330
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const v6, 0x444cc000    # 819.0f
@@ -681,7 +1091,7 @@
 
     sub-int/2addr v5, v4
 
-    .line 168
+    .line 331
     iget-object v4, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const/high16 v6, 0x439c0000    # 312.0f
@@ -690,7 +1100,7 @@
 
     move-result v4
 
-    .line 169
+    .line 332
     sub-int v4, v3, v4
 
     iget-object v6, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
@@ -703,7 +1113,7 @@
 
     sub-int/2addr v4, v6
 
-    .line 171
+    .line 334
     iget-object v6, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v6}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -712,17 +1122,17 @@
 
     check-cast v6, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 172
+    .line 335
     iput v3, v6, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     iput v0, v6, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 173
+    .line 336
     iget-object v3, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v3, v6}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 175
+    .line 338
     iget-object v3, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -731,17 +1141,17 @@
 
     check-cast v3, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 176
+    .line 339
     iput v5, v3, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     iput v0, v3, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 177
+    .line 340
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v5, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 179
+    .line 342
     iget-object v3, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -750,17 +1160,17 @@
 
     check-cast v3, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 180
+    .line 343
     iput v4, v3, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     iput v0, v3, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 181
+    .line 344
     iget-object v4, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v4, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 183
+    .line 346
     iget-object v3, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const/high16 v4, 0x42200000    # 40.0f
@@ -769,7 +1179,7 @@
 
     move-result v3
 
-    .line 184
+    .line 347
     iget-object v4, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v4}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -778,7 +1188,7 @@
 
     check-cast v4, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 185
+    .line 348
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     add-int/2addr v0, v1
@@ -795,12 +1205,12 @@
 
     iput v0, v4, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 186
+    .line 349
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 188
+    .line 351
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -809,7 +1219,7 @@
 
     check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 189
+    .line 352
     iput v3, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     iget v1, v4, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
@@ -824,32 +1234,32 @@
 
     iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 190
+    .line 353
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 191
+    .line 354
     return-void
 .end method
 
 .method private makeSegLabel(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/TextView;
     .locals 1
 
-    .line 153
+    .line 316
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 154
+    .line 317
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 155
+    .line 318
     const/16 p2, 0x11
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 156
+    .line 319
     const/16 p2, 0x1f4
 
     invoke-static {p2}, Lcom/miku/tc/UiTheme;->font(I)Landroid/graphics/Typeface;
@@ -858,7 +1268,7 @@
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 157
+    .line 320
     const/high16 p2, 0x42040000    # 33.0f
 
     invoke-static {p1, p2}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -871,7 +1281,7 @@
 
     invoke-virtual {v0, p2, p1}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 158
+    .line 321
     if-eqz p3, :cond_0
 
     const p1, -0xb0b0c
@@ -884,124 +1294,102 @@
     :goto_0
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 159
+    .line 322
     const/4 p1, 0x1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 160
+    .line 323
     return-object v0
 .end method
 
-.method private switchCallsFilter(Z)V
-    .locals 5
+.method private openMoreMenu()V
+    .locals 3
 
-    .line 194
+    .line 308
+    iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activeTab:I
+
+    .line 311
+    iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
+
+    .line 308
+    const/4 v2, 0x2
+
+    if-ne v0, v2, :cond_0
+
+    .line 309
+    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    invoke-static {v1, v0}, Lcom/miku/tc/GlassPopupMenu;->triggerContactsMoreMenu(Landroid/app/Activity;Landroid/view/View;)V
+
+    goto :goto_0
+
+    .line 311
+    :cond_0
+    const/4 v0, 0x0
+
+    iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
+
+    invoke-static {v1, v0, v2}, Lcom/miku/tc/GlassPopupMenu;->triggerCallsMoreMenu(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;)V
+
+    .line 313
+    :goto_0
+    return-void
+.end method
+
+.method private switchCallsFilter(Z)V
+    .locals 3
+
+    .line 365
     iget-boolean v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedSelected:Z
 
     if-ne v0, p1, :cond_0
 
     return-void
 
-    .line 195
+    .line 366
     :cond_0
     iput-boolean p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->missedSelected:Z
 
-    .line 196
-    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillAnim:Landroid/animation/ValueAnimator;
+    .line 367
+    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbPosSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
 
-    if-eqz v0, :cond_1
+    const v1, 0x3ecccccd    # 0.4f
 
-    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillAnim:Landroid/animation/ValueAnimator;
+    const v2, 0x3dcccccd    # 0.1f
 
-    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
+    invoke-virtual {v0, v1, v2}, Lcom/miku/tc/ColorOsPhysics$Spring;->tuneResponseBounce(FF)V
 
-    .line 197
-    :cond_1
-    iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillProgress:F
+    .line 368
+    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->thumbPosSpring:Lcom/miku/tc/ColorOsPhysics$Spring;
 
-    .line 198
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_1
 
     const/high16 v1, 0x3f800000    # 1.0f
 
     goto :goto_0
 
-    :cond_2
+    :cond_1
     const/4 v1, 0x0
 
-    .line 199
     :goto_0
-    iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterThumb:Landroid/view/View;
+    invoke-virtual {v0, v1}, Lcom/miku/tc/ColorOsPhysics$Spring;->to(F)V
 
-    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    .line 370
+    new-instance v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$11;
 
-    move-result-object v2
-
-    iget v2, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
-
-    .line 200
-    const/4 v3, 0x2
-
-    new-array v3, v3, [F
-
-    const/4 v4, 0x0
-
-    aput v0, v3, v4
-
-    const/4 v0, 0x1
-
-    aput v1, v3, v0
-
-    invoke-static {v3}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillAnim:Landroid/animation/ValueAnimator;
-
-    .line 201
-    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillAnim:Landroid/animation/ValueAnimator;
-
-    const-wide/16 v3, 0xdc
-
-    invoke-virtual {v0, v3, v4}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
-
-    .line 202
-    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillAnim:Landroid/animation/ValueAnimator;
-
-    sget-object v1, Lcom/miku/tc/UiTheme;->EASE_OUT:Landroid/view/animation/PathInterpolator;
-
-    invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
-
-    .line 203
-    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillAnim:Landroid/animation/ValueAnimator;
-
-    new-instance v1, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;
-
-    invoke-direct {v1, p0, v2}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;I)V
-
-    invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
-
-    .line 212
-    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->pillAnim:Landroid/animation/ValueAnimator;
-
-    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
-
-    .line 214
-    new-instance v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$6;
-
-    invoke-direct {v0, p0, p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$6;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Z)V
+    invoke-direct {v0, p0, p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$11;-><init>(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Z)V
 
     invoke-virtual {p0, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->post(Ljava/lang/Runnable;)Z
 
-    .line 217
+    .line 373
     return-void
 .end method
 
 .method private updateContactsCount(Landroid/view/ViewGroup;)V
     .locals 4
 
-    .line 339
+    .line 495
     :try_start_0
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1023,10 +1411,10 @@
 
     move-result-object p1
 
-    .line 340
+    .line 496
     if-eqz p1, :cond_0
 
-    .line 341
+    .line 497
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1051,17 +1439,17 @@
 
     move-result p1
 
-    .line 342
+    .line 498
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCount:I
 
     if-eq p1, v0, :cond_0
 
     if-lez p1, :cond_0
 
-    .line 343
+    .line 499
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCount:I
 
-    .line 344
+    .line 500
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1084,7 +1472,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 345
+    .line 501
     const/4 p1, 0x1
 
     invoke-static {p1}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
@@ -1093,7 +1481,7 @@
 
     goto :goto_0
 
-    .line 348
+    .line 504
     :catchall_0
     move-exception p1
 
@@ -1101,7 +1489,7 @@
     :goto_0
     nop
 
-    .line 349
+    .line 505
     return-void
 .end method
 
@@ -1110,7 +1498,7 @@
 .method animateTabTransition(FF)V
     .locals 4
 
-    .line 257
+    .line 413
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1119,21 +1507,21 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 258
+    .line 414
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     mul-float/2addr p1, p2
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTranslationX(F)V
 
-    .line 259
+    .line 415
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 260
+    .line 416
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {p2}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1160,7 +1548,7 @@
 
     invoke-virtual {p2}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 261
+    .line 417
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {p2}, Landroid/widget/TextView;->getVisibility()I
@@ -1169,7 +1557,7 @@
 
     if-nez p2, :cond_0
 
-    .line 262
+    .line 418
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {p2}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1178,12 +1566,12 @@
 
     invoke-virtual {p2}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 263
+    .line 419
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {p2, p1}, Landroid/widget/TextView;->setTranslationX(F)V
 
-    .line 264
+    .line 420
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {p1}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1206,7 +1594,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 266
+    .line 422
     :cond_0
     return-void
 .end method
@@ -1214,29 +1602,29 @@
 .method invalidateGlass()V
     .locals 1
 
-    .line 352
+    .line 508
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 353
+    .line 509
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->searchBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 354
+    .line 510
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->moreBtn:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 355
+    .line 511
     return-void
 .end method
 
 .method setSwipeAlpha(F)V
     .locals 2
 
-    .line 251
+    .line 407
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activeTab:I
 
     const/4 v1, 0x1
@@ -1245,7 +1633,7 @@
 
     return-void
 
-    .line 252
+    .line 408
     :cond_0
     const/high16 v0, 0x3f800000    # 1.0f
 
@@ -1259,7 +1647,7 @@
 
     move-result p1
 
-    .line 253
+    .line 409
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->getAlpha()F
 
     move-result v0
@@ -1278,7 +1666,7 @@
 
     invoke-virtual {p0, p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setAlpha(F)V
 
-    .line 254
+    .line 410
     :cond_1
     return-void
 .end method
@@ -1286,23 +1674,23 @@
 .method setTab(I)V
     .locals 6
 
-    .line 220
+    .line 376
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activeTab:I
 
     if-ne v0, p1, :cond_0
 
     return-void
 
-    .line 221
+    .line 377
     :cond_0
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activeTab:I
 
-    .line 222
+    .line 378
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setTranslationX(F)V
 
-    .line 223
+    .line 379
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v1}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1311,7 +1699,7 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 224
+    .line 380
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {v1}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1320,44 +1708,44 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 225
+    .line 381
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTranslationX(F)V
 
-    .line 226
+    .line 382
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTranslationY(F)V
 
-    .line 227
+    .line 383
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setScaleX(F)V
 
-    .line 228
+    .line 384
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setScaleY(F)V
 
-    .line 229
+    .line 385
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 230
+    .line 386
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTranslationX(F)V
 
-    .line 231
+    .line 387
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTranslationY(F)V
 
-    .line 232
+    .line 388
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     const/4 v3, 0x2
@@ -1374,32 +1762,32 @@
     :goto_0
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 233
+    .line 389
     const/4 v1, 0x1
 
     const/16 v4, 0x8
 
     if-ne p1, v1, :cond_2
 
-    .line 234
+    .line 390
     invoke-virtual {p0, v4}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setVisibility(I)V
 
-    .line 235
+    .line 391
     invoke-virtual {p0, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setAlpha(F)V
 
-    .line 236
+    .line 392
     return-void
 
-    .line 238
+    .line 394
     :cond_2
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setVisibility(I)V
 
-    .line 239
+    .line 395
     invoke-virtual {p0, v2}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setAlpha(F)V
 
-    .line 240
+    .line 396
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     if-ne p1, v3, :cond_3
@@ -1414,7 +1802,7 @@
     :goto_1
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 241
+    .line 397
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     if-ne p1, v3, :cond_4
@@ -1429,7 +1817,7 @@
     :goto_2
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 242
+    .line 398
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->filterPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     if-nez p1, :cond_5
@@ -1439,30 +1827,30 @@
     :cond_5
     invoke-virtual {v1, v4}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setVisibility(I)V
 
-    .line 243
+    .line 399
     const/high16 v0, -0x40800000    # -1.0f
 
     iput v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCollapse:F
 
-    .line 244
+    .line 400
     const/4 v1, -0x1
 
     iput v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastTitleH:I
 
-    .line 245
+    .line 401
     iput v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
-    .line 246
+    .line 402
     const-wide/16 v4, 0x0
 
     iput-wide v4, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastFrameNs:J
 
-    .line 247
+    .line 403
     if-ne p1, v3, :cond_6
 
     iput v1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCount:I
 
-    .line 248
+    .line 404
     :cond_6
     return-void
 .end method
@@ -1470,7 +1858,7 @@
 .method updateForScroll(IFLandroid/view/ViewGroup;)F
     .locals 17
 
-    .line 269
+    .line 425
     move-object/from16 v0, p0
 
     move/from16 v1, p1
@@ -1485,7 +1873,7 @@
 
     return v3
 
-    .line 270
+    .line 426
     :cond_0
     const/4 v5, 0x2
 
@@ -1507,11 +1895,11 @@
 
     if-gtz v6, :cond_2
 
-    .line 271
+    .line 427
     :cond_1
     invoke-direct {v0, v2}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->updateContactsCount(Landroid/view/ViewGroup;)V
 
-    .line 273
+    .line 429
     :cond_2
     iget-object v6, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
@@ -1529,7 +1917,7 @@
 
     move-result v6
 
-    .line 274
+    .line 430
     div-float v6, p2, v6
 
     invoke-static {v7, v6}, Ljava/lang/Math;->min(FF)F
@@ -1540,12 +1928,12 @@
 
     move-result v6
 
-    .line 276
+    .line 432
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v8
 
-    .line 277
+    .line 433
     iget v10, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
     cmpg-float v10, v10, v3
@@ -1562,7 +1950,7 @@
 
     goto :goto_0
 
-    .line 280
+    .line 436
     :cond_3
     iget-wide v10, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastFrameNs:J
 
@@ -1586,7 +1974,7 @@
 
     move-result v10
 
-    .line 281
+    .line 437
     iget v11, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
     iget v12, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
@@ -1615,7 +2003,7 @@
 
     iput v11, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
-    .line 282
+    .line 438
     iget v10, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
     sub-float v10, v6, v10
@@ -1630,37 +2018,37 @@
 
     if-gez v10, :cond_4
 
-    .line 283
+    .line 439
     iput v6, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
     goto :goto_1
 
-    .line 285
+    .line 441
     :cond_4
     invoke-virtual {v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->postInvalidateOnAnimation()V
 
     goto :goto_1
 
-    .line 278
+    .line 434
     :cond_5
     :goto_0
     iput v6, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
-    .line 288
+    .line 444
     :goto_1
     iput-wide v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastFrameNs:J
 
-    .line 289
+    .line 445
     iget v6, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->displayP:F
 
-    .line 290
+    .line 446
     iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Landroid/widget/TextView;->getHeight()I
 
     move-result v8
 
-    .line 291
+    .line 447
     if-ne v1, v5, :cond_a
 
     iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
@@ -1671,7 +2059,7 @@
 
     if-nez v1, :cond_a
 
-    .line 292
+    .line 448
     if-eqz v2, :cond_6
 
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getTranslationY()F
@@ -1683,7 +2071,7 @@
     :cond_6
     move v1, v3
 
-    .line 293
+    .line 449
     :goto_2
     neg-float v1, v1
 
@@ -1697,7 +2085,7 @@
 
     move-result v1
 
-    .line 294
+    .line 450
     iget-object v9, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const/high16 v10, 0x41e00000    # 28.0f
@@ -1712,7 +2100,7 @@
 
     move-result v9
 
-    .line 295
+    .line 451
     div-float/2addr v1, v9
 
     sub-float v1, v7, v1
@@ -1721,7 +2109,7 @@
 
     move-result v1
 
-    .line 298
+    .line 454
     if-eqz v2, :cond_9
 
     iget-object v9, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
@@ -1736,15 +2124,15 @@
 
     if-lez v9, :cond_9
 
-    .line 299
+    .line 455
     new-array v9, v5, [I
 
-    .line 300
+    .line 456
     iget-object v10, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {v10, v9}, Landroid/widget/TextView;->getLocationOnScreen([I)V
 
-    .line 301
+    .line 457
     aget v9, v9, v4
 
     int-to-float v9, v9
@@ -1767,7 +2155,7 @@
 
     add-float/2addr v9, v10
 
-    .line 302
+    .line 458
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v10
@@ -1778,21 +2166,21 @@
 
     move-result v10
 
-    .line 303
+    .line 459
     new-array v5, v5, [I
 
-    .line 304
+    .line 460
     const/4 v11, 0x0
 
     :goto_3
     if-ge v11, v10, :cond_9
 
-    .line 305
+    .line 461
     invoke-virtual {v2, v11}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v12
 
-    .line 306
+    .line 462
     if-eqz v12, :cond_8
 
     invoke-virtual {v12}, Landroid/view/View;->getVisibility()I
@@ -1809,18 +2197,18 @@
 
     goto :goto_4
 
-    .line 307
+    .line 463
     :cond_7
     invoke-virtual {v12, v5}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    .line 308
+    .line 464
     aget v2, v5, v4
 
     int-to-float v2, v2
 
     sub-float/2addr v2, v9
 
-    .line 309
+    .line 465
     iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const/high16 v5, 0x41d00000    # 26.0f
@@ -1831,7 +2219,7 @@
 
     int-to-float v4, v4
 
-    .line 310
+    .line 466
     iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     const/high16 v9, 0x42080000    # 34.0f
@@ -1846,7 +2234,7 @@
 
     move-result v5
 
-    .line 311
+    .line 467
     sub-float/2addr v2, v4
 
     div-float/2addr v2, v5
@@ -1859,7 +2247,7 @@
 
     move-result v2
 
-    .line 312
+    .line 468
     cmpg-float v4, v2, v1
 
     if-gez v4, :cond_9
@@ -1868,21 +2256,21 @@
 
     goto :goto_5
 
-    .line 304
+    .line 460
     :cond_8
     :goto_4
     add-int/lit8 v11, v11, 0x1
 
     goto :goto_3
 
-    .line 316
+    .line 472
     :cond_9
     :goto_5
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 317
+    .line 473
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->countTv:Landroid/widget/TextView;
 
     iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
@@ -1903,7 +2291,7 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTranslationY(F)V
 
-    .line 319
+    .line 475
     :cond_a
     iget v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCollapse:F
 
@@ -1923,21 +2311,21 @@
 
     if-eq v8, v1, :cond_d
 
-    .line 320
+    .line 476
     :cond_b
     iput v6, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastCollapse:F
 
-    .line 321
+    .line 477
     iput v8, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->lastTitleH:I
 
-    .line 322
+    .line 478
     const v1, 0x3e8f5c29    # 0.28f
 
     mul-float/2addr v1, v6
 
     sub-float/2addr v7, v1
 
-    .line 323
+    .line 479
     iget-object v1, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     invoke-static {v1}, Lcom/miku/tc/UiTheme;->headerBtnTop(Landroid/content/Context;)I
@@ -1962,7 +2350,7 @@
 
     add-float/2addr v1, v2
 
-    .line 324
+    .line 480
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->activity:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/miku/tc/UiTheme;->headerBtnTop(Landroid/content/Context;)I
@@ -1989,7 +2377,7 @@
 
     int-to-float v2, v2
 
-    .line 325
+    .line 481
     if-lez v8, :cond_c
 
     int-to-float v4, v8
@@ -2007,43 +2395,43 @@
 
     int-to-float v4, v4
 
-    .line 326
+    .line 482
     :goto_6
     mul-float/2addr v4, v5
 
     add-float/2addr v2, v4
 
-    .line 327
+    .line 483
     sub-float/2addr v1, v2
 
     mul-float/2addr v1, v6
 
-    .line 328
+    .line 484
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setPivotX(F)V
 
-    .line 329
+    .line 485
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setPivotY(F)V
 
-    .line 330
+    .line 486
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setScaleX(F)V
 
-    .line 331
+    .line 487
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setScaleY(F)V
 
-    .line 332
+    .line 488
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->titleTv:Landroid/widget/TextView;
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setTranslationY(F)V
 
-    .line 334
+    .line 490
     :cond_d
     return v6
 .end method

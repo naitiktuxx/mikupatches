@@ -30,10 +30,10 @@
 .method constructor <init>(IZI)V
     .locals 2
 
-    .line 443
+    .line 599
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 439
+    .line 595
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -42,32 +42,32 @@
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 440
+    .line 596
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->cutPaint:Landroid/graphics/Paint;
 
-    .line 441
+    .line 597
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
-    .line 444
+    .line 600
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->tab:I
 
-    .line 445
+    .line 601
     iput-boolean p2, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->filled:Z
 
-    .line 446
+    .line 602
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 447
+    .line 603
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     if-eqz p2, :cond_0
@@ -82,28 +82,28 @@
     :goto_0
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 448
+    .line 604
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     const p2, 0x3ff33333    # 1.9f
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 449
+    .line 605
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 450
+    .line 606
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 451
+    .line 607
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->cutPaint:Landroid/graphics/Paint;
 
     new-instance p2, Landroid/graphics/PorterDuffXfermode;
@@ -114,7 +114,7 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setXfermode(Landroid/graphics/Xfermode;)Landroid/graphics/Xfermode;
 
-    .line 452
+    .line 608
     return-void
 .end method
 
@@ -123,7 +123,7 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 22
 
-    .line 456
+    .line 612
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -132,7 +132,7 @@
 
     move-result-object v2
 
-    .line 457
+    .line 613
     invoke-virtual {v2}, Landroid/graphics/Rect;->isEmpty()Z
 
     move-result v3
@@ -141,11 +141,11 @@
 
     return-void
 
-    .line 458
+    .line 614
     :cond_0
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    .line 459
+    .line 615
     iget v3, v2, Landroid/graphics/Rect;->left:I
 
     int-to-float v3, v3
@@ -156,7 +156,7 @@
 
     invoke-virtual {v1, v3, v4}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 460
+    .line 616
     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
 
     move-result v3
@@ -177,12 +177,12 @@
 
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 461
+    .line 617
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->reset()V
 
-    .line 462
+    .line 618
     iget v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->tab:I
 
     const/high16 v3, 0x40400000    # 3.0f
@@ -191,7 +191,7 @@
 
     if-nez v2, :cond_1
 
-    .line 463
+    .line 619
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v5, 0x40d33333    # 6.6f
@@ -200,7 +200,7 @@
 
     invoke-virtual {v2, v5, v6}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 464
+    .line 620
     iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v12, 0x41533333    # 13.2f
@@ -217,7 +217,7 @@
 
     invoke-virtual/range {v7 .. v13}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 465
+    .line 621
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v5, 0x41766666    # 15.4f
@@ -226,7 +226,7 @@
 
     invoke-virtual {v2, v5, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 466
+    .line 622
     iget-object v7, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v12, 0x41840000    # 16.5f
@@ -243,7 +243,7 @@
 
     invoke-virtual/range {v7 .. v13}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 467
+    .line 623
     iget-object v14, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v19, 0x41a00000    # 20.0f
@@ -260,7 +260,7 @@
 
     invoke-virtual/range {v14 .. v20}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 468
+    .line 624
     iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v10, 0x41a80000    # 21.0f
@@ -277,14 +277,14 @@
 
     invoke-virtual/range {v5 .. v11}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 469
+    .line 625
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v5, 0x41a80000    # 21.0f
 
     invoke-virtual {v2, v5, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 470
+    .line 626
     iget-object v6, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v11, 0x41a00000    # 20.0f
@@ -299,7 +299,7 @@
 
     invoke-virtual/range {v6 .. v12}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 471
+    .line 627
     iget-object v13, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v18, 0x40400000    # 3.0f
@@ -316,7 +316,7 @@
 
     invoke-virtual/range {v13 .. v19}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 472
+    .line 628
     iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v9, 0x40800000    # 4.0f
@@ -333,14 +333,14 @@
 
     invoke-virtual/range {v4 .. v10}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 473
+    .line 629
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v4, 0x40f00000    # 7.5f
 
     invoke-virtual {v2, v4, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 474
+    .line 630
     iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v10, 0x41080000    # 8.5f
@@ -357,7 +357,7 @@
 
     invoke-virtual/range {v5 .. v11}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 475
+    .line 631
     iget-object v12, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v17, 0x4111999a    # 9.1f
@@ -374,7 +374,7 @@
 
     invoke-virtual/range {v12 .. v18}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 476
+    .line 632
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v7, 0x410ccccd    # 8.8f
@@ -391,12 +391,12 @@
 
     invoke-virtual/range {v2 .. v8}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 477
+    .line 633
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 478
+    .line 634
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
@@ -405,7 +405,7 @@
 
     goto/16 :goto_0
 
-    .line 479
+    .line 635
     :cond_1
     iget v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->tab:I
 
@@ -415,12 +415,12 @@
 
     if-ne v2, v5, :cond_3
 
-    .line 480
+    .line 636
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v7, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 481
+    .line 637
     iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v13, 0x40200000    # 2.5f
@@ -437,7 +437,7 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 482
+    .line 638
     iget-object v15, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v20, 0x4098f5c3    # 4.78f
@@ -454,7 +454,7 @@
 
     invoke-virtual/range {v15 .. v21}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 483
+    .line 639
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v3, 0x40666666    # 3.6f
@@ -463,7 +463,7 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 484
+    .line 640
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const v3, 0x40fe6666    # 7.95f
@@ -472,7 +472,7 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 485
+    .line 641
     iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v13, 0x41400000    # 12.0f
@@ -489,7 +489,7 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 486
+    .line 642
     iget-object v15, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v20, 0x41ac0000    # 21.5f
@@ -506,7 +506,7 @@
 
     invoke-virtual/range {v15 .. v21}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 487
+    .line 643
     iget-object v8, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v14, 0x40400000    # 3.0f
@@ -521,12 +521,12 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 488
+    .line 644
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 489
+    .line 645
     iget-boolean v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->filled:Z
 
     const v8, 0x4181999a    # 16.2f
@@ -537,7 +537,7 @@
 
     if-eqz v2, :cond_2
 
-    .line 490
+    .line 646
     const/high16 v5, 0x41c00000    # 24.0f
 
     const/4 v6, 0x0
@@ -552,37 +552,37 @@
 
     move-result v2
 
-    .line 491
+    .line 647
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     iget-object v4, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v3, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 492
+    .line 648
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->cutPaint:Landroid/graphics/Paint;
 
     const v4, 0x3faccccd    # 1.35f
 
     invoke-virtual {v1, v9, v10, v4, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 493
+    .line 649
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->cutPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v7, v10, v4, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 494
+    .line 650
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->cutPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v8, v10, v4, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 495
+    .line 651
     invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 496
+    .line 652
     goto :goto_0
 
-    .line 497
+    .line 653
     :cond_2
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
@@ -590,12 +590,12 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 498
+    .line 654
     new-instance v2, Landroid/graphics/Paint;
 
     invoke-direct {v2, v5}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 499
+    .line 655
     iget-object v3, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v3}, Landroid/graphics/Paint;->getColor()I
@@ -604,21 +604,21 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 500
+    .line 656
     const v3, 0x3f933333    # 1.15f
 
     invoke-virtual {v1, v9, v10, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 501
+    .line 657
     invoke-virtual {v1, v7, v10, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 502
+    .line 658
     invoke-virtual {v1, v8, v10, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 503
+    .line 659
     goto :goto_0
 
-    .line 505
+    .line 661
     :cond_3
     const v2, 0x40733333    # 3.8f
 
@@ -628,14 +628,14 @@
 
     invoke-virtual {v1, v7, v5, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 506
+    .line 662
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v3, 0x40a00000    # 5.0f
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 507
+    .line 663
     iget-object v5, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v10, 0x41400000    # 12.0f
@@ -652,7 +652,7 @@
 
     invoke-virtual/range {v5 .. v11}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 508
+    .line 664
     iget-object v12, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
     const/high16 v17, 0x41980000    # 19.0f
@@ -669,7 +669,7 @@
 
     invoke-virtual/range {v12 .. v18}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 509
+    .line 665
     iget-boolean v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->filled:Z
 
     if-eqz v2, :cond_4
@@ -678,7 +678,7 @@
 
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 510
+    .line 666
     :cond_4
     iget-object v2, v0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->path:Landroid/graphics/Path;
 
@@ -686,18 +686,18 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 512
+    .line 668
     :goto_0
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 513
+    .line 669
     return-void
 .end method
 
 .method public getOpacity()I
     .locals 1
 
-    .line 517
+    .line 673
     const/4 v0, -0x3
 
     return v0
@@ -706,7 +706,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 515
+    .line 671
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -717,7 +717,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 516
+    .line 672
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$DockTabIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

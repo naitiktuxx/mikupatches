@@ -99,6 +99,9 @@ final class CallLogController {
 
     static List<?> onCallsListUpdated(Object model, List<?> list) {
         if (list == null) return null;
+        if (list == sMissedList) {
+            return sMissedOnly ? sMissedList : (sAllList != null ? sAllList : list);
+        }
         try {
             if (model != null) {
                 sModelRef = new WeakReference<>(model);
@@ -122,6 +125,10 @@ final class CallLogController {
                 if (sFieldEventType.getInt(ev) == 3) {
                     missed.add(item);
                 }
+            }
+            // Don't clobber the cached All list if Truecaller re-emits the already-filtered Missed list
+            if (sMissedOnly && sAllList != null && all.size() == missed.size() && sAllList.size() > missed.size()) {
+                return sMissedList != null ? sMissedList : missed;
             }
             sAllList = all;
             sMissedList = missed;

@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 249
+    .line 434
     iput-object p1, p0, Lcom/miku/tc/GlassPopupMenu$6;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .locals 1
 
-    .line 250
+    .line 435
     iget-object v0, p0, Lcom/miku/tc/GlassPopupMenu$6;->val$act:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/miku/tc/GlassPopupMenu;->openFavoritesTab(Landroid/app/Activity;)Z

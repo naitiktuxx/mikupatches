@@ -3,7 +3,7 @@
 .source "HeaderAndDockViews.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/miku/tc/ColorOsPhysics$Spring$Out;
 
 
 # annotations
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 112
+    .line 130
     iput-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$1;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,15 +43,13 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public set(F)V
     .locals 1
 
-    .line 113
-    iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$1;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
+    .line 131
+    iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$1;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
-    const/4 v0, 0x0
-
-    invoke-static {p1, v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$mswitchCallsFilter(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;Z)V
+    invoke-static {v0, p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$mapplyThumbVisual(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;F)V
 
     return-void
 .end method

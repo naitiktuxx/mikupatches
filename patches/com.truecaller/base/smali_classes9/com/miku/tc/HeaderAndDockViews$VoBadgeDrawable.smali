@@ -34,10 +34,10 @@
 .method constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)V
     .locals 3
 
-    .line 596
+    .line 752
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 594
+    .line 750
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -46,20 +46,20 @@
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 597
+    .line 753
     iput-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->top:Ljava/lang/String;
 
-    .line 598
+    .line 754
     iput-object p3, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->bottom:Ljava/lang/String;
 
-    .line 599
+    .line 755
     const-string v0, "WiFi"
 
     invoke-virtual {v0, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    .line 600
+    .line 756
     const/high16 v1, 0x41940000    # 18.5f
 
     invoke-static {p1, v1}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -70,7 +70,7 @@
 
     iput v2, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->topSizePx:F
 
-    .line 601
+    .line 757
     if-eqz v0, :cond_0
 
     const/high16 v1, 0x41840000    # 16.5f
@@ -84,7 +84,7 @@
 
     iput v1, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->botSizePx:F
 
-    .line 602
+    .line 758
     const/high16 v1, 0x41f80000    # 31.0f
 
     invoke-static {p1, v1}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -93,19 +93,19 @@
 
     iput v1, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->hPx:I
 
-    .line 603
+    .line 759
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, p4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 604
+    .line 760
     iget-object p4, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {p4, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 605
+    .line 761
     iget-object p4, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     const/16 v1, 0x2bc
@@ -116,7 +116,7 @@
 
     invoke-virtual {p4, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 606
+    .line 762
     iget-object p4, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     if-eqz v0, :cond_1
@@ -131,35 +131,35 @@
     :goto_0
     invoke-virtual {p4, v1}, Landroid/graphics/Paint;->setTextScaleX(F)V
 
-    .line 607
+    .line 763
     iget-object p4, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     iget v1, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->topSizePx:F
 
     invoke-virtual {p4, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 608
+    .line 764
     iget-object p4, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p4, p2}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
     move-result p2
 
-    .line 609
+    .line 765
     iget-object p4, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     iget v1, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->botSizePx:F
 
     invoke-virtual {p4, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 610
+    .line 766
     iget-object p4, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p4, p3}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
     move-result p3
 
-    .line 611
+    .line 767
     if-eqz v0, :cond_2
 
     const/high16 p4, 0x42100000    # 36.0f
@@ -194,7 +194,7 @@
 
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->wPx:I
 
-    .line 612
+    .line 768
     return-void
 .end method
 
@@ -203,26 +203,26 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 6
 
-    .line 619
+    .line 775
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 620
+    .line 776
     invoke-virtual {v0}, Landroid/graphics/Rect;->centerX()I
 
     move-result v1
 
     int-to-float v1, v1
 
-    .line 621
+    .line 777
     iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     iget v3, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->topSizePx:F
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 622
+    .line 778
     iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->top:Ljava/lang/String;
 
     iget v3, v0, Landroid/graphics/Rect;->top:I
@@ -243,14 +243,14 @@
 
     invoke-virtual {p1, v2, v1, v3, v4}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 623
+    .line 779
     iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     iget v3, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->botSizePx:F
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 624
+    .line 780
     iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->bottom:Ljava/lang/String;
 
     iget v0, v0, Landroid/graphics/Rect;->bottom:I
@@ -269,14 +269,14 @@
 
     invoke-virtual {p1, v2, v1, v0, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 625
+    .line 781
     return-void
 .end method
 
 .method public getIntrinsicHeight()I
     .locals 1
 
-    .line 615
+    .line 771
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->hPx:I
 
     return v0
@@ -285,7 +285,7 @@
 .method public getIntrinsicWidth()I
     .locals 1
 
-    .line 614
+    .line 770
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->wPx:I
 
     return v0
@@ -294,7 +294,7 @@
 .method public getOpacity()I
     .locals 1
 
-    .line 629
+    .line 785
     const/4 v0, -0x3
 
     return v0
@@ -303,7 +303,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 627
+    .line 783
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -314,7 +314,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 628
+    .line 784
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VoBadgeDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

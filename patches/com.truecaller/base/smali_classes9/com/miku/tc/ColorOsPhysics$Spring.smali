@@ -47,24 +47,24 @@
 .method constructor <init>(FFFFLcom/miku/tc/ColorOsPhysics$Spring$Out;)V
     .locals 0
 
-    .line 537
+    .line 547
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 538
+    .line 548
     iput p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->target:F
 
     iput p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->x:F
 
-    .line 539
+    .line 549
     iput p4, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->minVisible:F
 
-    .line 540
+    .line 550
     invoke-virtual {p0, p2, p3}, Lcom/miku/tc/ColorOsPhysics$Spring;->tune(FF)V
 
-    .line 541
+    .line 551
     iput-object p5, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->out:Lcom/miku/tc/ColorOsPhysics$Spring$Out;
 
-    .line 542
+    .line 552
     return-void
 .end method
 
@@ -73,7 +73,7 @@
 .method public doFrame(J)V
     .locals 5
 
-    .line 570
+    .line 580
     iget-wide v0, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->last:J
 
     const-wide/16 v2, 0x0
@@ -103,11 +103,11 @@
 
     move-result v0
 
-    .line 571
+    .line 581
     :goto_0
     iput-wide p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->last:J
 
-    .line 572
+    .line 582
     :goto_1
     const/4 p1, 0x0
 
@@ -115,14 +115,14 @@
 
     if-lez p2, :cond_1
 
-    .line 573
+    .line 583
     const p1, 0x3b83126f    # 0.004f
 
     invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
 
     move-result p2
 
-    .line 574
+    .line 584
     iget v1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->v:F
 
     iget v2, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->k:F
@@ -149,7 +149,7 @@
 
     iput v1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->v:F
 
-    .line 575
+    .line 585
     iget v1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->x:F
 
     iget v2, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->v:F
@@ -160,12 +160,12 @@
 
     iput v1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->x:F
 
-    .line 572
+    .line 582
     sub-float/2addr v0, p1
 
     goto :goto_1
 
-    .line 577
+    .line 587
     :cond_1
     iget p2, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->target:F
 
@@ -199,22 +199,22 @@
 
     if-gez p2, :cond_2
 
-    .line 578
+    .line 588
     iget p2, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->target:F
 
     iput p2, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->x:F
 
-    .line 579
+    .line 589
     iput p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->v:F
 
-    .line 580
+    .line 590
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->running:Z
 
     goto :goto_2
 
-    .line 582
+    .line 592
     :cond_2
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
 
@@ -222,7 +222,7 @@
 
     invoke-virtual {p1, p0}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
 
-    .line 584
+    .line 594
     :goto_2
     iget-object p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->out:Lcom/miku/tc/ColorOsPhysics$Spring$Out;
 
@@ -230,66 +230,66 @@
 
     invoke-interface {p1, p2}, Lcom/miku/tc/ColorOsPhysics$Spring$Out;->set(F)V
 
-    .line 585
+    .line 595
     return-void
 .end method
 
 .method snap(F)V
     .locals 1
 
-    .line 554
+    .line 564
     iput p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->target:F
 
     iput p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->x:F
 
-    .line 555
+    .line 565
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->v:F
 
-    .line 556
+    .line 566
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->running:Z
 
-    .line 557
+    .line 567
     iget-object v0, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->out:Lcom/miku/tc/ColorOsPhysics$Spring$Out;
 
     invoke-interface {v0, p1}, Lcom/miku/tc/ColorOsPhysics$Spring$Out;->set(F)V
 
-    .line 558
+    .line 568
     return-void
 .end method
 
 .method to(F)V
     .locals 2
 
-    .line 561
+    .line 571
     iput p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->target:F
 
-    .line 562
+    .line 572
     iget-boolean p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->running:Z
 
     if-nez p1, :cond_0
 
-    .line 563
+    .line 573
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->running:Z
 
-    .line 564
+    .line 574
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->last:J
 
-    .line 565
+    .line 575
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
 
     move-result-object p1
 
     invoke-virtual {p1, p0}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
 
-    .line 567
+    .line 577
     :cond_0
     return-void
 .end method
@@ -297,10 +297,10 @@
 .method tune(FF)V
     .locals 2
 
-    .line 545
+    .line 555
     iput p1, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->k:F
 
-    .line 546
+    .line 556
     const/high16 v0, 0x40000000    # 2.0f
 
     mul-float/2addr p2, v0
@@ -317,14 +317,14 @@
 
     iput p2, p0, Lcom/miku/tc/ColorOsPhysics$Spring;->c:F
 
-    .line 547
+    .line 557
     return-void
 .end method
 
 .method tuneResponseBounce(FF)V
     .locals 0
 
-    .line 550
+    .line 560
     invoke-static {p1}, Lcom/miku/tc/ColorOsPhysics;->responseToStiffness(F)F
 
     move-result p1
@@ -335,6 +335,6 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/miku/tc/ColorOsPhysics$Spring;->tune(FF)V
 
-    .line 551
+    .line 561
     return-void
 .end method

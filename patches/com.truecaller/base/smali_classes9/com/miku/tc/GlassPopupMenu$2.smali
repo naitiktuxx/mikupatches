@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 94
+    .line 279
     iput-object p1, p0, Lcom/miku/tc/GlassPopupMenu$2;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onMenuItemClick(Landroid/view/MenuItem;)Z
     .locals 0
 
-    .line 97
+    .line 282
     iget-object p1, p0, Lcom/miku/tc/GlassPopupMenu$2;->val$act:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/miku/tc/GlassPopupMenu;->openProfile(Landroid/app/Activity;)Z

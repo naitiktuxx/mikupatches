@@ -57,10 +57,10 @@
 .method constructor <init>(Landroid/content/Context;ZFFFFF)V
     .locals 2
 
-    .line 356
+    .line 369
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 348
+    .line 361
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -69,67 +69,67 @@
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 349
+    .line 362
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->clip:Landroid/graphics/Path;
 
-    .line 357
+    .line 370
     iput-object p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->ctx:Landroid/content/Context;
 
-    .line 358
+    .line 371
     iput-boolean p2, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->additive:Z
 
-    .line 359
+    .line 372
     iput p3, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->endIntensityDark:F
 
-    .line 360
+    .line 373
     iput p4, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->endIntensityLight:F
 
-    .line 361
+    .line 374
     iput p5, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->startRadiusPx:F
 
-    .line 362
+    .line 375
     iput p6, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->endRadiusPx:F
 
-    .line 363
+    .line 376
     iput p7, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->cornerRadius:F
 
-    .line 364
+    .line 377
     return-void
 .end method
 
 .method private animateTo(F)V
     .locals 2
 
-    .line 388
+    .line 417
     iput p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->target:F
 
-    .line 389
+    .line 418
     iget-boolean p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->running:Z
 
     if-nez p1, :cond_0
 
-    .line 390
+    .line 419
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->running:Z
 
-    .line 391
+    .line 420
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->lastNs:J
 
-    .line 392
+    .line 421
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
 
     move-result-object p1
 
     invoke-virtual {p1, p0}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
 
-    .line 394
+    .line 423
     :cond_0
     return-void
 .end method
@@ -139,7 +139,7 @@
 .method public doFrame(J)V
     .locals 6
 
-    .line 398
+    .line 427
     iget-boolean v0, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->extinguishing:Z
 
     if-eqz v0, :cond_0
@@ -151,7 +151,7 @@
     :cond_0
     const v0, 0x3e19999a    # 0.15f
 
-    .line 399
+    .line 428
     :goto_0
     const-wide v1, 0x401921fb54442d18L    # 6.283185307179586
 
@@ -159,12 +159,12 @@
 
     div-double/2addr v1, v3
 
-    .line 400
+    .line 429
     mul-double/2addr v1, v1
 
     double-to-float v0, v1
 
-    .line 401
+    .line 430
     float-to-double v1, v0
 
     invoke-static {v1, v2}, Ljava/lang/Math;->sqrt(D)D
@@ -177,7 +177,7 @@
 
     mul-float/2addr v1, v2
 
-    .line 402
+    .line 431
     iget-wide v2, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->lastNs:J
 
     const-wide/16 v4, 0x0
@@ -207,11 +207,11 @@
 
     move-result v2
 
-    .line 403
+    .line 432
     :goto_1
     iput-wide p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->lastNs:J
 
-    .line 404
+    .line 433
     :goto_2
     const/4 p1, 0x0
 
@@ -219,14 +219,14 @@
 
     if-lez p2, :cond_2
 
-    .line 405
+    .line 434
     const p1, 0x3b83126f    # 0.004f
 
     invoke-static {v2, p1}, Ljava/lang/Math;->min(FF)F
 
     move-result p2
 
-    .line 406
+    .line 435
     iget v3, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->vel:F
 
     iget v4, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->target:F
@@ -249,7 +249,7 @@
 
     iput v3, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->vel:F
 
-    .line 407
+    .line 436
     iget v3, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->progress:F
 
     iget v4, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->vel:F
@@ -260,12 +260,12 @@
 
     iput v3, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->progress:F
 
-    .line 404
+    .line 433
     sub-float/2addr v2, p1
 
     goto :goto_2
 
-    .line 409
+    .line 438
     :cond_2
     iget p2, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->target:F
 
@@ -295,22 +295,22 @@
 
     if-gez p2, :cond_3
 
-    .line 410
+    .line 439
     iget p2, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->target:F
 
     iput p2, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->progress:F
 
-    .line 411
+    .line 440
     iput p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->vel:F
 
-    .line 412
+    .line 441
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->running:Z
 
     goto :goto_3
 
-    .line 414
+    .line 443
     :cond_3
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
 
@@ -318,18 +318,18 @@
 
     invoke-virtual {p1, p0}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
 
-    .line 416
+    .line 445
     :goto_3
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->invalidateSelf()V
 
-    .line 417
+    .line 446
     return-void
 .end method
 
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 17
 
-    .line 421
+    .line 450
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -348,7 +348,7 @@
 
     move-result v2
 
-    .line 422
+    .line 451
     const v5, 0x3ba3d70a    # 0.005f
 
     cmpg-float v5, v2, v5
@@ -357,13 +357,13 @@
 
     return-void
 
-    .line 423
+    .line 452
     :cond_0
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v5
 
-    .line 424
+    .line 453
     invoke-virtual {v5}, Landroid/graphics/Rect;->isEmpty()Z
 
     move-result v6
@@ -372,7 +372,7 @@
 
     return-void
 
-    .line 425
+    .line 454
     :cond_1
     iget-object v6, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->ctx:Landroid/content/Context;
 
@@ -380,7 +380,7 @@
 
     move-result v6
 
-    .line 426
+    .line 455
     if-eqz v6, :cond_2
 
     iget v7, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->endIntensityDark:F
@@ -393,7 +393,7 @@
     :goto_0
     mul-float/2addr v7, v2
 
-    .line 427
+    .line 456
     const/high16 v8, 0x437f0000    # 255.0f
 
     mul-float/2addr v7, v8
@@ -408,12 +408,12 @@
 
     move-result v7
 
-    .line 428
+    .line 457
     if-gtz v7, :cond_3
 
     return-void
 
-    .line 429
+    .line 458
     :cond_3
     iget v9, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->startRadiusPx:F
 
@@ -427,7 +427,7 @@
 
     add-float/2addr v9, v10
 
-    .line 430
+    .line 459
     iget-boolean v10, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->extinguishing:Z
 
     if-eqz v10, :cond_4
@@ -444,11 +444,11 @@
 
     add-float/2addr v9, v10
 
-    .line 431
+    .line 460
     :cond_4
     nop
 
-    .line 432
+    .line 461
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->paint:Landroid/graphics/Paint;
 
     new-instance v10, Landroid/graphics/RadialGradient;
@@ -457,12 +457,12 @@
 
     iget v12, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->y:F
 
-    .line 433
+    .line 462
     invoke-static {v3, v9}, Ljava/lang/Math;->max(FF)F
 
     move-result v13
 
-    .line 435
+    .line 464
     invoke-static {v7, v8, v8, v8}, Landroid/graphics/Color;->argb(IIII)I
 
     move-result v3
@@ -473,7 +473,7 @@
 
     mul-float/2addr v9, v7
 
-    .line 436
+    .line 465
     invoke-static {v9}, Ljava/lang/Math;->round(F)I
 
     move-result v9
@@ -486,7 +486,7 @@
 
     mul-float/2addr v14, v7
 
-    .line 437
+    .line 466
     invoke-static {v14}, Ljava/lang/Math;->round(F)I
 
     move-result v14
@@ -499,7 +499,7 @@
 
     mul-float/2addr v7, v15
 
-    .line 438
+    .line 467
     invoke-static {v7}, Ljava/lang/Math;->round(F)I
 
     move-result v7
@@ -508,7 +508,7 @@
 
     move-result v7
 
-    .line 439
+    .line 468
     invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
     move-result v4
@@ -531,17 +531,17 @@
 
     invoke-direct/range {v10 .. v16}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 432
+    .line 461
     invoke-virtual {v2, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 444
+    .line 473
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1d
 
     if-lt v2, v3, :cond_6
 
-    .line 445
+    .line 474
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->paint:Landroid/graphics/Paint;
 
     iget-boolean v3, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->additive:Z
@@ -560,7 +560,7 @@
     :goto_1
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setBlendMode(Landroid/graphics/BlendMode;)V
 
-    .line 447
+    .line 476
     :cond_6
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->clip:Landroid/graphics/Path;
 
@@ -580,23 +580,23 @@
 
     invoke-static {v2, v3, v4, v6}, Lcom/miku/tc/BlurEngine;->buildSmoothRoundRect(Landroid/graphics/Path;FFF)V
 
-    .line 448
+    .line 477
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    .line 449
+    .line 478
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->clip:Landroid/graphics/Path;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 450
+    .line 479
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v5, v2}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
 
-    .line 451
+    .line 480
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 452
+    .line 481
     return-void
 
     nop
@@ -614,7 +614,7 @@
 .method public getOpacity()I
     .locals 1
 
-    .line 456
+    .line 485
     const/4 v0, -0x3
 
     return v0
@@ -623,66 +623,66 @@
 .method handleTouch(Landroid/view/MotionEvent;)V
     .locals 2
 
-    .line 371
+    .line 384
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 372
+    .line 385
     if-nez v0, :cond_0
 
-    .line 373
+    .line 386
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
     iput v0, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->x:F
 
-    .line 374
+    .line 387
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result p1
 
     iput p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->y:F
 
-    .line 375
+    .line 388
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->extinguishing:Z
 
-    .line 376
+    .line 389
     const/high16 p1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, p1}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->animateTo(F)V
 
     goto :goto_0
 
-    .line 377
+    .line 390
     :cond_0
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_1
 
-    .line 378
+    .line 391
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
     iput v0, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->x:F
 
-    .line 379
+    .line 392
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result p1
 
     iput p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->y:F
 
-    .line 380
+    .line 393
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->invalidateSelf()V
 
     goto :goto_0
 
-    .line 381
+    .line 394
     :cond_1
     const/4 p1, 0x1
 
@@ -692,16 +692,86 @@
 
     if-ne v0, v1, :cond_3
 
-    .line 382
+    .line 395
     :cond_2
     iput-boolean p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->extinguishing:Z
 
-    .line 383
+    .line 396
     const/4 p1, 0x0
 
     invoke-direct {p0, p1}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->animateTo(F)V
 
-    .line 385
+    .line 398
+    :cond_3
+    :goto_0
+    return-void
+.end method
+
+.method setActivePoint(FFZ)V
+    .locals 0
+
+    .line 401
+    if-eqz p3, :cond_1
+
+    .line 402
+    iput p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->x:F
+
+    .line 403
+    iput p2, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->y:F
+
+    .line 404
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->extinguishing:Z
+
+    .line 405
+    iget p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->target:F
+
+    const/high16 p2, 0x3f800000    # 1.0f
+
+    cmpg-float p1, p1, p2
+
+    if-gez p1, :cond_0
+
+    .line 406
+    invoke-direct {p0, p2}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->animateTo(F)V
+
+    goto :goto_0
+
+    .line 408
+    :cond_0
+    invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->invalidateSelf()V
+
+    goto :goto_0
+
+    .line 410
+    :cond_1
+    iget p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->target:F
+
+    const/4 p2, 0x0
+
+    cmpl-float p1, p1, p2
+
+    if-gtz p1, :cond_2
+
+    iget p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->progress:F
+
+    const p3, 0x3ba3d70a    # 0.005f
+
+    cmpl-float p1, p1, p3
+
+    if-lez p1, :cond_3
+
+    .line 411
+    :cond_2
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->extinguishing:Z
+
+    .line 412
+    invoke-direct {p0, p2}, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->animateTo(F)V
+
+    .line 414
     :cond_3
     :goto_0
     return-void
@@ -710,23 +780,23 @@
 .method public setAlpha(I)V
     .locals 0
 
-    .line 454
+    .line 483
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 0
 
-    .line 455
+    .line 484
     return-void
 .end method
 
 .method setCornerRadius(F)V
     .locals 0
 
-    .line 367
+    .line 380
     iput p1, p0, Lcom/miku/tc/BlurEngine$SurfaceSpotlightDrawable;->cornerRadius:F
 
-    .line 368
+    .line 381
     return-void
 .end method

@@ -28,21 +28,21 @@
 .method constructor <init>(Ljava/lang/String;Landroid/graphics/drawable/Drawable;ZLjava/lang/Runnable;)V
     .locals 0
 
-    .line 497
+    .line 814
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 498
+    .line 815
     iput-object p1, p0, Lcom/miku/tc/GlassPopupMenu$Entry;->title:Ljava/lang/String;
 
-    .line 499
+    .line 816
     iput-object p2, p0, Lcom/miku/tc/GlassPopupMenu$Entry;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 500
+    .line 817
     iput-boolean p3, p0, Lcom/miku/tc/GlassPopupMenu$Entry;->dividerBefore:Z
 
-    .line 501
+    .line 818
     iput-object p4, p0, Lcom/miku/tc/GlassPopupMenu$Entry;->action:Ljava/lang/Runnable;
 
-    .line 502
+    .line 819
     return-void
 .end method

@@ -3,7 +3,7 @@
 .source "GlassPopupMenu.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$e:Lcom/miku/tc/GlassPopupMenu$Entry;
+.field final synthetic val$card:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-.field final synthetic val$postTarget:Landroid/view/View;
+.field final synthetic val$width:I
 
 
 # direct methods
-.method constructor <init>(Lcom/miku/tc/GlassPopupMenu$Entry;Landroid/view/View;)V
+.method constructor <init>(Lcom/miku/tc/BlurEngine$BackdropGlassFrame;I)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +32,10 @@
         }
     .end annotation
 
-    .line 427
-    iput-object p1, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$e:Lcom/miku/tc/GlassPopupMenu$Entry;
+    .line 564
+    iput-object p1, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$card:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    iput-object p2, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$postTarget:Landroid/view/View;
+    iput p2, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$width:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,44 +44,26 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 1
+.method public run()V
+    .locals 2
 
-    .line 430
-    invoke-static {}, Lcom/miku/tc/GlassPopupMenu;->-$$Nest$smdismissActive()V
+    .line 566
+    invoke-static {}, Lcom/miku/tc/GlassPopupMenu;->-$$Nest$sfgetsActiveCardMotion()Lcom/miku/tc/ColorOsPhysics$TouchMotionController;
 
-    .line 431
-    iget-object p1, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$e:Lcom/miku/tc/GlassPopupMenu$Entry;
+    move-result-object v0
 
-    iget-object p1, p1, Lcom/miku/tc/GlassPopupMenu$Entry;->action:Ljava/lang/Runnable;
+    if-nez v0, :cond_0
 
-    if-eqz p1, :cond_1
+    return-void
 
-    .line 432
-    iget-object p1, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$postTarget:Landroid/view/View;
-
-    if-eqz p1, :cond_0
-
-    iget-object p1, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$postTarget:Landroid/view/View;
-
-    iget-object v0, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$e:Lcom/miku/tc/GlassPopupMenu$Entry;
-
-    iget-object v0, v0, Lcom/miku/tc/GlassPopupMenu$Entry;->action:Ljava/lang/Runnable;
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
-
-    goto :goto_0
-
-    .line 433
+    .line 567
     :cond_0
-    iget-object p1, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$e:Lcom/miku/tc/GlassPopupMenu$Entry;
+    iget-object v0, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$card:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
-    iget-object p1, p1, Lcom/miku/tc/GlassPopupMenu$Entry;->action:Ljava/lang/Runnable;
+    iget v1, p0, Lcom/miku/tc/GlassPopupMenu$11;->val$width:I
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-static {v0, v1}, Lcom/miku/tc/GlassPopupMenu;->-$$Nest$smapplyCardTransform(Lcom/miku/tc/BlurEngine$BackdropGlassFrame;I)V
 
-    .line 435
-    :cond_1
-    :goto_0
+    .line 568
     return-void
 .end method

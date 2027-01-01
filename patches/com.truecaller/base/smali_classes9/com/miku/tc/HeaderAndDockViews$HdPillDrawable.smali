@@ -30,10 +30,10 @@
 .method constructor <init>(Landroid/content/Context;II)V
     .locals 2
 
-    .line 639
+    .line 795
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 636
+    .line 792
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -42,14 +42,14 @@
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->bg:Landroid/graphics/Paint;
 
-    .line 637
+    .line 793
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->text:Landroid/graphics/Paint;
 
-    .line 640
+    .line 796
     const/high16 v0, 0x42140000    # 37.0f
 
     invoke-static {p1, v0}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -58,7 +58,7 @@
 
     iput v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->wPx:I
 
-    .line 641
+    .line 797
     const/high16 v0, 0x41d80000    # 27.0f
 
     invoke-static {p1, v0}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -67,7 +67,7 @@
 
     iput v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->hPx:I
 
-    .line 642
+    .line 798
     const/high16 v0, 0x40900000    # 4.5f
 
     invoke-static {p1, v0}, Lcom/miku/tc/UiTheme;->refPx(Landroid/content/Context;F)I
@@ -78,24 +78,24 @@
 
     iput v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->radiusPx:F
 
-    .line 643
+    .line 799
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->bg:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 644
+    .line 800
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->text:Landroid/graphics/Paint;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 645
+    .line 801
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->text:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 646
+    .line 802
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->text:Landroid/graphics/Paint;
 
     const/16 p3, 0x2bc
@@ -106,7 +106,7 @@
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 647
+    .line 803
     iget-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->text:Landroid/graphics/Paint;
 
     const/high16 p3, 0x419c0000    # 19.5f
@@ -119,7 +119,7 @@
 
     invoke-virtual {p2, p1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 648
+    .line 804
     return-void
 .end method
 
@@ -128,12 +128,12 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 10
 
-    .line 655
+    .line 811
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 656
+    .line 812
     iget v1, v0, Landroid/graphics/Rect;->left:I
 
     int-to-float v3, v1
@@ -160,7 +160,7 @@
 
     invoke-virtual/range {v2 .. v9}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 657
+    .line 813
     invoke-virtual {v0}, Landroid/graphics/Rect;->centerY()I
 
     move-result p1
@@ -187,7 +187,7 @@
 
     sub-float/2addr p1, v1
 
-    .line 658
+    .line 814
     invoke-virtual {v0}, Landroid/graphics/Rect;->centerX()I
 
     move-result v0
@@ -200,14 +200,14 @@
 
     invoke-virtual {v2, v3, v0, p1, v1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 659
+    .line 815
     return-void
 .end method
 
 .method public getIntrinsicHeight()I
     .locals 1
 
-    .line 651
+    .line 807
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->hPx:I
 
     return v0
@@ -216,7 +216,7 @@
 .method public getIntrinsicWidth()I
     .locals 1
 
-    .line 650
+    .line 806
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->wPx:I
 
     return v0
@@ -225,7 +225,7 @@
 .method public getOpacity()I
     .locals 1
 
-    .line 663
+    .line 819
     const/4 v0, -0x3
 
     return v0
@@ -234,7 +234,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 661
+    .line 817
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->bg:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -249,7 +249,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 662
+    .line 818
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$HdPillDrawable;->bg:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

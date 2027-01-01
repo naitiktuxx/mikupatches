@@ -216,7 +216,7 @@ public final class ColorOsPhysics {
         dock.setOnTouchListener(this::onDock);
 
         if (fab != null) {
-            fab.setBackground(new FabSkin());
+            fab.setBackground(new FabSkin(ctx));
             fab.setBackgroundTintList(null);
             fab.setStateListAnimator(null);
             fab.setElevation(0);
@@ -227,8 +227,18 @@ public final class ColorOsPhysics {
                 ((ViewGroup) fab).setClipToPadding(false);
             }
         }
+        final PressMaskDrawable fabMask = fab != null ? new PressMaskDrawable(ctx, true, 0.0f, 0.0f) : null;
+        if (fab != null && fabMask != null) {
+            fab.getOverlay().add(fabMask);
+        }
         if (fabTouch != null && fabMotion != null) {
             fabTouch.setOnTouchListener((v, e) -> {
+                if (fabMask != null) {
+                    fabMask.setBounds(0, 0, v.getWidth(), v.getHeight());
+                    int a = e.getActionMasked();
+                    if (a == MotionEvent.ACTION_DOWN) fabMask.setPressed(true);
+                    else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) fabMask.setPressed(false);
+                }
                 fabMotion.onTouch(e);
                 return false; // existing click listener still fires
             });
@@ -623,27 +633,173 @@ public final class ColorOsPhysics {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    /** Temporary green disc (exact stock colors + caustic glow in Stage 3). */
+    /**
+     * Reusable stock COUIMaskEffectDrawable press mask:
+     * #33FFFFFF dark / #1F000000 light, spring r=0.30, b=0.0, minimum visible press 0.70.
+     * Supports circular buttons (FAB) and inset rounded-rect rows (popup menu items).
+     */
+    static final class PressMaskDrawable extends Drawable {
+        private final boolean dark;
+        private final boolean isCircle;
+        private final boolean allowMinPress;
+        private final float marginHPx;
+        private final float radiusPx;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path clip = new Path();
+        private final Spring progress;
+        private boolean pendingRelease;
+        private boolean isPressed;
+
+        PressMaskDrawable(Context ctx, boolean isCircle, float marginHPx, float radiusPx) {
+            this(ctx, isCircle, marginHPx, radiusPx, true);
+        }
+
+        PressMaskDrawable(Context ctx, boolean isCircle, float marginHPx, float radiusPx, boolean allowMinPress) {
+            this.dark = UiTheme.isDark(ctx);
+            this.isCircle = isCircle;
+            this.allowMinPress = allowMinPress;
+            this.marginHPx = marginHPx;
+            this.radiusPx = radiusPx;
+            paint.setColor(dark ? 0x33FFFFFF : 0x1F000000);
+            paint.setAlpha(0);
+            this.progress = new Spring(0.0f, responseToStiffness(0.30f), bounceToDamping(0.0f), 0.002f, this::onProgress);
+        }
+
+        private void onProgress(float v) {
+            float p = clamp(v, 0.0f, 1.0f);
+            if (pendingRelease && p >= 0.70f) {
+                pendingRelease = false;
+                progress.to(0.0f);
+            }
+            int baseA = dark ? 0x33 : 0x1F;
+            paint.setAlpha(Math.round(baseA * p));
+            invalidateSelf();
+        }
+
+        void setPressed(boolean pressed) {
+            if (this.isPressed == pressed) return;
+            this.isPressed = pressed;
+            if (pressed) {
+                pendingRelease = false;
+                progress.to(1.0f);
+            } else if (allowMinPress && progress.x < 0.70f) {
+                // Guarantee minimum visible press flash on quick button taps (stock touchType=0)
+                pendingRelease = true;
+            } else {
+                pendingRelease = false;
+                progress.to(0.0f);
+            }
+        }
+
+        /** Immediate clear matching stock COUIMaskEffectDrawable touchType=1 (no duplicate lingering bars). */
+        void clearImmediate() {
+            this.isPressed = false;
+            this.pendingRelease = false;
+            this.progress.snap(0.0f);
+        }
+
+        @Override public void draw(Canvas c) {
+            int a = paint.getAlpha();
+            if (a <= 0) return;
+            Rect b = getBounds();
+            if (b.isEmpty()) return;
+            if (isCircle) {
+                float r = Math.min(b.width(), b.height()) * 0.5f;
+                c.drawCircle(b.exactCenterX(), b.exactCenterY(), r, paint);
+            } else {
+                float w = Math.max(0.0f, b.width() - marginHPx * 2.0f);
+                float h = b.height();
+                if (w <= 0.0f || h <= 0.0f) return;
+                float r = Math.min(radiusPx, Math.min(w, h) * 0.5f);
+                c.save();
+                c.translate(b.left + marginHPx, b.top);
+                BlurEngine.buildSmoothRoundRect(clip, w, h, r);
+                c.drawPath(clip, paint);
+                c.restore();
+            }
+        }
+        @Override public void setAlpha(int alpha) {}
+        @Override public void setColorFilter(ColorFilter f) {}
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    /**
+     * Stock ColorOS dialer button skin (no Oplus hidden APIs):
+     * - Flat body: #FF24B232 (dark, couiColorContainerTheme; matches stock rendered #25AB33)
+     *   / #FF00BD13 (light, scene_color_dialpad_call_button_bg)
+     * - No rim/stroke when unfocused (COUIStrokeDrawable is focus-only)
+     * - Downward-only caustic crescent glow: stock renders #000000 on left/right/top and a
+     *   tight bottom crescent (x within button width, fading to 0 by ~11dp below bottom edge).
+     *   Shifted circle (dy = 0.60 * r, R = 0.805 * r) with #177521 dark / #00850D light
+     *   matches the measured stock 2D profile within ~1-2/255, with zero side/top bleed.
+     */
     private static final class FabSkin extends Drawable {
+        private static final int FILL_DARK = 0xFF24B232;
+        private static final int FILL_LIGHT = 0xFF00BD13;
+        private static final float GLOW_SHIFT_Y_RATIO = 0.60f;
+        private static final float GLOW_RADIUS_RATIO = 0.805f;
+        private static final int AMBIENT_COLOR = 0x1E000000;
+
+        private final Context ctx;
+        private final boolean dark;
+        private final Paint ambient = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private float glowShiftY;
+        private float glowRadius;
+        private float ambShiftY;
+        private float ambRadius;
+
+        FabSkin(Context ctx) {
+            this.ctx = ctx;
+            this.dark = UiTheme.isDark(ctx);
+            body.setColor(dark ? FILL_DARK : FILL_LIGHT);
+            body.setStyle(Paint.Style.FILL);
+        }
 
         @Override protected void onBoundsChange(Rect b) {
-            float d = Math.min(b.width(), b.height()), cx = b.exactCenterX(), cy = b.exactCenterY();
-            body.setShader(new LinearGradient(0, cy - d / 2, 0, cy + d / 2,
-                    new int[]{0xFF26AB34, 0xFF24A833, 0xFF28AF37, 0xFF34BA43},
-                    new float[]{0f, 0.5f, 0.78f, 1f}, Shader.TileMode.CLAMP));
-            body.setShadowLayer(d * 0.13f, 0, d * 0.07f, 0x5A1FB832);
-            rim.setShader(new RadialGradient(cx, cy - d * 0.12f, d * 0.62f,
-                    new int[]{0x0070FF80, 0x0070FF80, 0x5570FF80},
-                    new float[]{0f, 0.72f, 1f}, Shader.TileMode.CLAMP));
+            float d = Math.min(b.width(), b.height());
+            float r = d * 0.5f;
+            float cx = b.exactCenterX();
+            float cy = b.exactCenterY();
+            glowShiftY = r * GLOW_SHIFT_Y_RATIO;
+            glowRadius = r * GLOW_RADIUS_RATIO;
+            int gr = dark ? 0x17 : 0x00;
+            int gg = dark ? 0x75 : 0x85;
+            int gb = dark ? 0x21 : 0x0D;
+            glow.setShader(new RadialGradient(
+                    cx, cy + glowShiftY, Math.max(1.0f, glowRadius),
+                    new int[]{
+                            Color.argb(128, gr, gg, gb),
+                            Color.argb(100, gr, gg, gb),
+                            Color.argb(72, gr, gg, gb),
+                            Color.argb(33, gr, gg, gb),
+                            Color.argb(13, gr, gg, gb),
+                            Color.argb(0, gr, gg, gb)
+                    },
+                    new float[]{0.50f, 0.62f, 0.73f, 0.85f, 0.94f, 1.0f},
+                    Shader.TileMode.CLAMP
+            ));
+            // Keep ambient shadow tucked under the same bottom crescent (no side/top halo)
+            ambShiftY = glowShiftY;
+            ambRadius = glowRadius;
+            ambient.setShader(new RadialGradient(
+                    cx, cy + ambShiftY, Math.max(1.0f, ambRadius),
+                    new int[]{AMBIENT_COLOR, 0x00000000},
+                    new float[]{0.55f, 1.0f},
+                    Shader.TileMode.CLAMP
+            ));
         }
 
         @Override public void draw(Canvas c) {
             Rect b = getBounds();
-            float r = Math.min(b.width(), b.height()) / 2f;
-            c.drawCircle(b.exactCenterX(), b.exactCenterY(), r, body);
-            c.drawCircle(b.exactCenterX(), b.exactCenterY(), r, rim);
+            if (b.isEmpty()) return;
+            float cx = b.exactCenterX();
+            float cy = b.exactCenterY();
+            float r = Math.min(b.width(), b.height()) * 0.5f;
+            c.drawCircle(cx, cy + ambShiftY, ambRadius, ambient);
+            c.drawCircle(cx, cy + glowShiftY, glowRadius, glow);
+            c.drawCircle(cx, cy, r, body);
         }
         @Override public void setAlpha(int alpha) {}
         @Override public void setColorFilter(ColorFilter f) {}

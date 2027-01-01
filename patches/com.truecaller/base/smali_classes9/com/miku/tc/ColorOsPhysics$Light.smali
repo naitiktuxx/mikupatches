@@ -32,15 +32,15 @@
 .method private constructor <init>()V
     .locals 2
 
-    .line 589
+    .line 599
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 590
+    .line 600
     const/high16 v0, 0x43960000    # 300.0f
 
     iput v0, p0, Lcom/miku/tc/ColorOsPhysics$Light;->radius:F
 
-    .line 591
+    .line 601
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -49,7 +49,7 @@
 
     iput-object v0, p0, Lcom/miku/tc/ColorOsPhysics$Light;->paint:Landroid/graphics/Paint;
 
-    .line 592
+    .line 602
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
@@ -72,7 +72,7 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 14
 
-    .line 595
+    .line 605
     iget v0, p0, Lcom/miku/tc/ColorOsPhysics$Light;->a:F
 
     const v1, 0x3c23d70a    # 0.01f
@@ -83,20 +83,20 @@
 
     return-void
 
-    .line 596
+    .line 606
     :cond_0
     invoke-virtual {p0}, Lcom/miku/tc/ColorOsPhysics$Light;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 597
+    .line 607
     invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
 
     move-result v1
 
     int-to-float v1, v1
 
-    .line 598
+    .line 608
     iget v2, p0, Lcom/miku/tc/ColorOsPhysics$Light;->a:F
 
     const/high16 v3, 0x3f800000    # 1.0f
@@ -105,7 +105,7 @@
 
     move-result v2
 
-    .line 599
+    .line 609
     const/high16 v4, 0x42180000    # 38.0f
 
     mul-float/2addr v2, v4
@@ -114,21 +114,21 @@
 
     move-result v2
 
-    .line 600
+    .line 610
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v5, 0x1d
 
     if-lt v4, v5, :cond_1
 
-    .line 601
+    .line 611
     iget-object v4, p0, Lcom/miku/tc/ColorOsPhysics$Light;->paint:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/BlendMode;->PLUS:Landroid/graphics/BlendMode;
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setBlendMode(Landroid/graphics/BlendMode;)V
 
-    .line 603
+    .line 613
     :cond_1
     iget-object v4, p0, Lcom/miku/tc/ColorOsPhysics$Light;->clip:Landroid/graphics/Path;
 
@@ -144,7 +144,7 @@
 
     invoke-static {v4, v5, v1, v7}, Lcom/miku/tc/BlurEngine;->buildSmoothRoundRect(Landroid/graphics/Path;FFF)V
 
-    .line 605
+    .line 615
     iget-object v1, p0, Lcom/miku/tc/ColorOsPhysics$Light;->paint:Landroid/graphics/Paint;
 
     new-instance v7, Landroid/graphics/RadialGradient;
@@ -155,12 +155,12 @@
 
     iget v4, p0, Lcom/miku/tc/ColorOsPhysics$Light;->radius:F
 
-    .line 606
+    .line 616
     invoke-static {v3, v4}, Ljava/lang/Math;->max(FF)F
 
     move-result v10
 
-    .line 608
+    .line 618
     const/16 v3, 0xff
 
     invoke-static {v2, v3, v3, v3}, Landroid/graphics/Color;->argb(IIII)I
@@ -173,7 +173,7 @@
 
     mul-float/2addr v5, v2
 
-    .line 609
+    .line 619
     invoke-static {v5}, Ljava/lang/Math;->round(F)I
 
     move-result v5
@@ -184,7 +184,7 @@
 
     mul-float/2addr v6, v2
 
-    .line 610
+    .line 620
     invoke-static {v6}, Ljava/lang/Math;->round(F)I
 
     move-result v6
@@ -197,7 +197,7 @@
 
     mul-float/2addr v2, v11
 
-    .line 611
+    .line 621
     invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
     move-result v2
@@ -222,26 +222,26 @@
 
     invoke-direct/range {v7 .. v13}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 605
+    .line 615
     invoke-virtual {v1, v7}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 616
+    .line 626
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 617
+    .line 627
     iget-object v1, p0, Lcom/miku/tc/ColorOsPhysics$Light;->clip:Landroid/graphics/Path;
 
     invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 618
+    .line 628
     iget-object v1, p0, Lcom/miku/tc/ColorOsPhysics$Light;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
 
-    .line 619
+    .line 629
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 620
+    .line 630
     return-void
 
     nop
@@ -259,7 +259,7 @@
 .method public getOpacity()I
     .locals 1
 
-    .line 623
+    .line 633
     const/4 v0, -0x3
 
     return v0
@@ -268,13 +268,13 @@
 .method public setAlpha(I)V
     .locals 0
 
-    .line 621
+    .line 631
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 0
 
-    .line 622
+    .line 632
     return-void
 .end method
