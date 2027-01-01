@@ -66,7 +66,7 @@
         }
     .end annotation
 
-    .line 477
+    .line 478
     iput-object p1, p0, Lcom/miku/tc/ModernUiHelper$3;->val$floatingGroup:Landroid/view/View;
 
     iput-object p2, p0, Lcom/miku/tc/ModernUiHelper$3;->val$bottomDivider:Landroid/view/View;
@@ -107,7 +107,7 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 478
+    .line 479
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/miku/tc/ModernUiHelper$3;->lastTab:I
@@ -120,7 +120,7 @@
 .method public onPreDraw()Z
     .locals 11
 
-    .line 483
+    .line 484
     invoke-static {}, Lcom/miku/tc/BlurEngine;->isInBlurDraw()Z
 
     move-result v0
@@ -131,21 +131,21 @@
 
     return v1
 
-    .line 484
+    .line 485
     :cond_0
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$floatingGroup:Landroid/view/View;
 
     invoke-static {v0}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 485
+    .line 486
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$bottomDivider:Landroid/view/View;
 
     invoke-static {v0}, Lcom/miku/tc/UiTheme;->hideView(Landroid/view/View;)V
 
-    .line 486
+    .line 487
     nop
 
-    .line 487
+    .line 488
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$content:Landroid/view/ViewGroup;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getPaddingTop()I
@@ -171,7 +171,7 @@
 
     goto :goto_1
 
-    .line 488
+    .line 489
     :cond_2
     :goto_0
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$content:Landroid/view/ViewGroup;
@@ -190,13 +190,13 @@
 
     invoke-virtual {v0, v3, v2, v4, v2}, Landroid/view/ViewGroup;->setPadding(IIII)V
 
-    .line 489
+    .line 490
     invoke-static {v1}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
 
-    .line 490
+    .line 491
     move v0, v1
 
-    .line 492
+    .line 493
     :goto_1
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$content:Landroid/view/ViewGroup;
 
@@ -204,14 +204,14 @@
 
     move-result v3
 
-    .line 493
+    .line 494
     iget-object v4, p0, Lcom/miku/tc/ModernUiHelper$3;->val$root:Landroid/view/ViewGroup;
 
     invoke-virtual {v4}, Landroid/view/ViewGroup;->getHeight()I
 
     move-result v4
 
-    .line 494
+    .line 495
     iget-object v5, p0, Lcom/miku/tc/ModernUiHelper$3;->val$root:Landroid/view/ViewGroup;
 
     invoke-virtual {v5}, Landroid/view/ViewGroup;->getTop()I
@@ -230,7 +230,7 @@
 
     iget-object v5, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
 
-    .line 495
+    .line 496
     invoke-virtual {v5}, Landroid/view/View;->getTop()I
 
     move-result v5
@@ -248,7 +248,7 @@
 
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
 
-    .line 497
+    .line 498
     invoke-virtual {v3}, Landroid/view/View;->getHeight()I
 
     move-result v3
@@ -274,11 +274,11 @@
     :goto_2
     move v3, v1
 
-    .line 498
+    .line 499
     :goto_3
     if-eqz v3, :cond_6
 
-    .line 499
+    .line 500
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v3}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -287,7 +287,7 @@
 
     invoke-static {v3}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$smconfigureEdgeToEdge(Landroid/view/Window;)V
 
-    .line 500
+    .line 501
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$root:Landroid/view/ViewGroup;
 
     invoke-static {v3}, Lcom/miku/tc/UiTheme;->enforceFullBleedParents(Landroid/view/View;)Z
@@ -296,13 +296,13 @@
 
     if-eqz v3, :cond_6
 
-    .line 501
+    .line 502
     invoke-static {v1}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
 
-    .line 502
+    .line 503
     move v0, v1
 
-    .line 505
+    .line 506
     :cond_6
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
@@ -314,10 +314,10 @@
 
     if-eqz v3, :cond_7
 
-    .line 506
+    .line 507
     move v0, v1
 
-    .line 508
+    .line 509
     :cond_7
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fab:Landroid/view/View;
 
@@ -345,18 +345,18 @@
 
     if-eqz v3, :cond_9
 
-    .line 509
+    .line 510
     :cond_8
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fab:Landroid/view/View;
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 510
+    .line 511
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fab:Landroid/view/View;
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 513
+    .line 514
     :cond_9
     iget-object v3, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
@@ -364,7 +364,7 @@
 
     move-result v5
 
-    .line 514
+    .line 515
     iget v3, p0, Lcom/miku/tc/ModernUiHelper$3;->lastTab:I
 
     if-eq v5, v3, :cond_a
@@ -376,7 +376,7 @@
     :cond_a
     move v3, v2
 
-    .line 515
+    .line 516
     :goto_4
     if-nez v3, :cond_b
 
@@ -390,7 +390,7 @@
 
     if-nez v6, :cond_c
 
-    .line 516
+    .line 517
     :cond_b
     iget-object v6, p0, Lcom/miku/tc/ModernUiHelper$3;->val$msgBadge:Lcom/miku/tc/HeaderAndDockViews$DockBadgeView;
 
@@ -402,27 +402,27 @@
 
     invoke-virtual {v6, v7}, Lcom/miku/tc/HeaderAndDockViews$DockBadgeView;->setCount(I)V
 
-    .line 518
+    .line 519
     :cond_c
     const/4 v6, 0x2
 
     if-eqz v3, :cond_13
 
-    .line 519
+    .line 520
     iget v7, p0, Lcom/miku/tc/ModernUiHelper$3;->lastTab:I
 
-    .line 520
+    .line 521
     iput v5, p0, Lcom/miku/tc/ModernUiHelper$3;->lastTab:I
 
-    .line 521
+    .line 522
     invoke-static {v5}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$sfputsActiveTab(I)V
 
-    .line 522
+    .line 523
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$header:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-virtual {v8, v5}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->setTab(I)V
 
-    .line 523
+    .line 524
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$capsule:Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;
 
     const/4 v9, -0x1
@@ -439,12 +439,12 @@
     :goto_5
     invoke-virtual {v8, v5, v7}, Lcom/miku/tc/HeaderAndDockViews$DockActiveCapsuleView;->setActiveTab(IZ)V
 
-    .line 524
+    .line 525
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$dockPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-static {v7, v5}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$smupdateDockIcons(Landroid/view/ViewGroup;I)V
 
-    .line 525
+    .line 526
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$az:Lcom/miku/tc/HeaderAndDockViews$AzIndexView;
 
     const/16 v8, 0x8
@@ -461,12 +461,12 @@
     :goto_6
     invoke-virtual {v7, v9}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->setVisibility(I)V
 
-    .line 526
+    .line 527
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$az:Lcom/miku/tc/HeaderAndDockViews$AzIndexView;
 
     invoke-virtual {v7, v4}, Lcom/miku/tc/HeaderAndDockViews$AzIndexView;->setTranslationX(F)V
 
-    .line 527
+    .line 528
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
 
     invoke-virtual {v7}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -475,29 +475,29 @@
 
     invoke-virtual {v7}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 528
+    .line 529
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
 
     invoke-virtual {v7, v4}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 529
+    .line 530
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
 
     const/high16 v9, 0x3f800000    # 1.0f
 
     invoke-virtual {v7, v9}, Landroid/view/View;->setAlpha(F)V
 
-    .line 530
+    .line 531
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$appBar:Landroid/view/View;
 
     if-eqz v7, :cond_10
 
-    .line 531
+    .line 532
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$appBar:Landroid/view/View;
 
     invoke-virtual {v7, v4}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 532
+    .line 533
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$appBar:Landroid/view/View;
 
     if-ne v5, v1, :cond_f
@@ -507,11 +507,11 @@
     :cond_f
     invoke-virtual {v7, v8}, Landroid/view/View;->setVisibility(I)V
 
-    .line 534
+    .line 535
     :cond_10
     if-ne v5, v6, :cond_11
 
-    .line 535
+    .line 536
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
@@ -526,11 +526,11 @@
 
     goto :goto_7
 
-    .line 536
+    .line 537
     :cond_11
     if-nez v5, :cond_12
 
-    .line 537
+    .line 538
     iget-object v7, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
@@ -543,24 +543,24 @@
 
     move v0, v1
 
-    .line 539
+    .line 540
     :cond_12
     :goto_7
     invoke-static {v1}, Lcom/miku/tc/BlurEngine;->markDirty(Z)V
 
-    .line 543
+    .line 544
     :cond_13
     nop
 
-    .line 544
+    .line 545
     nop
 
-    .line 545
+    .line 546
     const/4 v7, 0x0
 
     if-nez v5, :cond_15
 
-    .line 546
+    .line 547
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
 
     const v9, 0x7f0a0a6e
@@ -569,50 +569,50 @@
 
     move-result-object v8
 
-    .line 547
+    .line 548
     instance-of v9, v8, Landroid/view/ViewGroup;
 
     if-eqz v9, :cond_14
 
-    .line 548
+    .line 549
     move-object v7, v8
 
     check-cast v7, Landroid/view/ViewGroup;
 
-    .line 549
+    .line 550
     new-instance v8, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v8, v7}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     invoke-static {v8}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$sfputsHistoryListRef(Ljava/lang/ref/WeakReference;)V
 
-    .line 550
+    .line 551
     invoke-static {v7}, Lcom/miku/tc/ModernUiHelper;->computeVerticalScrollOffset(Landroid/view/ViewGroup;)F
 
     move-result v8
 
-    .line 551
+    .line 552
     invoke-static {v8}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$sfputsCallsScrollPx(F)V
 
     goto :goto_8
 
-    .line 553
+    .line 554
     :cond_14
     invoke-static {}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$smreadCallsLazyScrollPx()F
 
     move-result v8
 
-    .line 554
+    .line 555
     invoke-static {v8}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$sfputsCallsScrollPx(F)V
 
-    .line 556
+    .line 557
     :goto_8
     goto :goto_a
 
     :cond_15
     if-ne v5, v6, :cond_1a
 
-    .line 557
+    .line 558
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
 
     const v9, 0x7f0a054b
@@ -621,24 +621,24 @@
 
     move-result-object v8
 
-    .line 558
+    .line 559
     instance-of v9, v8, Landroid/view/ViewGroup;
 
     if-eqz v9, :cond_1a
 
-    .line 559
+    .line 560
     move-object v7, v8
 
     check-cast v7, Landroid/view/ViewGroup;
 
-    .line 560
+    .line 561
     new-instance v8, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v8, v7}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     invoke-static {v8}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$sfputsContactsListRef(Ljava/lang/ref/WeakReference;)V
 
-    .line 561
+    .line 562
     invoke-virtual {v7}, Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;
 
     move-result-object v8
@@ -666,7 +666,7 @@
     :cond_16
     move v8, v2
 
-    .line 562
+    .line 563
     :goto_9
     if-nez v3, :cond_17
 
@@ -678,7 +678,7 @@
 
     if-nez v8, :cond_19
 
-    .line 563
+    .line 564
     :cond_17
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
@@ -692,37 +692,37 @@
 
     move v0, v1
 
-    .line 564
+    .line 565
     :cond_18
     invoke-static {v7}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$smhideContactsSafeBanner(Landroid/view/ViewGroup;)V
 
-    .line 566
+    .line 567
     :cond_19
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
     invoke-static {v8, v7}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$smstyleContactsRows(Landroid/app/Activity;Landroid/view/ViewGroup;)V
 
-    .line 567
+    .line 568
     invoke-static {v7}, Lcom/miku/tc/ModernUiHelper;->computeVerticalScrollOffset(Landroid/view/ViewGroup;)F
 
     move-result v8
 
-    .line 568
+    .line 569
     invoke-static {v8}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$sfputsContactsScrollPx(F)V
 
     goto :goto_a
 
-    .line 572
+    .line 573
     :cond_1a
     move v8, v4
 
     :goto_a
     if-eqz v0, :cond_1b
 
-    .line 573
+    .line 574
     return v2
 
-    .line 576
+    .line 577
     :cond_1b
     if-eqz v7, :cond_1c
 
@@ -735,18 +735,18 @@
     :cond_1c
     move v0, v8
 
-    .line 577
+    .line 578
     :goto_b
     invoke-static {v0}, Lcom/miku/tc/ModernUiHelper;->-$$Nest$sfputsLastBlurScrollKey(F)V
 
-    .line 580
+    .line 581
     if-eqz v5, :cond_1e
 
     if-ne v5, v6, :cond_1d
 
     goto :goto_c
 
-    .line 586
+    .line 587
     :cond_1d
     iget-object v2, p0, Lcom/miku/tc/ModernUiHelper$3;->val$topBlur:Lcom/miku/tc/BlurEngine$SeamlessBlurView;
 
@@ -760,7 +760,7 @@
 
     goto :goto_d
 
-    .line 581
+    .line 582
     :cond_1e
     :goto_c
     iget-object v2, p0, Lcom/miku/tc/ModernUiHelper$3;->val$header:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
@@ -769,14 +769,14 @@
 
     move-result v2
 
-    .line 582
+    .line 583
     iget-object v6, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
     invoke-static {v6, v5}, Lcom/miku/tc/UiTheme;->topBlurHeight(Landroid/content/Context;I)I
 
     move-result v6
 
-    .line 583
+    .line 584
     iget-object v8, p0, Lcom/miku/tc/ModernUiHelper$3;->val$activity:Landroid/app/Activity;
 
     invoke-static {v8}, Lcom/miku/tc/UiTheme;->headerBtnTop(Landroid/content/Context;)I
@@ -803,7 +803,7 @@
 
     add-int/2addr v8, v9
 
-    .line 584
+    .line 585
     iget-object v9, p0, Lcom/miku/tc/ModernUiHelper$3;->val$topBlur:Lcom/miku/tc/BlurEngine$SeamlessBlurView;
 
     int-to-float v10, v6
@@ -822,10 +822,10 @@
 
     invoke-virtual {v9, v2}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->setVisibleHeight(I)V
 
-    .line 585
+    .line 586
     nop
 
-    .line 590
+    .line 591
     :goto_d
     if-eqz v7, :cond_1f
 
@@ -836,12 +836,12 @@
     :cond_1f
     move v8, v4
 
-    .line 591
+    .line 592
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v9
 
-    .line 592
+    .line 593
     if-nez v3, :cond_20
 
     iget-object v6, p0, Lcom/miku/tc/ModernUiHelper$3;->val$frag:Landroid/view/View;
@@ -859,7 +859,7 @@
     :cond_20
     move v7, v0
 
-    .line 593
+    .line 594
     :goto_e
     move v9, v8
 
@@ -875,22 +875,22 @@
 
     invoke-static/range {v5 .. v10}, Lcom/miku/tc/BlurEngine;->refreshSnapshot(Landroid/view/View;Landroid/view/View;IFFZ)Z
 
-    .line 594
+    .line 595
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$topBlur:Lcom/miku/tc/BlurEngine$SeamlessBlurView;
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->invalidate()V
 
-    .line 595
+    .line 596
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$botBlur:Lcom/miku/tc/BlurEngine$SeamlessBlurView;
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->invalidate()V
 
-    .line 596
+    .line 597
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$dockPill:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 597
+    .line 598
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$fabRing:Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->getVisibility()I
@@ -903,7 +903,7 @@
 
     invoke-virtual {v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 598
+    .line 599
     :cond_21
     iget-object v0, p0, Lcom/miku/tc/ModernUiHelper$3;->val$header:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
@@ -917,7 +917,7 @@
 
     invoke-virtual {v0}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->invalidateGlass()V
 
-    .line 600
+    .line 601
     :cond_22
     return v1
 .end method

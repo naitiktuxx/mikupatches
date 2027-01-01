@@ -367,6 +367,7 @@ public final class ModernUiHelper {
             dockRow.setClipToPadding(false);
 
             final BlurEngine.BackdropGlassFrame dockPill = new BlurEngine.BackdropGlassFrame(activity, frag, false, dockH * 0.5f);
+            dockPill.setSurface(BlurEngine.SURFACE_DOCK);
             final HeaderAndDockViews.DockActiveCapsuleView capsule = new HeaderAndDockViews.DockActiveCapsuleView(activity);
             sDockCapsuleRef = new WeakReference<>(capsule);
             dockPill.addView(capsule, new FrameLayout.LayoutParams(

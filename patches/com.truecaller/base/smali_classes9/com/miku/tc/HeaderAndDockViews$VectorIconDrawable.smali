@@ -30,10 +30,10 @@
 .method constructor <init>(II)V
     .locals 2
 
-    .line 708
+    .line 709
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 706
+    .line 707
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -42,22 +42,22 @@
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 709
+    .line 710
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->kind:I
 
-    .line 710
+    .line 711
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 711
+    .line 712
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 712
+    .line 713
     return-void
 .end method
 
@@ -66,12 +66,12 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 9
 
-    .line 716
+    .line 717
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 717
+    .line 718
     invoke-virtual {v0}, Landroid/graphics/Rect;->isEmpty()Z
 
     move-result v1
@@ -80,11 +80,11 @@
 
     return-void
 
-    .line 718
+    .line 719
     :cond_0
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 719
+    .line 720
     iget v1, v0, Landroid/graphics/Rect;->left:I
 
     int-to-float v1, v1
@@ -95,7 +95,7 @@
 
     invoke-virtual {p1, v1, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 720
+    .line 721
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v1
@@ -116,28 +116,28 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 721
+    .line 722
     iget v0, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->kind:I
 
-    .line 727
+    .line 728
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 721
+    .line 722
     if-nez v0, :cond_1
 
-    .line 722
+    .line 723
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 723
+    .line 724
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
     const v1, 0x40066666    # 2.1f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 724
+    .line 725
     const v0, 0x40c66666    # 6.2f
 
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
@@ -146,7 +146,7 @@
 
     invoke-virtual {p1, v2, v2, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 725
+    .line 726
     const/high16 v7, 0x41a00000    # 20.0f
 
     iget-object v8, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
@@ -163,7 +163,7 @@
 
     goto :goto_0
 
-    .line 727
+    .line 728
     :cond_1
     move-object v3, p1
 
@@ -171,7 +171,7 @@
 
     invoke-virtual {v1, p1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 728
+    .line 729
     const/high16 p1, 0x40c00000    # 6.0f
 
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
@@ -182,30 +182,30 @@
 
     invoke-virtual {v3, v1, p1, v2, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 729
+    .line 730
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v1, v1, v2, p1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 730
+    .line 731
     const/high16 p1, 0x41900000    # 18.0f
 
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v1, p1, v2, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 732
+    .line 733
     :goto_0
     invoke-virtual {v3}, Landroid/graphics/Canvas;->restore()V
 
-    .line 733
+    .line 734
     return-void
 .end method
 
 .method public getOpacity()I
     .locals 1
 
-    .line 737
+    .line 738
     const/4 v0, -0x3
 
     return v0
@@ -214,7 +214,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 735
+    .line 736
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -225,7 +225,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 736
+    .line 737
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$VectorIconDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

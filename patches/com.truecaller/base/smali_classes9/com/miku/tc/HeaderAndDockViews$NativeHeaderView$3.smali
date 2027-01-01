@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 125
+    .line 126
     iput-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     iput-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;->val$activity:Landroid/app/Activity;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 126
+    .line 127
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;->val$activity:Landroid/app/Activity;
 
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$3;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;

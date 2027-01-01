@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 136
+    .line 137
     iput-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     iput-object p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;->val$activity:Landroid/app/Activity;
@@ -58,22 +58,22 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 139
+    .line 140
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-static {p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$fgetactiveTab(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)I
 
     move-result p1
 
-    .line 142
+    .line 143
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;->val$activity:Landroid/app/Activity;
 
-    .line 139
+    .line 140
     const/4 v1, 0x2
 
     if-ne p1, v1, :cond_0
 
-    .line 140
+    .line 141
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-static {p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$fgetmoreBtn(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Lcom/miku/tc/BlurEngine$BackdropGlassFrame;
@@ -84,7 +84,7 @@
 
     goto :goto_0
 
-    .line 142
+    .line 143
     :cond_0
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$4;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
@@ -96,7 +96,7 @@
 
     invoke-static {v0, v1, p1}, Lcom/miku/tc/GlassPopupMenu;->triggerCallsMoreMenu(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;)V
 
-    .line 144
+    .line 145
     :goto_0
     return-void
 .end method

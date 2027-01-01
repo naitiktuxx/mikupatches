@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 395
+    .line 396
     iput-object p1, p0, Lcom/miku/tc/ModernUiHelper$2;->val$activity:Landroid/app/Activity;
 
     iput p2, p0, Lcom/miku/tc/ModernUiHelper$2;->val$tabIdx:I
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 396
+    .line 397
     iget-object p1, p0, Lcom/miku/tc/ModernUiHelper$2;->val$activity:Landroid/app/Activity;
 
     iget v0, p0, Lcom/miku/tc/ModernUiHelper$2;->val$tabIdx:I

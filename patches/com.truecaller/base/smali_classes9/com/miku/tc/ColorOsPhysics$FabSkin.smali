@@ -24,10 +24,10 @@
 .method private constructor <init>()V
     .locals 2
 
-    .line 613
+    .line 627
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 614
+    .line 628
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -36,7 +36,7 @@
 
     iput-object v0, p0, Lcom/miku/tc/ColorOsPhysics$FabSkin;->body:Landroid/graphics/Paint;
 
-    .line 615
+    .line 629
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
@@ -59,12 +59,12 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 5
 
-    .line 629
+    .line 643
     invoke-virtual {p0}, Lcom/miku/tc/ColorOsPhysics$FabSkin;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 630
+    .line 644
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v1
@@ -83,7 +83,7 @@
 
     div-float/2addr v1, v2
 
-    .line 631
+    .line 645
     invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
 
     move-result v2
@@ -96,7 +96,7 @@
 
     invoke-virtual {p1, v2, v3, v1, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 632
+    .line 646
     invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
 
     move-result v2
@@ -109,14 +109,14 @@
 
     invoke-virtual {p1, v2, v0, v1, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 633
+    .line 647
     return-void
 .end method
 
 .method public getOpacity()I
     .locals 1
 
-    .line 636
+    .line 650
     const/4 v0, -0x3
 
     return v0
@@ -125,7 +125,7 @@
 .method protected onBoundsChange(Landroid/graphics/Rect;)V
     .locals 11
 
-    .line 618
+    .line 632
     invoke-virtual {p1}, Landroid/graphics/Rect;->width()I
 
     move-result v0
@@ -148,7 +148,7 @@
 
     move-result p1
 
-    .line 619
+    .line 633
     iget-object v1, p0, Lcom/miku/tc/ColorOsPhysics$FabSkin;->body:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/LinearGradient;
@@ -189,7 +189,7 @@
 
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 622
+    .line 636
     iget-object v1, p0, Lcom/miku/tc/ColorOsPhysics$FabSkin;->body:Landroid/graphics/Paint;
 
     const v3, 0x3e051eb8    # 0.13f
@@ -204,7 +204,7 @@
 
     invoke-virtual {v1, v3, v6, v4, v5}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
 
-    .line 623
+    .line 637
     iget-object v8, p0, Lcom/miku/tc/ColorOsPhysics$FabSkin;->rim:Landroid/graphics/Paint;
 
     new-instance v1, Landroid/graphics/RadialGradient;
@@ -239,7 +239,7 @@
 
     invoke-virtual {v8, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 626
+    .line 640
     return-void
 
     nop
@@ -263,13 +263,13 @@
 .method public setAlpha(I)V
     .locals 0
 
-    .line 634
+    .line 648
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 0
 
-    .line 635
+    .line 649
     return-void
 .end method

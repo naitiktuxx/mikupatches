@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 114
+    .line 115
     iput-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$2;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 115
+    .line 116
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$2;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     const/4 v0, 0x1

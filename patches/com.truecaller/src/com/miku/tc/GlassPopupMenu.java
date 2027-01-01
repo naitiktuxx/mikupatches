@@ -368,9 +368,13 @@ final class GlassPopupMenu {
             }
         });
 
-        BlurEngine.BackdropGlassFrame card = new BlurEngine.BackdropGlassFrame(act, src, false, radius);
+        final BlurEngine.BackdropGlassFrame card = new BlurEngine.BackdropGlassFrame(act, src, false, radius);
+        card.setSurface(BlurEngine.SURFACE_POPUP);
         card.setElevation(UiTheme.dp(act, 14));
         card.setClickable(true);
+        // Stock popup spotlight: TYPE_TRANSLUCENT_LARGE_1 (OVERLAY, dark peak 0.10, r=100->800)
+        card.setSpotlight(new BlurEngine.SurfaceSpotlightDrawable(
+                act, false, 0.10f, 0.60f, 100.0f, 800.0f, radius));
         LinearLayout list = new LinearLayout(act);
         list.setOrientation(LinearLayout.VERTICAL);
         int pv = UiTheme.dp(act, 6);

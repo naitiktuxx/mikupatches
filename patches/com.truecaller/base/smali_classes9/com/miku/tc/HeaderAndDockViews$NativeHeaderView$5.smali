@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 202
+    .line 203
     iput-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     iput p2, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;->val$thumbShift:I
@@ -58,7 +58,7 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 3
 
-    .line 205
+    .line 206
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
@@ -73,7 +73,7 @@
 
     invoke-static {v0, p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$fputpillProgress(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;F)V
 
-    .line 206
+    .line 207
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-static {p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$fgetfilterThumb(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Landroid/view/View;
@@ -94,7 +94,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 207
+    .line 208
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-static {p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$fgetallLabel(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Landroid/widget/TextView;
@@ -117,7 +117,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 208
+    .line 209
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView$5;->this$0:Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;
 
     invoke-static {p1}, Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;->-$$Nest$fgetmissedLabel(Lcom/miku/tc/HeaderAndDockViews$NativeHeaderView;)Landroid/widget/TextView;
@@ -136,6 +136,6 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 209
+    .line 210
     return-void
 .end method

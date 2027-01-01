@@ -41,6 +41,7 @@
       "smali_classes9/com/miku/tc/BlurEngine$BackdropGlassFrame$1.smali": "Clean Native Glass UI (BlurEngine$BackdropGlassFrame$1.smali)",
       "smali_classes9/com/miku/tc/BlurEngine$BackdropGlassFrame.smali": "Clean Native Glass UI (BlurEngine$BackdropGlassFrame.smali)",
       "smali_classes9/com/miku/tc/BlurEngine$SeamlessBlurView.smali": "Clean Native Glass UI (BlurEngine$SeamlessBlurView.smali)",
+      "smali_classes9/com/miku/tc/BlurEngine$SurfaceSpotlightDrawable.smali": "Clean Native Glass UI (BlurEngine$SurfaceSpotlightDrawable.smali)",
       "smali_classes9/com/miku/tc/BlurEngine.smali": "Clean Native Glass UI (BlurEngine.smali)",
       "smali_classes9/com/miku/tc/CallLogController$1.smali": "Clean Native Glass UI (CallLogController$1.smali)",
       "smali_classes9/com/miku/tc/CallLogController$2.smali": "Clean Native Glass UI (CallLogController$2.smali)",

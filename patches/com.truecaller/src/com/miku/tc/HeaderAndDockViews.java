@@ -87,9 +87,10 @@ final class HeaderAndDockViews {
             int btnSz = UiTheme.refPx(activity, UiTheme.REF_HEADER_BTN_SIZE);
             int pillW = UiTheme.refPx(activity, 312.0f);
             filterPill = new BlurEngine.BackdropGlassFrame(activity, blurSrc, false, btnSz * 0.5f);
+            filterPill.setSurface(BlurEngine.SURFACE_SEGMENT);
             filterThumb = new View(activity);
             GradientDrawable thumbBg = new GradientDrawable();
-            thumbBg.setColor(dark ? 0x7A66666A : 0xFFFFFFFF);
+            thumbBg.setColor(dark ? 0x33FFFFFF : 0xB2FFFFFF);
             thumbBg.setStroke(Math.max(1, Math.round(UiTheme.sDensity * 0.6f)), dark ? 0x18FFFFFF : 0x16000000);
             thumbBg.setCornerRadius((btnSz - UiTheme.dp(activity, 8)) * 0.5f);
             filterThumb.setBackground(thumbBg);

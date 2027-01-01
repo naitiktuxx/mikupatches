@@ -40,10 +40,10 @@
 .method constructor <init>(II)V
     .locals 2
 
-    .line 531
+    .line 532
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 528
+    .line 529
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -52,62 +52,62 @@
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 529
+    .line 530
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->fillPaint:Landroid/graphics/Paint;
 
-    .line 532
+    .line 533
     iput p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->kind:I
 
-    .line 533
+    .line 534
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 534
+    .line 535
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 535
+    .line 536
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const v0, 0x40666666    # 3.6f
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 536
+    .line 537
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     sget-object v0, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 537
+    .line 538
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     sget-object v0, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 538
+    .line 539
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 539
+    .line 540
     iget-object p1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->fillPaint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 540
+    .line 541
     return-void
 .end method
 
@@ -116,12 +116,12 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 10
 
-    .line 544
+    .line 545
     invoke-virtual {p0}, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v1
 
-    .line 545
+    .line 546
     invoke-virtual {v1}, Landroid/graphics/Rect;->isEmpty()Z
 
     move-result v2
@@ -130,11 +130,11 @@
 
     return-void
 
-    .line 546
+    .line 547
     :cond_0
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 547
+    .line 548
     iget v2, v1, Landroid/graphics/Rect;->left:I
 
     int-to-float v2, v2
@@ -145,7 +145,7 @@
 
     invoke-virtual {p1, v2, v3}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 548
+    .line 549
     iget v2, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->kind:I
 
     const/4 v3, 0x3
@@ -166,7 +166,7 @@
 
     goto :goto_0
 
-    .line 566
+    .line 567
     :cond_1
     invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
 
@@ -188,18 +188,18 @@
 
     invoke-virtual {p1, v2, v1}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 567
+    .line 568
     iget v1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->kind:I
 
-    .line 573
+    .line 574
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 567
+    .line 568
     const/4 v2, 0x1
 
     if-ne v1, v2, :cond_2
 
-    .line 568
+    .line 569
     const v3, 0x40733333    # 3.8f
 
     const v4, 0x40733333    # 3.8f
@@ -212,7 +212,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 569
+    .line 570
     const/high16 v4, 0x40600000    # 3.5f
 
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
@@ -225,7 +225,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 570
+    .line 571
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const/high16 v1, 0x40600000    # 3.5f
@@ -236,7 +236,7 @@
 
     goto/16 :goto_2
 
-    .line 573
+    .line 574
     :cond_2
     const v3, 0x41a1999a    # 20.2f
 
@@ -250,7 +250,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 574
+    .line 575
     const/high16 v4, 0x41a40000    # 20.5f
 
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
@@ -263,7 +263,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 575
+    .line 576
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41a40000    # 20.5f
@@ -274,7 +274,7 @@
 
     goto/16 :goto_2
 
-    .line 549
+    .line 550
     :cond_3
     :goto_0
     invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
@@ -299,14 +299,14 @@
 
     invoke-virtual {p1, v2, v1}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 550
+    .line 551
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const v2, 0x406ccccd    # 3.7f
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 551
+    .line 552
     const/4 v7, 0x0
 
     iget-object v8, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
@@ -327,7 +327,7 @@
 
     invoke-virtual/range {v0 .. v8}, Landroid/graphics/Canvas;->drawArc(FFFFFFZLandroid/graphics/Paint;)V
 
-    .line 552
+    .line 553
     iget-object v8, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const/high16 v1, 0x3fc00000    # 1.5f
@@ -340,7 +340,7 @@
 
     invoke-virtual/range {v0 .. v8}, Landroid/graphics/Canvas;->drawArc(FFFFFFZLandroid/graphics/Paint;)V
 
-    .line 553
+    .line 554
     const/high16 v1, 0x40400000    # 3.0f
 
     iget-object v2, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->fillPaint:Landroid/graphics/Paint;
@@ -351,23 +351,23 @@
 
     invoke-virtual {p1, v3, v4, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 554
+    .line 555
     iget-object v1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const v2, 0x402ccccd    # 2.7f
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 555
+    .line 556
     iget v1, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->kind:I
 
-    .line 560
+    .line 561
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
-    .line 555
+    .line 556
     if-ne v1, v9, :cond_4
 
-    .line 556
+    .line 557
     const v3, 0x41e9999a    # 29.2f
 
     const v4, 0x415ccccd    # 13.8f
@@ -380,7 +380,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 557
+    .line 558
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const v1, 0x41cccccd    # 25.6f
@@ -389,7 +389,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 558
+    .line 559
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const v1, 0x42033333    # 32.8f
@@ -398,7 +398,7 @@
 
     goto :goto_1
 
-    .line 560
+    .line 561
     :cond_4
     const v3, 0x41e9999a    # 29.2f
 
@@ -412,7 +412,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 561
+    .line 562
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const v1, 0x41cccccd    # 25.6f
@@ -421,14 +421,14 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 562
+    .line 563
     iget-object v5, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     const v1, 0x42033333    # 32.8f
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 564
+    .line 565
     :goto_1
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
@@ -436,18 +436,18 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 578
+    .line 579
     :goto_2
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 579
+    .line 580
     return-void
 .end method
 
 .method public getOpacity()I
     .locals 1
 
-    .line 583
+    .line 584
     const/4 v0, -0x3
 
     return v0
@@ -456,7 +456,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 581
+    .line 582
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -471,7 +471,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 582
+    .line 583
     iget-object v0, p0, Lcom/miku/tc/HeaderAndDockViews$CallArrowDrawable;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

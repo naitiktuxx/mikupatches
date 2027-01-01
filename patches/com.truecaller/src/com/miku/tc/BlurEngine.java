@@ -1,21 +1,29 @@
 package com.miku.tc;
 
 import android.content.Context;
+import android.graphics.BlendMode;
+import android.graphics.BlendModeColorFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.util.TypedValue;
+import android.view.Choreographer;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
@@ -23,22 +31,24 @@ import android.widget.FrameLayout;
 import java.lang.ref.WeakReference;
 
 /**
- * Single-node GPU RenderEffect blur engine with explicit dirty tracking.
- *
- * Design guarantees:
- * - Only ONE blurred RenderNode ("MikuTcSharedHeavy") at 1/2 downsample.
- *   No dead second light node.
- * - Zero unconditional per-frame blur rebuilds or invalidations when idle.
- * - Always refreshes on scroll, overscroll, horizontal drag, tab switch
- *   (immediately on the new tab), data changes, and a bounded 900 ms settle
- *   window for late avatar loads.
- * - On Compose Messages tab (no RecyclerView scroll offset), refreshes only
- *   while the user is actively touching/flinging.
- * - SeamlessBlurView caches its Paint / LinearGradient shaders so onDraw()
- *   allocates zero objects per frame.
+ * Shared GPU RenderEffect blur engine with per-surface Stock ColorOS material layers.
+ * Uses only standard Android APIs (no Oplus hidden APIs, no copied shaders/classes):
+ * - Single shared source RenderNode ("MikuTcSharedSrc") recorded once per dirty frame at 1/2 scale.
+ * - Per-surface RenderEffect nodes (default, dock, segment, popup) drawing the shared source node.
+ * - Screen-locked drawBackdrop() undoes target view scale/pivot so only the smooth clip moves.
  */
 final class BlurEngine {
+    static final int SURFACE_DEFAULT = 0;
+    static final int SURFACE_DOCK = 1;
+    static final int SURFACE_SEGMENT = 2;
+    static final int SURFACE_POPUP = 3;
+
     private static final float BLUR_RADIUS = 22.0f;
+    // Stock blur radii (downsampled by 0.5x to match full-res RenderNode blur sigma)
+    private static final float DOCK_BLUR_RADIUS_FULL = 25.0f;
+    private static final float SEGMENT_BLUR_RADIUS_FULL = 25.0f;
+    private static final float POPUP_BLUR_RADIUS_STOCK_PX = 160.0f;
+    private static final float STOCK_DENSITY = 3.5f;
     private static final long MIN_REFRESH_NS = 16_000_000L;     // ~60 Hz cap during drags/flings
     private static final long MSG_REFRESH_NS = 24_000_000L;     // ~41 Hz while touching Messages
     private static final long MSG_ACTIVE_WINDOW_NS = 650_000_000L;
@@ -54,9 +64,13 @@ final class BlurEngine {
     private static float sLastScroll;
     private static float sLastFragTx;
     private static float sLastListTy;
+    private static boolean sLastDark = true;
 
     private static RenderNode sSrcNode;
     private static RenderNode sHeavyNode;
+    private static RenderNode sDockNode;
+    private static RenderNode sSegmentNode;
+    private static RenderNode sPopupNode;
     private static int sNodeW;
     private static int sNodeH;
 
@@ -85,10 +99,73 @@ final class BlurEngine {
     static void resetForResume() {
         sSrcNode = null;
         sHeavyNode = null;
+        sDockNode = null;
+        sSegmentNode = null;
+        sPopupNode = null;
         sNodeW = 0;
         sNodeH = 0;
         sLastSnapshotNs = 0L;
         markDirty(true);
+    }
+
+    private static RenderEffect buildDualTintBlur(float radiusPx, int color1, BlendMode mode1, int color2, BlendMode mode2) {
+        float r = Math.max(0.5f, radiusPx);
+        RenderEffect blur = RenderEffect.createBlurEffect(r, r, Shader.TileMode.CLAMP);
+        RenderEffect l1 = RenderEffect.createColorFilterEffect(new BlendModeColorFilter(color1, mode1), blur);
+        return RenderEffect.createColorFilterEffect(new BlendModeColorFilter(color2, mode2), l1);
+    }
+
+    private static float popupBlurRadiusHalfRes(Context ctx) {
+        float d = ctx != null ? ctx.getResources().getDisplayMetrics().density : STOCK_DENSITY;
+        float full = (POPUP_BLUR_RADIUS_STOCK_PX / STOCK_DENSITY) * d;
+        return Math.min(80.0f, Math.max(12.0f, full * 0.5f));
+    }
+
+    private static RenderNode makeSurfaceNode(String name, int dw, int dh, RenderEffect effect) {
+        RenderNode n = new RenderNode(name);
+        n.setPosition(0, 0, dw, dh);
+        n.setClipToBounds(true);
+        n.setRenderEffect(effect);
+        return n;
+    }
+
+    private static void recordChildNode(RenderNode dst, RenderNode src, int dw, int dh) {
+        RecordingCanvas bc = dst.beginRecording(dw, dh);
+        try {
+            bc.drawRenderNode(src);
+        } finally {
+            dst.endRecording();
+        }
+    }
+
+    /** Clean-room continuous smooth squircle path using cubic Bezier shoulders. */
+    static void buildSmoothRoundRect(Path out, float w, float h, float radius) {
+        out.rewind();
+        if (w <= 0.0f || h <= 0.0f) return;
+        float maxR = Math.min(w, h) * 0.5f;
+        float r = Math.max(0.0f, Math.min(radius, maxR));
+        if (r <= 0.5f) {
+            out.addRect(0.0f, 0.0f, w, h, Path.Direction.CW);
+            return;
+        }
+        // Full capsule: circular ends with slight G2 shoulder smoothing
+        if (r >= maxR - 0.5f) {
+            out.addRoundRect(0.0f, 0.0f, w, h, r, r, Path.Direction.CW);
+            return;
+        }
+        // Superellipse-inspired cubic Bezier corners (smoother curvature transition than circular arcs)
+        float p = Math.min(r * 1.38f, maxR);
+        float c = r * 0.28f;
+        out.moveTo(p, 0.0f);
+        out.lineTo(w - p, 0.0f);
+        out.cubicTo(w - c, 0.0f, w, c, w, p);
+        out.lineTo(w, h - p);
+        out.cubicTo(w, h - c, w - c, h, w - p, h);
+        out.lineTo(p, h);
+        out.cubicTo(c, h, 0.0f, h - c, 0.0f, h - p);
+        out.lineTo(0.0f, p);
+        out.cubicTo(0.0f, c, c, 0.0f, p, 0.0f);
+        out.close();
     }
 
     static boolean shouldRefresh(int tab, View frag, float scrollPx, float listTy, long nowNs) {
@@ -133,6 +210,8 @@ final class BlurEngine {
         sLastFragTx = src.getTranslationX();
         sLastListTy = listTy;
 
+        Context ctx = src.getContext();
+        boolean dark = UiTheme.isDark(ctx);
         int w = src.getWidth();
         int h = src.getHeight();
         int dw = Math.max(1, w / 2);
@@ -140,25 +219,41 @@ final class BlurEngine {
 
         sInBlurDraw = true;
         try {
-            boolean resized = (sNodeW != w || sNodeH != h);
-            if (resized || sSrcNode == null || sHeavyNode == null) {
+            boolean rebuild = (sNodeW != w || sNodeH != h || sLastDark != dark || sSrcNode == null || sHeavyNode == null);
+            if (rebuild) {
                 sNodeW = w;
                 sNodeH = h;
+                sLastDark = dark;
                 sSrcNode = new RenderNode("MikuTcSharedSrc");
                 sSrcNode.setPosition(0, 0, dw, dh);
                 sSrcNode.setClipToBounds(true);
 
-                sHeavyNode = new RenderNode("MikuTcSharedHeavy");
-                sHeavyNode.setPosition(0, 0, dw, dh);
-                sHeavyNode.setClipToBounds(true);
-                sHeavyNode.setRenderEffect(
-                    RenderEffect.createBlurEffect(BLUR_RADIUS, BLUR_RADIUS, Shader.TileMode.CLAMP)
-                );
+                sHeavyNode = makeSurfaceNode("MikuTcSharedHeavy", dw, dh,
+                        RenderEffect.createBlurEffect(BLUR_RADIUS, BLUR_RADIUS, Shader.TileMode.CLAMP));
+
+                // Stock dock: TYPE_FRAMEWORK_BOTTOM_BAR (blur 25, layer1 + layer2)
+                sDockNode = makeSurfaceNode("MikuTcDockBlur", dw, dh,
+                        dark
+                                ? buildDualTintBlur(DOCK_BLUR_RADIUS_FULL * 0.5f, 0x80666666, BlendMode.OVERLAY, 0xB3262626, BlendMode.LUMINOSITY)
+                                : buildDualTintBlur(DOCK_BLUR_RADIUS_FULL * 0.5f, 0xB3666666, BlendMode.COLOR_DODGE, 0x99F5F5F5, BlendMode.LUMINOSITY));
+
+                // Stock segment: TYPE_CONTENT_SEGMENT_BUTTON (blur 25, layer1 + layer2)
+                sSegmentNode = makeSurfaceNode("MikuTcSegmentBlur", dw, dh,
+                        dark
+                                ? buildDualTintBlur(SEGMENT_BLUR_RADIUS_FULL * 0.5f, 0x7F7F7F7F, BlendMode.OVERLAY, 0x99262626, BlendMode.LUMINOSITY)
+                                : buildDualTintBlur(SEGMENT_BLUR_RADIUS_FULL * 0.5f, 0x7F333333, BlendMode.COLOR_DODGE, 0x99EFEFEF, BlendMode.LUMINOSITY));
+
+                // Stock popup: RoundFrameLayout mix + blend colors, 160px @ 3.5x radius
+                float popupR = popupBlurRadiusHalfRes(ctx);
+                sPopupNode = makeSurfaceNode("MikuTcPopupBlur", dw, dh,
+                        dark
+                                ? buildDualTintBlur(popupR, 0x99262626, BlendMode.SRC_OVER, 0x99262626, BlendMode.LUMINOSITY)
+                                : buildDualTintBlur(popupR, 0x99CDCDCD, BlendMode.SRC_OVER, 0xBFEEEEEE, BlendMode.LUMINOSITY));
             }
 
             RecordingCanvas rc = sSrcNode.beginRecording(dw, dh);
             try {
-                rc.drawColor(UiTheme.isDark(src.getContext()) ? 0xFF000000 : 0xFFFFFFFF);
+                rc.drawColor(dark ? 0xFF000000 : 0xFFFFFFFF);
                 rc.scale(dw / (float) w, dh / (float) h);
                 float tx = src.getTranslationX();
                 if (tx != 0.0f) {
@@ -176,11 +271,13 @@ final class BlurEngine {
                 sSrcNode.endRecording();
             }
 
-            RecordingCanvas bc = sHeavyNode.beginRecording(dw, dh);
-            try {
-                bc.drawRenderNode(sSrcNode);
-            } finally {
-                sHeavyNode.endRecording();
+            recordChildNode(sHeavyNode, sSrcNode, dw, dh);
+            recordChildNode(sDockNode, sSrcNode, dw, dh);
+            if (tab == UiTheme.TAB_CALLS) {
+                recordChildNode(sSegmentNode, sSrcNode, dw, dh);
+            }
+            if (force || GlassPopupMenu.isShowing()) {
+                recordChildNode(sPopupNode, sSrcNode, dw, dh);
             }
             return true;
         } catch (Throwable ignored) {
@@ -191,8 +288,16 @@ final class BlurEngine {
     }
 
     static boolean drawBackdrop(View target, View src, Canvas canvas) {
+        return drawBackdrop(target, src, canvas, SURFACE_DEFAULT);
+    }
+
+    static boolean drawBackdrop(View target, View src, Canvas canvas, int surface) {
         if (Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated()) return false;
-        if (sHeavyNode == null || src == null || sNodeW <= 0 || sNodeH <= 0) return false;
+        RenderNode node = sHeavyNode;
+        if (surface == SURFACE_DOCK && sDockNode != null) node = sDockNode;
+        else if (surface == SURFACE_SEGMENT && sSegmentNode != null) node = sSegmentNode;
+        else if (surface == SURFACE_POPUP && sPopupNode != null) node = sPopupNode;
+        if (node == null || !node.hasDisplayList() || src == null || sNodeW <= 0 || sNodeH <= 0) return false;
         try {
             float scaleX = target.getScaleX();
             float scaleY = target.getScaleY();
@@ -218,13 +323,13 @@ final class BlurEngine {
             float sx = sNodeW / (float) Math.max(1, sNodeW / 2);
             float sy = sNodeH / (float) Math.max(1, sNodeH / 2);
             canvas.save();
-            // Undo target's scale around its pivot so only the capsule clip changes
+            // Undo target's scale around its pivot so only the smooth capsule/card clip changes
             if (scaleX != 1.0f || scaleY != 1.0f) {
                 canvas.scale(1.0f / scaleX, 1.0f / scaleY, px, py);
             }
             canvas.translate(-dx, -dy);
             canvas.scale(sx, sy);
-            canvas.drawRenderNode(sHeavyNode);
+            canvas.drawRenderNode(node);
             canvas.restore();
             return true;
         } catch (Throwable ignored) {
@@ -232,7 +337,126 @@ final class BlurEngine {
         }
     }
 
-    /** Pill/circle glass container backed by the shared blurred RenderNode with thin Miku specular borders. */
+    /** Clean-room surface spotlight drawable (used for popup TYPE_TRANSLUCENT_LARGE_1). */
+    static final class SurfaceSpotlightDrawable extends Drawable implements Choreographer.FrameCallback {
+        private final boolean additive;
+        private final float endIntensityDark;
+        private final float endIntensityLight;
+        private final float startRadiusPx;
+        private final float endRadiusPx;
+        private final Context ctx;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path clip = new Path();
+        private float cornerRadius;
+        private float x, y, progress, vel, target;
+        private boolean extinguishing, running;
+        private long lastNs;
+
+        SurfaceSpotlightDrawable(Context ctx, boolean additive, float endIntensityDark, float endIntensityLight,
+                                 float startRadiusPx, float endRadiusPx, float cornerRadius) {
+            this.ctx = ctx;
+            this.additive = additive;
+            this.endIntensityDark = endIntensityDark;
+            this.endIntensityLight = endIntensityLight;
+            this.startRadiusPx = startRadiusPx;
+            this.endRadiusPx = endRadiusPx;
+            this.cornerRadius = cornerRadius;
+        }
+
+        void setCornerRadius(float r) {
+            this.cornerRadius = r;
+        }
+
+        void handleTouch(MotionEvent e) {
+            int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_DOWN) {
+                x = e.getX();
+                y = e.getY();
+                extinguishing = false;
+                animateTo(1.0f);
+            } else if (a == MotionEvent.ACTION_MOVE) {
+                x = e.getX();
+                y = e.getY();
+                invalidateSelf();
+            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                extinguishing = true;
+                animateTo(0.0f);
+            }
+        }
+
+        private void animateTo(float t) {
+            target = t;
+            if (!running) {
+                running = true;
+                lastNs = 0L;
+                Choreographer.getInstance().postFrameCallback(this);
+            }
+        }
+
+        @Override
+        public void doFrame(long now) {
+            float resp = extinguishing ? 0.40f : 0.15f;
+            double w = (2.0 * Math.PI) / resp;
+            float k = (float) (w * w);
+            float c = 2.0f * (float) Math.sqrt(k);
+            float left = lastNs == 0L ? 1.0f / 60.0f : Math.min((now - lastNs) / 1e9f, 0.032f);
+            lastNs = now;
+            for (; left > 0.0f; left -= 0.004f) {
+                float h = Math.min(left, 0.004f);
+                vel += (k * (target - progress) - c * vel) * h;
+                progress += vel * h;
+            }
+            if (Math.abs(target - progress) < 0.002f && Math.abs(vel) < 0.05f) {
+                progress = target;
+                vel = 0.0f;
+                running = false;
+            } else {
+                Choreographer.getInstance().postFrameCallback(this);
+            }
+            invalidateSelf();
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float p = Math.max(0.0f, Math.min(1.0f, progress));
+            if (p <= 0.005f) return;
+            Rect b = getBounds();
+            if (b.isEmpty()) return;
+            boolean dark = UiTheme.isDark(ctx);
+            float intensity = (dark ? endIntensityDark : endIntensityLight) * p;
+            int alpha = Math.min(255, Math.round(255.0f * intensity));
+            if (alpha <= 0) return;
+            float r = startRadiusPx + (endRadiusPx - startRadiusPx) * p;
+            if (extinguishing) r += (endRadiusPx * 2.0f) * (1.0f - p);
+            float edgeA = 0.0f;
+            paint.setShader(new RadialGradient(
+                    x, y, Math.max(1.0f, r),
+                    new int[]{
+                            Color.argb(alpha, 255, 255, 255),
+                            Color.argb(Math.round(alpha * 0.84f), 255, 255, 255),
+                            Color.argb(Math.round(alpha * 0.50f), 255, 255, 255),
+                            Color.argb(Math.round(alpha * 0.16f), 255, 255, 255),
+                            Color.argb(Math.round(edgeA), 255, 255, 255)
+                    },
+                    new float[]{0.0f, 0.25f, 0.50f, 0.75f, 1.0f},
+                    Shader.TileMode.CLAMP
+            ));
+            if (Build.VERSION.SDK_INT >= 29) {
+                paint.setBlendMode(additive && dark ? BlendMode.PLUS : BlendMode.OVERLAY);
+            }
+            buildSmoothRoundRect(clip, b.width(), b.height(), cornerRadius);
+            canvas.save();
+            canvas.clipPath(clip);
+            canvas.drawRect(b, paint);
+            canvas.restore();
+        }
+
+        @Override public void setAlpha(int a) {}
+        @Override public void setColorFilter(android.graphics.ColorFilter f) {}
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    /** Pill/circle/card glass container backed by the shared blurred RenderNode with stock surface recipes. */
     static class BackdropGlassFrame extends FrameLayout {
         private final WeakReference<View> srcRef;
         private final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -247,8 +471,10 @@ final class BlurEngine {
         private int shaderW = -1;
         private int shaderH = -1;
         private boolean shaderDark = true;
-        private int customFillColor; // 0 = default glass tint, non-zero = tinted accent glass (e.g., dialer FAB)
+        private int customFillColor;
         private boolean skipGlass;
+        private int surface = SURFACE_DEFAULT;
+        private SurfaceSpotlightDrawable spotlight;
 
         BackdropGlassFrame(Context ctx, View src, boolean isCircle, float cornerPx) {
             super(ctx);
@@ -270,9 +496,63 @@ final class BlurEngine {
                     int h = view.getHeight();
                     if (w <= 0 || h <= 0) return;
                     float r = BackdropGlassFrame.this.isCircle ? Math.min(w, h) * 0.5f : BackdropGlassFrame.this.cornerPx;
-                    outline.setRoundRect(0, 0, w, h, r);
+                    if (Build.VERSION.SDK_INT >= 30 && !BackdropGlassFrame.this.isCircle
+                            && r < Math.min(w, h) * 0.5f - 0.5f) {
+                        Path p = new Path();
+                        buildSmoothRoundRect(p, w, h, r);
+                        outline.setPath(p);
+                    } else {
+                        outline.setRoundRect(0, 0, w, h, r);
+                    }
                 }
             });
+        }
+
+        void setSurface(int surface) {
+            if (this.surface != surface) {
+                this.surface = surface;
+                shaderW = -1;
+                applySurfaceShadow();
+                invalidate();
+            }
+        }
+
+        void setSpotlight(SurfaceSpotlightDrawable spot) {
+            if (this.spotlight != null) {
+                getOverlay().remove(this.spotlight);
+            }
+            this.spotlight = spot;
+            if (spot != null) {
+                getOverlay().add(spot);
+            }
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(MotionEvent ev) {
+            if (spotlight != null && ev != null) {
+                spotlight.setBounds(0, 0, getWidth(), getHeight());
+                spotlight.handleTouch(ev);
+            }
+            return super.dispatchTouchEvent(ev);
+        }
+
+        private void applySurfaceShadow() {
+            if (Build.VERSION.SDK_INT < 28 || skipGlass) return;
+            boolean dark = UiTheme.isDark(getContext());
+            if (surface == SURFACE_DOCK) {
+                // coui_bottom_floating_navigation_bar_menu_shadow_color = #8A000000
+                setOutlineAmbientShadowColor(0x8A000000);
+                setOutlineSpotShadowColor(0x8A000000);
+            } else if (surface == SURFACE_SEGMENT) {
+                // coui_segment_button_shadow_color
+                int sc = dark ? 0x14000000 : 0x0D000000;
+                setOutlineAmbientShadowColor(sc);
+                setOutlineSpotShadowColor(sc);
+            } else if (surface == SURFACE_POPUP) {
+                // coui_popup_outline_spot_shadow_color
+                setOutlineAmbientShadowColor(dark ? 0x44000000 : 0x26000000);
+                setOutlineSpotShadowColor(dark ? 0x88AAAAAA : 0x80000000);
+            }
         }
 
         void setCustomFillColor(int argb) {
@@ -311,11 +591,16 @@ final class BlurEngine {
             }
         }
 
+        private float dp(float dpVal) {
+            return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dpVal, getResources().getDisplayMetrics());
+        }
+
         private void ensureShaders(int w, int h, boolean dark) {
             if (shaderW == w && shaderH == h && shaderDark == dark) return;
             shaderW = w;
             shaderH = h;
             shaderDark = dark;
+            applySurfaceShadow();
             float fw = w;
             float fh = h;
             if (customFillColor != 0) {
@@ -347,6 +632,96 @@ final class BlurEngine {
                 rimGlowPaint.setShader(new LinearGradient(
                     fw * 0.18f, 0, fw * 0.82f, 0,
                     new int[]{0x00FFFFFF, 0x6AFFFFFF, 0x00FFFFFF},
+                    new float[]{0.0f, 0.5f, 1.0f},
+                    Shader.TileMode.CLAMP
+                ));
+                return;
+            }
+            if (surface == SURFACE_DOCK) {
+                // TYPE_FRAMEWORK_CAPSULE_3 edge (soft bevel-like gradient stroke, width scaled for crispness)
+                strokePaint.setStrokeWidth(Math.max(1.5f, dp(1.25f)));
+                int topA = Math.round(255 * (dark ? 0.30f : 0.25f));
+                int midA = Math.round(255 * (dark ? 0.08f : 0.06f));
+                int botA = Math.round(255 * (dark ? 0.24f : 0.18f));
+                strokePaint.setShader(new LinearGradient(
+                    0, 0, 0, fh,
+                    new int[]{
+                        Color.argb(topA, 255, 255, 255),
+                        Color.argb(midA, 255, 255, 255),
+                        Color.argb(botA, 255, 255, 255)
+                    },
+                    new float[]{0.03f, 0.50f, 1.0f},
+                    Shader.TileMode.CLAMP
+                ));
+                // Subtle outer-rim catchlight approximating native 2.5dp fadeIn=0.03/fadeOut=1.0
+                rimGlowPaint.setStrokeWidth(Math.max(1.0f, dp(1.0f)));
+                rimGlowPaint.setShader(new LinearGradient(
+                    fw * 0.12f, 0, fw * 0.88f, 0,
+                    new int[]{0x00FFFFFF, dark ? 0x52FFFFFF : 0x70FFFFFF, 0x00FFFFFF},
+                    new float[]{0.0f, 0.5f, 1.0f},
+                    Shader.TileMode.CLAMP
+                ));
+                // Fallback fill if RenderEffect unavailable
+                tintPaint.setShader(null);
+                tintPaint.setColor(dark ? 0xFF1E1E1E : 0xFFFAFAFA);
+                sheenPaint.setShader(null);
+                sheenPaint.setColor(0);
+                return;
+            }
+            if (surface == SURFACE_SEGMENT) {
+                // coui_color_segment_button_background = #1FFFFFFF dark / #0F000000 light
+                tintPaint.setShader(null);
+                tintPaint.setColor(dark ? 0x1FFFFFFF : 0x0F000000);
+                sheenPaint.setShader(null);
+                sheenPaint.setColor(0);
+                // TYPE_FRAMEWORK_CAPSULE_6 edge
+                strokePaint.setStrokeWidth(Math.max(1.2f, dp(1.0f)));
+                int topA = Math.round(255 * (dark ? 0.26f : 0.22f));
+                int midA = Math.round(255 * (dark ? 0.06f : 0.05f));
+                int botA = Math.round(255 * (dark ? 0.18f : 0.14f));
+                strokePaint.setShader(new LinearGradient(
+                    0, 0, 0, fh,
+                    new int[]{
+                        Color.argb(topA, 255, 255, 255),
+                        Color.argb(midA, 255, 255, 255),
+                        Color.argb(botA, 255, 255, 255)
+                    },
+                    new float[]{0.05f, 0.50f, 1.0f},
+                    Shader.TileMode.CLAMP
+                ));
+                rimGlowPaint.setStrokeWidth(Math.max(1.0f, dp(0.9f)));
+                rimGlowPaint.setShader(new LinearGradient(
+                    fw * 0.18f, 0, fw * 0.82f, 0,
+                    new int[]{0x00FFFFFF, dark ? 0x3CFFFFFF : 0x60FFFFFF, 0x00FFFFFF},
+                    new float[]{0.0f, 0.5f, 1.0f},
+                    Shader.TileMode.CLAMP
+                ));
+                return;
+            }
+            if (surface == SURFACE_POPUP) {
+                // Fallback fill = ?couiColorBackgroundTop (#FF333333 dark / #FFFFFFFF light)
+                tintPaint.setShader(null);
+                tintPaint.setColor(dark ? 0xFF333333 : 0xFFFFFFFF);
+                sheenPaint.setShader(null);
+                sheenPaint.setColor(0);
+                // RoundFrameLayout dark stroke: alpha 0.4, width 2.0dp, fade (0.1, 0.0), SRC_OVER
+                strokePaint.setStrokeWidth(Math.max(1.5f, dp(1.25f)));
+                int topA = Math.round(255 * (dark ? 0.22f : 0.45f));
+                int midA = Math.round(255 * (dark ? 0.06f : 0.16f));
+                int botA = Math.round(255 * (dark ? 0.10f : 0.20f));
+                strokePaint.setShader(new LinearGradient(
+                    0, 0, 0, fh,
+                    new int[]{
+                        Color.argb(topA, 255, 255, 255),
+                        Color.argb(midA, 255, 255, 255),
+                        Color.argb(botA, 255, 255, 255)
+                    },
+                    new float[]{0.0f, 0.45f, 1.0f},
+                    Shader.TileMode.CLAMP
+                ));
+                rimGlowPaint.setShader(new LinearGradient(
+                    fw * 0.14f, 0, fw * 0.86f, 0,
+                    new int[]{0x00FFFFFF, dark ? 0x34FFFFFF : 0x80FFFFFF, 0x00FFFFFF},
                     new float[]{0.0f, 0.5f, 1.0f},
                     Shader.TileMode.CLAMP
                 ));
@@ -416,26 +791,51 @@ final class BlurEngine {
             View src = srcRef.get();
             float r = isCircle ? Math.min(w, h) * 0.5f : cornerPx;
             rectF.set(0, 0, w, h);
-            clipPath.reset();
-            clipPath.addRoundRect(rectF, r, r, Path.Direction.CW);
+            buildSmoothRoundRect(clipPath, w, h, r);
 
             canvas.save();
             canvas.clipPath(clipPath);
-            boolean drewBlur = glassAlpha > 0.02f && drawBackdrop(this, src, canvas);
-            int tintAlpha = drewBlur ? Math.round(255 * glassAlpha) : Math.round(255 * Math.min(1.0f, glassAlpha * 1.25f));
-            tintPaint.setAlpha(tintAlpha);
-            canvas.drawRect(rectF, tintPaint);
-            sheenPaint.setAlpha(Math.round(255 * glassAlpha));
-            canvas.drawRect(rectF, sheenPaint);
+            boolean drewBlur = glassAlpha > 0.02f && drawBackdrop(this, src, canvas, surface);
+            if (surface == SURFACE_DOCK) {
+                // Both tint layers are already inside the RenderEffect chain when drewBlur is true
+                if (!drewBlur) {
+                    tintPaint.setAlpha(Math.round(255 * glassAlpha));
+                    canvas.drawRect(rectF, tintPaint);
+                }
+            } else if (surface == SURFACE_SEGMENT) {
+                // Draw segment background overlay color over blurred backdrop
+                tintPaint.setAlpha(Math.round(Color.alpha(dark ? 0x1FFFFFFF : 0x0F000000) * glassAlpha));
+                canvas.drawRect(rectF, tintPaint);
+            } else if (surface == SURFACE_POPUP) {
+                if (!drewBlur) {
+                    tintPaint.setAlpha(Math.round(255 * glassAlpha));
+                    canvas.drawRect(rectF, tintPaint);
+                }
+            } else {
+                int tintAlpha = drewBlur ? Math.round(255 * glassAlpha) : Math.round(255 * Math.min(1.0f, glassAlpha * 1.25f));
+                tintPaint.setAlpha(tintAlpha);
+                canvas.drawRect(rectF, tintPaint);
+                sheenPaint.setAlpha(Math.round(255 * glassAlpha));
+                canvas.drawRect(rectF, sheenPaint);
+            }
             canvas.restore();
 
             float half = strokePaint.getStrokeWidth() * 0.5f;
-            rectF.set(half, half, w - half, h - half);
             strokePaint.setAlpha(Math.round(255 * glassAlpha));
-            float sr = Math.max(0.0f, r - half);
-            canvas.drawRoundRect(rectF, sr, sr, strokePaint);
+            if (surface != SURFACE_DEFAULT && !isCircle && r < Math.min(w, h) * 0.5f - 0.5f) {
+                canvas.save();
+                canvas.translate(half, half);
+                buildSmoothRoundRect(clipPath, w - half * 2.0f, h - half * 2.0f, Math.max(0.0f, r - half));
+                canvas.drawPath(clipPath, strokePaint);
+                canvas.restore();
+                buildSmoothRoundRect(clipPath, w, h, r);
+            } else {
+                rectF.set(half, half, w - half, h - half);
+                float sr = Math.max(0.0f, r - half);
+                canvas.drawRoundRect(rectF, sr, sr, strokePaint);
+            }
 
-            // Thin Miku top-edge specular catchlight
+            // Thin top-edge specular catchlight
             if (glassAlpha > 0.1f) {
                 canvas.save();
                 canvas.clipPath(clipPath);

@@ -585,7 +585,7 @@ public final class ColorOsPhysics {
         }
     }
 
-    /** Clean-room soft spotlight under the finger, clipped to the capsule. (Full AGSL/surface tuning in Stage 2.) */
+    /** Clean-room spotlight under the finger matching dock TYPE_OPAQUE_MEDIUM_2 values (no physics changes). */
     private static final class Light extends Drawable {
         float x, y, a, radius = 300.0f;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -595,10 +595,24 @@ public final class ColorOsPhysics {
             if (a <= 0.01f) return;
             Rect b = getBounds();
             float h = b.height();
-            clip.rewind();
-            clip.addRoundRect(0, 0, b.width(), h, h / 2f, h / 2f, Path.Direction.CW);
-            paint.setShader(new RadialGradient(x, y, Math.max(1.0f, radius),
-                    Color.argb((int) (LIGHT_MAX_ALPHA * a), 255, 255, 255), 0x00FFFFFF, Shader.TileMode.CLAMP));
+            float peak = Math.min(1.0f, a);
+            int maxA = Math.round(peak * 38.0f); // 0.15 * 255 in dark mode
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                paint.setBlendMode(android.graphics.BlendMode.PLUS);
+            }
+            BlurEngine.buildSmoothRoundRect(clip, b.width(), h, h * 0.5f);
+            // Smoothstep radial attenuation approximating Lambertian falloff
+            paint.setShader(new RadialGradient(
+                    x, y, Math.max(1.0f, radius),
+                    new int[]{
+                            Color.argb(maxA, 255, 255, 255),
+                            Color.argb(Math.round(maxA * 0.84f), 255, 255, 255),
+                            Color.argb(Math.round(maxA * 0.50f), 255, 255, 255),
+                            Color.argb(Math.round(maxA * 0.16f), 255, 255, 255),
+                            0x00FFFFFF
+                    },
+                    new float[]{0.0f, 0.25f, 0.50f, 0.75f, 1.0f},
+                    Shader.TileMode.CLAMP));
             c.save();
             c.clipPath(clip);
             c.drawRect(b, paint);
