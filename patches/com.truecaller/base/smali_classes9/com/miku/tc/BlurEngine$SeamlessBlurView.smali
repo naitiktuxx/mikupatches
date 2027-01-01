@@ -42,42 +42,42 @@
 .method constructor <init>(Landroid/content/Context;Landroid/view/View;Z)V
     .locals 0
 
-    .line 427
+    .line 461
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 420
+    .line 454
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
     iput-object p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->scrimPaint:Landroid/graphics/Paint;
 
-    .line 421
+    .line 455
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
     iput-object p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->maskPaint:Landroid/graphics/Paint;
 
-    .line 422
+    .line 456
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->visibleHeight:I
 
-    .line 423
+    .line 457
     iput p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->cachedH:I
 
-    .line 428
+    .line 462
     new-instance p1, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->srcRef:Ljava/lang/ref/WeakReference;
 
-    .line 429
+    .line 463
     iput-boolean p3, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->isTop:Z
 
-    .line 430
+    .line 464
     iget-object p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->maskPaint:Landroid/graphics/Paint;
 
     new-instance p2, Landroid/graphics/PorterDuffXfermode;
@@ -88,19 +88,19 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setXfermode(Landroid/graphics/Xfermode;)Landroid/graphics/Xfermode;
 
-    .line 431
+    .line 465
     const/4 p1, 0x2
 
     invoke-virtual {p0, p1}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->setImportantForAccessibility(I)V
 
-    .line 432
+    .line 466
     return-void
 .end method
 
 .method private ensureShaders(IZ)V
     .locals 21
 
-    .line 443
+    .line 477
     move-object/from16 v0, p0
 
     move/from16 v1, p1
@@ -117,14 +117,14 @@
 
     return-void
 
-    .line 444
+    .line 478
     :cond_0
     iput v1, v0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->cachedH:I
 
-    .line 445
+    .line 479
     iput-boolean v2, v0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->cachedDark:Z
 
-    .line 446
+    .line 480
     const v3, 0xffffff
 
     const/4 v4, 0x0
@@ -138,33 +138,33 @@
     :cond_1
     move v5, v3
 
-    .line 447
+    .line 481
     :goto_0
     iget-boolean v6, v0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->isTop:Z
 
-    .line 463
+    .line 497
     iget-object v7, v0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->scrimPaint:Landroid/graphics/Paint;
 
-    .line 447
+    .line 481
     const/high16 v8, -0x1000000
 
     const/4 v9, 0x3
 
     if-eqz v6, :cond_3
 
-    .line 448
+    .line 482
     new-instance v10, Landroid/graphics/LinearGradient;
 
     int-to-float v14, v1
 
-    .line 450
+    .line 484
     const/4 v1, 0x2
 
     const/4 v5, 0x1
 
     if-eqz v2, :cond_2
 
-    .line 451
+    .line 485
     new-array v2, v9, [I
 
     const/high16 v3, 0x6e000000
@@ -181,7 +181,7 @@
 
     goto :goto_1
 
-    .line 452
+    .line 486
     :cond_2
     new-array v2, v9, [I
 
@@ -214,10 +214,10 @@
 
     invoke-direct/range {v10 .. v17}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 448
+    .line 482
     invoke-virtual {v7, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 456
+    .line 490
     iget-object v1, v0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->maskPaint:Landroid/graphics/Paint;
 
     new-instance v11, Landroid/graphics/LinearGradient;
@@ -246,7 +246,7 @@
 
     goto :goto_2
 
-    .line 463
+    .line 497
     :cond_3
     new-instance v12, Landroid/graphics/LinearGradient;
 
@@ -286,7 +286,7 @@
 
     invoke-virtual {v7, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 469
+    .line 503
     iget-object v1, v0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->maskPaint:Landroid/graphics/Paint;
 
     new-instance v13, Landroid/graphics/LinearGradient;
@@ -313,7 +313,7 @@
 
     invoke-virtual {v1, v13}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 476
+    .line 510
     :goto_2
     return-void
 
@@ -351,17 +351,17 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 8
 
-    .line 480
+    .line 514
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->getWidth()I
 
     move-result v0
 
-    .line 481
+    .line 515
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->getHeight()I
 
     move-result v1
 
-    .line 482
+    .line 516
     iget-boolean v2, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->isTop:Z
 
     if-eqz v2, :cond_0
@@ -376,7 +376,7 @@
 
     move-result v1
 
-    .line 483
+    .line 517
     :cond_0
     if-lez v0, :cond_3
 
@@ -384,7 +384,7 @@
 
     goto :goto_1
 
-    .line 485
+    .line 519
     :cond_1
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->getContext()Landroid/content/Context;
 
@@ -394,10 +394,10 @@
 
     move-result v2
 
-    .line 486
+    .line 520
     invoke-direct {p0, v1, v2}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->ensureShaders(IZ)V
 
-    .line 487
+    .line 521
     iget-object v2, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->srcRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v2}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -408,7 +408,7 @@
 
     check-cast v6, Landroid/view/View;
 
-    .line 489
+    .line 523
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1f
@@ -427,7 +427,7 @@
 
     if-eqz v2, :cond_2
 
-    .line 490
+    .line 524
     int-to-float v3, v0
 
     int-to-float v4, v1
@@ -444,26 +444,26 @@
 
     move-result v7
 
-    .line 491
+    .line 525
     invoke-static {p0, v6, p1}, Lcom/miku/tc/BlurEngine;->drawBackdrop(Landroid/view/View;Landroid/view/View;Landroid/graphics/Canvas;)Z
 
-    .line 492
+    .line 526
     iget-object v5, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->scrimPaint:Landroid/graphics/Paint;
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 493
+    .line 527
     iget-object v5, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->maskPaint:Landroid/graphics/Paint;
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 494
+    .line 528
     invoke-virtual {p1, v7}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 495
+    .line 529
     goto :goto_0
 
-    .line 496
+    .line 530
     :cond_2
     int-to-float v3, v0
 
@@ -479,11 +479,11 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 498
+    .line 532
     :goto_0
     return-void
 
-    .line 483
+    .line 517
     :cond_3
     :goto_1
     return-void
@@ -492,23 +492,23 @@
 .method setVisibleHeight(I)V
     .locals 1
 
-    .line 435
+    .line 469
     iget v0, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->visibleHeight:I
 
     if-eq v0, p1, :cond_0
 
-    .line 436
+    .line 470
     iput p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->visibleHeight:I
 
-    .line 437
+    .line 471
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->cachedH:I
 
-    .line 438
+    .line 472
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$SeamlessBlurView;->invalidate()V
 
-    .line 440
+    .line 474
     :cond_0
     return-void
 .end method

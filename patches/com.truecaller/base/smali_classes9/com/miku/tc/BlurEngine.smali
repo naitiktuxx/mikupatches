@@ -103,7 +103,7 @@
 .end method
 
 .method static drawBackdrop(Landroid/view/View;Landroid/view/View;Landroid/graphics/Canvas;)Z
-    .locals 5
+    .locals 10
 
     .line 194
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -112,7 +112,7 @@
 
     const/4 v2, 0x0
 
-    if-lt v0, v1, :cond_3
+    if-lt v0, v1, :cond_8
 
     invoke-virtual {p2}, Landroid/graphics/Canvas;->isHardwareAccelerated()Z
 
@@ -120,157 +120,314 @@
 
     if-nez v0, :cond_0
 
-    goto :goto_1
+    goto/16 :goto_3
 
     .line 195
     :cond_0
     sget-object v0, Lcom/miku/tc/BlurEngine;->sHeavyNode:Landroid/graphics/RenderNode;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_7
 
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_7
 
     sget v0, Lcom/miku/tc/BlurEngine;->sNodeW:I
 
-    if-lez v0, :cond_2
+    if-lez v0, :cond_7
 
     sget v0, Lcom/miku/tc/BlurEngine;->sNodeH:I
 
     if-gtz v0, :cond_1
 
-    goto :goto_0
+    goto/16 :goto_2
 
     .line 197
     :cond_1
     :try_start_0
-    sget-object v0, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
+    invoke-virtual {p0}, Landroid/view/View;->getScaleX()F
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->getLocationOnScreen([I)V
+    move-result v0
 
     .line 198
-    sget-object p0, Lcom/miku/tc/BlurEngine;->LOC_SRC:[I
+    invoke-virtual {p0}, Landroid/view/View;->getScaleY()F
 
-    invoke-virtual {p1, p0}, Landroid/view/View;->getLocationOnScreen([I)V
+    move-result v1
+
+    .line 199
+    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
+
+    move-result v3
+
+    const v4, 0x3a83126f    # 0.001f
+
+    cmpg-float v3, v3, v4
+
+    if-ltz v3, :cond_6
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v3
+
+    cmpg-float v3, v3, v4
+
+    if-gez v3, :cond_2
+
+    goto/16 :goto_1
 
     .line 200
+    :cond_2
+    invoke-virtual {p0}, Landroid/view/View;->getPivotX()F
+
+    move-result v3
+
+    .line 201
+    invoke-virtual {p0}, Landroid/view/View;->getPivotY()F
+
+    move-result v4
+
+    .line 204
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v5
+
+    instance-of v5, v5, Landroid/view/View;
+
+    const/4 v6, 0x1
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    if-eqz v5, :cond_3
+
+    .line 205
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/view/View;
+
+    .line 206
+    sget-object v8, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
+
+    invoke-virtual {v5, v8}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    .line 207
+    sget-object v5, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
+
+    aget v5, v5, v2
+
+    invoke-virtual {p0}, Landroid/view/View;->getLeft()I
+
+    move-result v8
+
+    add-int/2addr v5, v8
+
+    invoke-virtual {p0}, Landroid/view/View;->getScrollX()I
+
+    move-result v8
+
+    sub-int/2addr v5, v8
+
+    int-to-float v5, v5
+
+    invoke-virtual {p0}, Landroid/view/View;->getTranslationX()F
+
+    move-result v8
+
+    add-float/2addr v5, v8
+
+    .line 208
+    sget-object v8, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
+
+    aget v8, v8, v6
+
+    invoke-virtual {p0}, Landroid/view/View;->getTop()I
+
+    move-result v9
+
+    add-int/2addr v8, v9
+
+    invoke-virtual {p0}, Landroid/view/View;->getScrollY()I
+
+    move-result v9
+
+    sub-int/2addr v8, v9
+
+    int-to-float v8, v8
+
+    invoke-virtual {p0}, Landroid/view/View;->getTranslationY()F
+
+    move-result p0
+
+    add-float/2addr v8, p0
+
+    .line 209
+    goto :goto_0
+
+    .line 210
+    :cond_3
+    sget-object v5, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
+
+    invoke-virtual {p0, v5}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    .line 211
     sget-object p0, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
 
     aget p0, p0, v2
 
     int-to-float p0, p0
 
-    sget-object v0, Lcom/miku/tc/BlurEngine;->LOC_SRC:[I
+    sub-float v5, v7, v0
 
-    aget v0, v0, v2
+    mul-float/2addr v5, v3
 
-    int-to-float v0, v0
+    sub-float v5, p0, v5
+
+    .line 212
+    sget-object p0, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
+
+    aget p0, p0, v6
+
+    int-to-float p0, p0
+
+    sub-float v8, v7, v1
+
+    mul-float/2addr v8, v4
+
+    sub-float v8, p0, v8
+
+    .line 214
+    :goto_0
+    sget-object p0, Lcom/miku/tc/BlurEngine;->LOC_SRC:[I
+
+    invoke-virtual {p1, p0}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    .line 216
+    sget-object p0, Lcom/miku/tc/BlurEngine;->LOC_SRC:[I
+
+    aget p0, p0, v2
+
+    int-to-float p0, p0
 
     invoke-virtual {p1}, Landroid/view/View;->getTranslationX()F
 
-    move-result v1
+    move-result v9
 
-    sub-float/2addr v0, v1
+    sub-float/2addr p0, v9
 
-    sub-float/2addr p0, v0
+    sub-float/2addr v5, p0
 
-    .line 201
-    sget-object v0, Lcom/miku/tc/BlurEngine;->LOC_VIEW:[I
+    .line 217
+    sget-object p0, Lcom/miku/tc/BlurEngine;->LOC_SRC:[I
 
-    const/4 v1, 0x1
+    aget p0, p0, v6
 
-    aget v0, v0, v1
-
-    int-to-float v0, v0
-
-    sget-object v3, Lcom/miku/tc/BlurEngine;->LOC_SRC:[I
-
-    aget v3, v3, v1
-
-    int-to-float v3, v3
+    int-to-float p0, p0
 
     invoke-virtual {p1}, Landroid/view/View;->getTranslationY()F
 
     move-result p1
 
-    sub-float/2addr v3, p1
+    sub-float/2addr p0, p1
 
-    sub-float/2addr v0, v3
+    sub-float/2addr v8, p0
 
-    .line 202
+    .line 218
+    sget p0, Lcom/miku/tc/BlurEngine;->sNodeW:I
+
+    int-to-float p0, p0
+
     sget p1, Lcom/miku/tc/BlurEngine;->sNodeW:I
+
+    div-int/lit8 p1, p1, 0x2
+
+    invoke-static {v6, p1}, Ljava/lang/Math;->max(II)I
+
+    move-result p1
 
     int-to-float p1, p1
 
-    sget v3, Lcom/miku/tc/BlurEngine;->sNodeW:I
+    div-float/2addr p0, p1
 
-    div-int/lit8 v3, v3, 0x2
+    .line 219
+    sget p1, Lcom/miku/tc/BlurEngine;->sNodeH:I
 
-    invoke-static {v1, v3}, Ljava/lang/Math;->max(II)I
+    int-to-float p1, p1
 
-    move-result v3
+    sget v9, Lcom/miku/tc/BlurEngine;->sNodeH:I
 
-    int-to-float v3, v3
+    div-int/lit8 v9, v9, 0x2
 
-    div-float/2addr p1, v3
+    invoke-static {v6, v9}, Ljava/lang/Math;->max(II)I
 
-    .line 203
-    sget v3, Lcom/miku/tc/BlurEngine;->sNodeH:I
+    move-result v9
 
-    int-to-float v3, v3
+    int-to-float v9, v9
 
-    sget v4, Lcom/miku/tc/BlurEngine;->sNodeH:I
+    div-float/2addr p1, v9
 
-    div-int/lit8 v4, v4, 0x2
-
-    invoke-static {v1, v4}, Ljava/lang/Math;->max(II)I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    div-float/2addr v3, v4
-
-    .line 204
+    .line 220
     invoke-virtual {p2}, Landroid/graphics/Canvas;->save()I
 
-    .line 205
-    neg-float p0, p0
+    .line 222
+    cmpl-float v9, v0, v7
 
-    neg-float v0, v0
+    if-nez v9, :cond_4
 
-    invoke-virtual {p2, p0, v0}, Landroid/graphics/Canvas;->translate(FF)V
+    cmpl-float v9, v1, v7
 
-    .line 206
-    invoke-virtual {p2, p1, v3}, Landroid/graphics/Canvas;->scale(FF)V
+    if-eqz v9, :cond_5
 
-    .line 207
+    .line 223
+    :cond_4
+    div-float v0, v7, v0
+
+    div-float/2addr v7, v1
+
+    invoke-virtual {p2, v0, v7, v3, v4}, Landroid/graphics/Canvas;->scale(FFFF)V
+
+    .line 225
+    :cond_5
+    neg-float v0, v5
+
+    neg-float v1, v8
+
+    invoke-virtual {p2, v0, v1}, Landroid/graphics/Canvas;->translate(FF)V
+
+    .line 226
+    invoke-virtual {p2, p0, p1}, Landroid/graphics/Canvas;->scale(FF)V
+
+    .line 227
     sget-object p0, Lcom/miku/tc/BlurEngine;->sHeavyNode:Landroid/graphics/RenderNode;
 
     invoke-virtual {p2, p0}, Landroid/graphics/Canvas;->drawRenderNode(Landroid/graphics/RenderNode;)V
 
-    .line 208
+    .line 228
     invoke-virtual {p2}, Landroid/graphics/Canvas;->restore()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 209
-    return v1
+    .line 229
+    return v6
 
-    .line 210
+    .line 199
+    :cond_6
+    :goto_1
+    return v2
+
+    .line 230
     :catchall_0
     move-exception p0
 
-    .line 211
+    .line 231
     return v2
 
     .line 195
-    :cond_2
-    :goto_0
+    :cond_7
+    :goto_2
     return v2
 
     .line 194
-    :cond_3
-    :goto_1
+    :cond_8
+    :goto_3
     return v2
 .end method
 

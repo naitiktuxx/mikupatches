@@ -37,6 +37,8 @@
 
 .field private final sheenPaint:Landroid/graphics/Paint;
 
+.field private skipGlass:Z
+
 .field private final srcRef:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -72,10 +74,10 @@
 .method constructor <init>(Landroid/content/Context;Landroid/view/View;ZF)V
     .locals 3
 
-    .line 233
+    .line 254
     invoke-direct {p0, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 218
+    .line 238
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -84,76 +86,76 @@
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
 
-    .line 219
+    .line 239
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
 
-    .line 220
+    .line 240
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
-    .line 221
+    .line 241
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
-    .line 222
+    .line 242
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->clipPath:Landroid/graphics/Path;
 
-    .line 223
+    .line 243
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rectF:Landroid/graphics/RectF;
 
-    .line 226
+    .line 246
     const/high16 v0, 0x3f800000    # 1.0f
 
     iput v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
 
-    .line 227
+    .line 247
     const/4 v2, -0x1
 
     iput v2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->shaderW:I
 
-    .line 228
+    .line 248
     iput v2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->shaderH:I
 
-    .line 229
+    .line 249
     iput-boolean v1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->shaderDark:Z
 
-    .line 234
+    .line 255
     new-instance v2, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v2, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object v2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->srcRef:Ljava/lang/ref/WeakReference;
 
-    .line 235
+    .line 256
     iput-boolean p3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->isCircle:Z
 
-    .line 236
+    .line 257
     iput p4, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->cornerPx:F
 
-    .line 237
+    .line 258
     const/4 p2, 0x0
 
     invoke-virtual {p0, p2}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setWillNotDraw(Z)V
 
-    .line 238
+    .line 259
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -164,14 +166,14 @@
 
     iget p1, p1, Landroid/util/DisplayMetrics;->density:F
 
-    .line 239
+    .line 260
     iget-object p2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 240
+    .line 261
     iget-object p2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     const p3, 0x3f333333    # 0.7f
@@ -184,14 +186,14 @@
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 241
+    .line 262
     iget-object p2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 242
+    .line 263
     iget-object p2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
     const p3, 0x3f59999a    # 0.85f
@@ -204,31 +206,31 @@
 
     invoke-virtual {p2, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 243
+    .line 264
     iget-object p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 244
+    .line 265
     invoke-virtual {p0, v1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClipToOutline(Z)V
 
-    .line 245
+    .line 266
     new-instance p1, Lcom/miku/tc/BlurEngine$BackdropGlassFrame$1;
 
     invoke-direct {p1, p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame$1;-><init>(Lcom/miku/tc/BlurEngine$BackdropGlassFrame;)V
 
     invoke-virtual {p0, p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V
 
-    .line 255
+    .line 276
     return-void
 .end method
 
 .method private ensureShaders(IIZ)V
     .locals 27
 
-    .line 282
+    .line 315
     move-object/from16 v0, p0
 
     move/from16 v1, p1
@@ -251,23 +253,23 @@
 
     return-void
 
-    .line 283
+    .line 316
     :cond_0
     iput v1, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->shaderW:I
 
-    .line 284
+    .line 317
     iput v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->shaderH:I
 
-    .line 285
+    .line 318
     iput-boolean v3, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->shaderDark:Z
 
-    .line 286
+    .line 319
     int-to-float v1, v1
 
-    .line 287
+    .line 320
     int-to-float v6, v2
 
-    .line 288
+    .line 321
     iget v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
     const v11, 0x1effffff
@@ -282,35 +284,35 @@
 
     if-eqz v2, :cond_1
 
-    .line 289
+    .line 322
     iget v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
     invoke-static {v2}, Landroid/graphics/Color;->red(I)I
 
     move-result v2
 
-    .line 290
+    .line 323
     iget v3, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
     invoke-static {v3}, Landroid/graphics/Color;->green(I)I
 
     move-result v3
 
-    .line 291
+    .line 324
     iget v8, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
     invoke-static {v8}, Landroid/graphics/Color;->blue(I)I
 
     move-result v8
 
-    .line 292
+    .line 325
     iget-object v9, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
 
     new-instance v17, Landroid/graphics/LinearGradient;
 
     add-int/lit8 v4, v2, 0x18
 
-    .line 295
+    .line 328
     const/16 v7, 0xff
 
     invoke-static {v7, v4}, Ljava/lang/Math;->min(II)I
@@ -339,7 +341,7 @@
 
     move-result v4
 
-    .line 296
+    .line 329
     const/16 v7, 0xda
 
     invoke-static {v7, v2, v3, v8}, Landroid/graphics/Color;->argb(IIII)I
@@ -348,7 +350,7 @@
 
     add-int/lit8 v2, v2, -0x12
 
-    .line 297
+    .line 330
     invoke-static {v15, v2}, Ljava/lang/Math;->max(II)I
 
     move-result v2
@@ -403,10 +405,10 @@
 
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 292
+    .line 325
     invoke-virtual {v13, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 302
+    .line 335
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
 
     new-instance v20, Landroid/graphics/RadialGradient;
@@ -421,7 +423,7 @@
 
     mul-float/2addr v3, v6
 
-    .line 303
+    .line 336
     invoke-static {v10, v3}, Ljava/lang/Math;->max(FF)F
 
     move-result v23
@@ -444,12 +446,12 @@
 
     invoke-direct/range {v20 .. v26}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 302
+    .line 335
     move-object/from16 v3, v20
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 308
+    .line 341
     iget-object v10, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     new-instance v2, Landroid/graphics/LinearGradient;
@@ -474,7 +476,7 @@
 
     invoke-virtual {v10, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 314
+    .line 347
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/LinearGradient;
@@ -501,10 +503,10 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 320
+    .line 353
     return-void
 
-    .line 322
+    .line 355
     :cond_1
     move v13, v5
 
@@ -516,15 +518,15 @@
 
     const v19, 0x3e3851ec    # 0.18f
 
-    .line 348
+    .line 381
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
 
-    .line 322
+    .line 355
     const v17, 0x3f733333    # 0.95f
 
     if-eqz v3, :cond_2
 
-    .line 323
+    .line 356
     move-object v3, v2
 
     new-instance v2, Landroid/graphics/LinearGradient;
@@ -561,7 +563,7 @@
 
     invoke-virtual {v12, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 329
+    .line 362
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
 
     new-instance v20, Landroid/graphics/RadialGradient;
@@ -570,7 +572,7 @@
 
     mul-float v3, v6, v17
 
-    .line 330
+    .line 363
     invoke-static {v10, v3}, Ljava/lang/Math;->max(FF)F
 
     move-result v23
@@ -595,12 +597,12 @@
 
     invoke-direct/range {v20 .. v26}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 329
+    .line 362
     move-object/from16 v3, v20
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 335
+    .line 368
     iget-object v10, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     new-instance v2, Landroid/graphics/LinearGradient;
@@ -627,7 +629,7 @@
 
     invoke-virtual {v10, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 341
+    .line 374
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/LinearGradient;
@@ -656,7 +658,7 @@
 
     goto/16 :goto_0
 
-    .line 348
+    .line 381
     :cond_2
     move-object v11, v2
 
@@ -688,7 +690,7 @@
 
     invoke-virtual {v11, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 354
+    .line 387
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
 
     new-instance v20, Landroid/graphics/RadialGradient;
@@ -697,7 +699,7 @@
 
     mul-float v3, v6, v17
 
-    .line 355
+    .line 388
     invoke-static {v10, v3}, Ljava/lang/Math;->max(FF)F
 
     move-result v23
@@ -720,12 +722,12 @@
 
     invoke-direct/range {v20 .. v26}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 354
+    .line 387
     move-object/from16 v3, v20
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 360
+    .line 393
     iget-object v10, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     new-instance v2, Landroid/graphics/LinearGradient;
@@ -756,7 +758,7 @@
 
     invoke-virtual {v10, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 366
+    .line 399
     iget-object v2, v0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/LinearGradient;
@@ -783,7 +785,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 373
+    .line 406
     :goto_0
     return-void
 
@@ -877,25 +879,33 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 10
 
-    .line 377
+    .line 410
+    iget-boolean v1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->skipGlass:Z
+
+    if-eqz v1, :cond_0
+
+    return-void
+
+    .line 411
+    :cond_0
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->getWidth()I
 
     move-result v1
 
-    .line 378
+    .line 412
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->getHeight()I
 
     move-result v2
 
-    .line 379
-    if-lez v1, :cond_7
+    .line 413
+    if-lez v1, :cond_8
 
-    if-gtz v2, :cond_0
+    if-gtz v2, :cond_1
 
     goto/16 :goto_5
 
-    .line 380
-    :cond_0
+    .line 414
+    :cond_1
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -904,10 +914,10 @@
 
     move-result v3
 
-    .line 381
+    .line 415
     invoke-direct {p0, v1, v2, v3}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->ensureShaders(IIZ)V
 
-    .line 382
+    .line 416
     iget-object v3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->srcRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v3}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -916,12 +926,12 @@
 
     check-cast v3, Landroid/view/View;
 
-    .line 383
+    .line 417
     iget-boolean v4, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->isCircle:Z
 
     const/high16 v5, 0x3f000000    # 0.5f
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2
 
     invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
 
@@ -933,10 +943,10 @@
 
     goto :goto_0
 
-    :cond_1
+    :cond_2
     iget v4, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->cornerPx:F
 
-    .line 384
+    .line 418
     :goto_0
     iget-object v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rectF:Landroid/graphics/RectF;
 
@@ -948,12 +958,12 @@
 
     invoke-virtual {v6, v7, v7, v1, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 385
+    .line 419
     iget-object v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->clipPath:Landroid/graphics/Path;
 
     invoke-virtual {v6}, Landroid/graphics/Path;->reset()V
 
-    .line 386
+    .line 420
     iget-object v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->clipPath:Landroid/graphics/Path;
 
     iget-object v8, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rectF:Landroid/graphics/RectF;
@@ -962,37 +972,37 @@
 
     invoke-virtual {v6, v8, v4, v4, v9}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 388
+    .line 422
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 389
+    .line 423
     iget-object v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->clipPath:Landroid/graphics/Path;
 
     invoke-virtual {p1, v6}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 390
+    .line 424
     iget v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
 
     const v8, 0x3ca3d70a    # 0.02f
 
     cmpl-float v6, v6, v8
 
-    if-lez v6, :cond_2
+    if-lez v6, :cond_3
 
     invoke-static {p0, v3, p1}, Lcom/miku/tc/BlurEngine;->drawBackdrop(Landroid/view/View;Landroid/view/View;Landroid/graphics/Canvas;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_3
 
     const/4 v3, 0x1
 
     goto :goto_1
 
-    :cond_2
+    :cond_3
     const/4 v3, 0x0
 
-    .line 391
+    .line 425
     :goto_1
     iget v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
 
@@ -1000,7 +1010,7 @@
 
     const/high16 v9, 0x437f0000    # 255.0f
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_4
 
     mul-float/2addr v6, v9
 
@@ -1010,7 +1020,7 @@
 
     goto :goto_2
 
-    :cond_3
+    :cond_4
     const/high16 v3, 0x3fa00000    # 1.25f
 
     mul-float/2addr v6, v3
@@ -1025,20 +1035,20 @@
 
     move-result v3
 
-    .line 392
+    .line 426
     :goto_2
     iget-object v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v6, v3}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 393
+    .line 427
     iget-object v3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rectF:Landroid/graphics/RectF;
 
     iget-object v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->tintPaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v3, v6}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 394
+    .line 428
     iget-object v3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
 
     iget v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
@@ -1051,17 +1061,17 @@
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 395
+    .line 429
     iget-object v3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rectF:Landroid/graphics/RectF;
 
     iget-object v6, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->sheenPaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v3, v6}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 396
+    .line 430
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 398
+    .line 432
     iget-object v3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v3}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -1070,7 +1080,7 @@
 
     mul-float/2addr v3, v5
 
-    .line 399
+    .line 433
     iget-object v5, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rectF:Landroid/graphics/RectF;
 
     sub-float v6, v1, v3
@@ -1079,7 +1089,7 @@
 
     invoke-virtual {v5, v3, v3, v6, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 400
+    .line 434
     iget-object v2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     iget v5, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
@@ -1092,43 +1102,43 @@
 
     invoke-virtual {v2, v5}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 401
+    .line 435
     sub-float/2addr v4, v3
 
     invoke-static {v7, v4}, Ljava/lang/Math;->max(FF)F
 
     move-result v2
 
-    .line 402
+    .line 436
     iget-object v4, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rectF:Landroid/graphics/RectF;
 
     iget-object v5, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->strokePaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v4, v2, v2, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 405
+    .line 439
     iget v2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
 
     const v4, 0x3dcccccd    # 0.1f
 
     cmpl-float v2, v2, v4
 
-    if-lez v2, :cond_6
+    if-lez v2, :cond_7
 
-    .line 406
+    .line 440
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 407
+    .line 441
     iget-object v2, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->clipPath:Landroid/graphics/Path;
 
     invoke-virtual {p1, v2}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 408
+    .line 442
     invoke-static {v8, v3}, Ljava/lang/Math;->max(FF)F
 
     move-result v2
 
-    .line 409
+    .line 443
     iget-object v3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->rimGlowPaint:Landroid/graphics/Paint;
 
     iget v4, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
@@ -1141,16 +1151,16 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 410
+    .line 444
     iget-boolean v3, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->isCircle:Z
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_5
 
     const v3, 0x3e75c28f    # 0.24f
 
     goto :goto_3
 
-    :cond_4
+    :cond_5
     const v3, 0x3e23d70a    # 0.16f
 
     :goto_3
@@ -1158,13 +1168,13 @@
 
     iget-boolean v4, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->isCircle:Z
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_6
 
     const v4, 0x3f428f5c    # 0.76f
 
     goto :goto_4
 
-    :cond_5
+    :cond_6
     const v4, 0x3f570a3d    # 0.84f
 
     :goto_4
@@ -1184,15 +1194,15 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 411
+    .line 445
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 413
-    :cond_6
+    .line 447
+    :cond_7
     return-void
 
-    .line 379
-    :cond_7
+    .line 413
+    :cond_8
     :goto_5
     return-void
 .end method
@@ -1200,7 +1210,7 @@
 .method setCornerRadius(F)V
     .locals 2
 
-    .line 266
+    .line 299
     iget v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->cornerPx:F
 
     sub-float v0, p1, v0
@@ -1215,16 +1225,16 @@
 
     if-ltz v0, :cond_0
 
-    .line 267
+    .line 300
     iput p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->cornerPx:F
 
-    .line 268
+    .line 301
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidateOutline()V
 
-    .line 269
+    .line 302
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 271
+    .line 304
     :cond_0
     return-void
 .end method
@@ -1232,23 +1242,23 @@
 .method setCustomFillColor(I)V
     .locals 1
 
-    .line 258
+    .line 279
     iget v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
     if-eq v0, p1, :cond_0
 
-    .line 259
+    .line 280
     iput p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->customFillColor:I
 
-    .line 260
+    .line 281
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->shaderW:I
 
-    .line 261
+    .line 282
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 263
+    .line 284
     :cond_0
     return-void
 .end method
@@ -1256,7 +1266,7 @@
 .method setGlassAlpha(F)V
     .locals 2
 
-    .line 274
+    .line 307
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
@@ -1269,7 +1279,7 @@
 
     move-result p1
 
-    .line 275
+    .line 308
     iget v0, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
 
     sub-float v0, p1, v0
@@ -1284,13 +1294,51 @@
 
     if-ltz v0, :cond_0
 
-    .line 276
+    .line 309
     iput p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->glassAlpha:F
 
-    .line 277
+    .line 310
     invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
 
-    .line 279
+    .line 312
     :cond_0
+    return-void
+.end method
+
+.method setSkipGlass(Z)V
+    .locals 1
+
+    .line 287
+    iput-boolean p1, p0, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->skipGlass:Z
+
+    .line 288
+    if-eqz p1, :cond_0
+
+    .line 289
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClipToOutline(Z)V
+
+    .line 290
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V
+
+    .line 291
+    invoke-virtual {p0, p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClipChildren(Z)V
+
+    .line 292
+    invoke-virtual {p0, p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setClipToPadding(Z)V
+
+    .line 293
+    const/4 p1, 0x1
+
+    invoke-virtual {p0, p1}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->setWillNotDraw(Z)V
+
+    .line 295
+    :cond_0
+    invoke-virtual {p0}, Lcom/miku/tc/BlurEngine$BackdropGlassFrame;->invalidate()V
+
+    .line 296
     return-void
 .end method

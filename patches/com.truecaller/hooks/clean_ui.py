@@ -367,6 +367,22 @@ def _finish_activity_after_super_oncreate(content: str):
     return updated if n else None
 
 
+def _fix_empty_house_ad_crash(content: str):
+    # _hide_explore_premium_call_log_card makes z90/i.a() return EmptyList.
+    # On tab switch / attach, ad view y70/c -> y70/b.a() -> x70/a.v ->
+    # x70/qux.invoke() calls CollectionsKt.first(z90/i.a()) and crashes with
+    # NoSuchElementException: List is empty.
+    if "# miku_no_house_ad_crash" in content:
+        return None
+    updated, n = re.subn(
+        r"(iget-object v0, v0, Lx70/a;->v:Lkotlin/Lazy;)",
+        r"return-void # miku_no_house_ad_crash\n\n    \1",
+        content,
+        count=1,
+    )
+    return updated if n else None
+
+
 def apply_hook(decompiled_dir, app_profile, verbose=False):
     """Applies clean UI removals across Calls Home, Profile, Settings, Details, Promos, and Onboarding."""
     targets = [
@@ -417,6 +433,8 @@ def apply_hook(decompiled_dir, app_profile, verbose=False):
         (os.path.join("smali_classes7", "xu2", "g.smali"), _disable_startup_dialog),
         (os.path.join("smali_classes7", "xu2", "e0.smali"), _disable_startup_dialog),
         (os.path.join("smali_classes7", "xu2", "bar.smali"), _disable_startup_dialog),
+        # Skip empty house-ad fallback in y70/b.a() (fixes NoSuchElementException on tab switch)
+        (os.path.join("smali_classes5", "y70", "b.smali"), _fix_empty_house_ad_crash),
     ]
     patched = sum(1 for rel, fn in targets if patch_file(decompiled_dir, rel, fn, verbose=verbose))
     print(f"  -> Cleaned Truecaller UI ({patched}/{len(targets)} screens/components updated)")

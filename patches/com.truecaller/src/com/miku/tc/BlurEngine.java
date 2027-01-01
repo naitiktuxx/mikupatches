@@ -194,14 +194,34 @@ final class BlurEngine {
         if (Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated()) return false;
         if (sHeavyNode == null || src == null || sNodeW <= 0 || sNodeH <= 0) return false;
         try {
-            target.getLocationOnScreen(LOC_VIEW);
+            float scaleX = target.getScaleX();
+            float scaleY = target.getScaleY();
+            if (Math.abs(scaleX) < 0.001f || Math.abs(scaleY) < 0.001f) return false;
+            float px = target.getPivotX();
+            float py = target.getPivotY();
+            float baseX;
+            float baseY;
+            if (target.getParent() instanceof View) {
+                View parent = (View) target.getParent();
+                parent.getLocationOnScreen(LOC_VIEW);
+                baseX = LOC_VIEW[0] + target.getLeft() - target.getScrollX() + target.getTranslationX();
+                baseY = LOC_VIEW[1] + target.getTop() - target.getScrollY() + target.getTranslationY();
+            } else {
+                target.getLocationOnScreen(LOC_VIEW);
+                baseX = LOC_VIEW[0] - px * (1.0f - scaleX);
+                baseY = LOC_VIEW[1] - py * (1.0f - scaleY);
+            }
             src.getLocationOnScreen(LOC_SRC);
             // Subtract src translationX so blur stays locked to screen coordinates during tab drags
-            float dx = LOC_VIEW[0] - (LOC_SRC[0] - src.getTranslationX());
-            float dy = LOC_VIEW[1] - (LOC_SRC[1] - src.getTranslationY());
+            float dx = baseX - (LOC_SRC[0] - src.getTranslationX());
+            float dy = baseY - (LOC_SRC[1] - src.getTranslationY());
             float sx = sNodeW / (float) Math.max(1, sNodeW / 2);
             float sy = sNodeH / (float) Math.max(1, sNodeH / 2);
             canvas.save();
+            // Undo target's scale around its pivot so only the capsule clip changes
+            if (scaleX != 1.0f || scaleY != 1.0f) {
+                canvas.scale(1.0f / scaleX, 1.0f / scaleY, px, py);
+            }
             canvas.translate(-dx, -dy);
             canvas.scale(sx, sy);
             canvas.drawRenderNode(sHeavyNode);
@@ -228,6 +248,7 @@ final class BlurEngine {
         private int shaderH = -1;
         private boolean shaderDark = true;
         private int customFillColor; // 0 = default glass tint, non-zero = tinted accent glass (e.g., dialer FAB)
+        private boolean skipGlass;
 
         BackdropGlassFrame(Context ctx, View src, boolean isCircle, float cornerPx) {
             super(ctx);
@@ -260,6 +281,18 @@ final class BlurEngine {
                 shaderW = -1;
                 invalidate();
             }
+        }
+
+        void setSkipGlass(boolean skip) {
+            skipGlass = skip;
+            if (skip) {
+                setClipToOutline(false);
+                setOutlineProvider(null);
+                setClipChildren(false);
+                setClipToPadding(false);
+                setWillNotDraw(true);
+            }
+            invalidate();
         }
 
         void setCornerRadius(float px) {
@@ -374,6 +407,7 @@ final class BlurEngine {
 
         @Override
         protected void onDraw(Canvas canvas) {
+            if (skipGlass) return;
             int w = getWidth();
             int h = getHeight();
             if (w <= 0 || h <= 0) return;

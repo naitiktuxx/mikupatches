@@ -414,10 +414,9 @@ public final class ModernUiHelper {
                 bottomBar.setTranslationY(UiTheme.dp(activity, 400));
             }
 
-            // Re-anchor dialer FAB inside a matching circular glass container (dockH, specular Miku border, press bounce)
+            // Re-anchor dialer FAB inside an unclipped container skinned by ColorOsPhysics (green disc + glow)
             final BlurEngine.BackdropGlassFrame fabRing = new BlurEngine.BackdropGlassFrame(activity, frag, true, dockH * 0.5f);
-            fabRing.setCustomFillColor(0xFF0A84FF);
-            fabRing.setClipChildren(true);
+            fabRing.setSkipGlass(true);
             if (fab != null) {
                 if (fab.getParent() instanceof ViewGroup) ((ViewGroup) fab.getParent()).removeView(fab);
                 fab.setElevation(0.0f);
@@ -437,20 +436,6 @@ public final class ModernUiHelper {
                 if (fab instanceof ImageView) {
                     ((ImageView) fab).setScaleType(ImageView.ScaleType.CENTER_INSIDE);
                 }
-                fab.setOnTouchListener(new View.OnTouchListener() {
-                    @Override
-                    public boolean onTouch(View v, MotionEvent ev) {
-                        int a = ev.getActionMasked();
-                        if (a == MotionEvent.ACTION_DOWN) {
-                            fabRing.animate().cancel();
-                            fabRing.animate().scaleX(0.91f).scaleY(0.91f).setDuration(110).setInterpolator(UiTheme.EASE_OUT).start();
-                        } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
-                            fabRing.animate().cancel();
-                            fabRing.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260).setInterpolator(UiTheme.EASE_OUT).start();
-                        }
-                        return false;
-                    }
-                });
                 fabRing.addView(fab, new FrameLayout.LayoutParams(dockH, dockH, Gravity.CENTER));
                 FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(dockH, dockH, Gravity.END | Gravity.BOTTOM);
                 flp.rightMargin = UiTheme.refPx(activity, UiTheme.REF_DOCK_FAB_R_MARGIN);
@@ -461,6 +446,12 @@ public final class ModernUiHelper {
             overlayHost.addView(dockRow, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             ));
+
+            if (fab != null) {
+                ColorOsPhysics.attach(dockPill, fabRing, fab);
+            } else {
+                ColorOsPhysics.attach(dockPill, fabRing);
+            }
 
             // Collapsing native header & Contacts A-Z rail
             final HeaderAndDockViews.NativeHeaderView header = new HeaderAndDockViews.NativeHeaderView(activity, frag);
